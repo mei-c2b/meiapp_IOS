@@ -20,10 +20,16 @@ extension UIColor {
 class MeiColor {
     static let black = Color("Black")
     static let gray = Color("Gray")
-    static let greenray = Color("Green")
+    static let green = Color("Green")
     static let lightPink = Color("LightPink")
     static let mediumRed = Color("MediumRed")
     static let orange = Color("Orange")
     static let red = Color("Red")
     static let yellow = Color("Yellow")
+    static let white = Color("White")
+    static let shadow = Color("Black").opacity(0.08)
+}
+
+extension LinearGradient {
+    static let buttonGradient = LinearGradient.linearGradient(Gradient(colors: [MeiColor.red, MeiColor.mediumRed]), startPoint: UnitPoint(x: 0.5, y: 0.0), endPoint: UnitPoint(x: 0.5, y: 1.0))
 }

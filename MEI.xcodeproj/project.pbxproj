@@ -25,6 +25,14 @@
 		2A27DF072C36AB0300BF3006 /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DF062C36AB0300BF3006 /* Fonts.swift */; };
 		2A27DF0B2C36BFE500BF3006 /* NoNetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DF0A2C36BFE500BF3006 /* NoNetworkView.swift */; };
 		2A27DF0D2C36CBCC00BF3006 /* Dialogs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DF0C2C36CBCC00BF3006 /* Dialogs.swift */; };
+		2AC22A842C37B0E400F8C929 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A832C37B0E400F8C929 /* SplashView.swift */; };
+		2AC22A892C37B75A00F8C929 /* SelectAppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A882C37B75A00F8C929 /* SelectAppLanguage.swift */; };
+		2AC22A8C2C37C51F00F8C929 /* GirdItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A8B2C37C51F00F8C929 /* GirdItemView.swift */; };
+		2AC22A8F2C37CF2C00F8C929 /* Shape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A8E2C37CF2C00F8C929 /* Shape.swift */; };
+		2AC22A912C37D11E00F8C929 /* TitleUnderlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A902C37D11E00F8C929 /* TitleUnderlineView.swift */; };
+		2AC22A942C37F98C00F8C929 /* SharedPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A932C37F98C00F8C929 /* SharedPreference.swift */; };
+		2AC22A962C38052900F8C929 /* Extension_string.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A952C38052900F8C929 /* Extension_string.swift */; };
+		2AC22A982C3821DE00F8C929 /* SelectAppLanguageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A972C3821DE00F8C929 /* SelectAppLanguageViewModel.swift */; };
 		2AC55AC52C365A4E0066EB0C /* MEIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55AC42C365A4E0066EB0C /* MEIApp.swift */; };
 		2AC55AC72C365A4E0066EB0C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55AC62C365A4E0066EB0C /* ContentView.swift */; };
 		2AC55AC92C365A4F0066EB0C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2AC55AC82C365A4F0066EB0C /* Assets.xcassets */; };
@@ -74,6 +82,14 @@
 		2A27DF082C36B6FC00BF3006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2A27DF0A2C36BFE500BF3006 /* NoNetworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoNetworkView.swift; sourceTree = "<group>"; };
 		2A27DF0C2C36CBCC00BF3006 /* Dialogs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dialogs.swift; sourceTree = "<group>"; };
+		2AC22A832C37B0E400F8C929 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		2AC22A882C37B75A00F8C929 /* SelectAppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAppLanguage.swift; sourceTree = "<group>"; };
+		2AC22A8B2C37C51F00F8C929 /* GirdItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GirdItemView.swift; sourceTree = "<group>"; };
+		2AC22A8E2C37CF2C00F8C929 /* Shape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shape.swift; sourceTree = "<group>"; };
+		2AC22A902C37D11E00F8C929 /* TitleUnderlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleUnderlineView.swift; sourceTree = "<group>"; };
+		2AC22A932C37F98C00F8C929 /* SharedPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPreference.swift; sourceTree = "<group>"; };
+		2AC22A952C38052900F8C929 /* Extension_string.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extension_string.swift; sourceTree = "<group>"; };
+		2AC22A972C3821DE00F8C929 /* SelectAppLanguageViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAppLanguageViewModel.swift; sourceTree = "<group>"; };
 		2AC55AC12C365A4E0066EB0C /* MEI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MEI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2AC55AC42C365A4E0066EB0C /* MEIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MEIApp.swift; sourceTree = "<group>"; };
 		2AC55AC62C365A4E0066EB0C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -117,11 +133,11 @@
 		2A27DED52C36787A00BF3006 /* CommonClasses */ = {
 			isa = PBXGroup;
 			children = (
+				2AC22A922C37F86700F8C929 /* New Group */,
 				2A27DF092C36BFC500BF3006 /* Dialogs */,
 				2A27DEF12C36989000BF3006 /* Theme */,
 				2A27DEE82C368C9900BF3006 /* Extensions */,
 				2A27DEE52C367DD900BF3006 /* Constant */,
-				2A27DEE22C3679CF00BF3006 /* Localizable */,
 				2A27DEDF2C3678A200BF3006 /* NetworkMonitor */,
 				2A27DED62C36788D00BF3006 /* MEIServices */,
 			);
@@ -168,6 +184,8 @@
 			children = (
 				2A27DEE92C368CAF00BF3006 /* Colors.swift */,
 				2A27DF062C36AB0300BF3006 /* Fonts.swift */,
+				2AC22A8E2C37CF2C00F8C929 /* Shape.swift */,
+				2AC22A952C38052900F8C929 /* Extension_string.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -211,6 +229,39 @@
 			path = Dialogs;
 			sourceTree = "<group>";
 		};
+		2AC22A822C37B0C600F8C929 /* Splash */ = {
+			isa = PBXGroup;
+			children = (
+				2AC22A832C37B0E400F8C929 /* SplashView.swift */,
+			);
+			path = Splash;
+			sourceTree = "<group>";
+		};
+		2AC22A872C37B72300F8C929 /* SelectAppLanguage */ = {
+			isa = PBXGroup;
+			children = (
+				2AC22A882C37B75A00F8C929 /* SelectAppLanguage.swift */,
+			);
+			path = SelectAppLanguage;
+			sourceTree = "<group>";
+		};
+		2AC22A8A2C37C4B900F8C929 /* CommonView */ = {
+			isa = PBXGroup;
+			children = (
+				2AC22A8B2C37C51F00F8C929 /* GirdItemView.swift */,
+				2AC22A902C37D11E00F8C929 /* TitleUnderlineView.swift */,
+			);
+			path = CommonView;
+			sourceTree = "<group>";
+		};
+		2AC22A922C37F86700F8C929 /* New Group */ = {
+			isa = PBXGroup;
+			children = (
+				2AC22A932C37F98C00F8C929 /* SharedPreference.swift */,
+			);
+			path = "New Group";
+			sourceTree = "<group>";
+		};
 		2AC55AB82C365A4E0066EB0C = {
 			isa = PBXGroup;
 			children = (
@@ -236,6 +287,7 @@
 			children = (
 				2A27DF082C36B6FC00BF3006 /* Info.plist */,
 				2AC55AC42C365A4E0066EB0C /* MEIApp.swift */,
+				2A27DEE22C3679CF00BF3006 /* Localizable */,
 				2A27DED52C36787A00BF3006 /* CommonClasses */,
 				2AC55AEE2C365A660066EB0C /* MVVM */,
 				2A27DEEB2C3697D000BF3006 /* Resources */,
@@ -290,6 +342,9 @@
 		2AC55AF02C365A780066EB0C /* View */ = {
 			isa = PBXGroup;
 			children = (
+				2AC22A8A2C37C4B900F8C929 /* CommonView */,
+				2AC22A872C37B72300F8C929 /* SelectAppLanguage */,
+				2AC22A822C37B0C600F8C929 /* Splash */,
 				2AC55AC62C365A4E0066EB0C /* ContentView.swift */,
 				2AC55AF52C3669D70066EB0C /* UserListView.swift */,
 			);
@@ -300,6 +355,7 @@
 			isa = PBXGroup;
 			children = (
 				2AC55AF72C366A050066EB0C /* UsersViewModel.swift */,
+				2AC22A972C3821DE00F8C929 /* SelectAppLanguageViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -448,19 +504,27 @@
 			buildActionMask = 2147483647;
 			files = (
 				2A27DF072C36AB0300BF3006 /* Fonts.swift in Sources */,
+				2AC22A842C37B0E400F8C929 /* SplashView.swift in Sources */,
+				2AC22A912C37D11E00F8C929 /* TitleUnderlineView.swift in Sources */,
 				2AC55AC72C365A4E0066EB0C /* ContentView.swift in Sources */,
 				2A27DF0D2C36CBCC00BF3006 /* Dialogs.swift in Sources */,
 				2A27DEEA2C368CAF00BF3006 /* Colors.swift in Sources */,
 				2A27DEDE2C36789E00BF3006 /* APIEndpoint.swift in Sources */,
 				2A27DEDC2C36789E00BF3006 /* APIClient.swift in Sources */,
+				2AC22A942C37F98C00F8C929 /* SharedPreference.swift in Sources */,
 				2AC55AF82C366A050066EB0C /* UsersViewModel.swift in Sources */,
+				2AC22A892C37B75A00F8C929 /* SelectAppLanguage.swift in Sources */,
 				2A27DF0B2C36BFE500BF3006 /* NoNetworkView.swift in Sources */,
 				2A27DEDB2C36789E00BF3006 /* UserServiceProtocol.swift in Sources */,
 				2AC55AF62C3669D70066EB0C /* UserListView.swift in Sources */,
+				2AC22A962C38052900F8C929 /* Extension_string.swift in Sources */,
 				2A27DEDD2C36789E00BF3006 /* UserEndpoint.swift in Sources */,
 				2A27DEE12C3678B900BF3006 /* NetworkMonitor.swift in Sources */,
 				2A27DEE72C367DEA00BF3006 /* Constant.swift in Sources */,
+				2AC22A982C3821DE00F8C929 /* SelectAppLanguageViewModel.swift in Sources */,
+				2AC22A8C2C37C51F00F8C929 /* GirdItemView.swift in Sources */,
 				2AC55AC52C365A4E0066EB0C /* MEIApp.swift in Sources */,
+				2AC22A8F2C37CF2C00F8C929 /* Shape.swift in Sources */,
 				2AC55B022C366D630066EB0C /* UserModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
