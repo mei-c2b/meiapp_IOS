@@ -1,0 +1,44 @@
+//
+//  LoginViewModel.swift
+//  MEI
+//
+//  Created by Visions  IOS on 08/07/24.
+//
+
+import Foundation
+
+class LoginViewModel: ObservableObject {
+    @Published var email: String = ""
+    @Published var password: String = ""
+    
+    private var dontHaveAccountAttributedString: AttributedString {
+        let string = LocalizedText.dontHaveAccount
+        var attributedString = AttributedString(string)
+        // 1
+        attributedString.foregroundColor = MeiColor.black
+        attributedString.font = MeiFontMontserrat.medium(size: 13.0)
+
+
+        // 2
+        if let range = attributedString.range(of: LocalizedText.sign_up) {
+            attributedString[range].foregroundColor = MeiColor.black
+            attributedString[range].font = MeiFontMontserrat.semiBold(size: 13.0)
+
+            attributedString[range].underlineStyle = .single
+
+
+        }
+
+        return attributedString
+    }
+        
+    var signupAttributtedString: AttributedString {
+        let string = LocalizedText.sign_up
+        var attributedString = AttributedString(string)
+        // 1
+        attributedString.foregroundColor = MeiColor.black
+        attributedString.font = MeiFontMontserrat.semiBold(size: 13.0)
+        attributedString.underlineStyle = .single
+        return attributedString
+    }
+}

@@ -1,0 +1,198 @@
+//
+//  OnboardingView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 08/07/24.
+//
+
+import SwiftUI
+
+struct OnboardingView: View {
+    
+    //MARK: Property
+    @State private var isActiveLoginView: Bool = false
+    @State private var selectedSlideIndex: Int = 0
+    @State private var slides: [(String,String)] = [
+        (LocalizedText.get_anything_done, LocalizedText.tell_us_what_you_need_and_when_do_you_need_it),
+        (LocalizedText.browse_trusted_providers, LocalizedText.instantly_browse_available_providers_near_you_for_what_you_need),
+        (LocalizedText.compare_and_hire, LocalizedText.compare_rates_reviews_and_qualifications_then_hire_the_right_provider_for_you)
+    ]
+    @State private var isHiddenBackButton: Bool = true
+    @State private var offset = CGFloat.zero
+    @State private var scrollOffset: CGFloat = 0
+    @State private var scrollDisabled: Bool = true
+    
+    
+    //MARK: View
+    var body: some View {
+        NavigationLink(destination: LoginView(), isActive: $isActiveLoginView){
+            EmptyView()
+        }
+        //ContentView
+        VStack(spacing: 0, content: {
+            //TopView : skip button view
+            HStack(content: {
+                Spacer()
+                Text(LocalizedText.skip)
+                    .font(MeiFontMontserrat.medium(size: 16.0))
+                Image(.iconSkip)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 21, height: 21)
+            })
+            .onTapGesture {
+                actionSkip()
+            }
+            .padding(20)
+            //CentreView : slides and indicator view
+            GeometryReader { proxy in
+                VStack {
+                    // slides view
+                    ScrollViewReader { scrollReader in
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            LazyHStack(spacing: 0.0){
+                                let size = proxy.size
+                                ForEach(Array(slides.enumerated()), id: \.offset) { index, slide in
+                                    //SlideView: image, title and subtitle
+                                    VStack {
+                                        Image(.onboarding)
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: size.width, height: 238)
+                                        Spacer()
+                                            .frame(height: 100)
+                                        Text(slide.0)
+                                            .font(MeiFontMontserrat.extraBold(size: 22))
+                                            .multilineTextAlignment(.center)
+                                            .padding(.horizontal, 70)
+                                        Spacer().frame(height: 6.0)
+                                        TitleUnderlineView()
+                                        Spacer().frame(height: 15.0)
+                                        Text(slide.1)
+                                            .font(MeiFontMontserrat.medium(size: 15.0))
+                                            .foregroundColor(MeiColor.gray)
+                                            .multilineTextAlignment(.center)
+                                            .padding(.horizontal, 70)
+                                    }
+                                    .frame(width: size.width)
+                                }
+                            }
+                            .frame(maxHeight: .infinity)
+                        }
+                        .scrollDisabled(scrollDisabled)
+                        // Scroll to the desired row when the @State variable changes
+                        .onChange(of: selectedSlideIndex) { target in
+                            withAnimation {
+                                scrollReader.scrollTo(target, anchor: .center)
+                            }
+                        }
+                    }
+                    // indicator view
+                    HStack(spacing: 10) {
+                        ForEach(Array(slides.enumerated()), id: \.offset) { index, slide in
+                            Circle()
+                                .fill(selectedSlideIndex == index ? MeiColor.slideSelected : MeiColor.slideUnselected)
+                                .frame(width: 6, height: 6)
+                        }
+                    }
+                    .frame(height: 38.0)
+                    .padding(.bottom, 48.0)
+                }
+                .gesture(
+                    DragGesture()
+                        .onChanged { gesture in
+                            //self.offset = gesture.translation
+                        }
+                        .onEnded { gesture in
+                            if gesture.translation.width < 0 {
+                                // Swiped left
+                                // Perform actions for left swipe
+                                debugPrint("Swiped left")
+                                if (selectedSlideIndex < 2) {
+                                    actionNextButton()
+                                } else {
+                                    debugPrint("Slide reached at the end.")
+                                }
+                            } else {
+                                // Swiped right
+                                // Perform actions for right swipe
+                                debugPrint("Swiped right")
+                                actionBack()
+                            }
+                            self.offset = .zero
+                        }
+                )
+            }
+            //BottomView : back button and next arrow right icon view
+            HStack(content: {
+                //back button
+                if (self.isHiddenBackButton == false) {
+                    HStack {
+                        Image(.iconBack)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 6, height: 11)
+                        Text(LocalizedText.back)
+                            .font(MeiFontMontserrat.medium(size: 16.0))
+                    }
+                    .onTapGesture {
+                        actionBack()
+                    }
+                }
+                Spacer()
+                //next arrow right icon
+                Button(action: { actionNextButton() }, label: {
+                    Image(.iconRightArrow)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 10, height: 17)
+                })
+                .frame(width: 50, height: 50)
+                .background(MeiColor.red)
+                .clipShape(RoundedRectangle(cornerRadius: 7.0))
+            })
+            .padding(20)
+        })
+        .navigationBarHidden(true)
+    }
+    
+    //MARK: Action
+    
+    // this function called when next arrow right icon tapped
+    func actionNextButton() {
+        if self.selectedSlideIndex < 2 {
+            self.isHiddenBackButton = false
+            self.selectedSlideIndex += 1
+        } else {
+            //navigate to login screen
+            self.isActiveLoginView = true
+        }
+    }
+    
+    //this function called when back button onTapGesture call
+    func actionBack() {
+        switch self.selectedSlideIndex {
+        case 0:
+            self.isHiddenBackButton = true
+        case 1:
+            self.isHiddenBackButton = true
+            self.selectedSlideIndex -= 1
+        case 2:
+            self.isHiddenBackButton = false
+            self.selectedSlideIndex -= 1
+        default:
+            assertionFailure("OnboardingView: actionBack -> button selectedSlideIndex not matched")
+        }
+    }
+    
+    //this function called when skip button onTapGesture call
+    func actionSkip() {
+        //navigate to onboarding screen
+        self.isActiveLoginView = true
+    }
+}
+
+#Preview {
+    OnboardingView()
+}
+

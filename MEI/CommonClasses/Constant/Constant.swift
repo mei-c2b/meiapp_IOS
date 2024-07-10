@@ -24,11 +24,99 @@ struct LocalizedText {
     static let save = "Save".localized()
     static let login = "Login".localized()
     static let forgotPassword = "Forgot Password".localized()
-    static let signup = "Sign Up".localized()
     static let email = "Email".localized()
     static let name = "Name".localized()
     static let error = "Error".localized()
     static let image = "Image".localized()
     static let selectAppLanguage = "Select App Language".localized()
     static let selectAppLanguageSubTitle = "Select the language of your app from\nthe list below.".localized()
+    static let loginExistingAccount = "Login to your existing account".localized()
+    static let enterEmailAddress = "Enter Email Address".localized()
+    static let enterPassword = "Enter Password".localized()
+    static let password = "Password".localized()
+    static let dontHaveAccount = "Don’t have an account? Sign up now.".localized()
+    static let get_anything_done = "Get Anything Done".localized()
+    static let tell_us_what_you_need_and_when_do_you_need_it = "Tell us what you need, and when do you need it.".localized()
+    static let browse_trusted_providers = "Browse Trusted Providers".localized()
+    static let instantly_browse_available_providers_near_you_for_what_you_need = "Instantly browse available providers near you for what you need.".localized()
+    static let compare_and_hire = "Compare and Hire".localized()
+    static let compare_rates_reviews_and_qualifications_then_hire_the_right_provider_for_you = "Compare rates, reviews and qualifications then hire the right provider for you.".localized()
+    static let sign_up = "Sign up".localized()
+    static let don_not_have_an_account = "Don’t have an account?".localized()
+    static let now = "now".localized()
+    static let create_a_new_account = "Create a new account".localized()
+    static let already_have_an_account = "Already have an account?".localized()
+    static let ok = "ok".localized()
+    static let alert = "alert".localized()
+    static let we_will_send_instructions_to_reset_password_on_your_email_address = "We will send instructions to reset password on your email address".localized()
+    
+    static let personal_details = "Personal Details".localized()
+    static let fill_your_personal_details = "Fill your personal details".localized()
+    static let enter_first_name = "Enter First Name...".localized()
+    static let enter_last_name = "Enter Last Name...".localized()
+    static let enter_company_name = "Enter Company Name...".localized()
+    static let select_address = "Select Address...".localized()
+    static let enter_apartment_zone = "Enter Apartment/Zone...".localized()
+    static let enter_directions = "Enter Directions...".localized()
+    static let enter_city = "Enter City...".localized()
+    
+    static let first_name = "First Name".localized()
+    static let last_name = "Last Name".localized()
+    static let company_name = "Company Name".localized()
+    static let address = "Address".localized()
+    static let apartmentzone = "Apartment/Zone".localized()
+    static let additional_direction = "Additional Direction".localized()
+    static let city = "City".localized()
+    
+    
+}
+
+struct LocalizedAlertText {
+    static let please_enter_your_email_address = "Please enter your email address".localized()
+    static let please_enter_your_password = "Please enter your password".localized()
+    static let please_check_your_email_address = "Please check your email address".localized()
+    static let password_validation = "Password must contain at least 8 characters".localized()
+    
+    static let please_enter_your_first_name = "Please enter your first name".localized()
+    static let please_enter_your_last_name = "Please enter your last name".localized()
+    static let please_enter_your_company_name = "Please enter your company name".localized()
+    static let please_select_your_address = "Please select your address".localized()
+    static let please_enter_your_apartmentzone_name = "Please enter your Apartment/Zone".localized()
+    static let please_enter_your_additional_direction = "Please enter your additional direction".localized()
+    static let please_enter_your_city_name = "Please enter your city".localized()
+}
+
+
+
+enum Field: Hashable {
+    case emailField
+    case passwordField
+    case firstNameField
+    case lastNameField
+    case companyNameField
+    case addressField
+    case apartmentzoneField
+    case additionalDirectionField
+    case cityField
+}
+
+enum FocusedView: Hashable {
+    case emailView
+    case passwordView
+}
+
+enum ViewIdentifier: Hashable {
+    case SplashView
+    case SelectAppLanguage
+    case OnboardingView
+    case LoginView
+    case SignupView
+}
+
+enum Regex: String {
+    case login = "^[a-zA-Z][a-zA-Z0-9]{2,49}$"
+    case email = "^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"
+    case password = "^[a-zA-Z0-9]{8}"//"^[a-zA-Z][a-zA-Z0-9]{7,11}$"
+    
+    
 }

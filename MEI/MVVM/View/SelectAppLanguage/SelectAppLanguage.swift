@@ -10,24 +10,26 @@ import SwiftUI
 struct SelectAppLanguage: View {
     @ObservedObject var viewModel = SelectAppLanguageViewModel()
     @State private var selectedLanguageIndex: Int?
+    @State private var isActiveOnboardingView: Bool = false
     private var columns = [
         GridItem(.flexible()),
         GridItem(.flexible())
     ]
-    @State private var isActiveGirdItemView: Bool = false
     var body: some View {
-        NavigationLink(destination: GirdItemView(), isActive: $isActiveGirdItemView){
+        NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
             EmptyView()
         }
-        VStack {
+        VStack(spacing: 0) {
             Text("")
                 .frame(height: 20)
             Text(LocalizedText.selectAppLanguage)
-                .font(MeiFontMontserrat.extraBold())
+                .font(MeiFontMontserrat.extraBold(size: 22.0))
                 .multilineTextAlignment(.center)
+            Spacer().frame(height: 6.0)
             TitleUnderlineView()
+            Spacer().frame(height: 15.0)
             Text(LocalizedText.selectAppLanguageSubTitle)
-                .font(MeiFontMontserrat.medium())
+                .font(MeiFontMontserrat.medium(size: 15.0))
                 .foregroundColor(MeiColor.gray)
                 .multilineTextAlignment(.center)
             ScrollView {
@@ -37,10 +39,9 @@ struct SelectAppLanguage: View {
                         ZStack {
                             RoundedRectangle(cornerRadius: 10)
                                 .fill(.white)
-                                .shadow(color: MeiColor.shadow,radius: 6.0, x: 0, y: 0)
                                 .overlay(
                                         RoundedRectangle(cornerRadius: 10)
-                                            .stroke(MeiColor.red, lineWidth: (selectedLanguageIndex == index) ? 2 : 0)
+                                            .stroke(((selectedLanguageIndex == index) ? MeiColor.red : MeiColor.lightGray), lineWidth: (selectedLanguageIndex == index) ? 2 : 1)
                                     )
                             VStack(spacing:20){
                                 Image(language.0)
@@ -58,7 +59,7 @@ struct SelectAppLanguage: View {
                         .onTapGesture(perform: {
                             self.selectedLanguageIndex = index
                         })
-                        .frame(width: 150, height: 150)
+                        .frame(width: 150, height: 140)
                         .padding(0)
                         .padding(.top, 10.0)
                         
@@ -89,7 +90,8 @@ struct SelectAppLanguage: View {
             
         }
         .padding(.horizontal, 20)
-        .navigationBarBackButtonHidden()
+//        .navigationBarBackButtonHidden()
+        .navigationBarHidden(true)
     }
     
     func handleAppLanguage(selectedlanguage index: Int) {
@@ -111,7 +113,9 @@ struct SelectAppLanguage: View {
         }
         self.selectedLanguageIndex = nil
         self.viewModel.reloadLanguages()
-        self.isActiveGirdItemView = true
+        
+        //navigate to onboarding screen
+        self.isActiveOnboardingView = true
     }
     
 }

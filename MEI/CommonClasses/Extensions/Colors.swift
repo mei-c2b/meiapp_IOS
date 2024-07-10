@@ -28,6 +28,9 @@ class MeiColor {
     static let yellow = Color("Yellow")
     static let white = Color("White")
     static let shadow = Color("Black").opacity(0.08)
+    static let lightGray = Color("LightGray")
+    static let slideSelected = Color("Red")
+    static let slideUnselected = Color("Red").opacity(0.3)
 }
 
 extension LinearGradient {

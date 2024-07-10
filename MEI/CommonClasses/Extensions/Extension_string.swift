@@ -21,4 +21,18 @@ extension String {
         let bundleName = Bundle(path: path!)
         return NSLocalizedString(self, tableName: nil, bundle: bundleName!, value: "", comment: "")
     }
+  
+    func isValid(regexes: [String]) -> Bool {
+        for regex in regexes {
+            let predicate = NSPredicate(format: "SELF MATCHES %@", regex)
+            if predicate.evaluate(with: self) == true {
+                return true
+            }
+        }
+        return false
+    }
+    
+
 }
+
+

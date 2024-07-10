@@ -14,6 +14,9 @@ struct SplashView: View {
             NavigationLink(destination: SelectAppLanguage(), isActive: $isActiveSelectAppLanguage){
                 EmptyView()
             }
+//            NavigationLink(destination: SelectAppLanguage()) {
+//                EmptyView()
+//            }
             ZStack {
                 Image(.splashBg)
                     .resizable()

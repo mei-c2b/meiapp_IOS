@@ -1,0 +1,54 @@
+//
+//  SignupViewModel.swift
+//  MEI
+//
+//  Created by Visions  IOS on 10/07/24.
+//
+
+import Foundation
+
+class SignupViewModel: ObservableObject {
+    @Published var email: String = ""
+    @Published var password: String = ""
+    
+    func validate() -> Bool {
+        var isValid: Bool = false
+        if email.isEmpty {
+            
+        } else if password.isEmpty {
+            
+        } else {
+            isValid = true
+        }
+        return isValid
+    }
+    
+    private var alreadyHaveAccountAttributedString: AttributedString {
+        let string = LocalizedText.already_have_an_account + LocalizedText.login + LocalizedText.now
+        var attributedString = AttributedString(string)
+        // 1
+        attributedString.foregroundColor = MeiColor.black
+        attributedString.font = MeiFontMontserrat.medium(size: 13.0)
+
+
+        // 2
+        if let range = attributedString.range(of: LocalizedText.login) {
+            attributedString[range].foregroundColor = MeiColor.black
+            attributedString[range].font = MeiFontMontserrat.semiBold(size: 13.0)
+
+            attributedString[range].underlineStyle = .single
+        }
+
+        return attributedString
+    }
+        
+    var signupAttributtedString: AttributedString {
+        let string = LocalizedText.login
+        var attributedString = AttributedString(string)
+        // 1
+        attributedString.foregroundColor = MeiColor.black
+        attributedString.font = MeiFontMontserrat.semiBold(size: 13.0)
+        attributedString.underlineStyle = .single
+        return attributedString
+    }
+}
