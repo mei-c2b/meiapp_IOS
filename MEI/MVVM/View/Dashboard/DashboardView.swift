@@ -1,0 +1,208 @@
+//
+//  DashboardView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 11/07/24.
+//
+
+import SwiftUI
+
+struct DashboardView: View {
+    @ObservedObject var viewModel = DashboardViewModel()
+    @State private var isActiveLoginView: Bool = false
+    private var columns = Array(repeating: GridItem(.fixed(180), spacing: 24), count: 2)
+    @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? "Hey" : "Hey, John Doe"
+        
+    //MARK: View
+    var body: some View {
+
+        VStack(spacing: 0.0) {
+            NavigationLink(destination: LoginView(isComingFrom: .DashboardView), isActive: $isActiveLoginView) {
+                EmptyView()
+            }
+            GeometryReader{ mainGeometryReader in
+                VStack(spacing: 0.0) {
+                    VStack(spacing:0.0){
+                        Spacer()
+                            .frame(height: mainGeometryReader.safeAreaInsets.top)
+                            VStack {
+                                HStack {
+                                    VStack(spacing: 7.0) {
+                                        HStack {
+                                            Text(headerTitle)
+                                                .font(MeiFontMontserrat.bold(size: 22.0))
+                                                .foregroundColor(MeiColor.white)
+                                            Spacer()
+                                        }
+                                        HStack {
+                                            Text(LocalizedText.what_are_you_looking_for_today)
+                                                .font(MeiFontMontserrat.medium(size: 14.0))
+                                                .foregroundColor(MeiColor.white)
+                                            Spacer()
+                                        }
+                                    }
+                                    .frame(height: 102)
+                                    if (Prefs.shared.isDeviceToken.isEmpty == true) {
+                                        HStack(content: {
+                                            Image(.iconUser)
+                                                .resizable()
+                                                .renderingMode(.template)
+                                                .foregroundColor(MeiColor.white)
+                                                .frame(width: 16, height: 16)
+                                            Text(viewModel.loginAttributedString)
+                                                .font(MeiFontMontserrat.medium(size: 16.0))
+                                                .foregroundColor(MeiColor.white)
+                                        })
+                                        .onTapGesture {
+                                            actionLogin()
+                                        }
+                                    }
+                                }
+                                HStack{
+                                    TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search_by_productservice).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
+                                        .font(MeiFontMontserrat.medium(size: 12.0))
+                                        .foregroundColor(MeiColor.white)
+                                        .onSubmit {
+                                            
+                                            actionSearchButton()
+                                        }
+                                    Button {
+                                        actionSearchButton()
+                                    } label: {
+                                        Image(.iconSearch)
+                                            .frame(width: 16.0, height: 16.0)
+                                    }
+                                    .padding(.vertical, 12.0)
+                                }
+                                .frame(height:40.0)
+                                .padding(.horizontal, 14.0)
+                                .background(MeiColor.midRed)
+                                .cornerRadius(4.0)
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.bottom, 23.0)
+                        
+                    }
+                    .background(LinearGradient.gradient)
+                    .cornerRadius(30, corners: [.bottomLeft, .bottomRight])
+                    .ignoresSafeArea()
+                    .frame(width: mainGeometryReader.size.width, height: 170)
+                    HStack {
+                        Text(LocalizedText.or_choose_by_category)
+                            .font(MeiFontMontserrat.bold(size: 15.0))
+                            .foregroundColor(MeiColor.black)
+                            .padding(.horizontal,20)
+                        Spacer()
+                    }
+                    .padding(.vertical, 20)
+                    if viewModel.categories.isEmpty {
+                        NoDataFoundView()
+                    } else {
+                        categoriesView
+                    }
+                }
+                .onAppear() {
+                    viewModel.fetchCategories()
+                }
+            }
+        }
+    }
+    
+    //MARK: Views
+    private var categoriesView: some View {
+        VStack(spacing: 0) {
+                GeometryReader { scrollContainerGeometryReader in
+                    ScrollView(showsIndicators: false) {
+                  
+                        LazyVGrid(columns: columns, spacing: 20) {
+                            ForEach(Array(viewModel.categories.enumerated()), id: \.offset) { index, language in
+                                
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .fill(.white)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 10)
+//                                                .stroke(MeiColor.lightGray, lineWidth: 1)
+                                                .stroke(((viewModel.isSelected("\(index)")) ? MeiColor.red : MeiColor.lightGray), lineWidth: (viewModel.isSelected("\(index)")) ? 2 : 1)
+                                        )
+                                    VStack(spacing:16){
+                                        Image(language.0)
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fit)
+                                            .padding(.all)
+                                            .frame(width: 64, height: 64)
+                                            .clipShape(Circle())
+                                            .overlay {
+                                                Circle()
+                                                    .stroke(MeiColor.red, lineWidth: 1.0)
+                                            }
+                                        Text(language.1)
+                                            .foregroundColor(MeiColor.black)
+                                            .font(MeiFontMontserrat.medium(size:15))
+                                            .multilineTextAlignment(.center)
+                                    }
+                                }
+                                .onTapGesture(perform: {
+                                    if viewModel.isSelected("\(index)") {
+                                        viewModel.removeSelection("\(index)")
+                                    } else {
+                                        viewModel.addSelection("\(index)")
+                                    }
+                                })
+                                .frame(width: (scrollContainerGeometryReader.size.width-64)/2, height: 153)
+                                
+                            }
+                        }
+                        .padding(.vertical, 2.0)
+                    }
+                    .padding(.horizontal,20)
+                    .padding(.bottom,20)
+                    .frame(height: scrollContainerGeometryReader.size.height)
+                }
+            
+            
+        }
+        .overlay {
+            if viewModel.selectedCategoriesIds.isEmpty == false {
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        //next arrow right icon
+                        Button(action: { actionNextButton() }, label: {
+                            Image(.iconRightArrow)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 10, height: 17)
+                        })
+                        .frame(width: 50, height: 50)
+                        .background(MeiColor.red)
+                        .cornerRadius(7.0)
+                        
+                    }
+                }
+                .padding(.all, 20)
+            }
+        }
+    }
+   
+    //MARK: Action
+    // this function called when next search icon tapped
+    func actionSearchButton() {
+        //search text
+        viewModel.searchCategories()
+    }
+    // this function called when login button onTapGesture call
+    func actionLogin() {
+        //navigate to login screen
+        self.isActiveLoginView = true
+    }
+    // this function called when next arrow right icon tapped
+    func actionNextButton() {
+        
+    }
+}
+
+#Preview {
+    DashboardView()
+}

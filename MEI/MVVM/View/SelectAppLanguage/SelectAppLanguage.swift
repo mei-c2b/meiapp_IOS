@@ -11,10 +11,8 @@ struct SelectAppLanguage: View {
     @ObservedObject var viewModel = SelectAppLanguageViewModel()
     @State private var selectedLanguageIndex: Int?
     @State private var isActiveOnboardingView: Bool = false
-    private var columns = [
-        GridItem(.flexible()),
-        GridItem(.flexible())
-    ]
+    private var columns = Array(repeating: GridItem(.fixed(180), spacing: 24), count: 2)
+    
     var body: some View {
         NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
             EmptyView()
@@ -32,46 +30,44 @@ struct SelectAppLanguage: View {
                 .font(MeiFontMontserrat.medium(size: 15.0))
                 .foregroundColor(MeiColor.gray)
                 .multilineTextAlignment(.center)
-            ScrollView {
-                LazyVGrid(columns: columns, spacing: 20) {
-                    ForEach(Array(viewModel.languages.enumerated()), id: \.offset) { index, language in
-                        
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 10)
-                                .fill(.white)
-                                .overlay(
+            GeometryReader { scrollContainerGeometryReader in
+                ScrollView {
+                    LazyVGrid(columns: columns, spacing: 20) {
+                        ForEach(Array(viewModel.languages.enumerated()), id: \.offset) { index, language in
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 10)
+                                    .fill(.white)
+                                    .overlay(
                                         RoundedRectangle(cornerRadius: 10)
                                             .stroke(((selectedLanguageIndex == index) ? MeiColor.red : MeiColor.lightGray), lineWidth: (selectedLanguageIndex == index) ? 2 : 1)
                                     )
-                            VStack(spacing:20){
-                                Image(language.0)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fill)
-                                    .clipShape(Circle())
-                                    .padding(0)
-                                    .frame(width: 64, height: 64)
-                                
-                                Text(language.1)
-                                    .font(MeiFontMontserrat.semiBold(size:18))
-                                    .multilineTextAlignment(.center)
+                                VStack(spacing:20){
+                                    Image(language.0)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fill)
+                                        .clipShape(Circle())
+                                        .padding(0)
+                                        .frame(width: 64, height: 64)
+                                    
+                                    Text(language.1)
+                                        .font(MeiFontMontserrat.semiBold(size:18))
+                                        .multilineTextAlignment(.center)
+                                }
                             }
+                            .onTapGesture(perform: {
+                                self.selectedLanguageIndex = index
+                            })
+                            .frame(width: (scrollContainerGeometryReader.size.width-24)/2, height: 153)
+                            .padding(.vertical, 1.0)
                         }
-                        .onTapGesture(perform: {
-                            self.selectedLanguageIndex = index
-                        })
-                        .frame(width: 150, height: 140)
-                        .padding(0)
-                        .padding(.top, 10.0)
                         
                     }
-                    
+                    .padding(0)
                 }
-                .padding(0)
+                
+                .frame(height: scrollContainerGeometryReader.size.height)
+                .padding(.vertical, 50)
             }
-            
-            .frame(maxHeight: .infinity)
-            .padding(.vertical, 20)
-            
             Button {
                 if self.selectedLanguageIndex != nil {
                     handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!)
@@ -85,7 +81,6 @@ struct SelectAppLanguage: View {
             .frame(height: 50)
             .background(LinearGradient.buttonGradient)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
-            .padding(.horizontal, 10)
             
             
         }

@@ -50,4 +50,9 @@ class PersonalDetailViewModel: ObservableObject {
         }
         return isValid
     }
+    
+    func callPersonalDetailApi(compilation: @escaping (_ status: Bool) -> Void) {
+        Prefs.shared.isDeviceToken = "1234567890"
+        compilation(true)
+    }
 }

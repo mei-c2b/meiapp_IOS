@@ -13,138 +13,181 @@ struct PersonalDetailView: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = PersonalDetailViewModel()
     @State private var showingAlert = false
-    @State private var isActiveHomeView = false
-
+    @State private var isActiveMainView = false
     
+    @FocusState var isFirstNameFocused:Bool
+    @FocusState var isLastNameFocused:Bool
+    @FocusState var isCompanyNameFocused:Bool
+    @FocusState var isAddressFocused:Bool
+    @FocusState var isApartmentzoneFocused:Bool
+    @FocusState var isAdditionalDirectionFocused:Bool
+    @FocusState var isCityFocused:Bool
+
     //MARK: View
     var body: some View {
+        NavigationLink(destination: DashboardView(), isActive: $isActiveMainView) {
+            EmptyView()
+        }
         //ContentView
-        ZStack {
-            GeometryReader{ gr_main in
-                ScrollView {
-                    VStack(spacing: 0, content: {
-                        //TopView : back button view
-                        HStack {
-                            Image(.iconBack)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 6, height: 11)
-                            Spacer()
-                        }
-                        .frame(height: 21, alignment: Alignment.leading)
-                        .onTapGesture {
-                            actionBack()
-                        }
-                        .padding(20)
-                        Spacer()
-                            .frame(height: 66.0)
-                        //SignupView : title and subtitle
-                        Text(LocalizedText.personal_details)
-                            .font(MeiFontMontserrat.extraBold(size: 22))
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 30.0)
-                        Spacer().frame(height: 6.0)
-                        TitleUnderlineView()
-                        Spacer().frame(height: 15.0)
-                        Text(LocalizedText.fill_your_personal_details)
-                            .font(MeiFontMontserrat.medium(size: 15.0))
-                            .foregroundColor(MeiColor.gray)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 30.0)
-                        //input fields : email and password
-                        //                GeometryReader(content: { centerProxy in
-                        VStack {
-                            Spacer()
-                                .frame(height: 120.0)
-                            VStack(spacing: 29.0) {
-                                //first_name
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconUser),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.first_name.uppercased(),
-                                    text: $viewModel.firstName,
-                                    placeholder: LocalizedText.enter_first_name
-                                )
-                                //last_name
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconUser),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.last_name.uppercased(),
-                                    text: $viewModel.lastName,
-                                    placeholder: LocalizedText.enter_last_name
-                                )
-                                //company_name
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconCompany),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.company_name.uppercased(),
-                                    text: $viewModel.companyName,
-                                    placeholder: LocalizedText.enter_company_name
-                                )
-                                //address
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconAddress),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.address.uppercased(),
-                                    text: $viewModel.address,
-                                    placeholder: LocalizedText.select_address
-                                )
-                                //apartment
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconApartmentzone),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.apartmentzone.uppercased(),
-                                    text: $viewModel.apartmentzone,
-                                    placeholder: LocalizedText.enter_apartment_zone
-                                )
-                                //additional_direction
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconInfo),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.additional_direction.uppercased(),
-                                    text: $viewModel.additionalDirection,
-                                    placeholder: LocalizedText.enter_directions
-                                )
-                                //city
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconCity),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.city.uppercased(),
-                                    text: $viewModel.city,
-                                    placeholder: LocalizedText.enter_city
-                                )
-                            }
-                            .padding(.horizontal,20.0)
-                            Spacer()
-                                .frame(minHeight: 100.0)
-                        }
-                        //                    .frame(height: centerProxy.size.height)
-                        //
-                        //                })
-                        VStack(spacing: 0.0) {
-                            Button {
-                                actionSaveButton()
-                            } label: {
-                                Text(LocalizedText.save.uppercased())
-                                    .font(MeiFontMontserrat.extraBold(size: 16.0))
-                                    .foregroundColor(MeiColor.white)
-                            }
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50)
-                            .background(LinearGradient.buttonGradient)
-                            .clipShape(RoundedRectangle(cornerRadius: 7.0))
-                            .alert(isPresented: $showingAlert) {
-                                Alert(title: Text(LocalizedText.alert.capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
+        VStack {
+            VStack{
+                //TopView : back button view
+                HStack {
+                    Image(.iconBack)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 6, height: 11)
+                    Spacer()
+                }
+                .frame(height: 21, alignment: Alignment.leading)
+                .onTapGesture {
+                    actionBack()
+                }
+                .padding(20)
+            }
+            .frame(height: 60.0)
+            ZStack {
+                GeometryReader{ gr_main in
+                    ScrollViewReader { reader in
+                        ScrollView(showsIndicators: false) {
+                            VStack(spacing: 0, content: {
+                                Spacer()
+                                    .frame(height: 52.0)
+                                //SignupView : title and subtitle
+                                Text(LocalizedText.personal_details)
+                                    .font(MeiFontMontserrat.extraBold(size: 22))
+                                    .multilineTextAlignment(.center)
+                                    .padding(.horizontal, 30.0)
+                                Spacer().frame(height: 6.0)
+                                TitleUnderlineView()
+                                Spacer().frame(height: 15.0)
+                                Text(LocalizedText.fill_your_personal_details)
+                                    .font(MeiFontMontserrat.medium(size: 15.0))
+                                    .foregroundColor(MeiColor.gray)
+                                    .multilineTextAlignment(.center)
+                                    .padding(.horizontal, 30.0)
+                                //input fields : email and password
+                                //                GeometryReader(content: { centerProxy in
+                                VStack {
+                                    Spacer()
+                                        .frame(height: 74.0)
+                                    VStack(spacing: 29.0) {
+                                        //first_name
+                                        TextFieldWithIconButtons(
+                                            titleIcon: Image(.iconUser),
+                                            frameTitleIcon: CGSize(width: 14, height: 14),
+                                            title: LocalizedText.first_name.uppercased(),
+                                            text: $viewModel.firstName,
+                                            placeholder: LocalizedText.enter_first_name, onEditingChanged: { (editingChanged) in
+                                                if editingChanged {
+                                                    print("first_name TextField focused")
+                                                } else {
+                                                    print("first_name TextField focus removed")
+                                                    isLastNameFocused = true
+//                                                    reader.scrollTo(Field.lastNameField)
+                                                }
+                                            }, focusedField: isFirstNameFocused)
+                                        .id(Field.firstNameField)
+                                        //last_name
+                                        TextFieldWithIconButtons(
+                                            titleIcon: Image(.iconUser),
+                                            frameTitleIcon: CGSize(width: 14, height: 14),
+                                            title: LocalizedText.last_name.uppercased(),
+                                            text: $viewModel.lastName,
+                                            placeholder: LocalizedText.enter_last_name, focusedField: isLastNameFocused
+                                        )
+                                        .id(Field.lastNameField)
+                                        //company_name
+                                        TextFieldWithIconButtons(
+                                            titleIcon: Image(.iconCompany),
+                                            frameTitleIcon: CGSize(width: 17, height: 17),
+                                            title: LocalizedText.company_name.uppercased(),
+                                            text: $viewModel.companyName,
+                                            placeholder: LocalizedText.enter_company_name, focusedField: isCompanyNameFocused
+                                        )
+                                        .id(Field.companyNameField)
+                                        //address
+                                        TextFieldWithIconButtons(
+                                            titleIcon: Image(.iconAddress),
+                                            frameTitleIcon: CGSize(width: 13, height: 16),
+                                            title: LocalizedText.address.uppercased(),
+                                            text: $viewModel.address,
+                                            placeholder: LocalizedText.select_address, focusedField: isCompanyNameFocused
+                                        )
+                                        .id(Field.addressField)
+//                                        TextEditorField(titleIcon: Image(.iconAddress),
+//                                                        frameTitleIcon: CGSize(width: 13, height: 16),
+//                                                        title: LocalizedText.address.uppercased(),
+//                                                        text: $viewModel.address,
+//                                                        placeholder: LocalizedText.select_address
+//                                        )
+//                                        .id(Field.addressField)
+                                        //apartment
+                                        TextFieldWithIconButtons(
+                                            titleIcon: Image(.iconApartmentzone),
+                                            frameTitleIcon: CGSize(width: 16.67, height: 16.67),
+                                            title: LocalizedText.apartmentzone.uppercased(),
+                                            text: $viewModel.apartmentzone,
+                                            placeholder: LocalizedText.enter_apartment_zone, focusedField: isApartmentzoneFocused
+                                        )
+                                        .id(Field.apartmentzoneField)
+                                        //additional_direction
+                                        TextFieldWithIconButtons(
+                                            titleIcon: Image(.iconInfo),
+                                            frameTitleIcon: CGSize(width: 16, height: 16),
+                                            title: LocalizedText.additional_direction.uppercased(),
+                                            text: $viewModel.additionalDirection,
+                                            placeholder: LocalizedText.enter_directions, focusedField: isAdditionalDirectionFocused
+                                        )
+                                        .id(Field.additionalDirectionField)
+                                        //city
+                                        TextFieldWithIconButtons(
+                                            titleIcon: Image(.iconCity),
+                                            frameTitleIcon: CGSize(width: 16, height: 16),
+                                            title: LocalizedText.city.uppercased(),
+                                            text: $viewModel.city,
+                                            placeholder: LocalizedText.enter_city, focusedField: isCityFocused
+                                        )
+                                        .id(Field.cityField)
                                     }
+                                    .padding(.horizontal,20.0)
+                                    Spacer()
+                                        .frame(minHeight: 100.0)
+                                }
+                                //                    .frame(height: centerProxy.size.height)
+                                //
+                                //                })
+                            })
+                            .navigationBarHidden(true)
+                            .frame(minHeight: gr_main.size.height)
                         }
-                        .padding(20.0)
-                    })
-                    .navigationBarHidden(true)
-                    .frame(minHeight: gr_main.size.height)
+                    }
+                }
+             
+            }
+            VStack(spacing: 0.0) {
+                Button {
+                    actionSaveButton()
+                } label: {
+                    Text(LocalizedText.save.uppercased())
+                        .font(MeiFontMontserrat.extraBold(size: 16.0))
+                        .foregroundColor(MeiColor.white)
+                }
+                .frame(maxWidth: .infinity)
+                .frame(height: 50)
+                .background(LinearGradient.buttonGradient)
+                .clipShape(RoundedRectangle(cornerRadius: 7.0))
+                .alert(isPresented: $showingAlert) {
+                    Alert(title: Text(LocalizedText.alert.capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
                 }
             }
+            .padding(20.0)
+            
         }
-        
+        .onTapGesture {
+            //hide keyboard outside on view tapped
+            hideKeyboard()
+        }
     }
     
     //MARK: Function
@@ -152,7 +195,7 @@ struct PersonalDetailView: View {
     
     //MARK: Action
     
-    //this function called when skip button onTapGesture call
+    //this function called when back button onTapGesture call
     func actionBack() {
         //back to previous view
         debugPrint("action back")
@@ -161,9 +204,14 @@ struct PersonalDetailView: View {
     //this function called when save button on tapped.
     func actionSaveButton() {
         debugPrint("action save button")
+        hideKeyboard()
         if (viewModel.validate() == true) {
-            //navigate to Home screen
-            self.isActiveHomeView = true
+            //navigate to Main screen
+            viewModel.callPersonalDetailApi { status in
+                if status == true {
+                    self.isActiveMainView = true
+                }
+            }
         } else {
             self.showingAlert = true
         }

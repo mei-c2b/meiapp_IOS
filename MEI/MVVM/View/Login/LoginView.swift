@@ -10,14 +10,19 @@ import SwiftUI
 struct LoginView: View {
     
     //MARK: Property
+    @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = LoginViewModel()
     @State private var isSecurePasswordEntry = true
     @State private var isActiveSignupView: Bool = false
     @State private var isActiveForgotPasswordView: Bool = false
-    @State private var isActiveHomeView: Bool = false
+    @State private var isActiveMainView: Bool = false
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @State private var showingAlert = false
+    @FocusState var isEmailFocused:Bool
+    @FocusState var isPasswordFocused:Bool
+    @State var isComingFrom: ViewIdentifier?
+    @State private var alertMessage: String?
     
     
     //MARK: View
@@ -26,6 +31,9 @@ struct LoginView: View {
             EmptyView()
         }
         NavigationLink(destination: ForgotPasswordView(), isActive: $isActiveForgotPasswordView){
+            EmptyView()
+        }
+        NavigationLink(destination: MainView(), isActive: $isActiveMainView){
             EmptyView()
         }
         //ContentView
@@ -73,7 +81,7 @@ struct LoginView: View {
                                     frameTitleIcon: CGSize(width: 14.3, height: 11),
                                     title: LocalizedText.email.uppercased(),
                                     text: $viewModel.email,
-                                    placeholder: LocalizedText.enterEmailAddress
+                                    placeholder: LocalizedText.enterEmailAddress, focusedField: isEmailFocused
                                 )
                                 TextFieldWithIconButtons(
                                     titleIcon: Image(.iconPassword),
@@ -87,7 +95,7 @@ struct LoginView: View {
                                     onRightButtonTap: {
                                         print("Show password toggle button")
                                         self.isSecurePasswordEntry.toggle()
-                                    }
+                                    }, focusedField: isPasswordFocused
                                 )
 //                                .accessibilityFocused()
                             }
@@ -150,7 +158,7 @@ struct LoginView: View {
                             .background(LinearGradient.buttonGradient)
                             .clipShape(RoundedRectangle(cornerRadius: 7.0))
                             .alert(isPresented: $showingAlert) {
-                                        Alert(title: Text(LocalizedText.alert.capitalized), message: Text("Wear sunscreen"), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
+                                        Alert(title: Text(LocalizedText.alert.capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
                                     }
                         }
                         .padding(20.0)
@@ -168,8 +176,16 @@ struct LoginView: View {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
             focusedField = .emailField
+            alertMessage = LocalizedAlertText.please_enter_your_email_address
+        } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
+            focusedField = .emailField
+            alertMessage = LocalizedAlertText.please_check_your_email_address
         } else if viewModel.password.isEmpty {
             focusedField = .passwordField
+            alertMessage = LocalizedAlertText.please_enter_your_password
+        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
+            focusedField = .passwordField
+            alertMessage = LocalizedAlertText.password_validation
         } else {
             isValid = true
         }
@@ -180,8 +196,13 @@ struct LoginView: View {
     
     //this function called when skip button onTapGesture call
     func actionSkip() {
-        //navigate to Home screen
+        //navigate to Main screen
         debugPrint("action skip")
+        if (isComingFrom == .DashboardView) {
+            self.dismiss()
+        } else {
+            self.isActiveMainView = true
+        }
     }
     //this function called when signup button onTapGesture call
     func actionSignup() {
@@ -191,10 +212,14 @@ struct LoginView: View {
     }
     //this function called when login button on tapped.
     func actionLoginButton() {
-        //navigate to Home screen
+        //navigate to Main screen
         debugPrint("action login button")
         if (validate() == true) {
-            self.isActiveHomeView = true
+            viewModel.callLoginApi { status in
+                if status == true {
+                    self.isActiveMainView = true
+                }
+            }
         } else {
             self.showingAlert = true
         }
@@ -204,7 +229,6 @@ struct LoginView: View {
         //navigate to Forgot password screen
         self.isActiveForgotPasswordView = true
     }
-    
     
 }
 

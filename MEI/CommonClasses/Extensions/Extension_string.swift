@@ -32,7 +32,19 @@ extension String {
         return false
     }
     
-
+    func removeWhitespaces() -> String {
+       let chr = self.components(separatedBy: .whitespaces)
+       let resString = chr.joined()
+       return resString
+    }
+    
+//    func withColor(_ color: Color) -> AttributedString {
+//        var attributedString = AttributedString(self)
+//        attributedString.foregroundColor = color
+//        return attributedString
+//    }
+    
+   
 }
 
 

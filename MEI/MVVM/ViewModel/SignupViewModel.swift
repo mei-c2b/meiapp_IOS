@@ -51,4 +51,9 @@ class SignupViewModel: ObservableObject {
         attributedString.underlineStyle = .single
         return attributedString
     }
+    
+    func callSignupApi(compilation: @escaping (_ status: Bool) -> Void) {
+//        Prefs.shared.isDeviceToken = "1234567890"
+        compilation(true)
+    }
 }

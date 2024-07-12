@@ -67,11 +67,16 @@ struct TextFieldWithIconButtons: View {
     var isSecureTextEntry: Bool = false
     var onLeftButtonTap: (() -> Void)?
     var onRightButtonTap: (() -> Void)?
+    var onEditingChanged: ((Bool) -> Void)?
+    var focusedField: Bool
+//    var equalsField: Field?
+    
   
     
     @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
     @State private var leftIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
     @State private var rightIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
+    @State private var isEditing: Bool = false //used for detect onediting secureTextField
     
     var body: some View {
         VStack(spacing: 6.0) {
@@ -106,13 +111,26 @@ struct TextFieldWithIconButtons: View {
                     }
                 }
                 if (isSecureTextEntry == true) {
-                    SecureField(placeholder, text: $text)
+                    SecureField(placeholder, text: $text, onCommit: { isEditing = false })
+                        .onTapGesture {
+                            isEditing = true
+                        }
                         .font(MeiFontMontserrat.medium(size: 13.0))
                 } else {
-                    TextField(placeholder, text: $text)
+                    if #available(iOS 17.0, *) {
+                        TextField(placeholder, text: $text, onEditingChanged: { (editingChanged) in
+                            self.onEditingChanged?(editingChanged)
+                        })
+                        .focusable(focusedField)
                         .font(MeiFontMontserrat.medium(size: 13.0))
-                    //                    .padding(.horizontal)
-                    //                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                        //                    .padding(.horizontal)
+                        //                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                    } else {
+                        TextField(placeholder, text: $text, onEditingChanged: { (editingChanged) in
+                            self.onEditingChanged?(editingChanged)
+                        })
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                    }
                 }
                 if let rightIcon = rightButtonIcon {
                     Button(action: {
@@ -143,6 +161,66 @@ struct TextFieldWithIconButtons: View {
     
 }
 
+
+struct TextEditorField: View {
+    var titleIcon: Image
+    var frameTitleIcon: CGSize?
+    var title: String
+    @Binding var text: String
+    var placeholder: String
+  
+    
+    @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
+    
+    var body: some View {
+        VStack(spacing: 6.0) {
+            HStack {
+                titleIcon
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: titleIconSize.width, height: titleIconSize.height)
+                    .onAppear {
+                        if let newSize = frameTitleIcon {
+                            titleIconSize = newSize
+                        }
+                    }
+                Text(title)
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            ZStack {
+                TextEditor(text: $text)
+                    .font(MeiFontMontserrat.medium(size: 13.0))
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 8)
+                    .lineLimit(3...5)
+                if text.isEmpty {
+                    VStack {
+                        HStack {
+                            Text(placeholder)
+                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                .foregroundStyle(.tertiary)
+                                .padding(.top, 16)
+                                .padding(.horizontal, 5)
+                            Spacer()
+                        }
+                        Spacer()
+                    }
+                    .allowsHitTesting(false)
+                }
+            }
+            .padding(.horizontal, 9.0)
+            .frame(minHeight: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray, lineWidth: 1) // Border color and width
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+    }
+    
+}
 
 //import SwiftUI
 

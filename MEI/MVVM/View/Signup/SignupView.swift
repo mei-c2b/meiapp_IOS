@@ -14,7 +14,7 @@ struct SignupView: View {
     @ObservedObject var viewModel = SignupViewModel()
     @State private var isSecurePasswordEntry = true
     @State private var isActiveLoginView: Bool = false
-    @State private var isActiveHomeView: Bool = false
+    @State private var isActiveMainView: Bool = false
     @State private var isActivePersonalDetailView: Bool = false
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
@@ -22,10 +22,16 @@ struct SignupView: View {
     @State private var showingAlert = false
     @State private var alertMessage: String?
     
+    @FocusState var isEmailFocused:Bool
+    @FocusState var isPasswordFocused:Bool
+    
     
     //MARK: View
     var body: some View {
         NavigationLink(destination: PersonalDetailView(), isActive: $isActivePersonalDetailView){
+            EmptyView()
+        }
+        NavigationLink(destination: MainView(), isActive: $isActiveMainView){
             EmptyView()
         }
         //ContentView
@@ -73,7 +79,7 @@ struct SignupView: View {
                                     frameTitleIcon: CGSize(width: 14.3, height: 11),
                                     title: LocalizedText.email.uppercased(),
                                     text: $viewModel.email,
-                                    placeholder: LocalizedText.enterEmailAddress
+                                    placeholder: LocalizedText.enterEmailAddress, focusedField: isEmailFocused
                                 )
                                 TextFieldWithIconButtons(
                                     titleIcon: Image(.iconPassword),
@@ -87,7 +93,7 @@ struct SignupView: View {
                                     onRightButtonTap: {
                                         print("Show password toggle button")
                                         self.isSecurePasswordEntry.toggle()
-                                    }
+                                    }, focusedField: isPasswordFocused
                                 )
 //                                .accessibilityFocused()
                             }
@@ -160,7 +166,7 @@ struct SignupView: View {
         } else if viewModel.password.isEmpty {
             focusedField = .passwordField
             alertMessage = LocalizedAlertText.please_enter_your_password
-        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8}"]) == false) {
+        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
             focusedField = .passwordField
             alertMessage = LocalizedAlertText.password_validation
         } else {
@@ -173,9 +179,9 @@ struct SignupView: View {
     
     //this function called when skip button onTapGesture call
     func actionSkip() {
-        //navigate to Home screen
+        //navigate to Main screen
         debugPrint("action skip")
-        self.isActiveHomeView = true
+        self.isActiveMainView = true
     }
     //this function called when login button onTapGesture call.
     func actionLogin() {
@@ -192,7 +198,11 @@ struct SignupView: View {
         //navigate to Home screen
         debugPrint("action signup button")
         if (validate() == true) {
-            self.isActivePersonalDetailView = true
+            viewModel.callSignupApi { status in
+                if status == true {
+                    self.isActivePersonalDetailView = true
+                }
+            }
         } else {
             self.showingAlert = true
         }

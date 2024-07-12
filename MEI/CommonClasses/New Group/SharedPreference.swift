@@ -15,6 +15,7 @@ class Prefs
     //UserDefaults keys
     private let openFirstTime = "openFirstTime"
     private let selectedAppLanguage = "selectedAppLanguage"
+    private let deviceToken = "deviceToken"
         
     
     var isOpenFirstTime: Bool {
@@ -33,6 +34,16 @@ class Prefs
         }
         get {
             return defaults.string(forKey: selectedAppLanguage) ?? "en"
+        }
+    }
+    
+    var isDeviceToken: String {
+        set {
+            defaults.setValue(newValue, forKey: deviceToken)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: deviceToken) ?? ""
         }
     }
   

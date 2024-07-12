@@ -23,6 +23,7 @@ class MeiColor {
     static let green = Color("Green")
     static let lightPink = Color("LightPink")
     static let mediumRed = Color("MediumRed")
+    static let mediumRed2 = Color("MediumRed2")
     static let orange = Color("Orange")
     static let red = Color("Red")
     static let yellow = Color("Yellow")
@@ -31,8 +32,10 @@ class MeiColor {
     static let lightGray = Color("LightGray")
     static let slideSelected = Color("Red")
     static let slideUnselected = Color("Red").opacity(0.3)
+    static let midRed = Color("MidRed")
 }
 
 extension LinearGradient {
     static let buttonGradient = LinearGradient.linearGradient(Gradient(colors: [MeiColor.red, MeiColor.mediumRed]), startPoint: UnitPoint(x: 0.5, y: 0.0), endPoint: UnitPoint(x: 0.5, y: 1.0))
+    static let gradient = LinearGradient.linearGradient(Gradient(colors: [MeiColor.red, MeiColor.mediumRed2]), startPoint: UnitPoint(x: 0.5, y: 0.0), endPoint: UnitPoint(x: 0.5, y: 1.0))
 }

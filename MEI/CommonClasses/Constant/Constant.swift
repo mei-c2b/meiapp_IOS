@@ -49,7 +49,6 @@ struct LocalizedText {
     static let ok = "ok".localized()
     static let alert = "alert".localized()
     static let we_will_send_instructions_to_reset_password_on_your_email_address = "We will send instructions to reset password on your email address".localized()
-    
     static let personal_details = "Personal Details".localized()
     static let fill_your_personal_details = "Fill your personal details".localized()
     static let enter_first_name = "Enter First Name...".localized()
@@ -59,7 +58,6 @@ struct LocalizedText {
     static let enter_apartment_zone = "Enter Apartment/Zone...".localized()
     static let enter_directions = "Enter Directions...".localized()
     static let enter_city = "Enter City...".localized()
-    
     static let first_name = "First Name".localized()
     static let last_name = "Last Name".localized()
     static let company_name = "Company Name".localized()
@@ -67,6 +65,14 @@ struct LocalizedText {
     static let apartmentzone = "Apartment/Zone".localized()
     static let additional_direction = "Additional Direction".localized()
     static let city = "City".localized()
+    static let what_are_you_looking_for_today = "What are you looking for today?".localized()
+    static let search_by_productservice = "Search by Product/Service..".localized()
+    static let or_choose_by_category = "Or choose by Category".localized()
+    static let home = "Home".localized()
+    static let received_orders = "Received Orders".localized()
+    static let chats = "Chats".localized()
+    static let placed_orders = "Placed Orders".localized()
+    static let account = "Account".localized()
     
     
 }
@@ -98,6 +104,7 @@ enum Field: Hashable {
     case apartmentzoneField
     case additionalDirectionField
     case cityField
+    case searchField
 }
 
 enum FocusedView: Hashable {
@@ -111,6 +118,8 @@ enum ViewIdentifier: Hashable {
     case OnboardingView
     case LoginView
     case SignupView
+    case PersonalDetailView
+    case DashboardView
 }
 
 enum Regex: String {

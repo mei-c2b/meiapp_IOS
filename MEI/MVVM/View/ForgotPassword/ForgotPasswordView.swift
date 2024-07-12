@@ -17,6 +17,8 @@ struct ForgotPasswordView: View {
     @State private var showingAlert = false
     @State private var alertMessage: String?
     
+    @FocusState var isEmailFocused:Bool
+    
     //MARK: View
     var body: some View {
         //ContentView
@@ -63,7 +65,7 @@ struct ForgotPasswordView: View {
                                     frameTitleIcon: CGSize(width: 14.3, height: 11),
                                     title: LocalizedText.email.uppercased(),
                                     text: $viewModel.email,
-                                    placeholder: LocalizedText.enterEmailAddress
+                                    placeholder: LocalizedText.enterEmailAddress, focusedField: isEmailFocused
                                 )
                             }
                             .padding(.horizontal,20.0)
