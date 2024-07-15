@@ -10,7 +10,6 @@ import SwiftUI
 struct DashboardView: View {
     @ObservedObject var viewModel = DashboardViewModel()
     @State private var isActiveLoginView: Bool = false
-    private var columns = Array(repeating: GridItem(.fixed(180), spacing: 24), count: 2)
     @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? "Hey" : "Hey, John Doe"
         
     //MARK: View
@@ -114,7 +113,7 @@ struct DashboardView: View {
                 GeometryReader { scrollContainerGeometryReader in
                     ScrollView(showsIndicators: false) {
                   
-                        LazyVGrid(columns: columns, spacing: 20) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.fixed((scrollContainerGeometryReader.size.width-60)/2), spacing: 20), count: 2), spacing: 20) {
                             ForEach(Array(viewModel.categories.enumerated()), id: \.offset) { index, language in
                                 
                                 ZStack {

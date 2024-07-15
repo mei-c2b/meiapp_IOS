@@ -11,7 +11,6 @@ struct SelectAppLanguage: View {
     @ObservedObject var viewModel = SelectAppLanguageViewModel()
     @State private var selectedLanguageIndex: Int?
     @State private var isActiveOnboardingView: Bool = false
-    private var columns = Array(repeating: GridItem(.fixed(180), spacing: 24), count: 2)
     
     var body: some View {
         NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
@@ -32,7 +31,7 @@ struct SelectAppLanguage: View {
                 .multilineTextAlignment(.center)
             GeometryReader { scrollContainerGeometryReader in
                 ScrollView {
-                    LazyVGrid(columns: columns, spacing: 20) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.fixed((scrollContainerGeometryReader.size.width-20)/2), spacing: 20), count: 2), spacing: 20) {
                         ForEach(Array(viewModel.languages.enumerated()), id: \.offset) { index, language in
                             ZStack {
                                 RoundedRectangle(cornerRadius: 10)
@@ -65,7 +64,7 @@ struct SelectAppLanguage: View {
                     .padding(0)
                 }
                 
-                .frame(height: scrollContainerGeometryReader.size.height)
+                .frame(width: scrollContainerGeometryReader.size.width, height: scrollContainerGeometryReader.size.height)
                 .padding(.vertical, 50)
             }
             Button {

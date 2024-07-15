@@ -9,14 +9,15 @@ import SwiftUI
 
 struct SplashView: View {
     @State private var isActiveSelectAppLanguage : Bool = false
+    @State private var isActiveDashboardView : Bool = false
     var body: some View {
         NavigationStack {
             NavigationLink(destination: SelectAppLanguage(), isActive: $isActiveSelectAppLanguage){
                 EmptyView()
             }
-//            NavigationLink(destination: SelectAppLanguage()) {
-//                EmptyView()
-//            }
+            NavigationLink(destination: MainView(), isActive: $isActiveDashboardView){
+                EmptyView()
+            }
             ZStack {
                 Image(.splashBg)
                     .resizable()
@@ -32,7 +33,11 @@ struct SplashView: View {
             }
             .onAppear {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                    isActiveSelectAppLanguage = true
+                    if (Prefs.shared.isDeviceToken.isEmpty == true) {
+                        isActiveSelectAppLanguage = true
+                    } else {
+                        isActiveDashboardView = true
+                    }
                 }
             }
         }

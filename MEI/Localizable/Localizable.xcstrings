@@ -4,6 +4,15 @@
     "" : {
 
     },
+    "#307-002-123" : {
+
+    },
+    "10 Jun 24" : {
+
+    },
+    "15 Jun 24  |  10:00" : {
+
+    },
     "Account" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -179,6 +188,9 @@
         }
       }
     },
+    "Amount" : {
+
+    },
     "Apartment/Zone" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -248,6 +260,12 @@
           }
         }
       }
+    },
+    "Booking Date" : {
+
+    },
+    "Booking Date:" : {
+
     },
     "Browse Trusted Providers" : {
       "extractionState" : "manual",
@@ -493,6 +511,12 @@
           }
         }
       }
+    },
+    "Creation Date" : {
+
+    },
+    "Customer Name" : {
+
     },
     "Don’t have an account?" : {
       "extractionState" : "manual",
@@ -1133,6 +1157,9 @@
         }
       }
     },
+    "John Doe" : {
+
+    },
     "Last Name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1426,6 +1453,12 @@
           }
         }
       }
+    },
+    "Order Number" : {
+
+    },
+    "Order Status" : {
+
     },
     "Password" : {
       "extractionState" : "manual",
@@ -1885,6 +1918,9 @@
         }
       }
     },
+    "Schedule Date:" : {
+
+    },
     "Search by Product/Service.." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1916,6 +1952,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pesquise por produto/serviço."
+          }
+        }
+      }
+    },
+    "Search Orders..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufträge durchsuchen..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar ordenes..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordres de Recherche..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca ordini..."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisar encomendas..."
           }
         }
       }
@@ -2129,6 +2200,9 @@
           }
         }
       }
+    },
+    "Sort By" : {
+
     },
     "Spanish" : {
       "extractionState" : "manual"

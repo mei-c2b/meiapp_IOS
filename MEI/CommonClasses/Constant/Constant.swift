@@ -73,6 +73,7 @@ struct LocalizedText {
     static let chats = "Chats".localized()
     static let placed_orders = "Placed Orders".localized()
     static let account = "Account".localized()
+    static let search_orders = "Search Orders...".localized()
     
     
 }
@@ -128,4 +129,53 @@ enum Regex: String {
     case password = "^[a-zA-Z0-9]{8}"//"^[a-zA-Z][a-zA-Z0-9]{7,11}$"
     
     
+}
+
+enum OrderStatus: Int {
+    case pending = 1
+    case accpeted = 2
+    case canceled = 3
+    case completed = 4
+    
+}
+
+extension OrderStatus {
+    var text: String {
+        switch self {
+        case .accpeted:
+            return "Accpeted"
+        case .pending:
+            return "Pending"
+        case .canceled:
+            return "Canceled"
+        case .completed:
+            return "Completed"
+        }
+    }
+    
+    var value: Int {
+        switch self {
+        case .accpeted:
+            return 2
+        case .pending:
+            return 1
+        case .canceled:
+            return 3
+        case .completed:
+            return 4
+        }
+    }
+    
+    var color: Color {
+        switch self {
+        case .accpeted:
+            return MeiColor.yellow
+        case .pending:
+            return MeiColor.orange
+        case .canceled:
+            return MeiColor.red
+        case .completed:
+            return MeiColor.green
+        }
+    }
 }

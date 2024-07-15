@@ -9,7 +9,7 @@ import SwiftUI
 
 struct MainView: View {
     
-    @State private var selectedTab = 0
+    @State private var selectedTab = 1
     @State var networkMonitor = NetworkMonitor()
     
     var body: some View {
@@ -26,17 +26,19 @@ struct MainView: View {
                                     .renderingMode(.template)
                                 Text(LocalizedText.home)
                                     .lineLimit(1)
+                                    .frame(alignment: .center)
                             }
                         }
                     //                    .foregroundColor(selectedTab == 0 ? MeiColor.red : MeiColor.gray)
                     
-                    Text(LocalizedText.received_orders)
+                    ReceivedOrdersView()
                         .tag(1)
                         .tabItem {
                             VStack {
                                 Image(.iconReceivedOrder).renderingMode(.template)
                                 Text(LocalizedText.received_orders)
                                     .lineLimit(1)
+                                    .frame(alignment: .center)
                             }
                         }
                     //                    .foregroundColor(selectedTab == 1 ? MeiColor.red : MeiColor.gray)
@@ -47,6 +49,7 @@ struct MainView: View {
                                 Image(.iconChat).renderingMode(.template)
                                 Text(LocalizedText.chats)
                                     .lineLimit(1)
+                                    .frame(alignment: .center)
                             }
                         }
                     //                    .foregroundColor(selectedTab == 3 ? MeiColor.red : MeiColor.gray)
@@ -57,6 +60,7 @@ struct MainView: View {
                                 Image(.iconPlaceOrder).renderingMode(.template)
                                 Text(LocalizedText.placed_orders)
                                     .lineLimit(1)
+                                    .frame(alignment: .center)
                             }
                         }
                     //                    .foregroundColor(selectedTab == 2 ? MeiColor.red : MeiColor.gray)
@@ -68,8 +72,9 @@ struct MainView: View {
                         .tag(4)
                         .tabItem {
                             VStack {
-                                Image(.iconUser).renderingMode(.template)
+                                Image(.iconTabUser).renderingMode(.template)
                                 Text(LocalizedText.account)
+                                    .frame(alignment: .center)
                             }
                         }
                     //                    .foregroundColor(selectedTab == 4 ? MeiColor.red : MeiColor.gray)
