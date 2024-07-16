@@ -1,0 +1,195 @@
+//
+//  ChatListView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 16/07/24.
+//
+
+import SwiftUI
+
+struct ChatListView: View {
+    
+    @ObservedObject var viewModel = ChatListViewModel()
+    @State private var isActiveLoginView: Bool = false
+    
+    //MARK: View
+    var body: some View {
+        VStack(spacing: 0) {
+            if (Prefs.shared.isDeviceToken.isEmpty == true) {
+                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+                    EmptyView()
+                }
+                guestUserChatView
+            } else {
+                chatHeaderView
+                chatsList
+            }
+        }
+    }
+    
+    var guestUserChatView: some View {
+        GeometryReader { geometryReader in
+            VStack {
+                Text(LocalizedText.chats)
+                    .font(MeiFontMontserrat.bold(size: 16))
+                    .foregroundColor(MeiColor.black)
+                VStack {
+                    Spacer()
+                    Image(.iconChats)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(height: 85)
+                    Spacer()
+                }
+                .frame(height: geometryReader.size.height*0.44)
+                ZStack {
+                    
+                    VStack(spacing: 20.0) {
+                        Text(LocalizedText.you_dont_have_any_messages_yet)
+                            .font(MeiFontMontserrat.medium(size: 20))
+                            .foregroundColor(MeiColor.black)
+                            .multilineTextAlignment(.center)
+                        Button(action: {
+                            actionLoginButton()
+                        }, label: {
+                            Text(LocalizedText.login)
+                                .font(MeiFontMontserrat.extraBold(size: 16))
+                                .foregroundColor(MeiColor.white)
+                                .padding(.horizontal, 20)
+                        })
+                        .frame(height: 36)
+                        .background(LinearGradient.buttonGradient)
+                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+                    }
+                    
+                }
+                Spacer()
+            }
+            .frame(width: geometryReader.size.width)
+        }
+    }
+    
+    var chatHeaderView: some View {
+        VStack(spacing: 0) {
+            GeometryReader { geometryReader in
+                VStack(spacing: 0) {
+                    Spacer()
+                        .frame(height: geometryReader.safeAreaInsets.top)
+                    VStack(spacing: 0) {
+                        Text(LocalizedText.chats)
+                            .font(MeiFontMontserrat.bold(size: 16.0))
+                            .foregroundColor(MeiColor.white)
+                            .frame(height: 20)
+                            .padding(.bottom, 20)
+                    }
+                    HStack {
+                        HStack{
+                            TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search___).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
+                                .font(MeiFontMontserrat.medium(size: 12.0))
+                                .foregroundColor(MeiColor.white)
+                                .onSubmit {
+                                    actionSearchButton()
+                                }
+                            Button {
+                                actionSearchButton()
+                            } label: {
+                                Image(.iconSearch)
+                                    .frame(width: 16.0, height: 16.0)
+                            }
+                            .padding(.vertical, 12.0)
+                        }
+                        .frame(height:40.0)
+                        .padding(.horizontal, 14.0)
+                        .background(MeiColor.midRed)
+                        .cornerRadius(4.0)
+                    }
+                    .frame(height:40.0)
+                    .padding(.bottom, 23.0)
+                }
+                .padding(.horizontal, 20)
+                .background(LinearGradient.gradient)
+                .cornerRadius(30, corners: [.bottomLeft, .bottomRight])
+                .ignoresSafeArea(edges: .top)
+                
+            }
+        }.frame(height: 103)
+    }
+    
+    var chatsList: some View {
+            VStack(spacing:0) {
+                ScrollView(showsIndicators: false) {
+                    LazyVGrid(columns: [GridItem(.flexible())], spacing: 0) {
+                        ForEach(Array(viewModel.chats.enumerated()), id: \.offset) { index, item in
+                            chat(index,item)
+                        }
+                    }
+                    .padding(.all, 20)
+                }
+                .onAppear() {
+                    viewModel.fetchChats()
+                }
+            }
+    }
+    
+    func chat(_ index: Int,_ chat: Chat) -> some View {
+        return HStack(spacing: 0) {
+            ZStack {
+                VStack(spacing: 0) {
+                    Spacer()
+                    Divider()
+                }
+                HStack(alignment: .top, spacing: 14.0) {
+                    Image(.placeholderProfile)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 45, height: 45)
+                        .clipShape(Circle())
+                        .shadow(color: MeiColor.black.opacity(0.25), radius: 4, x: 0, y: 1)
+                    VStack(spacing:5.0) {
+                        HStack {
+                            Text(chat.chat_title)
+                                .font(MeiFontMontserrat.semiBold(size: 15))
+                                .lineLimit(1)
+                            Spacer()
+                        }
+                        HStack(spacing:2) {
+                            Text(chat.chat_message)
+                                .font(MeiFontMontserrat.medium(size: 13))
+                                .foregroundStyle(MeiColor.gray)
+                                .lineLimit(2)
+                            Spacer()
+                        }
+                        HStack(alignment:.top,spacing:2) {
+                            Spacer()
+                            Text(chat.creation_date)
+                                    .font(MeiFontMontserrat.medium(size: 11))
+                                    .foregroundStyle(MeiColor.midLightGray)
+                                    .lineLimit(1)
+                               
+                            }
+                    }
+                }
+                .padding(.top, 15)
+                .padding(.bottom, 6)
+            }
+        }
+    }
+    
+    //MARK: Action
+    //this function called when serach icon button on tapped.
+    func actionSearchButton() {
+        
+    }
+    
+    //this function called when login button on tapped.
+    func actionLoginButton() {
+        //navigate to Login screen
+        debugPrint("action Login")
+        self.isActiveLoginView = true
+    }
+    
+}
+
+#Preview {
+    ChatListView()
+}

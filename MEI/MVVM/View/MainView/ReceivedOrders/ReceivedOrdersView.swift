@@ -67,12 +67,15 @@ struct ReceivedOrdersView: View {
                         .background(MeiColor.midRed)
                         .cornerRadius(20)
                         .sheet(isPresented: $isActiveSortbyView) {
-                            
-                                SortbyView()
-                              
-        //                        .presentationDetents([.height(proxy.size.height * 0.6), .large])
-                                .presentationDetents([.medium, .large])
-                            //                            .presentationDragIndicator(.hidden)
+                            if #available(iOS 16.4, *) {
+                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                    .presentationDragIndicator(.visible)
+                                    .presentationCornerRadius(40)
+                            } else {
+                                // Fallback on earlier versions
+                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                    .presentationDragIndicator(.visible)
+                            }
                         }
 
                         

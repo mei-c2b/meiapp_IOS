@@ -198,7 +198,7 @@ struct LoginView: View {
     func actionSkip() {
         //navigate to Main screen
         debugPrint("action skip")
-        if (isComingFrom == .DashboardView) {
+        if (isComingFrom == .DashboardView || isComingFrom == .ChatListView) {
             self.dismiss()
         } else {
             self.isActiveMainView = true

@@ -29,6 +29,13 @@
 		2A3982552C3FC0EB009B98DD /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982542C3FC0EB009B98DD /* DashboardView.swift */; };
 		2A3982572C3FECE8009B98DD /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982562C3FECE8009B98DD /* DashboardViewModel.swift */; };
 		2A39825A2C3FFAFF009B98DD /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982592C3FFAFF009B98DD /* MainView.swift */; };
+		2A4462912C4634E700AAB719 /* PlacedOrdersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4462902C4634E700AAB719 /* PlacedOrdersView.swift */; };
+		2A4462932C46352100AAB719 /* PlacedOrdersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4462922C46352100AAB719 /* PlacedOrdersViewModel.swift */; };
+		2A4462952C4635AD00AAB719 /* OrderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4462942C4635AD00AAB719 /* OrderModel.swift */; };
+		2A4462982C463C3600AAB719 /* Utility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4462972C463C3600AAB719 /* Utility.swift */; };
+		2A44629B2C464FDF00AAB719 /* ChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629A2C464FDF00AAB719 /* ChatListView.swift */; };
+		2A44629D2C46501A00AAB719 /* ChatListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629C2C46501A00AAB719 /* ChatListViewModel.swift */; };
+		2A44629F2C4650C500AAB719 /* ChatModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629E2C4650C500AAB719 /* ChatModel.swift */; };
 		2A6289832C3E5A0B00717869 /* SignupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6289822C3E5A0B00717869 /* SignupView.swift */; };
 		2A6289852C3E5A1A00717869 /* SignupViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6289842C3E5A1A00717869 /* SignupViewModel.swift */; };
 		2A6289892C3E844500717869 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6289882C3E844500717869 /* ForgotPasswordView.swift */; };
@@ -104,6 +111,13 @@
 		2A3982542C3FC0EB009B98DD /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		2A3982562C3FECE8009B98DD /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
 		2A3982592C3FFAFF009B98DD /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		2A4462902C4634E700AAB719 /* PlacedOrdersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacedOrdersView.swift; sourceTree = "<group>"; };
+		2A4462922C46352100AAB719 /* PlacedOrdersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacedOrdersViewModel.swift; sourceTree = "<group>"; };
+		2A4462942C4635AD00AAB719 /* OrderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderModel.swift; sourceTree = "<group>"; };
+		2A4462972C463C3600AAB719 /* Utility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utility.swift; sourceTree = "<group>"; };
+		2A44629A2C464FDF00AAB719 /* ChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListView.swift; sourceTree = "<group>"; };
+		2A44629C2C46501A00AAB719 /* ChatListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListViewModel.swift; sourceTree = "<group>"; };
+		2A44629E2C4650C500AAB719 /* ChatModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatModel.swift; sourceTree = "<group>"; };
 		2A6289822C3E5A0B00717869 /* SignupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupView.swift; sourceTree = "<group>"; };
 		2A6289842C3E5A1A00717869 /* SignupViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignupViewModel.swift; sourceTree = "<group>"; };
 		2A6289882C3E844500717869 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
@@ -169,6 +183,7 @@
 		2A27DED52C36787A00BF3006 /* CommonClasses */ = {
 			isa = PBXGroup;
 			children = (
+				2A4462962C463C1300AAB719 /* Utility */,
 				2AC22A922C37F86700F8C929 /* Singleton */,
 				2A27DF092C36BFC500BF3006 /* Dialogs */,
 				2A27DEF12C36989000BF3006 /* Theme */,
@@ -278,11 +293,37 @@
 		2A3982582C3FFAEF009B98DD /* MainView */ = {
 			isa = PBXGroup;
 			children = (
+				2A4462992C464FC600AAB719 /* Chat */,
+				2A44628F2C4634BB00AAB719 /* PlacedOrders */,
 				2AE714C12C44DAAA000F9898 /* ReceivedOrders */,
 				2A3982532C3FC0CA009B98DD /* Dashboard */,
 				2A3982592C3FFAFF009B98DD /* MainView.swift */,
 			);
 			path = MainView;
+			sourceTree = "<group>";
+		};
+		2A44628F2C4634BB00AAB719 /* PlacedOrders */ = {
+			isa = PBXGroup;
+			children = (
+				2A4462902C4634E700AAB719 /* PlacedOrdersView.swift */,
+			);
+			path = PlacedOrders;
+			sourceTree = "<group>";
+		};
+		2A4462962C463C1300AAB719 /* Utility */ = {
+			isa = PBXGroup;
+			children = (
+				2A4462972C463C3600AAB719 /* Utility.swift */,
+			);
+			path = Utility;
+			sourceTree = "<group>";
+		};
+		2A4462992C464FC600AAB719 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				2A44629A2C464FDF00AAB719 /* ChatListView.swift */,
+			);
+			path = Chat;
 			sourceTree = "<group>";
 		};
 		2A6289812C3E59E800717869 /* Signup */ = {
@@ -417,6 +458,8 @@
 			isa = PBXGroup;
 			children = (
 				2AC55B012C366D630066EB0C /* UserModel.swift */,
+				2A4462942C4635AD00AAB719 /* OrderModel.swift */,
+				2A44629E2C4650C500AAB719 /* ChatModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -450,6 +493,8 @@
 				2A62898F2C3EAC8500717869 /* PersonalDetailViewModel.swift */,
 				2A3982562C3FECE8009B98DD /* DashboardViewModel.swift */,
 				2AE714C42C44FB06000F9898 /* ReceivedOrdersViewModel.swift */,
+				2A4462922C46352100AAB719 /* PlacedOrdersViewModel.swift */,
+				2A44629C2C46501A00AAB719 /* ChatListViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -632,16 +677,22 @@
 				2ABE81CE2C40FBAF0020F66B /* NoDataFoundView.swift in Sources */,
 				2A6289852C3E5A1A00717869 /* SignupViewModel.swift in Sources */,
 				2A27DEEA2C368CAF00BF3006 /* Colors.swift in Sources */,
+				2A44629F2C4650C500AAB719 /* ChatModel.swift in Sources */,
 				2A27DEDE2C36789E00BF3006 /* APIEndpoint.swift in Sources */,
 				2A27DEDC2C36789E00BF3006 /* APIClient.swift in Sources */,
 				2AC22A942C37F98C00F8C929 /* SharedPreference.swift in Sources */,
+				2A4462912C4634E700AAB719 /* PlacedOrdersView.swift in Sources */,
 				2AC55AF82C366A050066EB0C /* UsersViewModel.swift in Sources */,
+				2A44629B2C464FDF00AAB719 /* ChatListView.swift in Sources */,
 				2AF9AD682C3BF766003A3F5E /* LoginView.swift in Sources */,
 				2A3982522C3FAE2D009B98DD /* Extension_View.swift in Sources */,
 				2AC22A892C37B75A00F8C929 /* SelectAppLanguage.swift in Sources */,
 				2A27DF0B2C36BFE500BF3006 /* NoNetworkView.swift in Sources */,
+				2A4462982C463C3600AAB719 /* Utility.swift in Sources */,
+				2A4462952C4635AD00AAB719 /* OrderModel.swift in Sources */,
 				2A3982552C3FC0EB009B98DD /* DashboardView.swift in Sources */,
 				2A27DEDB2C36789E00BF3006 /* UserServiceProtocol.swift in Sources */,
+				2A44629D2C46501A00AAB719 /* ChatListViewModel.swift in Sources */,
 				2AF9AD652C3BF74E003A3F5E /* LoginViewModel.swift in Sources */,
 				2AC55AF62C3669D70066EB0C /* UserListView.swift in Sources */,
 				2AC22A962C38052900F8C929 /* Extension_string.swift in Sources */,
@@ -656,6 +707,7 @@
 				2AA0048D2C3D0EBF00DFB209 /* TextFieldView.swift in Sources */,
 				2A6289902C3EAC8500717869 /* PersonalDetailViewModel.swift in Sources */,
 				2AE714C52C44FB06000F9898 /* ReceivedOrdersViewModel.swift in Sources */,
+				2A4462932C46352100AAB719 /* PlacedOrdersViewModel.swift in Sources */,
 				2AE714C82C452C3A000F9898 /* SortbyView.swift in Sources */,
 				2AC22A8C2C37C51F00F8C929 /* GirdItemView.swift in Sources */,
 				2AC55AC52C365A4E0066EB0C /* MEIApp.swift in Sources */,

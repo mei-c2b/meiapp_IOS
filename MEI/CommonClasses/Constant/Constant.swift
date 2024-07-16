@@ -27,7 +27,6 @@ struct LocalizedText {
     static let email = "Email".localized()
     static let name = "Name".localized()
     static let error = "Error".localized()
-    static let image = "Image".localized()
     static let selectAppLanguage = "Select App Language".localized()
     static let selectAppLanguageSubTitle = "Select the language of your app from\nthe list below.".localized()
     static let loginExistingAccount = "Login to your existing account".localized()
@@ -75,6 +74,31 @@ struct LocalizedText {
     static let account = "Account".localized()
     static let search_orders = "Search Orders...".localized()
     
+    static let booking_date = "Booking Date".localized()
+    static let schedule_date = "Schedule Date".localized()
+    static let accpeted = "Accpeted".localized()
+    static let pending = "Pending".localized()
+    static let canceled = "Canceled".localized()
+    static let completed = "Completed".localized()
+    
+    static let sort_by = "Sort By".localized()
+    static let order_number = "Order Number".localized()
+    static let order_status = "Order Status".localized()
+    static let creation_date = "Creation Date".localized()
+    static let customer_name = "Customer Name".localized()
+    static let amount = "Amount".localized()
+    
+    static let oldest_to_newest = "Oldest to Newest".localized()
+    static let newest_to_oldest = "Newest to Oldest".localized()
+    static let lowest_to_hight = "Lowest to Hight".localized()
+    static let hight_to_lowest = "Hight to Lowest".localized()
+    static let a_to_z = "A to Z".localized()
+    static let z_to_a = "Z to A".localized()
+    
+    static let search___ = "Search...".localized()
+    static let you_dont_have_any_messages_yet = "You don't have\nany messages yet.".localized()
+    
+    
     
 }
 
@@ -91,6 +115,9 @@ struct LocalizedAlertText {
     static let please_enter_your_apartmentzone_name = "Please enter your Apartment/Zone".localized()
     static let please_enter_your_additional_direction = "Please enter your additional direction".localized()
     static let please_enter_your_city_name = "Please enter your city".localized()
+    
+    
+    
 }
 
 
@@ -121,13 +148,15 @@ enum ViewIdentifier: Hashable {
     case SignupView
     case PersonalDetailView
     case DashboardView
+    case ReceivedOrdersView
+    case ChatListView
+    case PlacedOrdersView
 }
 
 enum Regex: String {
     case login = "^[a-zA-Z][a-zA-Z0-9]{2,49}$"
     case email = "^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"
     case password = "^[a-zA-Z0-9]{8}"//"^[a-zA-Z][a-zA-Z0-9]{7,11}$"
-    
     
 }
 
@@ -179,3 +208,5 @@ extension OrderStatus {
         }
     }
 }
+
+

@@ -1,0 +1,193 @@
+//
+//  PlacedOrdersView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 16/07/24.
+//
+
+import SwiftUI
+
+struct PlacedOrdersView: View {
+    
+    @ObservedObject var viewModel = PlacedOrdersViewModel()
+    @State var isActiveSortbyView: Bool = false
+    
+    //MARK: View
+    var body: some View {
+        VStack(spacing: 0) {
+            topHeaderView
+            ordersList
+        }
+    }
+    
+    var topHeaderView: some View {
+        VStack(spacing: 0) {
+            GeometryReader { geometryReader in
+                VStack(spacing: 0) {
+                    Spacer()
+                        .frame(height: geometryReader.safeAreaInsets.top)
+                    VStack(spacing: 0) {
+                        Text(LocalizedText.placed_orders)
+                            .font(MeiFontMontserrat.bold(size: 16.0))
+                            .foregroundColor(MeiColor.white)
+                            .frame(height: 20)
+                            .padding(.bottom, 20)
+                    }
+                    HStack {
+                        HStack{
+                            TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search_orders).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
+                                .font(MeiFontMontserrat.medium(size: 12.0))
+                                .foregroundColor(MeiColor.white)
+                                .onSubmit {
+                                    actionSearchButton()
+                                }
+                            Button {
+                                actionSearchButton()
+                            } label: {
+                                Image(.iconSearch)
+                                    .frame(width: 16.0, height: 16.0)
+                            }
+                            .padding(.vertical, 12.0)
+                        }
+                        .frame(height:40.0)
+                        .padding(.horizontal, 14.0)
+                        .background(MeiColor.midRed)
+                        .cornerRadius(4.0)
+                        Button {
+                            actionSortByButton()
+                        } label: {
+                            Image(.iconSortby)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 18, height: 15)
+                        }
+                        .frame(width: 40, height: 40)
+                        .background(MeiColor.midRed)
+                        .cornerRadius(20)
+                        .sheet(isPresented: $isActiveSortbyView) {
+                            if #available(iOS 16.4, *) {
+                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                    .presentationDragIndicator(.visible)
+                                    .presentationCornerRadius(40)
+                            } else {
+                                // Fallback on earlier versions
+                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                    .presentationDragIndicator(.visible)
+                            }
+                        }
+                    }
+                    .frame(height:40.0)
+                    .padding(.bottom, 23.0)
+                }
+                .padding(.horizontal, 20)
+                .background(LinearGradient.gradient)
+                .cornerRadius(30, corners: [.bottomLeft, .bottomRight])
+                .ignoresSafeArea(edges: .top)
+                
+            }
+        }.frame(height: 103)
+    }
+    
+    var ordersList: some View {
+            VStack(spacing:0) {
+                ScrollView(showsIndicators: false) {
+                    LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
+                        ForEach(Array(viewModel.orders.enumerated()), id: \.offset) { index, item in
+                            order(index,item)
+                        }
+                    }
+                    .padding(.all, 20)
+                }
+                .onAppear() {
+                    viewModel.fetchOrders()
+                }
+            }
+    }
+    
+    func order(_ index: Int,_ order: Order) -> some View {
+        return HStack(spacing: 0) {
+            ZStack {
+                HStack(spacing: 0) {
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(.white)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10)
+                                .stroke(MeiColor.lightGray, lineWidth: 1)
+                        )
+                }
+                .padding(.all, 1)
+                HStack(spacing: 14) {
+                    Image(.placeholderProfile)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 70, height: 70)
+                        .clipShape(Circle())
+                        .shadow(color: MeiColor.black.opacity(0.25), radius: 4, x: 0, y: 1)
+                    VStack(spacing:1) {
+                        HStack{
+                            Text(order.order_id).font(MeiFontMontserrat.semiBold(size: 15))
+                            Spacer()
+                            HStack {
+                                Rectangle()
+                                    .fill(order.order_status.color)
+                                    .frame(width: 7, height: 7)
+                                Text(order.order_status.text)
+                                    .font(MeiFontMontserrat.medium(size: 11))
+                                    .foregroundStyle(MeiColor.gray)
+                            }
+                        }
+                        HStack {
+                            Text(order.user_name)
+                                .font(MeiFontMontserrat.medium(size: 13))
+                            Spacer()
+                        }
+                        HStack(spacing:2) {
+                            Text(LocalizedText.booking_date+":")
+                                .font(MeiFontMontserrat.semiBold(size: 13))
+                                .frame(alignment: .top)
+                            Text(order.booking_date)
+                                .font(MeiFontMontserrat.medium(size: 13))
+                                .foregroundStyle(MeiColor.gray)
+                            Spacer()
+                        }
+
+                        HStack(alignment:.top,spacing:2) {
+                                Text(LocalizedText.schedule_date+":")
+                                    .font(MeiFontMontserrat.semiBold(size: 13))
+                            Text(order.schedule_date)
+                                    .font(MeiFontMontserrat.medium(size: 13))
+                                    .foregroundStyle(MeiColor.gray)
+                                Spacer()
+                            }
+                        HStack() {
+                            Text("- $" + "\(order.price)")
+                                .font(MeiFontMontserrat.medium(size: 13))
+                                .foregroundStyle(MeiColor.red)
+                            Spacer()
+                        }
+                        
+                    }
+                }
+                .padding(.horizontal, 15)
+                .padding(.vertical, 14)
+            }
+            .frame(minHeight: 125)
+        }
+        
+    }
+    
+    //MARK: Action
+    
+    func actionSortByButton() {
+        isActiveSortbyView.toggle()
+    }
+    
+    func actionSearchButton() {
+        
+    }
+    
+}
+
+#Preview {
+    PlacedOrdersView()
+}

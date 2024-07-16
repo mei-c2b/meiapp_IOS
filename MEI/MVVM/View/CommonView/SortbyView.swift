@@ -10,49 +10,97 @@ import SwiftUI
 struct SortbyView: View {
     
     @State private var sortbyOrderNo: [String] = [
-        "Hight to Lowest",
-        "Lowest to Hight"
+        LocalizedText.hight_to_lowest,
+        LocalizedText.lowest_to_hight
     ]
     @State private var sortbyOrderStatus: [String] = [
-        "A to Z",
-        "Z to A"
+        LocalizedText.a_to_z,
+        LocalizedText.z_to_a
     ]
     @State private var sortbyCreationDate: [String] = [
-        "Oldest to Newest",
-        "Newest to Oldest"
+        LocalizedText.oldest_to_newest,
+        LocalizedText.newest_to_oldest
     ]
     @State private var sortbyBookingDate: [String] = [
-        "Oldest to Newest",
-        "Newest to Oldest"
+        LocalizedText.oldest_to_newest,
+        LocalizedText.newest_to_oldest
     ]
     @State private var sortbyCustomerName: [String] = [
-        "A to Z",
-        "Z to A"
+        LocalizedText.a_to_z,
+        LocalizedText.z_to_a
     ]
     @State private var sortbyAmount: [String] = [
-        "Hight to Lowest",
-        "Lowest to Hight"
+        LocalizedText.hight_to_lowest,
+        LocalizedText.lowest_to_hight
     ]
     
     var body: some View {
         GeometryReader { proxy in
             VStack {
                     Spacer().frame(height: 27)
-                    Text("Sort By")
+                    Text(LocalizedText.sort_by)
                         .font(MeiFontMontserrat.semiBold(size: 16.0))
                         .foregroundColor(MeiColor.black)
                     Spacer().frame(height: 15)
                     Divider()
                     Spacer().frame(height: 26)
-//                    sort(by: "Order Number", array: sortbyOrderNo)
-//                    sort(by: "Order Status", array: sortbyOrderStatus)
-//                    sort(by: "Creation Date", array: sortbyCreationDate)
-//                    sort(by: "Booking Date", array: sortbyBookingDate)
-//                    sort(by: "Customer Name", array: sortbyCustomerName)
-//                    sort(by: "Amount", array: sortbyAmount)
+//                    sort(by: LocalizedText.order_number, array: sortbyOrderNo)
+//                    sort(by: LocalizedText.order_status, array: sortbyOrderStatus)
+//                    sort(by: LocalizedText.creation_date, array: sortbyCreationDate)
+//                    sort(by: LocalizedText.booking_date, array: sortbyBookingDate)
+//                    sort(by: LocalizedText.customer_name, array: sortbyCustomerName)
+//                    sort(by: LocalizedText.amount, array: sortbyAmount)
+                
+//                HStack {
+//                    LazyVGrid(columns: [GridItem()]) {  // 1
+//                        HStack {
+//                            Text(sortbyOrderNo[0])
+//                                .font(MeiFontMontserrat.medium(size: 13.0))
+//                                .foregroundColor(MeiColor.gray)
+//                                .padding(.horizontal, 9)
+//                                .padding(.vertical, 5)
+//                                .overlay {
+//                                    RoundedRectangle(cornerRadius: 4.0)
+//                                        .stroke(MeiColor.lightGray,lineWidth: 1.0)
+//                                }
+//                            Text(sortbyOrderNo[1])
+//                                .font(MeiFontMontserrat.medium(size: 13.0))
+//                                .foregroundColor(MeiColor.gray)
+//                                .padding(.horizontal, 9)
+//                                .padding(.vertical, 5)
+//                                .overlay {
+//                                    RoundedRectangle(cornerRadius: 4.0)
+//                                        .stroke(MeiColor.lightGray,lineWidth: 1.0)
+//                                }
+//                            Text(sortbyOrderNo[0])
+//                                .font(MeiFontMontserrat.medium(size: 13.0))
+//                                .foregroundColor(MeiColor.gray)
+//                                .padding(.horizontal, 9)
+//                                .padding(.vertical, 5)
+//                                .overlay {
+//                                    RoundedRectangle(cornerRadius: 4.0)
+//                                        .stroke(MeiColor.lightGray,lineWidth: 1.0)
+//                                }
+//                            Text(sortbyOrderNo[1])
+//                                .font(MeiFontMontserrat.medium(size: 13.0))
+//                                .foregroundColor(MeiColor.gray)
+//                                .padding(.horizontal, 9)
+//                                .padding(.vertical, 5)
+//                                .overlay {
+//                                    RoundedRectangle(cornerRadius: 4.0)
+//                                        .stroke(MeiColor.lightGray,lineWidth: 1.0)
+//                                }
+//                            Spacer()
+//                        }
+//                        .padding(.horizontal, 20)
+//                  }
+//                  Spacer()
+//                }
+
+                
+                
                 sortoptions()
                   Spacer()
-                
             }
         }
     }
@@ -61,7 +109,7 @@ struct SortbyView: View {
         return VStack {
             VStack(spacing:10) {
                     HStack {
-                        Text("Order Number")
+                        Text(LocalizedText.order_number)
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -93,7 +141,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text("Order Status")
+                        Text(LocalizedText.order_status)
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -125,7 +173,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text("Creation Date")
+                        Text(LocalizedText.creation_date)
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -157,7 +205,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text("Booking Date")
+                        Text(LocalizedText.booking_date)
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -189,7 +237,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text("Customer Name")
+                        Text(LocalizedText.customer_name)
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -221,7 +269,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text("Amount")
+                        Text(LocalizedText.amount)
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)

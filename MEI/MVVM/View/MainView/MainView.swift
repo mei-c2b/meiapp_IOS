@@ -42,7 +42,7 @@ struct MainView: View {
                             }
                         }
                     //                    .foregroundColor(selectedTab == 1 ? MeiColor.red : MeiColor.gray)
-                    Text(LocalizedText.chats)
+                    ChatListView()
                         .tag(2)
                         .tabItem {
                             VStack {
@@ -53,7 +53,7 @@ struct MainView: View {
                             }
                         }
                     //                    .foregroundColor(selectedTab == 3 ? MeiColor.red : MeiColor.gray)
-                    Text(LocalizedText.placed_orders)
+                    PlacedOrdersView()
                         .tag(3)
                         .tabItem {
                             VStack {
@@ -67,7 +67,7 @@ struct MainView: View {
                     
                     Text(LocalizedText.account)
                         .onTapGesture {
-//                            Prefs.shared.isDeviceToken = ""
+                            Prefs.shared.isDeviceToken = ""
                         }
                         .tag(4)
                         .tabItem {
