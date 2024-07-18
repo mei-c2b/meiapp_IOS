@@ -9,11 +9,10 @@ import SwiftUI
 
 struct MainView: View {
     
-    @State private var selectedTab = 1
+    @State private var selectedTab = 4
     @State var networkMonitor = NetworkMonitor()
     
     var body: some View {
-      
         NavigationStack {
         ZStack {
             GeometryReader { geometryReader in
@@ -65,10 +64,7 @@ struct MainView: View {
                         }
                     //                    .foregroundColor(selectedTab == 2 ? MeiColor.red : MeiColor.gray)
                     
-                    Text(LocalizedText.account)
-                        .onTapGesture {
-                            Prefs.shared.isDeviceToken = ""
-                        }
+                    AccountView()
                         .tag(4)
                         .tabItem {
                             VStack {

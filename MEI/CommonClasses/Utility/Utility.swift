@@ -25,3 +25,70 @@ class Utility {
     }
     
 }
+
+import SwiftUI
+extension String {
+    func underline(font: Font, underlineStyle: NSUnderlineStyle, color: Color) ->  AttributedString {
+        
+        var attributedString = AttributedString(self)
+        attributedString.foregroundColor = color
+        attributedString.font = font
+        attributedString.underlineStyle = underlineStyle
+
+        return attributedString
+    }
+}
+
+import Foundation
+import UIKit
+extension NSAttributedString {
+    convenience init?(html: String) {
+        guard let data = html.data(using: .utf8) else {
+            return nil
+        }
+        let options: [NSAttributedString.DocumentReadingOptionKey: Any] = [
+            .documentType: NSAttributedString.DocumentType.html,
+            .characterEncoding: String.Encoding.utf8.rawValue
+        ]
+        guard let attributedString = try? NSMutableAttributedString(data: data, options: options, documentAttributes: nil) else {
+            return nil
+        }
+        print(attributedString)
+//        attributedString.font = MeiFontMontserrat.medium(size: 13.0)
+        
+        let newAttributedString = attributedString
+        let color = UIColor(named: "Gray")
+        let font = UIFont(name: "Montserrat-SemiBold", size: 13.0)
+        let attributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.font: font, NSAttributedString.Key.foregroundColor: color]
+        
+        newAttributedString.addAttributes(attributes, range: NSRange(location: 0, length: newAttributedString.length))
+        
+//        self.init(attributedString: attributedString)
+        self.init(attributedString: newAttributedString)
+    }
+}
+
+struct AttributedText: UIViewRepresentable {
+    var html: String
+    @State var numberOfLines: Int?
+    
+    func makeUIView(context: Context) -> UILabel {
+        let label = PaddedLabel()
+        if let numberOfLines = numberOfLines {
+            label.numberOfLines = numberOfLines
+        } else {
+            label.numberOfLines = 0
+        }
+        label.textAlignment = .left
+        label.lineBreakMode = .byWordWrapping
+        label.setContentHuggingPriority(.defaultHigh, for: .vertical)
+//        label.font = UIFont(name: "Montserrat-SemiBold", size: 13.0)
+//        label.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+//        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        return label
+    }
+    
+    func updateUIView(_ uiView: UILabel, context: Context) {
+        uiView.attributedText = NSAttributedString(html: html)
+    }
+}

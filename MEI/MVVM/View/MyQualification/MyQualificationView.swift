@@ -1,0 +1,140 @@
+//
+//  MyQualificationView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 18/07/24.
+//
+
+import SwiftUI
+
+struct MyQualificationView: View {
+    //MARK: Property
+    @Environment(\.dismiss) var dismiss
+    @ObservedObject var viewModel = MyQualificationViewModel()
+    
+    //MARK: View
+    
+    var body: some View {
+        VStack(spacing:0) {
+            qualificationHeaderView
+            qualificationList
+        }
+        .navigationBarHidden(true)
+    }
+    
+    var qualificationHeaderView: some View {
+        VStack {
+            HStack(spacing: 20) {
+                Button {
+                    actionBackButton()
+                } label: {
+                    Image(.iconBack)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 6, height: 11)
+                }
+                .frame(width: 20)
+                Spacer()
+                Text("My Qualification")
+                    .font(MeiFontMontserrat.bold(size: 15))
+                    .foregroundColor(MeiColor.black)
+                    .padding(.horizontal, 20)
+                    .lineLimit(1)
+                Spacer()
+               Spacer()
+                    .frame(width: 20)
+                
+            }
+            .frame(height: 21)
+            .padding(20)
+        }
+    }
+    
+    var qualificationList: some View {
+            VStack(spacing:0) {
+                ScrollView(showsIndicators: false) {
+                    LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
+                        ForEach(Array(viewModel.qualifications.enumerated()), id: \.offset) { index, qualification in
+                            self.qualification(index, qualification)
+                        }
+                    }
+                    .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
+                }
+                .onAppear() {
+                    viewModel.fetchQualification()
+                }
+            }
+    }
+    
+    func qualification(_ index: Int,_ qualification: Qualification) -> some View {
+        return VStack {
+            VStack(spacing: 8.0, content: {
+                HStack(spacing: 14.0, content: {
+                    VStack {
+                        ZStack {
+                            Image(.iconAirplane)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)                                .frame(width: 46,height: 33)
+//                                .clipShape(Circle())
+                        }
+                        .frame(width: 46,height: 33)
+                    }
+                    .frame(width: 77, height: 77)
+                    .overlay {
+                        Circle()
+                            .stroke(MeiColor.red, lineWidth: 1.3)
+                    }
+                    VStack(alignment: .leading,spacing: nil, content: {
+                        Text("Transfer Center")
+                               .font(MeiFontMontserrat.bold(size: 15.0))
+                               .foregroundColor(MeiColor.black)
+                               .lineLimit(1)
+                        Spacer().frame(height: 1.0)
+                        Text("10.00 / Hourly")
+                               .font(MeiFontMontserrat.bold(size: 13.0))
+                               .foregroundColor(MeiColor.red)
+                               .lineLimit(1)
+                        Spacer().frame(height: 7.0)
+                        
+                        HStack {
+                            Text("Transport  |  Transfer")
+                                .font(MeiFontMontserrat.medium(size: 12.0))
+                                .foregroundColor(MeiColor.gray)
+                                .lineLimit(1)
+                            Spacer()
+                            Text("More...")
+                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                   .foregroundColor(MeiColor.red)
+                                   .onTapGesture {
+                                       
+                                   }
+                        }
+                    })
+                })
+                
+            })
+            .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))
+            .clipShape(RoundedRectangle(cornerRadius: 15))
+            .frame(height: 108)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(MeiColor.lightGray, lineWidth: 1)
+                )
+        }
+    }
+    
+    
+    //MARK: Action
+    
+    //this function called when back button on tapped
+    func actionBackButton() {
+        //navigate to previous open screen
+        debugPrint("action back button")
+        self.dismiss()
+    }
+    
+}
+
+#Preview {
+    MyQualificationView()
+}

@@ -151,6 +151,9 @@ enum ViewIdentifier: Hashable {
     case ReceivedOrdersView
     case ChatListView
     case PlacedOrdersView
+    case AccountView
+    case MyQualificationView
+    case ReviewsView
 }
 
 enum Regex: String {
