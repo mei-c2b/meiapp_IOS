@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct LocalizedText {
+    static let next = "Next".localized()
     static let notification = "Notification".localized()
     static let connected = "connected".localized()
     static let not = "not".localized()
@@ -98,6 +99,37 @@ struct LocalizedText {
     static let search___ = "Search...".localized()
     static let you_dont_have_any_messages_yet = "You don't have\nany messages yet.".localized()
     
+    static let add_information = "Add Information".localized()
+    static let reviews = "Reviews".localized()
+    static let supplier_reviews = "Supplier Reviews".localized()
+    static let customer_reviews = "Customer Reviews".localized()
+    static let my_qualification = "My Qualification".localized()
+    static let more___ = "More...".localized()
+    static let become_a_supplier = "Become a Supplier".localized()
+    static let business_info = "Business Info".localized()
+    static let personal_info = "Personal Info".localized()
+    static let about = "About".localized()
+    static let availability = "Availability".localized()
+    static let see_all = "See All".localized()
+    static let my_reviews = "My Reviews".localized()
+    static let reviews_as_customer = "Reviews as Customer".localized()
+    static let reviews_as_supplier = "Reviews as Supplier".localized()
+    
+    static let personalize_your_profile = "Personalize your profile".localized()
+    static let information = "Information".localized()
+    static let add_something_about_you_and_your_experience = "Add something about you and your experience".localized()
+    static let nationality = "Nationality".localized()
+    static let __Select__ = "--Select--".localized()
+    static let document_type = "Document Type".localized()
+    static let document_number = "Document Number".localized()
+    static let enter_number__ = "Enter Number..".localized()
+    static let document = "Document".localized()
+    static let upload_photo___ = "Upload Photo...".localized()
+    static let organization = "Organization".localized()
+    static let organization_doc_number = "Organization Doc Number".localized()
+    static let enter_doc_number___ = "Enter doc number...".localized()
+    static let organization_document = "Organization Document".localized()
+    
     
     
 }
@@ -133,6 +165,14 @@ enum Field: Hashable {
     case additionalDirectionField
     case cityField
     case searchField
+    case informationField
+    case nationalityField
+    case documentTypeField
+    case documentNumberField
+    case documentField
+    case organizationField
+    case organizationDocNumberField
+    case organizationDocumentField
 }
 
 enum FocusedView: Hashable {

@@ -36,6 +36,10 @@ class AccountViewModel: ObservableObject {
     
     func fetchQualification() {
         actualQualifications = [
+         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00"),
+         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00"),
+         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00"),
+         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00"),
          Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00")
         ]
         qualifications = actualQualifications

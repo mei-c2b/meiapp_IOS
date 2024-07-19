@@ -14,6 +14,9 @@ struct AccountView: View {
     @State private var isActiveQualificationView: Bool = false
     @State private var isActiveCustomerReviewView: Bool = false
     @State private var isActiveSupplierReviewView: Bool = false
+    @State private var isActiveSupplierAddInformationView: Bool = false
+    @State private var isActiveSupplierAddBusinessInformationView: Bool = false
+    @State private var isCustomerAccount: Bool = true
     
     
     let htmlText = """
@@ -34,16 +37,27 @@ struct AccountView: View {
             NavigationLink(destination: ReviewsView(isCustomerReviews: false), isActive: $isActiveSupplierReviewView){
                 EmptyView()
             }
+            NavigationLink(destination: SupplierAddInformationView(), isActive: $isActiveSupplierAddInformationView){
+                EmptyView()
+            }
+            NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
+                EmptyView()
+            }
             VStack(spacing: 0) {
                 accountHeaderView
                 accountProfileView
                 ScrollView {
                     VStack(spacing: 20) {
-                        aboutView
-                        availabilityList
-                        qualificationList
-                        customerReviewList
-                        supplierReviewList
+                        if isCustomerAccount {
+                            aboutView
+                            myReviewList
+                        } else {
+                            aboutView
+                            availabilityList
+                            qualificationList
+                            customerReviewList
+                            supplierReviewList
+                        }
                         Spacer()
                     }
                 }
@@ -65,7 +79,7 @@ struct AccountView: View {
                     HStack {
                         Spacer()
                         Button {
-                            
+                            actionSettingButton()
                         } label: {
                             Image(.iconSetting)
                                 .resizable()
@@ -85,7 +99,7 @@ struct AccountView: View {
     }
     
     var accountProfileView: some View {
-        VStack {
+        VStack(spacing: 0) {
             GeometryReader { proxy in
                 VStack(spacing: 0) {
                     VStack(spacing: 0){
@@ -101,7 +115,7 @@ struct AccountView: View {
                                 }
                                 .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                             Button {
-                                
+                                actionShareButton()
                             } label: {
                                 VStack {
                                     Image(.iconShare)
@@ -129,7 +143,11 @@ struct AccountView: View {
                         .frame(height: 11)
                     HStack(spacing: 20) {
                         Button {
-                            
+                            if isCustomerAccount {
+                                actionBecomeASupplierButton()
+                            } else {
+                                actionBusinessInfoButton()
+                            }
                         } label: {
                             HStack(spacing: 6) {
                                 VStack {
@@ -141,12 +159,12 @@ struct AccountView: View {
                                 .frame(width: 22, height: 22)
                                 .background(MeiColor.red)
                                 .cornerRadius(5)
-                                Text("Business Info".underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
+                                Text((isCustomerAccount ? LocalizedText.become_a_supplier : LocalizedText.business_info).underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
                             }
                         }
                         Spacer()
                         Button {
-                            
+                            actionPersonalInfoButton()
                         } label: {
                             HStack(spacing: 6) {
                                 VStack {
@@ -158,7 +176,7 @@ struct AccountView: View {
                                 .frame(width: 22, height: 22)
                                 .background(MeiColor.red)
                                 .cornerRadius(5)
-                                Text("Personal Info".underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
+                                Text(LocalizedText.personal_info.underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
                             }
                         }
                         
@@ -168,14 +186,14 @@ struct AccountView: View {
                 
             }
         }
-        .frame(height: 110)
+        .frame(height: 122)
     }
     
     var aboutView: some View {
         VStack(alignment: .leading, spacing: 0) {
 //            Spacer().frame(height: 20)
             HStack {
-                Text("About")
+                Text(LocalizedText.about)
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -184,7 +202,7 @@ struct AccountView: View {
             HStack {
                 Text("Lorem im dolor sit amet, consectetur adipising elit. Pellentesque et ligula id psunulla")
                     .font(MeiFontMontserrat.medium(size: 13.0))
-                    .foregroundColor(MeiColor.black)
+                    .foregroundColor(MeiColor.gray)
                 Spacer()
             }
         }
@@ -194,7 +212,7 @@ struct AccountView: View {
     var availabilityList: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text("Availability")
+                Text(LocalizedText.availability)
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -207,8 +225,9 @@ struct AccountView: View {
                                 self.availability(index, availability)
                         }
                 }
+                .padding(.trailing, 20)
             }
-            .padding(.horizontal, 20)
+            .padding(.leading, 20)
         }
     }
     
@@ -285,14 +304,14 @@ struct AccountView: View {
     var qualificationList: some View {
         VStack {
             HStack {
-                Text("My Qualification")
+                Text(LocalizedText.my_qualification)
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                 Spacer()
                 Button(action: {
                     actionQualificationSeeAll()
                 }, label: {
-                    Text("See All (20)")
+                    Text("\(LocalizedText.see_all) (20)")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })
@@ -305,8 +324,9 @@ struct AccountView: View {
                         self.qualification(1, qualification)
                     }
                 }
+                .padding(.trailing, 20)
             }
-            .padding(.horizontal, 20)
+            .padding(.leading, 20)
         }
     }
     
@@ -343,7 +363,7 @@ struct AccountView: View {
                                 .foregroundColor(MeiColor.gray)
                                 .lineLimit(1)
                             Spacer()
-                            Text("More...")
+                            Text(LocalizedText.more___)
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {
@@ -364,12 +384,16 @@ struct AccountView: View {
         }
     }
     
+    var myReviewList: some View {
+        reviewList(title: LocalizedText.my_reviews, itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
+    }
+    
     var customerReviewList: some View {
-        reviewList(title: "Reviews as Customer", itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
+        reviewList(title: LocalizedText.reviews_as_customer, itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
     }
     
     var supplierReviewList: some View {
-        reviewList(title: "Reviews as Supplier", itemCount: 20, reviews: viewModel.reviews, isCustomer: false)
+        reviewList(title: LocalizedText.reviews_as_supplier, itemCount: 20, reviews: viewModel.reviews, isCustomer: false)
     }
     
     func reviewList(title:String, itemCount:Int, reviews: [Review], isCustomer: Bool) -> some View {
@@ -386,7 +410,7 @@ struct AccountView: View {
                         actionSupplierReviews()
                     }
                 }, label: {
-                    Text("See All (20)")
+                    Text("\(LocalizedText.see_all) (20)")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })
@@ -399,8 +423,9 @@ struct AccountView: View {
                         self.review(1, review)
                     }
                 }
+                .padding(.trailing, 20)
             }
-            .padding(.horizontal, 20)
+            .padding(.leading, 20)
         }
     }
     
@@ -415,15 +440,15 @@ struct AccountView: View {
                         .background(MeiColor.white)
                         .clipShape(Circle())
                         .frame(width: 56,height: 56)
-                        .overlay {
-                            Circle()
-                                .stroke(MeiColor.white, lineWidth: 3.0)
-                        }
+//                        .overlay {
+//                            Circle()
+//                                .stroke(MeiColor.white, lineWidth: 3.0)
+//                        }
                         .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
-                    VStack(spacing: nil, content: {
+                    VStack(spacing: 3, content: {
                         HStack {
                             Text("Johny Mira")
-                                   .font(MeiFontMontserrat.medium(size: 15.0))
+                                   .font(MeiFontMontserrat.semiBold(size: 15.0))
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)
                             Spacer()
@@ -461,6 +486,26 @@ struct AccountView: View {
     
     //MARK: Action
     
+    func actionSettingButton() {
+//        self.isActiveSettingView = true
+        Prefs.shared.isDeviceToken = ""
+    }
+    
+    func actionShareButton() {
+    }
+    
+    func actionBusinessInfoButton() {
+        self.isActiveSupplierAddBusinessInformationView = true
+    }
+    
+    func actionBecomeASupplierButton() {
+        self.isActiveSupplierAddInformationView = true
+    }
+    
+    func actionPersonalInfoButton() {
+       
+    }
+    
     func actionQualificationSeeAll() {
         self.isActiveQualificationView = true
     }
@@ -472,6 +517,7 @@ struct AccountView: View {
         self.isActiveSupplierReviewView = true
     }
     
+  
 }
 
 

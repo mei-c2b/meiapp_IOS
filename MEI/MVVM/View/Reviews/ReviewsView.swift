@@ -37,7 +37,7 @@ struct ReviewsView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text("Reviews")
+                Text(LocalizedText.reviews)
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -66,12 +66,12 @@ struct ReviewsView: View {
                         Circle()
                             .stroke(MeiColor.red, lineWidth: 2)
                     }
-                VStack(spacing:2) {
+                VStack(alignment: .leading, spacing:2) {
                     Text("John Doe")
                            .font(MeiFontMontserrat.bold(size: 15.0))
                            .foregroundColor(MeiColor.black)
                            .lineLimit(1)
-                    Text(isCustomerReviews ? "Supplier Reviews" : "Customer Reviews")
+                    Text(isCustomerReviews ? LocalizedText.supplier_reviews : LocalizedText.customer_reviews)
                            .font(MeiFontMontserrat.medium(size: 13.0))
                            .foregroundColor(MeiColor.gray)
                            .lineLimit(1)
@@ -89,7 +89,7 @@ struct ReviewsView: View {
                     
                 }
             }
-            .padding(.all, 20)
+            .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
         }
     }
     
@@ -102,7 +102,7 @@ struct ReviewsView: View {
                             self.review(index, review)
                         }
                     }
-                    .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
+                    .padding(EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20))
                 }
                 .onAppear() {
                     viewModel.fetchReview()
@@ -128,7 +128,7 @@ struct ReviewsView: View {
                     VStack(spacing: 3, content: {
                         HStack {
                             Text("Johny Mira")
-                                   .font(MeiFontMontserrat.medium(size: 15.0))
+                                   .font(MeiFontMontserrat.semiBold(size: 15.0))
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)
                             Spacer()

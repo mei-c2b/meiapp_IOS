@@ -68,6 +68,7 @@ struct TextFieldWithIconButtons: View {
     var onLeftButtonTap: (() -> Void)?
     var onRightButtonTap: (() -> Void)?
     var onEditingChanged: ((Bool) -> Void)?
+    var rightIconColor: Color?
     var focusedField: Bool
 //    var equalsField: Field?
     
@@ -136,10 +137,19 @@ struct TextFieldWithIconButtons: View {
                     Button(action: {
                         self.onRightButtonTap?()
                     }) {
-                        rightIcon
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: rightIconSize.width, height: rightIconSize.height)
+                        if let color = rightIconColor {
+                            rightIcon
+                                .renderingMode(.template)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .foregroundColor(color)
+                                .frame(width: rightIconSize.width, height: rightIconSize.height)
+                        } else {
+                            rightIcon
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: rightIconSize.width, height: rightIconSize.height)
+                        }
                     }
                     .onAppear {
                         if let newSize = frameRightButtonIcon {
@@ -168,6 +178,7 @@ struct TextEditorField: View {
     var title: String
     @Binding var text: String
     var placeholder: String
+    @FocusState var isInputActive: Bool
   
     
     @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
@@ -189,11 +200,28 @@ struct TextEditorField: View {
                 Spacer()
             }
             ZStack {
+          
                 TextEditor(text: $text)
                     .font(MeiFontMontserrat.medium(size: 13.0))
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 8)
-                    .lineLimit(3...5)
+                    .lineLimit(2)
+                    .focused($isInputActive)
+                    .toolbar {
+                        if isInputActive == true {
+                            ToolbarItemGroup(placement: .keyboard) {
+                                HStack{
+                                    Spacer()
+                                    Button("Done") {
+                                        print("Done")
+                                        isInputActive = false
+                                    }
+                                }
+                                .padding()
+                            }
+                        }
+                    }
+               
                 if text.isEmpty {
                     VStack {
                         HStack {
@@ -208,6 +236,7 @@ struct TextEditorField: View {
                     }
                     .allowsHitTesting(false)
                 }
+               
             }
             .padding(.horizontal, 9.0)
             .frame(minHeight: 48.0)
