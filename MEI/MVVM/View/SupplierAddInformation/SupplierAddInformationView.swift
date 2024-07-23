@@ -28,8 +28,11 @@ struct SupplierAddInformationView: View {
     //MARK: View
     var body: some View {
         //ContentView
+//        NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView) {
+//            EmptyView()
+//        }
         VStack {
-            NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView) {
+            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierAddBusinessInformationView) {
                 EmptyView()
             }
             supplierAddInfoView

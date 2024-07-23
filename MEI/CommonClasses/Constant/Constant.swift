@@ -31,7 +31,7 @@ struct LocalizedText {
     static let selectAppLanguage = "Select App Language".localized()
     static let selectAppLanguageSubTitle = "Select the language of your app from\nthe list below.".localized()
     static let loginExistingAccount = "Login to your existing account".localized()
-    static let enterEmailAddress = "Enter Email Address".localized()
+    static let enterEmailAddress___ = "Enter Email Address…".localized()
     static let enterPassword = "Enter Password".localized()
     static let password = "Password".localized()
     static let dontHaveAccount = "Don’t have an account? Sign up now.".localized()
@@ -129,6 +129,19 @@ struct LocalizedText {
     static let organization_doc_number = "Organization Doc Number".localized()
     static let enter_doc_number___ = "Enter doc number...".localized()
     static let organization_document = "Organization Document".localized()
+    static let portfolio = "Portfolio".localized()
+    static let item = "Item".localized()
+    static let enter_service___ = "Enter Service...".localized()
+    static let category = "Category".localized()
+    static let sub_category = "Sub Category".localized()
+    static let unity_of_measure = "Unity of Measure".localized()
+    static let price = "Price".localized()
+    static let enter_price___ = "Enter Price...".localized()
+    
+    static let payment = "Payment".localized()
+    static let proceed = "Proceed".localized()
+    static let form_your_schedule = "Form your Schedule".localized()
+    static let work_in_the_time_slots_that_are_most_convenient_for_you = "Work in the time slots that are most convenient foryou".localized()
     
     
     
@@ -173,6 +186,11 @@ enum Field: Hashable {
     case organizationField
     case organizationDocNumberField
     case organizationDocumentField
+    case serviceField
+    case categoryField
+    case subCategoryField
+    case unityMeasureField
+    case priceField
 }
 
 enum FocusedView: Hashable {
@@ -181,6 +199,7 @@ enum FocusedView: Hashable {
 }
 
 enum ViewIdentifier: Hashable {
+    case HomeView
     case SplashView
     case SelectAppLanguage
     case OnboardingView

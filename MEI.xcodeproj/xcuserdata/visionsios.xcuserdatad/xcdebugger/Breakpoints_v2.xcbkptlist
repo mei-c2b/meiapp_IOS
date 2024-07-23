@@ -15,25 +15,7 @@
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
             startingLineNumber = "193"
-            endingLineNumber = "193"
-            landmarkName = "actionSearchButton()"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "1DCD969B-7348-48FB-818C-7767511D224B"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MEI/MVVM/View/Dashboard/DashboardView.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "14"
-            endingLineNumber = "14"
-            landmarkName = "DashboardView"
-            landmarkType = "14">
+            endingLineNumber = "193">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -46,10 +28,10 @@
             filePath = "MEI/CommonClasses/Constant/Constant.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "136"
-            endingLineNumber = "136"
-            landmarkName = "unknown"
-            landmarkType = "0">
+            startingLineNumber = "149"
+            endingLineNumber = "149"
+            landmarkName = "LocalizedAlertText"
+            landmarkType = "14">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -66,36 +48,6 @@
             endingLineNumber = "94"
             landmarkName = "LocalizedText"
             landmarkType = "14">
-            <Locations>
-               <Location
-                  uuid = "A467761C-3DCA-4270-9415-8AAC96A6FF0D - 49b8302179e6230b"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "one-time initialization function for lowest_to_hight"
-                  moduleName = "MEI"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/visionsios/Documents/David/MEI/MEI/MEI/CommonClasses/Constant/Constant.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "94"
-                  endingLineNumber = "94">
-               </Location>
-               <Location
-                  uuid = "A467761C-3DCA-4270-9415-8AAC96A6FF0D - 209c29c36cac6eeb"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "MEI.LocalizedText.lowest_to_hight.unsafeMutableAddressor : Swift.String"
-                  moduleName = "MEI"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/visionsios/Documents/David/MEI/MEI/MEI/CommonClasses/Constant/Constant.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "94"
-                  endingLineNumber = "94">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

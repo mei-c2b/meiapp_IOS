@@ -10,6 +10,19 @@
     "#307-002-123" : {
 
     },
+    "%.2f" : {
+
+    },
+    "%@  |  %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@  |  %2$@"
+          }
+        }
+      }
+    },
     "%@ (20)" : {
 
     },
@@ -17,6 +30,9 @@
 
     },
     "5.0" : {
+
+    },
+    "08:00" : {
 
     },
     "10 Jun 24" : {
@@ -349,6 +365,9 @@
         }
       }
     },
+    "Art  |  Craft" : {
+
+    },
     "Back" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -497,6 +516,9 @@
           }
         }
       }
+    },
+    "Category" : {
+      "extractionState" : "manual"
     },
     "Chats" : {
       "extractionState" : "manual",
@@ -743,6 +765,9 @@
         }
       }
     },
+    "Day on/off" : {
+
+    },
     "Document" : {
       "extractionState" : "manual"
     },
@@ -824,6 +849,41 @@
     },
     "Done" : {
 
+    },
+    "Email" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correo electrónico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        }
+      }
     },
     "English" : {
       "extractionState" : "manual",
@@ -1003,13 +1063,13 @@
     "Enter doc number..." : {
       "extractionState" : "manual"
     },
-    "Enter Email Address" : {
+    "Enter Email Address…" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E-Mail Adresse eingeben..."
+            "value" : "Geben Sie Ihre E-Mail Adresse ein…"
           }
         },
         "en" : {
@@ -1021,25 +1081,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introducir la dirección de correo electrónico..."
+            "value" : "Ingrese la dirección de correo electrónico…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrer l'adresse e-mail..."
+            "value" : "Informez l'adresse e-mail…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci l'indirizzo email..."
+            "value" : "Inserisci l'indirizzo email…"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduza o endereço de e-mail..."
+            "value" : "Informe o endereço de email…"
           }
         }
       }
@@ -1157,6 +1217,12 @@
           }
         }
       }
+    },
+    "Enter Price..." : {
+      "extractionState" : "manual"
+    },
+    "Enter Service..." : {
+      "extractionState" : "manual"
     },
     "error" : {
       "extractionState" : "manual"
@@ -1586,6 +1652,9 @@
           }
         }
       }
+    },
+    "Monday" : {
+
     },
     "My Reviews" : {
       "extractionState" : "manual"
@@ -2021,7 +2090,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Palavra-passe"
+            "value" : "Senha"
           }
         }
       }
@@ -2417,7 +2486,13 @@
         }
       }
     },
+    "Portfolio" : {
+      "extractionState" : "manual"
+    },
     "Portuguese" : {
+      "extractionState" : "manual"
+    },
+    "Price" : {
       "extractionState" : "manual"
     },
     "Received Orders" : {
@@ -2820,6 +2895,9 @@
     "Spanish" : {
       "extractionState" : "manual"
     },
+    "Sub Category" : {
+      "extractionState" : "manual"
+    },
     "Tell us what you need, and when do you need it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2866,6 +2944,9 @@
     },
     "Transport  |  Transfer" : {
 
+    },
+    "Unity of Measure" : {
+      "extractionState" : "manual"
     },
     "Upload Photo..." : {
       "extractionState" : "manual"

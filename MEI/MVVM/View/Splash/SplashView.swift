@@ -9,13 +9,13 @@ import SwiftUI
 
 struct SplashView: View {
     @State private var isActiveSelectAppLanguage : Bool = false
-    @State private var isActiveDashboardView : Bool = false
+    @State private var isActiveHomeView : Bool = false
     var body: some View {
         NavigationStack {
             NavigationLink(destination: SelectAppLanguage(), isActive: $isActiveSelectAppLanguage){
                 EmptyView()
             }
-            NavigationLink(destination: MainView(), isActive: $isActiveDashboardView){
+            NavigationLink(destination: DashboardView(), isActive: $isActiveHomeView){
                 EmptyView()
             }
             ZStack {
@@ -36,7 +36,7 @@ struct SplashView: View {
                     if (Prefs.shared.isDeviceToken.isEmpty == true) {
                         isActiveSelectAppLanguage = true
                     } else {
-                        isActiveDashboardView = true
+                        isActiveHomeView = true
                     }
                 }
             }

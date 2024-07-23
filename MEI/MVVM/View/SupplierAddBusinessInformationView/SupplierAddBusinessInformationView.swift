@@ -27,10 +27,10 @@ struct SupplierAddBusinessInformationView: View {
     //MARK: View
     var body: some View {
         //ContentView
+        NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
+            EmptyView()
+        }
         VStack {
-            NavigationLink(destination: EmptyView(), isActive: $isActiveSupplierPortfolioView) {
-                EmptyView()
-            }
             supplierAddInfoView
             supplierAddInfoTextFields
             supplierNextBottomButton
