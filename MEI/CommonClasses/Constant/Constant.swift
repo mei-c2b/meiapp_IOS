@@ -142,6 +142,25 @@ struct LocalizedText {
     static let proceed = "Proceed".localized()
     static let form_your_schedule = "Form your Schedule".localized()
     static let work_in_the_time_slots_that_are_most_convenient_for_you = "Work in the time slots that are most convenient foryou".localized()
+    static let settings = "Settings".localized()
+    static let account_setting_and_login = "Account setting and login".localized()
+    static let change_language = "Change Language".localized()
+    static let change_app_language = "Change App Language".localized()
+    static let bank_account_details = "Bank Account Details".localized()
+    static let add_change_bank_details = "Add/Change Bank Details".localized()
+    static let push_notifications = "Push Notifications".localized()
+    static let set_up_push_notifications = "Set up push notification".localized()
+    static let faqs = "FAQs".localized()
+    static let frequently_asked_questions = "Frequently Asked Questions".localized()
+    static let privacy_policy = "Privacy Policy".localized()
+    static let view_privacy_policy = "View Privacy Policy".localized()
+    static let terms_and_conditions = "Terms and Conditions".localized()
+    static let view_terms_and_conditions = "View Terms and Conditions".localized()
+    static let logout = "Logout".localized()
+    static let in_case_you_want_to_switch_account = "In case you want to switch account".localized()
+    static let delete_account = "Delete Account".localized()
+    static let delete_your_account = "Delete your account".localized()
+    static let update = "Update".localized()
     
     
     
@@ -213,6 +232,11 @@ enum ViewIdentifier: Hashable {
     case AccountView
     case MyQualificationView
     case ReviewsView
+    case supplierServiceList
+    case SupplierAddServiceView
+    case SupplierSlotsScheduleView
+    case PaymentView
+    case SettingsView
 }
 
 enum Regex: String {

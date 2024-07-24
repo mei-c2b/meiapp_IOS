@@ -34,3 +34,14 @@ class MeiFontMontserrat {
     }
     
 }
+
+struct Fonts {
+    struct Montserrat {
+        static let light = "Montserrat-Light"
+        static let regular = "Montserrat-Regular"
+        static let medium = "Montserrat-Medium"
+        static let semiBold = "Montserrat-SemiBold"
+        static let bold = "Montserrat-Bold"
+        static let extraBold = "Montserrat-ExtraBold"
+    }
+}

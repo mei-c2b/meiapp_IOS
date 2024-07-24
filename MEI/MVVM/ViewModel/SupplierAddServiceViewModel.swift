@@ -18,11 +18,7 @@ class SupplierAddServiceViewModel: ObservableObject {
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @Published var categorySubcategaoryCount: Int = 0
-    
-    
-    @Published var data: [SelectableModel] = [
-        "Art  |  Craft", "Art  |  painting","Art  |  drawing","Art  |  model","Art  |  design"
-    ].map { SelectableModel(displayedName: $0) }
+    @State var data:[String] = ["Art | Craft"]
     
 //    func validate() -> Bool {
 //        var isValid: Bool = false
@@ -49,5 +45,11 @@ class SupplierAddServiceViewModel: ObservableObject {
     
     func callSupplierAddInformationApi(compilation: @escaping (_ status: Bool) -> Void) {
         compilation(true)
+    }
+    
+    func appendCategory() {
+        let textArr = ["Art | Craft", "Art | painting","Art | drawing","Art | model","Art | design"]
+        data = data + ["Art | painting"]
+        print("Appended data: \(data)")
     }
 }

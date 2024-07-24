@@ -14,6 +14,7 @@ struct SupplierPortfolioView: View {
     @StateObject var viewModel = SupplierPortfolioViewModel()
     @State private var isActiveSupplierAddServiceView: Bool = false
     @State private var isActiveSupplierSlotsScheduleView: Bool = false
+   
     
     //MARK: View
     var body: some View {

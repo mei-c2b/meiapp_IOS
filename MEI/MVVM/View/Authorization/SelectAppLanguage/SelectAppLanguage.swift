@@ -8,27 +8,22 @@
 import SwiftUI
 
 struct SelectAppLanguage: View {
+    @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = SelectAppLanguageViewModel()
     @State private var selectedLanguageIndex: Int?
     @State private var isActiveOnboardingView: Bool = false
+    @State var isComingFrom: ViewIdentifier?
     
     var body: some View {
         NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
             EmptyView()
         }
         VStack(spacing: 0) {
-            Text("")
-                .frame(height: 20)
-            Text(LocalizedText.selectAppLanguage)
-                .font(MeiFontMontserrat.extraBold(size: 22.0))
-                .multilineTextAlignment(.center)
-            Spacer().frame(height: 6.0)
-            TitleUnderlineView()
-            Spacer().frame(height: 15.0)
-            Text(LocalizedText.selectAppLanguageSubTitle)
-                .font(MeiFontMontserrat.medium(size: 15.0))
-                .foregroundColor(MeiColor.gray)
-                .multilineTextAlignment(.center)
+            if isComingFrom == .SettingsView {
+                changeLanguageHeader
+            } else {
+                selectAppLanguageHeader
+            }
             GeometryReader { scrollContainerGeometryReader in
                 ScrollView {
                     LazyVGrid(columns: Array(repeating: GridItem(.fixed((scrollContainerGeometryReader.size.width-20)/2), spacing: 20), count: 2), spacing: 20) {
@@ -72,7 +67,7 @@ struct SelectAppLanguage: View {
                     handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!)
                 }
             } label: {
-                Text(LocalizedText.select)
+                Text(isComingFrom == .SettingsView ? LocalizedText.update : LocalizedText.select)
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
             }
@@ -86,6 +81,52 @@ struct SelectAppLanguage: View {
         .padding(.horizontal, 20)
 //        .navigationBarBackButtonHidden()
         .navigationBarHidden(true)
+    }
+    
+    var selectAppLanguageHeader: some View {
+        VStack(spacing: 0) {
+            Text("")
+                .frame(height: 20)
+            Text(LocalizedText.selectAppLanguage)
+                .font(MeiFontMontserrat.extraBold(size: 22.0))
+                .multilineTextAlignment(.center)
+            Spacer().frame(height: 6.0)
+            TitleUnderlineView()
+            Spacer().frame(height: 15.0)
+            Text(LocalizedText.selectAppLanguageSubTitle)
+                .font(MeiFontMontserrat.medium(size: 15.0))
+                .foregroundColor(MeiColor.gray)
+                .multilineTextAlignment(.center)
+        }
+    }
+    
+    var changeLanguageHeader: some View {
+        VStack {
+            HStack(spacing: 20) {
+                Button {
+                    actionBackButton()
+                } label: {
+                    Image(.iconBack)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 6, height: 11)
+                }
+                .frame(width: 20)
+                Spacer()
+                Text(LocalizedText.change_language)
+                    .font(MeiFontMontserrat.bold(size: 15))
+                    .foregroundColor(MeiColor.black)
+                    .padding(.horizontal, 20)
+                    .lineLimit(1)
+                Spacer()
+               Spacer()
+                    .frame(width: 20)
+                
+            }
+            .frame(height: 21)
+            .padding(20)
+        }
+        .padding(.bottom, 10)
     }
     
     func handleAppLanguage(selectedlanguage index: Int) {
@@ -108,8 +149,23 @@ struct SelectAppLanguage: View {
         self.selectedLanguageIndex = nil
         self.viewModel.reloadLanguages()
         
-        //navigate to onboarding screen
-        self.isActiveOnboardingView = true
+        if isComingFrom == .SettingsView {
+            //back to previous view
+            self.dismiss()
+            
+        } else {
+            //navigate to onboarding screen
+            self.isActiveOnboardingView = true
+        }
+    }
+    
+    
+    //MARK: Action
+    //this function called when back button on tapped
+    func actionBackButton() {
+        //navigate to previous open screen
+        debugPrint("action back button")
+        self.dismiss()
     }
     
 }

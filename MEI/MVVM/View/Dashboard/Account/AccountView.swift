@@ -17,6 +17,7 @@ struct AccountView: View {
     @State private var isActiveSupplierAddInformationView: Bool = false
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
     @State private var isCustomerAccount: Bool = true
+    @State private var isActiveSettingsView: Bool = false
     
     
     let htmlText = """
@@ -28,6 +29,9 @@ struct AccountView: View {
     //MyQualificationView
     var body: some View {
         ZStack {
+            NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
+                EmptyView()
+            }
             NavigationLink(destination: MyQualificationView(), isActive: $isActiveQualificationView){
                 EmptyView()
             }
@@ -488,7 +492,8 @@ struct AccountView: View {
     
     func actionSettingButton() {
 //        self.isActiveSettingView = true
-        Prefs.shared.isDeviceToken = ""
+//        Prefs.shared.isDeviceToken = ""
+        self.isActiveSettingsView = true
     }
     
     func actionShareButton() {

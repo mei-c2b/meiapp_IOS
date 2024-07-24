@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 extension String {
     
@@ -44,6 +45,24 @@ extension String {
 //        return attributedString
 //    }
     
+    
+    func calculateSize(font name: String, size: CGFloat) -> CGSize {
+        // text
+        let text = self
+
+        // Define the font and other attributes
+        let font = UIFont(name: name, size: size)
+        let attributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.font: font]
+
+        // Calculate the size of the text
+        let size = (text as NSString).size(withAttributes: attributes)
+
+        // Retrieve width and height
+        let width = size.width
+        let height = size.height
+        
+        return CGSize(width: width, height: height)
+    }
     
 }
 
