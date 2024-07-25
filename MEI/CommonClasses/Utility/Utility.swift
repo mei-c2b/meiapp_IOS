@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import AVFoundation
 
 class Utility {
     
@@ -22,6 +23,10 @@ class Utility {
         default:
             return OrderStatus.pending
         }
+    }
+    
+    func isCameraAvailable() -> Bool {
+        return UIImagePickerController.isSourceTypeAvailable(.camera)
     }
     
 }
@@ -92,3 +97,27 @@ struct AttributedText: UIViewRepresentable {
         uiView.attributedText = NSAttributedString(html: html)
     }
 }
+
+
+// Specify the decimal place to round to using an enum
+public enum RoundingPrecision {
+    case ones
+    case tenths
+    case hundredths
+}
+
+// Round to the specific decimal place
+public func preciseRound(
+    _ value: Double,
+    precision: RoundingPrecision = .ones) -> Double
+{
+    switch precision {
+    case .ones:
+        return round(value)
+    case .tenths:
+        return round(value * 10) / 10.0
+    case .hundredths:
+        return round(value * 100) / 100.0
+    }
+}
+

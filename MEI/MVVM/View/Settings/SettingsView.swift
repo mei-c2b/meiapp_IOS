@@ -9,19 +9,32 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = SettingsViewModel()
+    @StateObject private var viewModel = SettingsViewModel()
+    @State private var isActiveEditAccountView: Bool = false
     @State private var isActiveChangeLanguageView: Bool = false
+    @State private var isActiveBankDetailsView: Bool = false
+    @State private var isActiveLoginView: Bool = false
     @State private var pushnotification: Bool = false
+    @State private var showDeleteAccountAlert: Bool = false
+    @State private var showLogoutAlert: Bool = false
     
     var body: some View {
         VStack {
+            NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
+                EmptyView()
+            }
+            NavigationLink(destination: BankDetailsView(), isActive: $isActiveBankDetailsView) {
+                EmptyView()
+            }
             NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
+                EmptyView()
+            }
+            NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
                 EmptyView()
             }
             settingsHeader
             settingsSubHeader
             settingList
-            Spacer()
         }
         .navigationBarHidden(true)
     }
@@ -53,31 +66,33 @@ struct SettingsView: View {
             .padding(20)
         }
     }
-    
     var settingsSubHeader: some View {
-        HStack(spacing:14.0) {
-            Image(.placeholderProfile)
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 78, height: 78)
-                .clipShape(Circle())
-                .overlay {
-                    Circle()
-                        .stroke(MeiColor.red, lineWidth: 4)
+        VStack(spacing: 0) {
+            HStack(spacing: 14.0) {
+                Image(.placeholderProfile)
+                    .resizable()
+                    .background(MeiColor.white)
+                    .clipShape(Circle())
+                    .frame(width: 78,height: 78)
+                    .overlay {
+                        Circle()
+                            .stroke(MeiColor.red, lineWidth: 4)
+                    }
+                VStack(alignment: .leading, spacing:2) {
+                    Text("John Doe")
+                           .font(MeiFontMontserrat.bold(size: 15.0))
+                           .foregroundColor(MeiColor.black)
+                           .lineLimit(1)
+                    Text("john@dummymail.com")
+                           .font(MeiFontMontserrat.medium(size: 13.0))
+                           .foregroundColor(MeiColor.gray)
+                           .tint(MeiColor.gray)
+                           .lineLimit(1)
                 }
-            VStack(alignment: .leading) {
-                Text("John Doe")
-                    .font(MeiFontMontserrat.bold(size: 15))
-                    .foregroundColor(MeiColor.black)
-                    .lineLimit(1)
-                Text("john@dummymail.com")
-                    .font(MeiFontMontserrat.medium(size: 13))
-                    .foregroundColor(MeiColor.gray)
-                    .lineLimit(1)
+                Spacer()
             }
-            Spacer()
+            .padding(EdgeInsets(top: 10, leading: 20, bottom: 0, trailing: 20))
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 10)
     }
     
     var settingList: some View {
@@ -125,16 +140,37 @@ struct SettingsView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 5))
             }
         }
-        .onTapGesture {
-            tappedOnTitle(data.title)
-        }
         .padding(.all, 15)
         .background(.white)
         .clipShape(RoundedRectangle(cornerRadius: 8))
+        .onTapGesture {
+            tappedOnTitle(data.title)
+        }
         .overlay(
             RoundedRectangle(cornerRadius: 8)
                 .stroke(MeiColor.lightGray, lineWidth: 1)
         )
+        .alert(Text("Delete Account"),isPresented: $showDeleteAccountAlert) {
+            Button(role: .destructive) {
+                // Handle the deletion.
+                actionDeteleButton()
+            } label: {
+                Text("Delete")
+            }
+        } message: {
+            Text("Are you sure you want to delete your account? This will permanently erase your account.")
+        }
+        .alert(Text("Logout Account"),isPresented: $showLogoutAlert) {
+            Button(role: .destructive) {
+                // Handle the deletion.
+                actionLoginButton()
+            } label: {
+                Text("Logout")
+            }
+        } message: {
+            Text("Are you sure you want to logout your account?")
+        }
+
     }
     //MARK: Function
     
@@ -142,11 +178,13 @@ struct SettingsView: View {
         switch title {
         case LocalizedText.account:
             print("-- account --")
+            self.isActiveEditAccountView = true
         case LocalizedText.change_language:
             print("-- change language --")
             self.isActiveChangeLanguageView = true
         case LocalizedText.bank_account_details:
             print("-- bank account details --")
+            self.isActiveBankDetailsView = true
         case LocalizedText.push_notifications:
             print("-- push notifications --")
         case LocalizedText.faqs:
@@ -157,8 +195,10 @@ struct SettingsView: View {
             print("-- terms and conditions --")
         case LocalizedText.logout:
             print("-- logout --")
+            self.showLogoutAlert = true
         case LocalizedText.delete_account:
             print("-- delete account --")
+            self.showDeleteAccountAlert = true
         default:
             print("some thing went wrong")
         }
@@ -172,6 +212,28 @@ struct SettingsView: View {
         //navigate to previous open screen
         debugPrint("action back button")
         self.dismiss()
+    }
+    
+    //this function called when delete button on tapped from delete account alert
+    func actionDeteleButton() {
+        //navigate to logout screen
+        debugPrint("action delete button")
+        viewModel.callDeleteAccountApi { status in
+            if status {
+                self.isActiveLoginView = true
+            }
+        }
+    }
+    
+    //this function called when logout button on tapped from logout account alert
+    func actionLoginButton() {
+        //navigate to login screen
+        debugPrint("action logout button")
+        viewModel.callLogoutAccountApi { status in
+            if status {
+                self.isActiveLoginView = true
+            }
+        }
     }
     
 }

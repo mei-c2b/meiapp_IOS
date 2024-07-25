@@ -34,6 +34,7 @@ class MeiColor {
     static let slideUnselected = Color("Red").opacity(0.3)
     static let midRed = Color("MidRed")
     static let midLightGray = Color("MidLightGray")
+    static let pink = Color("Pink")
 }
 
 extension LinearGradient {

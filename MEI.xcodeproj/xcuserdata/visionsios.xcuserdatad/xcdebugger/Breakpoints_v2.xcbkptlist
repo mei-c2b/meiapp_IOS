@@ -28,8 +28,8 @@
             filePath = "MEI/CommonClasses/Constant/Constant.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "168"
-            endingLineNumber = "168"
+            startingLineNumber = "172"
+            endingLineNumber = "172"
             landmarkName = "LocalizedAlertText"
             landmarkType = "14">
          </BreakpointContent>
@@ -60,8 +60,8 @@
             filePath = "MEI/MVVM/View/Settings/SettingsView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "173"
-            endingLineNumber = "173"
+            startingLineNumber = "213"
+            endingLineNumber = "213"
             landmarkName = "actionBackButton()"
             landmarkType = "7">
          </BreakpointContent>
@@ -95,6 +95,22 @@
             startingLineNumber = "45"
             endingLineNumber = "45"
             landmarkName = "computeRows()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "D9B79335-4594-4488-98E1-008B669CC0E2"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MEI/MVVM/ViewModel/BankDetailsViewModel.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "15"
+            endingLineNumber = "15"
+            landmarkName = "fetchBankDetails()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

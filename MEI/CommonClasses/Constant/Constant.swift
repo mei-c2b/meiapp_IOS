@@ -161,6 +161,10 @@ struct LocalizedText {
     static let delete_account = "Delete Account".localized()
     static let delete_your_account = "Delete your account".localized()
     static let update = "Update".localized()
+    static let bank_details = "Bank Details".localized()
+    static let is_Verified = "isVerified".localized()
+    static let range = "Range".localized()
+    static let km = "Km".localized()
     
     
     

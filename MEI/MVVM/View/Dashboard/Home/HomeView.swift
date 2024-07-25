@@ -11,12 +11,16 @@ struct HomeView: View {
     @ObservedObject var viewModel = HomeViewModel()
     @State private var isActiveLoginView: Bool = false
     @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? "Hey" : "Hey, John Doe"
+    @State var isActiveServiceSupplierView: Bool = false
         
     //MARK: View
     var body: some View {
 
         VStack(spacing: 0.0) {
             NavigationLink(destination: LoginView(isComingFrom: .HomeView), isActive: $isActiveLoginView) {
+                EmptyView()
+            }
+            NavigationLink(destination: ServiceSupplierView(), isActive: $isActiveServiceSupplierView) {
                 EmptyView()
             }
             GeometryReader{ mainGeometryReader in
@@ -198,7 +202,7 @@ struct HomeView: View {
     }
     // this function called when next arrow right icon tapped
     func actionNextButton() {
-        
+        self.isActiveServiceSupplierView = true
     }
 }
 

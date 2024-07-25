@@ -436,7 +436,7 @@ struct AccountView: View {
     
     func review(_ index: Int,_ review: Review) -> some View {
         return VStack {
-            VStack(spacing: 8.0, content: {
+            VStack(alignment: .leading, spacing: 8.0, content: {
                 HStack(spacing: 14.0, content: {
                     Image(.placeholderProfile)
                         .resizable()

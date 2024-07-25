@@ -176,6 +176,9 @@ struct ReceivedOrdersView: View {
                 .padding(.vertical, 14)
             }
             .frame(minHeight: 125)
+            .onTapGesture {
+                
+            }
         }
         
     }

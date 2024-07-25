@@ -25,4 +25,14 @@ class SettingsViewModel: ObservableObject {
         ]
     }
     
+    func callLogoutAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
+        Prefs.shared.isDeviceToken = ""
+        compilation(true)
+    }
+    
+    func callDeleteAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
+        Prefs.shared.isDeviceToken = ""
+        compilation(true)
+    }
+    
 }

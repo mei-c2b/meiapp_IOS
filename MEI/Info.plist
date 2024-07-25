@@ -11,5 +11,9 @@
 		<string>Montserrat-Regular.ttf</string>
 		<string>Montserrat-ExtraBold.ttf</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>MEI App need access camera to take Photo.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>MEI App need access photo library to take Photo.</string>
 </dict>
 </plist>

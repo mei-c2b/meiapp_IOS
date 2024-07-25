@@ -26,6 +26,16 @@
     "%@ (20)" : {
 
     },
+    "$%.2f - $%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "$%1$.2f - $%2$.2f"
+          }
+        }
+      }
+    },
     "4.5" : {
 
     },
@@ -365,6 +375,15 @@
         }
       }
     },
+    "Are you sure you want to delete your account? This will permanently erase your account." : {
+
+    },
+    "Are you sure you want to logout your account?" : {
+
+    },
+    "Avenida das Flores, 730 - Bom Jardim sector 47 dk" : {
+
+    },
     "Back" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -479,6 +498,12 @@
     "Business Info" : {
       "extractionState" : "manual"
     },
+    "Camera" : {
+
+    },
+    "Cancel" : {
+
+    },
     "Canceled" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -551,6 +576,9 @@
           }
         }
       }
+    },
+    "Choose Photo By" : {
+
     },
     "City" : {
       "extractionState" : "manual",
@@ -763,6 +791,12 @@
       }
     },
     "Day on/off" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete Account" : {
 
     },
     "Document" : {
@@ -1618,6 +1652,12 @@
         }
       }
     },
+    "Logout" : {
+
+    },
+    "Logout Account" : {
+
+    },
     "Lorem im dolor sit amet, consectetur adipising elit. Pellentesque et ligula id psunulla" : {
 
     },
@@ -1658,6 +1698,9 @@
           }
         }
       }
+    },
+    "MEI App" : {
+
     },
     "Monday" : {
 
@@ -2211,6 +2254,9 @@
     },
     "Personalize your profile" : {
       "extractionState" : "manual"
+    },
+    "Photo Library" : {
+
     },
     "Placed Orders" : {
       "extractionState" : "manual",

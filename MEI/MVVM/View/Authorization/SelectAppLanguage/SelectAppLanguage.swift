@@ -58,9 +58,8 @@ struct SelectAppLanguage: View {
                     }
                     .padding(0)
                 }
-                
                 .frame(width: scrollContainerGeometryReader.size.width, height: scrollContainerGeometryReader.size.height)
-                .padding(.vertical, 50)
+                .padding(.vertical, isComingFrom == .SettingsView ? 20 : 50)
             }
             Button {
                 if self.selectedLanguageIndex != nil {
@@ -124,9 +123,11 @@ struct SelectAppLanguage: View {
                 
             }
             .frame(height: 21)
-            .padding(20)
+//            .padding(20)
+            .padding(.top, 20)
+            .padding(.bottom, 10)
         }
-        .padding(.bottom, 10)
+//        .padding(.bottom, 10)
     }
     
     func handleAppLanguage(selectedlanguage index: Int) {
