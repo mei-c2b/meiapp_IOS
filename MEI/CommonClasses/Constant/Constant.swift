@@ -165,6 +165,13 @@ struct LocalizedText {
     static let is_Verified = "isVerified".localized()
     static let range = "Range".localized()
     static let km = "Km".localized()
+    static let filter = "Filter".localized()
+    static let reset = "Reset".localized()
+    static let rating = "Rating".localized()
+    static let cost = "Cost".localized()
+    static let select_all = "Select All".localized()
+    static let apply = "Apply".localized()
+    static let buy = "Buy".localized()
     
     
     

@@ -12,9 +12,14 @@ struct ServiceSupplierView: View {
     @ObservedObject var viewModel = ServiceSupplierViewModel()
     @State var searchText: String = ""
     @State var isActiveSortbyView: Bool = false
+    @State var isActiveServiceSupplierFilterView: Bool = false
+    @State var isActiveSupplierDetailsView: Bool = false
     @State var selectedRange: CGFloat = 0.0
     @State var minRange: CGFloat = 0.0
     @State var maxRange: CGFloat = 10.0
+    
+    @State var headerSize: CGSize = CGSizeZero
+    @State var safeAreaInsets: EdgeInsets = EdgeInsets()
     
     init() {
         let thumbImage = UIImage(named: "icon_slider_thumb")
@@ -24,108 +29,124 @@ struct ServiceSupplierView: View {
     //MARK: View
     var body: some View {
         VStack(spacing: 0) {
-            serviceSupplierHeader
-                .background(.cyan)
-                .clipShape(Rectangle())
+            NavigationLink(destination: ServiceSupplierFilterView(), isActive: $isActiveServiceSupplierFilterView) {
+                EmptyView()
+            }
+            NavigationLink(destination: SupplierDetailsView(), isActive: $isActiveSupplierDetailsView) {
+                EmptyView()
+            }
+            serviceSupplierHeaderWithBackgroundOnTopSaveArea
             serviceSupplierList
-//                .background(.orange)
         }
         .navigationBarHidden(true)
     }
     
-    var serviceSupplierHeader: some View {
-        VStack(spacing: 0) {
-            ZStack {
-                VStack {
-                    
-                }
-                .frame(height: 200)
-                .background(.orange)
-                VStack(spacing: 0) {
-                    //                    Spacer()
-                    //                        .frame(height: geometryReader.safeAreaInsets.top)
-                    HStack(alignment: .center, spacing: 8) {
-                        Button {
-                            actionBackButton()
-                        } label: {
-                            Image(.iconBack)
-                                .renderingMode(.template)
-                                .tint(MeiColor.white)
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 6, height: 11)
-                        }
-                        .frame(width: 20, height: 20)
-                        
-                        Text("Avenida das Flores, 730 - Bom Jardim sector 47 dk")
-                            .font(MeiFontMontserrat.semiBold(size: 13.0))
-                            .foregroundColor(MeiColor.white)
-                            .lineLimit(1)
-                            .frame(height: 20)
-                        
-                        Button {
-                            
-                        } label: {
-                            Image(.iconClose2)
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 6, height: 11)
-                        }
-                        .frame(width: 20, height: 20)
-                        Button {
-                            
-                        } label: {
-                            Image(.iconLocation)
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 13, height: 16)
-                        }
-                        .frame(width: 40, height: 40)
-                        .background(MeiColor.midRed)
-                        .clipShape(Circle())
-                    }
-                    .frame(height: 40)
-                    Spacer().frame(height: 20)
-                    HStack(spacing: 20) {
-                        VStack {
-                            HStack {
-                                Text(LocalizedText.range)
-                                    .foregroundColor(MeiColor.white)
-                                    .font(MeiFontMontserrat.bold(size: 14))
-                                Spacer()
-                                Text("\(preciseRound(selectedRange, precision: .tenths)) " + LocalizedText.km)
-                                    .foregroundColor(MeiColor.white)
-                                    .font(MeiFontMontserrat.medium(size: 12.0))
-                            }
-                            Slider(value: $selectedRange, in: -minRange...maxRange)
-                                .accentColor(MeiColor.white)
-                            //                                .tint(MeiColor.green)
-                            HStack {
-                                Text("\(minRange) " + LocalizedText.km)
-                                    .foregroundColor(MeiColor.white)
-                                    .font(MeiFontMontserrat.medium(size: 12.0))
-                                Spacer()
-                                Text("\(maxRange) " + LocalizedText.km)
-                                    .foregroundColor(MeiColor.white)
-                                    .font(MeiFontMontserrat.medium(size: 12.0))
-                            }
-                        }
-                        Button {
-                            
-                        } label: {
-                            Image(.iconSortby)
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 18, height: 15)
-                        }
-                        .frame(width: 40, height: 40)
-                        .background(MeiColor.midRed)
-                        .clipShape(Circle())
-                    }
-                    .padding(.bottom, 23.0)
-                }
-                .padding(.horizontal, 20)
+    var serviceSupplierHeaderWithBackgroundOnTopSaveArea: some View {
+        GeometryReader { geometry in
+            VStack{
+            }
+            .overlay(content: {
+                VStack(content: {
+                    serviceSupplierHeader
+                })
+                .readSize(onChange: { size in
+                    headerSize = size
+                })
+                .frame(width: geometry.size.width, height: headerSize.height)
+                .padding(.top, geometry.safeAreaInsets.top)
                 .background(LinearGradient.gradient)
                 .cornerRadius(30, corners: [.bottomLeft, .bottomRight])
+                .edgesIgnoringSafeArea(.top)
+            })
+//            .frame(width: geometry.size.width, height: headerSize.height-geometry.safeAreaInsets.top)
+            .frame(width: geometry.size.width, height: headerSize.height)
+            .onAppear {
+                safeAreaInsets = geometry.safeAreaInsets
             }
         }
-        
+//        .frame(height: headerSize.height-safeAreaInsets.top)
+        .frame(height: headerSize.height)
+    }
+    
+    var serviceSupplierHeader: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .center, spacing: 8) {
+                Button {
+                    actionBackButton()
+                } label: {
+                    Image(.iconBack)
+                        .renderingMode(.template)
+                        .tint(MeiColor.white)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 6, height: 11)
+                }
+                .frame(width: 20, height: 20)
+                
+                Text("Avenida das Flores, 730 - Bom Jardim sector 47 dk")
+                    .font(MeiFontMontserrat.semiBold(size: 13.0))
+                    .foregroundColor(MeiColor.white)
+                    .lineLimit(1)
+                    .frame(height: 20)
+                
+                Button {
+                    
+                } label: {
+                    Image(.iconClose2)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 6, height: 11)
+                }
+                .frame(width: 20, height: 20)
+                Button {
+                    
+                } label: {
+                    Image(.iconLocation)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 13, height: 16)
+                }
+                .frame(width: 40, height: 40)
+                .background(MeiColor.midRed)
+                .clipShape(Circle())
+            }
+            .frame(height: 40)
+            Spacer().frame(height: 20)
+            HStack(spacing: 20) {
+                VStack {
+                    HStack {
+                        Text(LocalizedText.range)
+                            .foregroundColor(MeiColor.white)
+                            .font(MeiFontMontserrat.bold(size: 14))
+                        Spacer()
+                        Text("\(preciseRound(selectedRange, precision: .tenths)) " + LocalizedText.km)
+                            .foregroundColor(MeiColor.white)
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                    }
+                    Slider(value: $selectedRange, in: -minRange...maxRange)
+                        .accentColor(MeiColor.white)
+                    //                                .tint(MeiColor.green)
+                    HStack {
+                        Text("\(minRange) " + LocalizedText.km)
+                            .foregroundColor(MeiColor.white)
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                        Spacer()
+                        Text("\(maxRange) " + LocalizedText.km)
+                            .foregroundColor(MeiColor.white)
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                    }
+                }
+                Button {
+                    
+                } label: {
+                    Image(.iconSortby)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 18, height: 15)
+                }
+                .frame(width: 40, height: 40)
+                .background(MeiColor.midRed)
+                .clipShape(Circle())
+            }
+            .padding(.bottom, 23.0)
+        }
+        .padding(.horizontal, 20)
     }
     
     var serviceSupplierList: some View {
@@ -141,6 +162,25 @@ struct ServiceSupplierView: View {
                 .onAppear() {
                     viewModel.fetchServiceSupplier()
                 }
+            }
+            .overlay {
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        //next arrow right icon
+                        Button(action: { actionFilterButton() }, label: {
+                            Image(.iconFilter)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 30, height: 24)
+                        })
+                        .frame(width: 50, height: 50)
+                        .background(MeiColor.red)
+                        .cornerRadius(7.0)
+                    }
+                }
+                .padding(.all, 20)
             }
     }
     
@@ -206,6 +246,10 @@ struct ServiceSupplierView: View {
                 RoundedRectangle(cornerRadius: 15)
                     .stroke(MeiColor.lightGray, lineWidth: 1)
                 )
+            .onTapGesture {
+                //navigate to SupplierDetailsView
+                self.isActiveSupplierDetailsView = true
+            }
         }
     }
     
@@ -223,8 +267,8 @@ struct ServiceSupplierView: View {
         isActiveSortbyView.toggle()
     }
     
-    func actionSearchButton() {
-        
+    func actionFilterButton() {
+        self.isActiveServiceSupplierFilterView = true
     }
     
 }
