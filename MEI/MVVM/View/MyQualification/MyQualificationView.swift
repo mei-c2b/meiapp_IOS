@@ -90,7 +90,7 @@ struct MyQualificationView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("10.00 / Hourly")
+                        Text("$10.00 / Hourly")
                                .font(MeiFontMontserrat.bold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)

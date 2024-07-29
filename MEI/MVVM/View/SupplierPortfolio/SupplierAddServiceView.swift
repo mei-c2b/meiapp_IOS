@@ -84,7 +84,7 @@ struct SupplierAddServiceView: View {
                                         FlexibleView(availableWidth: gr.size.width, data: viewModel.data, spacing: 10, alignment: .leading) { element in
                                             HStack(spacing: 0) {
                                                 Text(element)
-                                                    .font(MeiFontMontserrat.bold(size: 14.0))
+                                                    .font(MeiFontMontserrat.medium(size: 12.0))
                                                     .padding(.horizontal, 12)
                                                 Button {
                                                     

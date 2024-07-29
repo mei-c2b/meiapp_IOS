@@ -10,6 +10,27 @@ import AVFoundation
 
 class Utility {
     
+    func flagImageResource() -> ImageResource
+    {
+        switch Prefs.shared.isSelectedAppLanguage {
+        case "en": //english
+            return .languageEnglish
+        case "fr": //french
+            return .languageFrench
+        case "pt": //portuguese
+            return .languagePortuhuese
+        case "es": //spanish
+            return .languageSpanish
+        case "it": //italian
+            return .languageItalian
+        case "de": //german
+            return .languageGerman
+        default:
+            return .languageEnglish
+        }
+    }
+
+    
     func orderStatus(status intValue: Int) -> OrderStatus {
         switch intValue {
         case OrderStatus.pending.value:
@@ -120,4 +141,3 @@ public func preciseRound(
         return round(value * 100) / 100.0
     }
 }
-

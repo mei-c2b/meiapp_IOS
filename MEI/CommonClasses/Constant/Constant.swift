@@ -172,8 +172,18 @@ struct LocalizedText {
     static let select_all = "Select All".localized()
     static let apply = "Apply".localized()
     static let buy = "Buy".localized()
-    
-    
+    static let what_are_you_looking_for = "What are you looking for?".localized()
+    static let minutes = "Minutes".localized()
+    static let hours = "Hours".localized()
+    static let qty = "Qty".localized()
+    static let delivery_at_your_address = "Delivery at your address".localized()
+    static let date_time = "Date/Time".localized()
+    static let an_additional_delivery_fee_may_be_charged_later_by_the_supplier = "An additional delivery fee may be charged later by the supplier.".localized()
+    static let please_choose_the_services_and_or_products_you_want = "Please choose the services and/or products you want.".localized()
+    static let no = "No".localized()
+    static let yes = "Yes".localized()
+    static let do_you_want_to_proceed = "Do you want to proceed?".localized()
+    static let done = "Done"
     
 }
 
@@ -305,5 +315,3 @@ extension OrderStatus {
         }
     }
 }
-
-

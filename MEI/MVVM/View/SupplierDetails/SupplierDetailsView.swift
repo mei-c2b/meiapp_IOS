@@ -11,6 +11,7 @@ struct SupplierDetailsView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = SupplierDetailsViewModel()
     @State private var selectedTimeSlotIndex: Int?
+    @State private var isActiveChooseServiceView: Bool = false
     @State private var isActiveQualificationView: Bool = false
     @State private var isActiveCustomerReviewView: Bool = false
     @State private var isActiveSupplierReviewView: Bool = false
@@ -22,6 +23,9 @@ struct SupplierDetailsView: View {
     //MyQualificationView
     var body: some View {
         ZStack {
+            NavigationLink(destination: ChooseServiceView(), isActive: $isActiveChooseServiceView) {
+                EmptyView()
+            }
             NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
                 EmptyView()
             }
@@ -145,16 +149,26 @@ struct SupplierDetailsView: View {
                         .background(ignoresSafeAreaEdges: .top)
                     }
                     .frame(height: 44)
-                    Text("John Doe")
-                        .font(MeiFontMontserrat.bold(size: 20.0))
-                        .foregroundColor(MeiColor.black)
-                        .padding(.horizontal, 20)
+                    HStack(spacing: 0) {
+                        Spacer().frame(width: 45)
+                        Spacer()
+                        Text("John Doe")
+                            .font(MeiFontMontserrat.bold(size: 20.0))
+                            .foregroundColor(MeiColor.black)
+                            .padding(.horizontal, 20)
+                            .frame(width: proxy.size.width-100)
+                        Image(.languageEnglish)
+                            .resizable()
+                            .frame(width: 25,height: 25)
+                            .clipShape(Circle())
+                        Spacer()
+                        Spacer().frame(width: 20)
+                    }
                     HStack {
                         HStack(spacing: 2, content: {
                             ForEach(0..<5) { item in
                                 Image(.iconFilledStar)
                                     .resizable()
-                                    .aspectRatio(contentMode: .fit)
                                     .frame(width: 11,height: 11)
                             }
                         })
@@ -543,6 +557,7 @@ struct SupplierDetailsView: View {
     
     func actionBuyButton() {
        //buy service
+        self.isActiveChooseServiceView = true
     }
     
     func actionBusinessInfoButton() {
