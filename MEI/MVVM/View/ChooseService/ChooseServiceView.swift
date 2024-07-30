@@ -14,9 +14,17 @@ struct ChooseServiceView: View {
     @State private var showingAlert: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
     @State private var agreeWithAdditionalFee: Bool = false
+    @State private var isActiveDropServiceAddressView: Bool = false
+    @State private var isActivePickServiceAddressView: Bool = false
     
     var body: some View {
         VStack {
+            NavigationLink(destination: DropServiceAddressView(), isActive: $isActiveDropServiceAddressView) {
+                EmptyView()
+            }
+            NavigationLink(destination: PickServiceAddressView(), isActive: $isActivePickServiceAddressView) {
+                EmptyView()
+            }
             chooseServiceHeader
             chooseServiceList
             chooseServiceAddress
@@ -90,19 +98,15 @@ struct ChooseServiceView: View {
     
     func service(_ index: Int, _ service: String) -> some View {
         return VStack {
-            VStack(spacing: 8.0, content: {
+            VStack(spacing: 0, content: {
                 HStack(spacing: 14.0, content: {
                     VStack {
-                        ZStack {
-                            Image(.iconAirplane)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)                            
-                                .frame(width: 46,height: 33)
-//                                .clipShape(Circle())
-                        }
-                        .frame(width: 46,height: 33)
+                        Image(.iconAirplane)
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 80,height: 80)
+                            .clipShape(Circle())
                     }
-                    .frame(width: 77, height: 77)
+                    .frame(width: 102, height: 102)
                     .overlay {
                         Circle()
                             .stroke(MeiColor.red, lineWidth: 1.3)
@@ -134,14 +138,14 @@ struct ChooseServiceView: View {
                         }
                         if index == 2 {
                             HStack(spacing: 15) {
-                                HStack(spacing:10) {
+                                HStack(spacing:4) {
                                     Text("\(LocalizedText.hours):")
                                         .font(MeiFontMontserrat.semiBold(size: 12.0))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
                                     Button(action: { }) {
-                                        HStack(spacing: 9) {
-                                            Text("\(2)")
+                                        HStack(spacing: 8) {
+                                            Text("\(02)")
                                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                                 .foregroundColor(MeiColor.gray)
                                                 .lineLimit(1)
@@ -149,22 +153,23 @@ struct ChooseServiceView: View {
                                                 .aspectRatio(contentMode: .fit)
                                                 .frame(width: 9,height: 4)
                                         }
-                                        .padding(.horizontal, 7)
+                                        .padding(.horizontal, 4)
                                     }
-                                    .frame(height: 20)
+                                    .frame(width: 44, height: 20)
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 2)
                                             .stroke(MeiColor.lightGray, lineWidth: 1)
                                         )
                                 }
-                                HStack(spacing:10) {
+                                
+                                HStack(spacing:4) {
                                     Text("\(LocalizedText.minutes):")
                                         .font(MeiFontMontserrat.semiBold(size: 12.0))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
                                     Button(action: { }) {
-                                        HStack(spacing: 9) {
-                                            Text("\(12)")
+                                        HStack(spacing: 8) {
+                                            Text("\(30)")
                                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                                 .foregroundColor(MeiColor.gray)
                                                 .lineLimit(1)
@@ -172,15 +177,14 @@ struct ChooseServiceView: View {
                                                 .aspectRatio(contentMode: .fit)
                                                 .frame(width: 9,height: 4)
                                         }
-                                        .padding(.horizontal, 7)
+                                        .padding(.horizontal, 4)
                                     }
-                                    .frame(height: 20)
+                                    .frame(width: 44, height: 20)
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 2)
                                             .stroke(MeiColor.lightGray, lineWidth: 1)
                                         )
                                 }
-                                Spacer()
                             }
                         } else {
                             HStack(spacing: 6.0) {
@@ -215,9 +219,8 @@ struct ChooseServiceView: View {
                         
                     })
                 })
-                
             })
-            .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))
+            .padding(EdgeInsets(top: 15, leading: 15, bottom: 15, trailing: 15))
             .clipShape(RoundedRectangle(cornerRadius: 15))
             .frame(height: 133)
             .overlay(
@@ -308,7 +311,11 @@ struct ChooseServiceView: View {
     func actionProceedButton() {
         //navigate to
         debugPrint("action procced button")
-        self.dismiss()
+        if agreeWithAdditionalFee == true {
+            self.isActiveDropServiceAddressView = true
+        } else {
+            self.isActivePickServiceAddressView = true
+        }
     }
 }
 

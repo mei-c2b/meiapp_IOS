@@ -22,6 +22,7 @@ class MeiColor {
     static let gray = Color("Gray")
     static let green = Color("Green")
     static let lightPink = Color("LightPink")
+    static let lightPink2 = Color("LightPink2")
     static let mediumRed = Color("MediumRed")
     static let mediumRed2 = Color("MediumRed2")
     static let orange = Color("Orange")

@@ -26,6 +26,16 @@
     "%@ (20)" : {
 
     },
+    "%@ $%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ $%2$.2f"
+          }
+        }
+      }
+    },
     "%@:" : {
 
     },
@@ -64,6 +74,9 @@
 
     },
     "15 Jun 24  |  10:00" : {
+
+    },
+    "834 56342 Spencer Oval, West Daphnebury, VA 25073-9228" : {
 
     },
     "A to Z" : {
@@ -1662,6 +1675,9 @@
 
     },
     "Lorem im dolor sit amet, consectetur adipising elit. Pellentesque et ligula id psunulla" : {
+
+    },
+    "Lorem ipdaum additional direction" : {
 
     },
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et ligula." : {

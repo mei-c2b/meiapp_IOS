@@ -7,58 +7,177 @@
 
 import SwiftUI
 
-struct RangeSlider: View {
+struct RangeSliderView: View {
+    /// ` Slider` Binding min & max values
+    @State var scaleMinValue: Double
+    @State var scaleMaxValue: Double
+    var slideMinRange: Double
+    var slideMaxRange: Double
     @Binding var minValue: Double
     @Binding var maxValue: Double
-    let minRange: Double
-    let maxRange: Double
+    var minimumpercentageVal: Double
+    var leftKnobWidth: Double = 28
+    var leftKnobHeight: Double = 28
+    var rightKnobWidth: Double = 28
+    var rightKnobHeight: Double = 28
+    var barWidth: Double = Constants.Range.size
+    var leftKnobColor = Color.white
+    var rightKnobColor = Color.white
+    var backgroundTrackColor = Color.DesignSystem.Divider
+    var selectedTrackColor = Color.DesignSystem.Active
+    /// Slider min & max static and dynamic labels value color
+    var sliderMinMaxValuesColor = Color.DesignSystem.Active
+    /// Set slider min & max Label values
+    var lableWidth: Double = 55
+    var lableColor = Color.DesignSystem.FieldBg
 
-    private let thumbSize: CGFloat = 30
-    
+    var minLabel: String {
+        String(format: "%.0f", (CGFloat(scaleMinValue) / barWidth) * 100)
+    }
+    var maxLabel: String {
+        String(format: "%.0f", (CGFloat(scaleMaxValue) / barWidth) * 100)
+    }
+    private let heightformatStyle = Measurement<UnitLength>.FormatStyle(width: .abbreviated, usage: .personHeight)
+    var heightMinValue: Measurement<UnitLength> {
+        Measurement(value: (scaleMinValue / barWidth) * 100, unit: UnitLength.inches)
+    }
+    var heightMaxValue: Measurement<UnitLength> {
+        Measurement(value: (scaleMaxValue / barWidth) * 100, unit: UnitLength.inches)
+    }
     var body: some View {
         VStack {
-            GeometryReader { geometry in
-                ZStack {
-                    // Background track
-                    RoundedRectangle(cornerRadius: 5)
-                        .fill(Color.gray.opacity(0.2))
-                        .frame(height: thumbSize / 2)
-                        .padding(.horizontal, thumbSize / 2)
-                    
-                    // Range fill
-                    RoundedRectangle(cornerRadius: 5)
-                        .fill(Color.blue)
-                        .frame(width: CGFloat(maxValue - minValue) / CGFloat(maxRange - minRange) * geometry.size.width,
-                               height: thumbSize / 2)
-                        .offset(x: CGFloat(minValue - minRange) / CGFloat(maxRange - minRange) * geometry.size.width)
+//            /// `Slider` start & end static values show in view
+//            HStack {
+//                // start value
+//                Text(heightMinValue, format: heightformatStyle)
+//                    .monospacedDigit()
+//                    .frame(width: lableWidth, height: 40, alignment: .center)
+//                    .foregroundColor(sliderMinMaxValuesColor)
+//                    .background(lableColor, in: RoundedRectangle(cornerRadius: 8))
+//                Spacer()
+//                // end value
+//                Text(heightMaxValue, format: heightformatStyle)
+//                    .monospacedDigit()
+//                    .frame(width: lableWidth, height: 40, alignment: .center)
+//                    .foregroundColor(sliderMinMaxValuesColor)
+//                    .background(lableColor, in: RoundedRectangle(cornerRadius: 8))
+//            }
+//            .frame(width: (barWidth + (rightKnobWidth * 2)))
+//            .padding(.horizontal)
 
-                    // Min slider
-                    Circle()
-                        .fill(Color.white)
-                        .frame(width: thumbSize, height: thumbSize)
-                        .overlay(Circle().stroke(Color.blue, lineWidth: 2))
-                        .position(x: CGFloat(minValue - minRange) / CGFloat(maxRange - minRange) * geometry.size.width + thumbSize / 2,
-                                  y: geometry.size.height / 2)
+            /// `Slider` track view
+            ZStack(alignment: .leading) {
+                // background track view
+                Capsule()
+                    .fill(backgroundTrackColor)
+                    .frame(width: (barWidth + (rightKnobWidth * 2)), height: 8)
 
-                    // Max slider
+                // selected track view
+                Rectangle()
+                    .fill(selectedTrackColor)
+                    .frame(width: scaleMaxValue - scaleMinValue, height: 8)
+                    .offset(x: scaleMinValue + rightKnobWidth)
+
+                HStack(spacing: 0) {
+                    // minimum value glob view
                     Circle()
-                        .fill(Color.white)
-                        .frame(width: thumbSize, height: thumbSize)
-                        .overlay(Circle().stroke(Color.red, lineWidth: 2))
-                        .position(x: CGFloat(maxValue - minRange) / CGFloat(maxRange - minRange) * geometry.size.width + thumbSize / 2,
-                                  y: geometry.size.height / 2)
+                        .fill(leftKnobColor)
+                        .shadow(color: Color.black.opacity(0.2), radius: 12, x: 0, y: 6)
+                        .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 0.5)
+                        .frame(width: leftKnobWidth, height: leftKnobHeight)
+                        .offset(x: scaleMinValue)
+                        .gesture(DragGesture().onChanged({ value in
+                            /// drag validation
+                            if value.location.x >= 0 && value.location.x <= scaleMaxValue {
+                                scaleMinValue = value.location.x
+                                print("scaleMinValue :",scaleMinValue)
+                                minRange()
+                            }
+                        })
+                        )
+                        .overlay {
+                            Image(.iconSliderThumb)
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: leftKnobWidth, height: leftKnobHeight)
+                                .offset(x: scaleMinValue)
+                                .allowsHitTesting(false)
+                        }
+
+                    // maximum value glob view
+                    Circle()
+                        .fill(rightKnobColor)
+                        .shadow(color: Color.black.opacity(0.2), radius: 12, x: 0, y: 6)
+                        .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 0.5)
+                        .frame(width: rightKnobWidth, height: rightKnobHeight)
+                        .offset(x: scaleMaxValue)
+                        .gesture(DragGesture().onChanged({ value in
+                            /// drag validation
+                            if value.location.x <= barWidth && value.location.x >= scaleMinValue {
+                                scaleMaxValue = value.location.x
+                                print("scaleMaxValue :",scaleMaxValue)
+                                maxRange()
+                            }
+                        })
+                        )
+                        .overlay {
+                            Image(.iconSliderThumb)
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: rightKnobWidth, height: rightKnobHeight)
+                                .offset(x: scaleMaxValue)
+                                .allowsHitTesting(false)
+                        }
+
                 }
-                .gesture(DragGesture(minimumDistance: 0).onChanged { value in
-                    let newValue = (value.location.x / geometry.size.width) * (maxRange - minRange) + minRange
-                    if abs(value.location.x - CGFloat(minValue - minRange) / CGFloat(maxRange - minRange) * geometry.size.width) < thumbSize {
-                        minValue = max(min(minValue, newValue), minRange)
-                    } else if abs(value.location.x - CGFloat(maxValue - minRange) / CGFloat(maxRange - minRange) * geometry.size.width) < thumbSize {
-                        maxValue = min(max(maxValue, newValue), maxRange)
-                    }
-                })
             }
-            .frame(height: thumbSize)
         }
-        .padding()
+    }
+    
+    private func minRange() -> CGFloat {
+            let trackWidth = barWidth
+            let minThumbPositionWidth = scaleMinValue
+            
+            let percentageMinThumbPosition = (100 * minThumbPositionWidth)/trackWidth
+            let minRange = (percentageMinThumbPosition*100)/slideMaxRange
+//            let actualRange = barWidth - scaleMinValue
+//            let minRange = (percentageMinThumbPosition * actualRange)/100
+      
+            self.minValue = minRange
+        print("minValue: ",minValue)
+            return minRange
+        }
+        
+        private func maxRange() -> CGFloat {
+            let trackWidth = barWidth
+            let maxThumbPositionWidth = barWidth - abs(scaleMaxValue)
+            
+            let percentageMaxThumbPosition = (100 * maxThumbPositionWidth)/trackWidth
+            
+            let maxRange = slideMaxRange-(percentageMaxThumbPosition/slideMaxRange)
+//            let actualRange = barWidth - scaleMaxValue
+//            let maxRange = (percentageMaxThumbPosition * actualRange)/100
+         
+            self.maxValue = maxRange
+            print("maxValue: ",maxValue)
+            return maxRange
+        }
+    
+}
+
+enum Constants {
+    enum Range {
+        static var size = RangeSlider.size
     }
 }
+
+class RangeSlider {
+    @State static var size = UIScreen.main.bounds.width - 140
+}
+
+extension Color {
+    enum DesignSystem {
+        public static let Active = Color.green
+        public static let FieldBg = Color.black
+        public static let Divider = Color.gray
+    }
+}
+

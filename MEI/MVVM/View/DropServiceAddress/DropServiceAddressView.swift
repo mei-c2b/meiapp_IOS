@@ -1,0 +1,211 @@
+//
+//  DropServiceAddressView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 30/07/24.
+//
+
+import SwiftUI
+
+struct DropServiceAddressView: View {
+    
+    @Environment(\.dismiss) var dismiss
+    @State private var apartmentZoneNumber: String = ""
+    @State private var additionalDirections: String = ""
+    @State private var city: String = ""
+    @State private var isActiveCongratulationsView: Bool = false
+    
+    var body: some View {
+        VStack {
+            NavigationLink(destination: CongratulationsView(), isActive: $isActiveCongratulationsView) {
+                EmptyView()
+            }
+            dropServiceAddressHeader
+            ScrollView {
+                chooseYourAddress
+                dropServiceAddressTextFields
+            }
+            bookForBottomButton
+        }
+        .navigationBarHidden(true)
+    }
+    
+    var dropServiceAddressHeader: some View {
+        VStack {
+            HStack(spacing: 20) {
+                Button {
+                    actionBackButton()
+                } label: {
+                    Image(.iconBack)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 6, height: 11)
+                }
+                .frame(width: 20)
+                Spacer()
+                Text(LocalizedText.address)
+                    .font(MeiFontMontserrat.bold(size: 16))
+                    .foregroundColor(MeiColor.black)
+                    .lineLimit(1)
+                Spacer()
+               Spacer()
+                    .frame(width: 20)
+                
+            }
+            .frame(height: 21)
+            .padding(20)
+        }
+    }
+    
+    var chooseYourAddress: some View {
+        VStack {
+            HStack {                Text(LocalizedText.choose_your_address)
+                    .font(MeiFontMontserrat.bold(size: 14))
+                    .foregroundColor(MeiColor.black)
+                Spacer()
+                Button(action: {}) {
+                    Image(.iconLocation)
+                        .renderingMode(.template)
+                        .aspectRatio(contentMode: .fit)
+                        .tint(MeiColor.red)
+                        .frame(width: 14,height: 17)
+                }
+                .frame(width: 40,height: 40)
+                .background(MeiColor.white)
+                .clipShape(Circle())
+            }
+            .padding(EdgeInsets(top: 6, leading: 15, bottom: 6, trailing: 15))
+            .frame(height: 52)
+            .background(MeiColor.lightPink)
+            .cornerRadius(7)
+        }
+        .padding(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
+    }
+    
+    var dropServiceAddressTextFields: some View {
+        VStack(spacing: 30) {
+            textFieldApartmentZoneNumber
+            textFieldAdditionalDirections
+            textFieldCity
+            Spacer()
+        }
+        .padding(.all, 20)
+    }
+    
+    private var textFieldApartmentZoneNumber: some View {
+        VStack(spacing: 4) {
+            HStack {
+                HStack(spacing: 0) {
+                    Image(.iconApartmentzone)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 16.67, height: 16.67)
+                    Spacer()
+                }
+                .frame(width: 24, height: 22)
+                Text(LocalizedText.organization)
+                    .font(MeiFontMontserrat.bold(size: 15.0))
+                Spacer()
+            }
+            TextField(LocalizedText.__Select__, text: $apartmentZoneNumber, onEditingChanged: { (editingChanged) in
+                debugPrint("ApartmentZoneNumber text editingChanged")
+            })
+            .font(MeiFontMontserrat.medium(size: 13.0))
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray, lineWidth: 1) // Border color and width
+            )
+        }
+        .id(Field.organizationField)
+    }
+    
+    private var textFieldAdditionalDirections: some View {
+        VStack(spacing: 4) {
+            HStack {
+                HStack(spacing: 0) {
+                    Image(.iconInfo)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 16, height: 16)
+                    Spacer()
+                }
+                .frame(width: 24, height: 22)
+                Text(LocalizedText.additional_direction)
+                    .font(MeiFontMontserrat.bold(size: 15.0))
+                Spacer()
+            }
+            TextField(LocalizedText.enter_directions, text: $additionalDirections, onEditingChanged: { (editingChanged) in
+                debugPrint("AdditionalDirections text editingChanged")
+            })
+            .font(MeiFontMontserrat.medium(size: 13.0))
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray, lineWidth: 1) // Border color and width
+            )
+        }
+        .id(Field.organizationField)
+    }
+    
+    private var textFieldCity: some View {
+        VStack(spacing: 4) {
+            HStack {
+                HStack(spacing: 0) {
+                    Image(.iconCity)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 16, height: 16)
+                    Spacer()
+                }
+                .frame(width: 24, height: 22)
+                Text(LocalizedText.city)
+                    .font(MeiFontMontserrat.bold(size: 15.0))
+                Spacer()
+            }
+            TextField(LocalizedText.enter_city, text: $city, onEditingChanged: { (editingChanged) in
+                debugPrint("City text editingChanged")
+            })
+            .font(MeiFontMontserrat.medium(size: 13.0))
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray, lineWidth: 1) // Border color and width
+            )
+        }
+        .id(Field.cityField)
+    }
+    
+    var bookForBottomButton: some View {
+        Button {
+            actionBooKForButton()
+        } label: {
+            Text("\(LocalizedText.book_for.uppercased()) $\(100.00, specifier: "%.2f")")
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.white)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .background(LinearGradient.buttonGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+        .padding(20.0)
+    }
+    
+    //MARK: Action
+    
+    //this function called when back button on tapped
+    func actionBackButton() {
+        //navigate to previous open screen
+        debugPrint("action back button")
+        self.dismiss()
+    }
+    
+    func actionBooKForButton() {
+        //navigate to
+        self.isActiveCongratulationsView = true
+    }
+}
+
+#Preview {
+    DropServiceAddressView()
+}

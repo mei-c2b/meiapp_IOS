@@ -184,6 +184,12 @@ struct LocalizedText {
     static let yes = "Yes".localized()
     static let do_you_want_to_proceed = "Do you want to proceed?".localized()
     static let done = "Done"
+    static let categories_sub_categories_n_of_driver_vip = "Categories/Sub-categories\nof Driver VIP"
+    static let choose_your_address = "Choose Your Address"
+    static let collect_services_and_products_at_the_following_address = "Collect Services and Products at the Following Address."
+    static let book_for = "book for"
+    static let congratulations_ = "Congratulations!"
+    static let your_order_id_has_been_placed__ = "Your order #%@ has been placed.!"
     
 }
 

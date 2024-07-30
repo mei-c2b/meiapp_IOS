@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import MultiSlider
 
 struct FilterItemList: Equatable {
     let id: String
@@ -161,19 +160,18 @@ class ServiceSupplierFilterViewModel: ObservableObject {
 
 struct ServiceSupplierFilterView: View {
     @Environment(\.dismiss) var dismiss
-    @State var selectedMinRange: CGFloat = 0.0
-    @State var selectedMaxRange: CGFloat = 10.0
    
     @State private var organization: String = ""
     @FocusState var isOrganizationFocused:Bool
     @StateObject private var viewModel = ServiceSupplierFilterViewModel()
     
-    @State private var minValue: CGFloat = 0.2
-    @State private var maxValue: CGFloat = 0.8
+  
     @State var minRange: CGFloat = 0.0
-    @State var maxRange: CGFloat = 10.0
+    @State var maxRange: CGFloat = 400
     
-    @State var valueArray: [CGFloat] = [7, 13]
+    
+    @State var minValue: Double = 0
+    @State var maxValue: Double = 400
     
     
     var body: some View {
@@ -262,40 +260,22 @@ struct ServiceSupplierFilterView: View {
     var range: some View {
         VStack {
             VStack {
-                    HStack {
-                        Text(LocalizedText.cost)
-                            .font(MeiFontMontserrat.bold(size: 14))
-                            .foregroundColor(MeiColor.black)
-                            .lineLimit(1)
-                        Spacer()
-                        Text("$\(selectedMinRange, specifier: "%.2f") - $\(selectedMaxRange, specifier: "%.2f")")
-                            .font(MeiFontMontserrat.medium(size: 12))
-                            .foregroundColor(MeiColor.gray)
-                            .lineLimit(1)
+                HStack {
+                    Text(LocalizedText.cost)
+                        .font(MeiFontMontserrat.bold(size: 14))
+                        .foregroundColor(MeiColor.black)
+                        .lineLimit(1)
+                    Spacer()
+                    Text("$\(minValue, specifier: "%.2f") - $\(maxValue, specifier: "%.2f")")
+                        .font(MeiFontMontserrat.medium(size: 12))
+                        .foregroundColor(MeiColor.gray)
+                        .lineLimit(1)
+                }
+                GeometryReader { geometry in
+                    VStack {
+                        RangeSliderView(scaleMinValue: 0, scaleMaxValue: 0,slideMinRange: 0, slideMaxRange: 400, minValue: $minValue, maxValue: $maxValue, minimumpercentageVal: 40, backgroundTrackColor: MeiColor.lightPink2, selectedTrackColor: MeiColor.red, lableWidth: 89)
                     }
-                    //                Slider(value: $selectedMinRange, in: minRange...maxRange)
-                    //                RangeSlider(minValue: $minValue, maxValue: $maxValue, minRange: 0.0, maxRange: 1.0)
-                    //                               .padding()
-                    
-                    //                MultiValueSlider(value: $valueArray, minimumValue: 1, maximumValue: 5, outerTrackColor: .lightGray)
-                    //                    .orientation(.horizontal)
-                    //                    .thumbTintColor(.blue)
-             
-//                RangeSlider(minValue: $minValue, maxValue: $maxValue, minRange: minRange, maxRange: maxRange)
-//                GeometryReader { geomatry in
-                    HStack {
-                        SliderDoubled(minValue: minValue,
-                                      maxValue: maxValue,
-                                      minRangeValue: $minRange,
-                                      maxRangeValue: $maxRange,
-                                      minThumbImage: .iconSliderThumb,
-                                      maxThumbImage: .iconSliderThumb,
-                                      trackHeight: 8
-                        )
-                    }
-//                    .background(.indigo)
-//                }
-                
+                }
                 Spacer().frame(height: 20)
             }
             .frame(height: 90)
@@ -492,4 +472,6 @@ struct ServiceSupplierFilterView: View {
 #Preview {
     ServiceSupplierFilterView()
 }
+
+
 

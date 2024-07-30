@@ -1,0 +1,125 @@
+//
+//  PickServiceAddressView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 30/07/24.
+//
+
+import SwiftUI
+
+struct PickServiceAddressView: View {
+    
+    @Environment(\.dismiss) var dismiss
+    @State private var isActiveCongratulationsView: Bool = false
+    
+    var body: some View {
+        VStack {
+            NavigationLink(destination: CongratulationsView(), isActive: $isActiveCongratulationsView) {
+                EmptyView()
+            }
+            pickSerivceAddressHeader
+            ScrollView {
+                Spacer().frame(height: 10)
+                VStack(alignment: .leading,spacing: 20) {
+                    Text(LocalizedText.collect_services_and_products_at_the_following_address)
+                        .font(MeiFontMontserrat.medium(size: 15))
+                        .foregroundColor(MeiColor.gray)
+                    pickSerivceAddress
+                    VStack(alignment: .leading,spacing: 4) {
+                        Text(LocalizedText.additional_direction)
+                            .font(MeiFontMontserrat.bold(size: 15))
+                            .foregroundColor(MeiColor.black)
+                        Text("Lorem ipdaum additional direction")
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
+                    }
+                }
+                .padding(.horizontal, 20)
+            }
+            bookForBottomButton
+        }
+        .navigationBarHidden(true)
+    }
+    
+    var pickSerivceAddressHeader: some View {
+        VStack {
+            HStack(spacing: 20) {
+                Button {
+                    actionBackButton()
+                } label: {
+                    Image(.iconBack)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 6, height: 11)
+                }
+                .frame(width: 20)
+                Spacer()
+                Text(LocalizedText.address)
+                    .font(MeiFontMontserrat.bold(size: 16))
+                    .foregroundColor(MeiColor.black)
+                    .lineLimit(1)
+                Spacer()
+               Spacer()
+                    .frame(width: 20)
+                
+            }
+            .frame(height: 21)
+            .padding(20)
+        }
+    }
+    
+    var pickSerivceAddress: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Image(.iconLocation)
+                    .renderingMode(.template)
+                    .aspectRatio(contentMode: .fit)
+                    .tint(MeiColor.red)
+                    .frame(width: 14, height: 17)
+                Text(LocalizedText.address)
+                    .font(MeiFontMontserrat.bold(size: 14))
+                    .foregroundColor(MeiColor.black)
+                Spacer()
+            }
+            Text("834 56342 Spencer Oval, West Daphnebury, VA 25073-9228")
+                .font(MeiFontMontserrat.medium(size: 13))
+                .foregroundColor(MeiColor.gray)
+        }
+        .padding(.all, 20)
+        .background(MeiColor.lightPink)
+        .cornerRadius(7)
+    }
+    
+    var bookForBottomButton: some View {
+        Button {
+            actionBooKForButton()
+        } label: {
+            Text("\(LocalizedText.book_for.uppercased()) $\(100.00, specifier: "%.2f")")
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.white)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .background(LinearGradient.buttonGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+        .padding(20.0)
+    }
+    
+    //MARK: Action
+    
+    //this function called when back button on tapped
+    func actionBackButton() {
+        //navigate to previous open screen
+        debugPrint("action back button")
+        self.dismiss()
+    }
+    
+    func actionBooKForButton() {
+        //navigate to
+        self.isActiveCongratulationsView = true
+    }
+}
+
+#Preview {
+    PickServiceAddressView()
+}

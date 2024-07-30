@@ -20,11 +20,13 @@ struct ServiceSupplierView: View {
     
     @State var headerSize: CGSize = CGSizeZero
     @State var safeAreaInsets: EdgeInsets = EdgeInsets()
+
     
     init() {
         let thumbImage = UIImage(named: "icon_slider_thumb")
         UISlider.appearance().setThumbImage(thumbImage, for: .normal)
     }
+    
     
     //MARK: View
     var body: some View {
@@ -39,6 +41,17 @@ struct ServiceSupplierView: View {
             serviceSupplierList
         }
         .navigationBarHidden(true)
+        .sheet(isPresented: $isActiveSortbyView) {
+            if #available(iOS 16.4, *) {
+                SortbyView()                         .presentationDetents([.height(500), .large])
+                    .presentationDragIndicator(.visible)
+                    .presentationCornerRadius(40)
+            } else {
+                // Fallback on earlier versions
+                SortbyView()                         .presentationDetents([.height(500), .large])
+                    .presentationDragIndicator(.visible)
+            }
+        }
     }
     
     var serviceSupplierHeaderWithBackgroundOnTopSaveArea: some View {
@@ -134,7 +147,7 @@ struct ServiceSupplierView: View {
                     }
                 }
                 Button {
-                    
+                    actionSortByButton()
                 } label: {
                     Image(.iconSortby)
                         .aspectRatio(contentMode: .fit)
