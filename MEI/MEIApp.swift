@@ -12,9 +12,9 @@ struct MEIApp: App {
     @StateObject var networkMonitor = NetworkMonitor()
     var body: some Scene {
         WindowGroup {
-//            ContentView()
             SplashView()
                 .environmentObject(networkMonitor)
         }
     }
 }
+

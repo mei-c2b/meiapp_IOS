@@ -10,6 +10,8 @@
 		2A084BF22C58B3450037D12B /* DropServiceAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF12C58B3450037D12B /* DropServiceAddressView.swift */; };
 		2A084BF52C58BA420037D12B /* PickServiceAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF42C58BA420037D12B /* PickServiceAddressView.swift */; };
 		2A084BF82C59069D0037D12B /* CongratulationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF72C59069D0037D12B /* CongratulationsView.swift */; };
+		2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD52C59F1C000118486 /* RatingView.swift */; };
+		2A1E7DD82C5A1C0300118486 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD72C5A1C0300118486 /* ChatView.swift */; };
 		2A27DEDB2C36789E00BF3006 /* UserServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DED72C36789D00BF3006 /* UserServiceProtocol.swift */; };
 		2A27DEDC2C36789E00BF3006 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DED82C36789D00BF3006 /* APIClient.swift */; };
 		2A27DEDD2C36789E00BF3006 /* UserEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DED92C36789D00BF3006 /* UserEndpoint.swift */; };
@@ -147,6 +149,8 @@
 		2A084BF12C58B3450037D12B /* DropServiceAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropServiceAddressView.swift; sourceTree = "<group>"; };
 		2A084BF42C58BA420037D12B /* PickServiceAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickServiceAddressView.swift; sourceTree = "<group>"; };
 		2A084BF72C59069D0037D12B /* CongratulationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsView.swift; sourceTree = "<group>"; };
+		2A1E7DD52C59F1C000118486 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
+		2A1E7DD72C5A1C0300118486 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
 		2A27DED72C36789D00BF3006 /* UserServiceProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserServiceProtocol.swift; sourceTree = "<group>"; };
 		2A27DED82C36789D00BF3006 /* APIClient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
 		2A27DED92C36789D00BF3006 /* UserEndpoint.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserEndpoint.swift; sourceTree = "<group>"; };
@@ -316,6 +320,14 @@
 			path = Congratulations;
 			sourceTree = "<group>";
 		};
+		2A1E7DD42C59F1A100118486 /* Rating */ = {
+			isa = PBXGroup;
+			children = (
+				2A1E7DD52C59F1C000118486 /* RatingView.swift */,
+			);
+			path = Rating;
+			sourceTree = "<group>";
+		};
 		2A27DED52C36787A00BF3006 /* CommonClasses */ = {
 			isa = PBXGroup;
 			children = (
@@ -469,6 +481,7 @@
 			isa = PBXGroup;
 			children = (
 				2A44629A2C464FDF00AAB719 /* ChatListView.swift */,
+				2A1E7DD72C5A1C0300118486 /* ChatView.swift */,
 			);
 			path = Chat;
 			sourceTree = "<group>";
@@ -703,6 +716,7 @@
 		2AC55AF02C365A780066EB0C /* View */ = {
 			isa = PBXGroup;
 			children = (
+				2A1E7DD42C59F1A100118486 /* Rating */,
 				2A084BF62C59068F0037D12B /* Congratulations */,
 				2A084BF32C58BA270037D12B /* PickServiceAddress */,
 				2A084BF02C58B1E50037D12B /* DropServiceAddress */,
@@ -1074,10 +1088,12 @@
 				2AFD19CC2C5214FB0056DE09 /* BankDetailsViewModel.swift in Sources */,
 				2ADDEC5A2C576FF2009495C2 /* ChooseServiceView.swift in Sources */,
 				2A44629B2C464FDF00AAB719 /* ChatListView.swift in Sources */,
+				2A1E7DD82C5A1C0300118486 /* ChatView.swift in Sources */,
 				2AF9AD682C3BF766003A3F5E /* LoginView.swift in Sources */,
 				2A3982522C3FAE2D009B98DD /* Extension_View.swift in Sources */,
 				2AB9642A2C4A600C00102DB4 /* KeyboardAwareModifier.swift in Sources */,
 				2AE859012C48F3AE009767A5 /* PaddingLabel.swift in Sources */,
+				2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */,
 				2AC22A892C37B75A00F8C929 /* SelectAppLanguage.swift in Sources */,
 				2A27DF0B2C36BFE500BF3006 /* NoNetworkView.swift in Sources */,
 				2A5CE7682C53D9C800B8948D /* RangeSlider.swift in Sources */,

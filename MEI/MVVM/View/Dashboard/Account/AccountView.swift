@@ -18,6 +18,7 @@ struct AccountView: View {
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
     @State private var isCustomerAccount: Bool = true
     @State private var isActiveSettingsView: Bool = false
+    @State private var isActiveLoginView: Bool = false
     
     
     let htmlText = """
@@ -29,48 +30,97 @@ struct AccountView: View {
     //MyQualificationView
     var body: some View {
         ZStack {
-            NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
-                EmptyView()
-            }
-            NavigationLink(destination: MyQualificationView(), isActive: $isActiveQualificationView){
-                EmptyView()
-            }
-            NavigationLink(destination: ReviewsView(isCustomerReviews: true), isActive: $isActiveCustomerReviewView){
-                EmptyView()
-            }
-            NavigationLink(destination: ReviewsView(isCustomerReviews: false), isActive: $isActiveSupplierReviewView){
-                EmptyView()
-            }
-            NavigationLink(destination: SupplierAddInformationView(), isActive: $isActiveSupplierAddInformationView){
-                EmptyView()
-            }
-            NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
-                EmptyView()
-            }
-            VStack(spacing: 0) {
-                accountHeaderView
-                accountProfileView
-                ScrollView {
-                    VStack(spacing: 20) {
-                        if isCustomerAccount {
-                            aboutView
-                            myReviewList
-                        } else {
-                            aboutView
-                            availabilityList
-                            qualificationList
-                            customerReviewList
-                            supplierReviewList
+            if (Prefs.shared.isDeviceToken.isEmpty == true) {
+                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+                    EmptyView()
+                }
+                guestUserAccountView
+            } else {
+                NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
+                    EmptyView()
+                }
+                NavigationLink(destination: MyQualificationView(), isActive: $isActiveQualificationView){
+                    EmptyView()
+                }
+                NavigationLink(destination: ReviewsView(isCustomerReviews: true), isActive: $isActiveCustomerReviewView){
+                    EmptyView()
+                }
+                NavigationLink(destination: ReviewsView(isCustomerReviews: false), isActive: $isActiveSupplierReviewView){
+                    EmptyView()
+                }
+                NavigationLink(destination: SupplierAddInformationView(), isActive: $isActiveSupplierAddInformationView){
+                    EmptyView()
+                }
+                NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
+                    EmptyView()
+                }
+                VStack(spacing: 0) {
+                    accountHeaderView
+                    accountProfileView
+                    ScrollView {
+                        VStack(spacing: 20) {
+                            if isCustomerAccount {
+                                aboutView
+                                myReviewList
+                            } else {
+                                aboutView
+                                availabilityList
+                                qualificationList
+                                customerReviewList
+                                supplierReviewList
+                            }
+                            Spacer()
                         }
-                        Spacer()
                     }
                 }
+                .onAppear() {
+                    viewModel.fetchAvailability()
+                    viewModel.fetchQualification()
+                    viewModel.fetchReview()
+                }
             }
-            .onAppear() {
-                viewModel.fetchAvailability()
-                viewModel.fetchQualification()
-                viewModel.fetchReview()
+        }
+    }
+    
+    var guestUserAccountView: some View {
+        GeometryReader { geometryReader in
+            VStack {
+                Text(LocalizedText.account)
+                    .font(MeiFontMontserrat.bold(size: 16))
+                    .foregroundColor(MeiColor.black)
+                VStack {
+                    Spacer()
+                    Image(.placeholderAccount)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(height: 85)
+                    Spacer()
+                }
+                .frame(height: geometryReader.size.height*0.44)
+                ZStack {
+                    
+                    VStack(spacing: 20.0) {
+                        Text(LocalizedText.access_waits_before_logging_in)
+                            .font(MeiFontMontserrat.medium(size: 20))
+                            .foregroundColor(MeiColor.black)
+                            .multilineTextAlignment(.center)
+                        Button(action: {
+                            actionLoginButton()
+                        }, label: {
+                            Text(LocalizedText.login)
+                                .font(MeiFontMontserrat.extraBold(size: 16))
+                                .foregroundColor(MeiColor.white)
+                                .padding(.horizontal, 20)
+                        })
+                        .frame(height: 36)
+                        .background(LinearGradient.buttonGradient)
+                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+                    }
+                    
+                }
+                Spacer()
             }
+            .frame(width: geometryReader.size.width)
         }
     }
     
@@ -524,6 +574,12 @@ struct AccountView: View {
         self.isActiveSupplierReviewView = true
     }
     
+    //this function called when login button on tapped.
+    func actionLoginButton() {
+        //navigate to Login screen
+        debugPrint("action Login")
+        self.isActiveLoginView = true
+    }
   
 }
 

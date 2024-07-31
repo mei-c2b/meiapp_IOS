@@ -11,12 +11,62 @@ struct PlacedOrdersView: View {
     
     @ObservedObject var viewModel = PlacedOrdersViewModel()
     @State var isActiveSortbyView: Bool = false
+    @State private var isActiveLoginView: Bool = false
     
     //MARK: View
     var body: some View {
         VStack(spacing: 0) {
-            topHeaderView
-            ordersList
+            if (Prefs.shared.isDeviceToken.isEmpty == true) {
+                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+                    EmptyView()
+                }
+                guestUserPlacedOrdersView
+            } else {
+                topHeaderView
+                ordersList
+            }
+        }
+    }
+    
+    var guestUserPlacedOrdersView: some View {
+        GeometryReader { geometryReader in
+            VStack {
+                Text(LocalizedText.placed_orders)
+                    .font(MeiFontMontserrat.bold(size: 16))
+                    .foregroundColor(MeiColor.black)
+                VStack {
+                    Spacer()
+                    Image(.placeholderOrders)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(height: 85)
+                    Spacer()
+                }
+                .frame(height: geometryReader.size.height*0.44)
+                ZStack {
+                    
+                    VStack(spacing: 20.0) {
+                        Text(LocalizedText.access_waits_before_logging_in)
+                            .font(MeiFontMontserrat.medium(size: 20))
+                            .foregroundColor(MeiColor.black)
+                            .multilineTextAlignment(.center)
+                        Button(action: {
+                            actionLoginButton()
+                        }, label: {
+                            Text(LocalizedText.login)
+                                .font(MeiFontMontserrat.extraBold(size: 16))
+                                .foregroundColor(MeiColor.white)
+                                .padding(.horizontal, 20)
+                        })
+                        .frame(height: 36)
+                        .background(LinearGradient.buttonGradient)
+                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+                    }
+                    
+                }
+                Spacer()
+            }
+            .frame(width: geometryReader.size.width)
         }
     }
     
@@ -185,7 +235,12 @@ struct PlacedOrdersView: View {
     func actionSearchButton() {
         
     }
-    
+    //this function called when login button on tapped.
+    func actionLoginButton() {
+        //navigate to Login screen
+        debugPrint("action Login")
+        self.isActiveLoginView = true
+    }
 }
 
 #Preview {

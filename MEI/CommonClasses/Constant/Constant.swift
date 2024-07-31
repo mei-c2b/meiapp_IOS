@@ -190,6 +190,12 @@ struct LocalizedText {
     static let book_for = "book for"
     static let congratulations_ = "Congratulations!"
     static let your_order_id_has_been_placed__ = "Your order #%@ has been placed.!"
+    static let give_your_rating = "Give your Rating"
+    static let post_review_as_anonymous = "Post Review as Anonymous"
+    static let post_review = "Post Review"
+    static let your_review = "Your Review"
+    static let type_your_message_here___ = "Type your message here..."
+    static let access_waits_before_logging_in = "Access waits before\nlogging in"
     
 }
 
@@ -237,6 +243,7 @@ enum Field: Hashable {
     case subCategoryField
     case unityMeasureField
     case priceField
+    case reviewField
 }
 
 enum FocusedView: Hashable {

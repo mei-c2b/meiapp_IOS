@@ -11,6 +11,7 @@ struct ChatListView: View {
     
     @ObservedObject var viewModel = ChatListViewModel()
     @State private var isActiveLoginView: Bool = false
+    @State private var isActiveChatView: Bool = false
     
     //MARK: View
     var body: some View {
@@ -21,6 +22,9 @@ struct ChatListView: View {
                 }
                 guestUserChatView
             } else {
+                NavigationLink(destination: ChatView(), isActive: $isActiveChatView){
+                    EmptyView()
+                }
                 chatHeaderView
                 chatsList
             }
@@ -171,6 +175,10 @@ struct ChatListView: View {
                 }
                 .padding(.top, 15)
                 .padding(.bottom, 6)
+            }
+            .onTapGesture {
+                print("test")
+                self.isActiveChatView = true
             }
         }
     }

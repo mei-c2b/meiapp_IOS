@@ -172,6 +172,67 @@ struct TextFieldWithIconButtons: View {
 }
 
 
+struct TextEditorFieldView: View {
+    @Binding var text: String
+    var placeholder: String
+    @FocusState var isInputActive: Bool
+  
+    
+    @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
+    
+    var body: some View {
+        VStack(spacing: 6.0) {
+            ZStack {
+                TextEditor(text: $text)
+                    .font(MeiFontMontserrat.medium(size: 13.0))
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 8)
+                    .lineLimit(2)
+                    .focused($isInputActive)
+                    .toolbar {
+                        if isInputActive == true {
+                            ToolbarItemGroup(placement: .keyboard) {
+                                HStack{
+                                    Spacer()
+                                    Button("Done") {
+                                        print("Done")
+                                        isInputActive = false
+                                    }
+                                }
+                                .padding()
+                            }
+                        }
+                    }
+               
+                if text.isEmpty {
+                    VStack {
+                        HStack {
+                            Text(placeholder)
+                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                .foregroundStyle(.tertiary)
+                                .padding(.top, 16)
+                                .padding(.horizontal, 5)
+                            Spacer()
+                        }
+                        Spacer()
+                    }
+                    .allowsHitTesting(false)
+                }
+               
+            }
+            .padding(.horizontal, 9.0)
+            .frame(minHeight: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray, lineWidth: 1) // Border color and width
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+    }
+    
+}
+
 struct TextEditorField: View {
     var titleIcon: Image
     var frameTitleIcon: CGSize?
