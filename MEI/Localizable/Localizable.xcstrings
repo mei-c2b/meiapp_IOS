@@ -7,10 +7,16 @@
     "--Select--" : {
       "extractionState" : "manual"
     },
+    "-$%.2f" : {
+
+    },
     "#307-002-123" : {
 
     },
     "%.2f" : {
+
+    },
+    "%@" : {
 
     },
     "%@  |  %@" : {
@@ -39,7 +45,36 @@
     "%@:" : {
 
     },
+    "%@: %.1f %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$.1f %3$@"
+          }
+        }
+      }
+    },
+    "%@: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$lld"
+          }
+        }
+      }
+    },
     "%lld" : {
+
+    },
+    "+$%.2f" : {
+
+    },
+    "+$50" : {
+
+    },
+    "$%.2f" : {
 
     },
     "$%.2f - $%.2f" : {
@@ -1681,6 +1716,9 @@
 
     },
     "Lorem ipdaum additional direction" : {
+
+    },
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia" : {
 
     },
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et ligula." : {

@@ -65,6 +65,8 @@
 		2A8503522C4FCC7100427F8B /* SupplierScheduleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8503512C4FCC7100427F8B /* SupplierScheduleModel.swift */; };
 		2A8503542C4FCDEC00427F8B /* SupplierSlotScheduleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8503532C4FCDEC00427F8B /* SupplierSlotScheduleViewModel.swift */; };
 		2AA0048D2C3D0EBF00DFB209 /* TextFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA0048C2C3D0EBF00DFB209 /* TextFieldView.swift */; };
+		2AA61D882C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA61D872C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift */; };
+		2AA61D8A2C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA61D892C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift */; };
 		2AB964232C4A2B3E00102DB4 /* SupplierAddInformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964222C4A2B3E00102DB4 /* SupplierAddInformationView.swift */; };
 		2AB964252C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964242C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift */; };
 		2AB964282C4A2E9E00102DB4 /* SupplierAddBusinessInformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964272C4A2E9E00102DB4 /* SupplierAddBusinessInformationView.swift */; };
@@ -205,6 +207,8 @@
 		2A8503512C4FCC7100427F8B /* SupplierScheduleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierScheduleModel.swift; sourceTree = "<group>"; };
 		2A8503532C4FCDEC00427F8B /* SupplierSlotScheduleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierSlotScheduleViewModel.swift; sourceTree = "<group>"; };
 		2AA0048C2C3D0EBF00DFB209 /* TextFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldView.swift; sourceTree = "<group>"; };
+		2AA61D872C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedOrderDetailsView.swift; sourceTree = "<group>"; };
+		2AA61D892C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedOrderDetailsViewModel.swift; sourceTree = "<group>"; };
 		2AB964222C4A2B3E00102DB4 /* SupplierAddInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddInformationView.swift; sourceTree = "<group>"; };
 		2AB964242C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddInformationViewModel.swift; sourceTree = "<group>"; };
 		2AB964272C4A2E9E00102DB4 /* SupplierAddBusinessInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddBusinessInformationView.swift; sourceTree = "<group>"; };
@@ -770,6 +774,7 @@
 				2AFD19D22C522A3D0056DE09 /* EditAccountViewModel.swift */,
 				2AFD19DA2C5255090056DE09 /* ServiceSupplierViewModel.swift */,
 				2A5CE7612C53C8A200B8948D /* SupplierDetailsViewModel.swift */,
+				2AA61D892C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -796,6 +801,7 @@
 			isa = PBXGroup;
 			children = (
 				2AE714C22C44E3F2000F9898 /* ReceivedOrdersView.swift */,
+				2AA61D872C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift */,
 			);
 			path = ReceivedOrders;
 			sourceTree = "<group>";
@@ -1103,6 +1109,7 @@
 				2A3982552C3FC0EB009B98DD /* HomeView.swift in Sources */,
 				2A27DEDB2C36789E00BF3006 /* UserServiceProtocol.swift in Sources */,
 				2AD4C24C2C50D32700E91ED7 /* SettingsModel.swift in Sources */,
+				2AA61D8A2C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift in Sources */,
 				2A44629D2C46501A00AAB719 /* ChatListViewModel.swift in Sources */,
 				2AE870092C4E44C300E436AC /* SupplierAddServiceViewModel.swift in Sources */,
 				2AF9AD652C3BF74E003A3F5E /* LoginViewModel.swift in Sources */,
@@ -1120,6 +1127,7 @@
 				2AE859032C48F431009767A5 /* PaddingLabelHtmlStringView.swift in Sources */,
 				2A39825A2C3FFAFF009B98DD /* DashboardView.swift in Sources */,
 				2A27DEE12C3678B900BF3006 /* NetworkMonitor.swift in Sources */,
+				2AA61D882C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift in Sources */,
 				2AB964252C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift in Sources */,
 				2A27DEE72C367DEA00BF3006 /* Constant.swift in Sources */,
 				2AE870112C4E66E400E436AC /* SelectableModel.swift in Sources */,

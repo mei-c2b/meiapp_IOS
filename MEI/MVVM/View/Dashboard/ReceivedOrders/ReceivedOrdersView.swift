@@ -13,6 +13,7 @@ struct ReceivedOrdersView: View {
     @State var searchText: String = ""
     @State var isActiveSortbyView: Bool = false
     @State private var isActiveLoginView: Bool = false
+    @State private var isActiveReceivedOrderDetailsView: Bool = false
     
     //MARK: View
     var body: some View {
@@ -23,6 +24,9 @@ struct ReceivedOrdersView: View {
                 }
                 guestUserReceivedOrdersView
             } else {
+                NavigationLink(destination: ReceivedOrderDetailsView(), isActive: $isActiveReceivedOrderDetailsView){
+                    EmptyView()
+                }
                 topHeaderView
                 ordersList
             }
@@ -227,7 +231,7 @@ struct ReceivedOrdersView: View {
             }
             .frame(minHeight: 125)
             .onTapGesture {
-                
+                self.isActiveReceivedOrderDetailsView = true
             }
         }
         

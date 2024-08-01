@@ -13,6 +13,8 @@ struct RatingView: View {
     @State private var textReview: String = ""
     @State private var rating: Double = 2
     
+    var onAddReview: ((Bool) -> Void)?
+    
     var body: some View {
         VStack(alignment: .center) {
             ratingHeader
@@ -113,7 +115,9 @@ struct RatingView: View {
     }
     
     func actionPostReviewButton() {
-        //navigate to
+        //navigate to previous open screen
+        self.onAddReview?(true)
+        self.dismiss()
         print(rating)
     }
 }

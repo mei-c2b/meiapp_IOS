@@ -183,19 +183,46 @@ struct LocalizedText {
     static let no = "No".localized()
     static let yes = "Yes".localized()
     static let do_you_want_to_proceed = "Do you want to proceed?".localized()
-    static let done = "Done"
-    static let categories_sub_categories_n_of_driver_vip = "Categories/Sub-categories\nof Driver VIP"
-    static let choose_your_address = "Choose Your Address"
-    static let collect_services_and_products_at_the_following_address = "Collect Services and Products at the Following Address."
-    static let book_for = "book for"
-    static let congratulations_ = "Congratulations!"
-    static let your_order_id_has_been_placed__ = "Your order #%@ has been placed.!"
-    static let give_your_rating = "Give your Rating"
-    static let post_review_as_anonymous = "Post Review as Anonymous"
-    static let post_review = "Post Review"
-    static let your_review = "Your Review"
-    static let type_your_message_here___ = "Type your message here..."
-    static let access_waits_before_logging_in = "Access waits before\nlogging in"
+    static let done = "Done".localized()
+    static let categories_sub_categories_n_of_driver_vip = "Categories/Sub-categories\nof Driver VIP".localized()
+    static let choose_your_address = "Choose Your Address".localized()
+    static let collect_services_and_products_at_the_following_address = "Collect Services and Products at the Following Address.".localized()
+    static let book_for = "book for".localized()
+    static let congratulations_ = "Congratulations!".localized()
+    static let your_order_id_has_been_placed__ = "Your order #%@ has been placed.!".localized()
+    static let give_your_rating = "Give your Rating".localized()
+    static let post_review_as_anonymous = "Post Review as Anonymous".localized()
+    static let post_review = "Post Review".localized()
+    static let your_review = "Your Review".localized()
+    static let type_your_message_here___ = "Type your message here...".localized()
+    static let access_waits_before_logging_in = "Access waits before\nlogging in".localized()
+    static let order_details = "Order Details".localized()
+    static let email_address = "Email Address".localized()
+    static let booking_address = "Booking Address".localized()
+    static let additional_directions = "Additional Directions".localized()
+    static let order_date = "Order Date".localized()
+    static let service_time = "Service Time".localized()
+    static let order_summary = "Order Summary".localized()
+    static let delivery = "Delivery".localized()
+    static let additional_information = "Additional Information".localized()
+    static let additional_fee = "Additional Fee".localized()
+    static let enter_fee___ = "Enter Fee...".localized()
+    static let discount = "Discount".localized()
+    static let enter_discount___ = "Enter_Discount...".localized()
+    static let reason = "Reason".localized()
+    static let enter_your_reason___ = "Enter Your Reason...".localized()
+    static let request_online_payment = "Request online payment".localized()
+    static let bank_details_are_verified = "Bank details are verified".localized()
+    static let accept_order = "Accept Order".localized()
+    static let reject_order = "Reject Order".localized()
+    static let price_adjustments = "Price Adjustments".localized()
+    static let complete_this_order = "Complete this order".localized()
+    static let cancel_order = "Cancel order".localized()
+    static let add_review = "Add Review".localized()
+    static let confirmed = "Confirmed".localized()
+    static let pending_payment = "Pending Payment".localized()
+    static let review_posted = "Review Posted".localized()
+    static let rejected = "Rejected".localized()
     
 }
 
@@ -244,6 +271,9 @@ enum Field: Hashable {
     case unityMeasureField
     case priceField
     case reviewField
+    case additionalFeeField
+    case discountField
+    case reasonField
 }
 
 enum FocusedView: Hashable {

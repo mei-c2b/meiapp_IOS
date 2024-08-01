@@ -15,6 +15,7 @@ struct ChatView: View {
     @State var scrollViewProxy: ScrollViewProxy?
     @State private var scrollToBottom: Bool = false
     @State var demoData: [String] = []
+    private let endId: String = "3456"
     
     var body: some View {
         VStack(spacing: 0) {
@@ -61,13 +62,9 @@ struct ChatView: View {
             //        LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
                         ForEach(Array(demoData.enumerated()), id: \.offset) { index, chat in
                             self.chat(index, chat, isUser: index%2 == 0)
-                            
-                                .onTapGesture {
-                                    //                                withAnimation {
-                                    //                                    proxy.scrollTo(2)
-                                    //                                }
-                                }
                         }
+                        Spacer()
+                        .id(endId)
                     }
                     .rotationEffect(Angle(degrees: 180))
                 }
@@ -163,7 +160,8 @@ struct ChatView: View {
         self.demoData.append("cdscnb")
         self.scrollToBottom = true
         withAnimation {
-            scrollViewProxy?.scrollTo(demoData.count)
+//            scrollViewProxy?.scrollTo(demoData.count)
+            scrollViewProxy?.scrollTo(endId)
         }
     }
 }

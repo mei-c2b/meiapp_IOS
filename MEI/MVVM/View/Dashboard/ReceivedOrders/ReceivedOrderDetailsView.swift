@@ -1,0 +1,648 @@
+//
+//  ReceivedOrderDetailsView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 01/08/24.
+//
+
+import SwiftUI
+
+struct ReceivedOrderDetailsView: View {
+    @Environment(\.dismiss) var dismiss
+    @StateObject private var viewModel = ReceivedOrderDetailsViewModel()
+    @State private var additionalFee: String = ""
+    @State private var discount: String = ""
+    @State private var reason: String = ""
+    @State private var isRequestOnlinePayment: Bool = false
+    @State private var isActiveChatView: Bool = false
+    @State private var isActiveRatingView: Bool = false
+    @State private var scrollViewProxy: ScrollViewProxy?
+    @State private var demoOrderStatus: Int = 0
+    @State private var demoOrderStatusString: String = ""
+    @State private var demoOrderStatusColor: Color = MeiColor.orange
+    
+    var body: some View {
+        VStack(spacing:0) {
+            NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
+                EmptyView()
+            }
+            NavigationLink(destination: RatingView(onAddReview: { isReview in
+                if isReview == true {
+                    self.demoOrderStatus = 5
+                    self.demoStatusUpdate()
+                }
+            }), isActive: $isActiveRatingView) {
+                EmptyView()
+            }
+            receivedOrderHeader
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing:20) {
+                        receivedOrderAmount
+                        receivedOrderPersonalDetails
+                        receivedOrderDetails
+                        receivedOrderSummary
+                        if demoOrderStatus != 0 {
+                            receivedOrderPriceAdjustments
+                        }
+                        receivedOrderDelivery
+                        receivedOrderAdditionalInformation
+                        if demoOrderStatus == 0 {
+                            receivedOrderTextFields
+                            receivedOrderRequestOnlinePayment
+                        }
+                        VStack(spacing:20) {
+                            if demoOrderStatus == 0 {
+                                receivedOrderAcceptOrder
+                                receivedOrderRejectOrder
+                            } else if demoOrderStatus == 1 {
+                                receivedOrderCompleteThisOrder
+                                receivedOrderCancelOrder
+                            } else if demoOrderStatus == 2 || demoOrderStatus == 4 {
+                                receivedOrderAddReview
+                            } else if demoOrderStatus == 5 {
+                                receivedOrderReviewPosted
+                            }
+                        }.padding(.horizontal,20)
+                        Spacer()
+                    }
+                }
+                .onAppear{
+                    self.scrollViewProxy = proxy
+                    self.demoStatusUpdate()
+                }
+            }
+            Spacer()
+        }
+        .navigationBarHidden(true)
+    }
+    
+    var receivedOrderHeader: some View {
+        VStack {
+            HStack(spacing: 0) {
+                Button {
+                    actionBackButton()
+                } label: {
+                    Image(.iconBack)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 6, height: 11)
+                }
+                .frame(width: 20)
+                Spacer()
+                Text(LocalizedText.order_details)
+                    .font(MeiFontMontserrat.bold(size: 16))
+                    .foregroundColor(MeiColor.black)
+                Spacer()
+                Button(action: {actionChatButton()}) {
+                    Image(.iconChat)
+                        .renderingMode(.template)
+                        .foregroundColor(MeiColor.red)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 20, height: 20)
+                }
+            }
+            .frame(height: 60)
+            .padding(.horizontal,20)
+        }
+    }
+    
+    var receivedOrderAmount: some View {
+        Text("+$50")
+            .font(MeiFontMontserrat.semiBold(size: 24))
+            .foregroundColor(MeiColor.red)
+            .padding(.horizontal, 20)
+            .padding(.top,10)
+    }
+    
+    var receivedOrderPersonalDetails: some View {
+        VStack(alignment:.leading,spacing:0) {
+            VStack(alignment:.leading,spacing:18) {
+                HStack(alignment:.top,spacing:10){
+                    Image(.iconUser)
+                        .renderingMode(.template)
+                        .foregroundColor(MeiColor.red)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 14, height: 14)
+                    Text(LocalizedText.personal_details)
+                        .font(MeiFontMontserrat.bold(size: 14))
+                        .foregroundColor(MeiColor.black)
+                    Spacer()
+                    HStack(spacing:4){
+                        Image(.iconFilledStar)
+                        //                        .renderingMode(.template)
+                        //                        .foregroundColor(MeiColor.red)
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 11, height: 11)
+                        Text("\(4.5)".underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.gray))
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
+                    }
+                }
+                HStack(alignment:.top,spacing:10){
+                    Text(LocalizedText.customer_name+":")
+                        .font(MeiFontMontserrat.bold(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Spacer()
+                    Text("\("John Doe")")
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.gray)
+                }
+                HStack(alignment:.top,spacing:10){
+                    Text(LocalizedText.email_address+":")
+                        .font(MeiFontMontserrat.bold(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Spacer()
+                    Text("\("mail@dummymail.com")")
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.gray)
+                }
+                VStack(alignment: .leading,spacing:10) {
+                    Text(LocalizedText.booking_address+":")
+                        .font(MeiFontMontserrat.bold(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Text("\("438 Bernhard Loaf, Lake Brigettetown, LA 32512 -7742")")
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.gray)
+                }
+                VStack(alignment: .leading,spacing:10) {
+                    Text(LocalizedText.additional_directions+":")
+                        .font(MeiFontMontserrat.extraBold(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Text("\("Additional directionsLorem ipsum dolor sit amet, consectetur adipisci elit. Morbi luctus ")")
+                        .font(MeiFontMontserrat.semiBold(size: 13))
+                        .foregroundColor(MeiColor.gray)
+                }
+            }
+            .padding(.all, 18)
+            .background(MeiColor.lightPink)
+            .cornerRadius(10.0)
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    var receivedOrderDetails: some View {
+        VStack(alignment:.leading,spacing:0) {
+            VStack(alignment:.leading,spacing:18) {
+                HStack(alignment:.top,spacing:10){
+                    Image(.iconDocument)
+                        .renderingMode(.template)
+                        .foregroundColor(MeiColor.red)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 14, height: 14)
+                    Text(LocalizedText.order_details)
+                        .font(MeiFontMontserrat.bold(size: 14))
+                        .foregroundColor(MeiColor.black)
+                    Spacer()
+                }
+                HStack(alignment:.top,spacing:10){
+                    Text(LocalizedText.order_number+":")
+                        .font(MeiFontMontserrat.bold(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Spacer()
+                    Text("\("#307-002-123")")
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.gray)
+                }
+                HStack(alignment:.top,spacing:10){
+                    Text(LocalizedText.order_status+":")
+                        .font(MeiFontMontserrat.bold(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Spacer()
+                    HStack(spacing:4) {
+                        Rectangle()
+                            .fill(demoOrderStatusColor)
+                            .frame(width: 7, height: 7)
+                        Text(demoOrderStatusString)
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
+                    }
+                }
+                HStack(alignment:.top,spacing:10){
+                    Text(LocalizedText.order_date+":")
+                        .font(MeiFontMontserrat.bold(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Spacer()
+                    Text("\("31 Jun 24")")
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.gray)
+                }
+                HStack(alignment:.top,spacing:10){
+                    Text(LocalizedText.booking_date+":")
+                        .font(MeiFontMontserrat.bold(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Spacer()
+                    Text("\("05 Aug 24")")
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.gray)
+                }
+            }
+            .padding(.all, 18)
+            .background(MeiColor.lightPink)
+            .cornerRadius(10.0)
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    var receivedOrderSummary: some View {
+        VStack(alignment:.leading,spacing:10) {
+            Text(LocalizedText.order_summary)
+                .font(MeiFontMontserrat.semiBold(size: 15))
+                .foregroundColor(MeiColor.black)
+            VStack(spacing:1){
+                ForEach(0...1, id: \.self) { order in
+                    self.order(order, order)
+                }
+            }
+            .background(MeiColor.lightGray)
+            .cornerRadius(10)
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    private func order(_ index:Int,_ order: Int) -> some View {
+        HStack{
+            Image(.demoIconCar)
+//            .renderingMode(.template)
+//            .foregroundColor(MeiColor.red)
+            .aspectRatio(contentMode: .fit)
+            .frame(width: 29, height: 29)
+            .clipShape(Circle())
+            .overlay {
+                Circle()
+                    .stroke(MeiColor.red, lineWidth: 1)
+                    .frame(width: 29, height: 29)
+            }
+            VStack(alignment:.leading){
+                Text("\("Driver VIP")")
+                    .font(MeiFontMontserrat.semiBold(size: 15))
+                    .foregroundColor(MeiColor.black)
+                Text((index%2 == 0) ? "\(LocalizedText.qty): \(1)" : "\(LocalizedText.service_time): \(3.5, specifier: "%.1f") \(LocalizedText.hours)")
+                    .font(MeiFontMontserrat.medium(size: 13))
+                    .foregroundColor(MeiColor.gray)
+            }
+            Spacer()
+            Text("$\(10.00, specifier: "%.2f")")
+                .font(MeiFontMontserrat.semiBold(size: 13))
+                .foregroundColor(MeiColor.red)
+        }
+        .padding(.all, 14)
+        .background(MeiColor.lightPink)
+    }
+    
+    var receivedOrderDelivery: some View {
+        HStack(spacing:0){
+            Text(LocalizedText.delivery)
+                .font(MeiFontMontserrat.bold(size: 15))
+                .foregroundColor(MeiColor.black)
+            Spacer()
+            Button(action: {}) {
+                Image(.iconDeliveryInfo)
+                    .renderingMode(.template)
+                    .foregroundColor(MeiColor.black)
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 9, height: 9)
+            }
+            Text(LocalizedText.no)
+                .font(MeiFontMontserrat.medium(size: 13))
+                .foregroundColor(MeiColor.gray)
+                .padding(.leading,4)
+        }
+        .padding(.vertical, 10)
+        .padding(.horizontal, 20)
+    }
+    
+    var receivedOrderAdditionalInformation: some View {
+        VStack(alignment: .leading,spacing:10) {
+            Rectangle()
+                .fill(MeiColor.lightGray)
+                .frame(height: 1)
+                .padding(.bottom, 10)
+            Text(LocalizedText.add_information)
+                .font(MeiFontMontserrat.extraBold(size: 15))
+                .foregroundColor(MeiColor.black)
+            Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia")
+                .font(MeiFontMontserrat.medium(size: 13))
+                .foregroundColor(MeiColor.gray)
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    var receivedOrderTextFields: some View {
+        VStack(spacing:20) {
+            Rectangle()
+                .fill(MeiColor.lightGray)
+                .frame(height: 1)
+            HStack(spacing:20) {
+                textFieldAdditionalFee
+                textFieldDiscount
+            }
+            textFieldReason
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    private var textFieldAdditionalFee: some View {
+        VStack(spacing: 4) {
+            HStack {
+                HStack(spacing: 0) {
+                    Image(.iconFee)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 4.51, height: 9.44)
+                    Spacer()
+                }
+                .frame(width: 24, height: 22)
+                Text(LocalizedText.additional_fee)
+                    .font(MeiFontMontserrat.bold(size: 15.0))
+                Spacer()
+            }
+            TextField(LocalizedText.enter_fee___, text: $additionalFee, onEditingChanged: { (editingChanged) in
+                debugPrint("additionalFee text editingChanged")
+            })
+            .font(MeiFontMontserrat.medium(size: 13.0))
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray, lineWidth: 1) // Border color and width
+            )
+            .onTapGesture {
+                self.scrollViewProxy?.scrollTo(Field.additionalFeeField)
+            }
+        }
+        .id(Field.additionalFeeField)
+    }
+    
+    private var textFieldDiscount: some View {
+        VStack(spacing: 4) {
+            HStack {
+                HStack(spacing: 0) {
+                    Image(.iconDiscount)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 16.31, height: 17)
+                    Spacer()
+                }
+                .frame(width: 24, height: 22)
+                Text(LocalizedText.discount)
+                    .font(MeiFontMontserrat.bold(size: 15.0))
+                Spacer()
+            }
+            TextField(LocalizedText.enter_discount___, text: $discount, onEditingChanged: { (editingChanged) in
+                debugPrint("discount text editingChanged")
+            })
+            .font(MeiFontMontserrat.medium(size: 13.0))
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray, lineWidth: 1) // Border color and width
+            )
+            .onTapGesture {
+                self.scrollViewProxy?.scrollTo(Field.discountField)
+            }
+        }
+        .id(Field.discountField)
+    }
+    
+    private var textFieldReason: some View {
+        VStack(spacing: 4) {
+            HStack {
+                HStack(spacing: 0) {
+                    Image(.iconReason)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 16, height: 16)
+                    Spacer()
+                }
+                .frame(width: 24, height: 22)
+                Text(LocalizedText.reason)
+                    .font(MeiFontMontserrat.bold(size: 15.0))
+                Spacer()
+            }
+            TextField(LocalizedText.enter_your_reason___, text: $reason, onEditingChanged: { (editingChanged) in
+                debugPrint("reason text editingChanged")
+            })
+            .frame(height: 48.0)
+            .font(MeiFontMontserrat.medium(size: 13.0))
+            .padding(.horizontal, 14.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.gray, lineWidth: 1) // Border color and width
+            )
+            .onTapGesture {
+                self.scrollViewProxy?.scrollTo(Field.reasonField)
+            }
+        }
+        .id(Field.reasonField)
+    }
+    
+    var receivedOrderRequestOnlinePayment: some View {
+        VStack {
+            HStack(alignment: .top, spacing:10) {
+                VStack(alignment:.leading,spacing:10){
+                    Text(LocalizedText.request_online_payment)
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.black)
+                    Text(LocalizedText.bank_details_are_verified)
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.green)
+                }
+                Spacer()
+                Button(action: {
+                    self.isRequestOnlinePayment.toggle()
+                }) {
+                    Image(self.isRequestOnlinePayment ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 15,height: 15)
+                }
+            }
+            .padding(.all, 20)
+            .background(MeiColor.lightPink)
+            .cornerRadius(10)
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    var receivedOrderAcceptOrder: some View {
+        Button(action: {actionAcceptOrderButton()}) {
+            Text(LocalizedText.accept_order.uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.white)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .background(LinearGradient.buttonGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+    }
+    var receivedOrderCompleteThisOrder: some View {
+        Button(action: {actionCompleteThisOrderButton()}) {
+            Text(LocalizedText.complete_this_order.uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.white)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .background(LinearGradient.buttonGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+    }
+    var receivedOrderAddReview: some View {
+        Button(action: {actionAddReviewButton()}) {
+            Text(LocalizedText.add_review.uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.white)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .background(LinearGradient.buttonGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+    }
+    var receivedOrderReviewPosted: some View {
+        Button(action: {}) {
+            Text(LocalizedText.review_posted.uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.black)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .overlay {
+            RoundedRectangle(cornerRadius: 7.0)
+                .stroke(MeiColor.black,lineWidth: 1)
+        }
+    }
+    
+    var receivedOrderRejectOrder: some View {
+        Button(action: {actionRejectOrderButton()}) {
+            Text(LocalizedText.reject_order.uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.black)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .overlay {
+            RoundedRectangle(cornerRadius: 7.0)
+                .stroke(MeiColor.black,lineWidth: 1)
+        }
+    }
+    var receivedOrderCancelOrder: some View {
+        Button(action: {actionCancelOrderButton()}) {
+            Text(LocalizedText.cancel_order.uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.black)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .overlay {
+            RoundedRectangle(cornerRadius: 7.0)
+                .stroke(MeiColor.black,lineWidth: 1)
+        }
+    }
+    
+    var receivedOrderPriceAdjustments: some View {
+        VStack(alignment:.leading,spacing:10) {
+            Text(LocalizedText.price_adjustments)
+                .font(MeiFontMontserrat.semiBold(size: 15))
+                .foregroundColor(MeiColor.black)
+                VStack(alignment:.leading,spacing:18) {
+                    HStack(alignment:.top,spacing:10){
+                        Text(LocalizedText.additional_fee+":")
+                            .font(MeiFontMontserrat.bold(size: 13))
+                            .foregroundColor(MeiColor.black)
+                        Spacer()
+                        Text("+$\(10.00, specifier: "%.2f")")
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
+                    }
+                    HStack(alignment:.top,spacing:10){
+                        Text(LocalizedText.discount+":")
+                            .font(MeiFontMontserrat.bold(size: 13))
+                            .foregroundColor(MeiColor.black)
+                        Spacer()
+                        Text("-$\(5.00, specifier: "%.2f")")
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
+                    }
+                    HStack(alignment:.top,spacing:10){
+                        Text(LocalizedText.reason+":")
+                            .font(MeiFontMontserrat.bold(size: 13))
+                            .foregroundColor(MeiColor.black)
+                        Spacer()
+                        Text("\("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim porttitor")")
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
+                            .multilineTextAlignment(.trailing)
+                    }
+                }
+                .padding(.all, 18)
+                .background(MeiColor.lightPink)
+                .cornerRadius(10.0)
+            
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    //MARK: Function
+    
+    private func demoStatusUpdate() {
+        switch demoOrderStatus {
+        case 0:
+            self.demoOrderStatusString = LocalizedText.pending
+            self.demoOrderStatusColor = MeiColor.orange
+        case 1:
+            if isRequestOnlinePayment {
+                self.demoOrderStatusString = LocalizedText.pending_payment
+            } else {
+                self.demoOrderStatusString = LocalizedText.confirmed
+            }
+            self.demoOrderStatusColor = MeiColor.yellow
+        case 2:
+            self.demoOrderStatusString = LocalizedText.completed
+            self.demoOrderStatusColor = MeiColor.green
+        case 3:
+            self.demoOrderStatusString = LocalizedText.rejected
+            self.demoOrderStatusColor = MeiColor.red
+        case 4:
+            self.demoOrderStatusString = LocalizedText.canceled
+            self.demoOrderStatusColor = MeiColor.red
+        case 5:
+            print("check it")
+        default:
+            print("demoOrderStatus not matched.")
+        }
+    }
+    
+    //MARK: Action
+    
+    //this function called when back button on tapped
+    func actionBackButton() {
+        //back to previous view
+        debugPrint("action back")
+        self.dismiss()
+    }
+    
+    func actionChatButton() {
+        self.isActiveChatView = true
+    }
+    
+    func actionAcceptOrderButton() {
+        self.demoOrderStatus = 1
+        self.demoStatusUpdate()
+    }
+    func actionRejectOrderButton() {
+        self.demoOrderStatus = 3
+        self.demoStatusUpdate()
+    }
+    func actionCompleteThisOrderButton() {
+        self.demoOrderStatus = 2
+        self.demoStatusUpdate()
+    }
+    func actionCancelOrderButton() {
+        self.demoOrderStatus = 4
+        self.demoStatusUpdate()
+    }
+    func actionAddReviewButton() {
+        self.isActiveRatingView = true
+    }
+}
+
+#Preview {
+    ReceivedOrderDetailsView()
+}
