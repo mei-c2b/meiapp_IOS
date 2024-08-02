@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AdditionalDeliveryFeePopUpView: View {
-    
+    @State var message: String = LocalizedText.an_additional_delivery_fee_may_be_charged_later_by_the_supplier
     var actionYes: (() -> (Void))
     var actionNo: (() -> (Void))
     
@@ -18,7 +18,7 @@ struct AdditionalDeliveryFeePopUpView: View {
                 VStack {
                     VStack {
                         VStack(spacing: 20) {
-                            Text(LocalizedText.an_additional_delivery_fee_may_be_charged_later_by_the_supplier)
+                            Text(message)
                                 .font(MeiFontMontserrat.medium(size: 15))
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)

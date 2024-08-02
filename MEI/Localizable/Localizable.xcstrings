@@ -10,6 +10,9 @@
     "-$%.2f" : {
 
     },
+    "-$50" : {
+
+    },
     "#307-002-123" : {
 
     },
@@ -857,6 +860,9 @@
 
     },
     "Delete Account" : {
+
+    },
+    "Delivery  is not required for this order " : {
 
     },
     "Document" : {
@@ -3012,6 +3018,21 @@
     },
     "Sub Category" : {
       "extractionState" : "manual"
+    },
+    "Supplier: Accpet Order" : {
+
+    },
+    "Supplier: Accpet Order with online payment" : {
+
+    },
+    "Supplier: Cancel order" : {
+
+    },
+    "Supplier: completed this order" : {
+
+    },
+    "Supplier: Reject Order" : {
+
     },
     "Tell us what you need, and when do you need it." : {
       "extractionState" : "manual",

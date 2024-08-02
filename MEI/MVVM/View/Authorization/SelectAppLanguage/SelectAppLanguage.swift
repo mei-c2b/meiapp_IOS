@@ -24,43 +24,47 @@ struct SelectAppLanguage: View {
             } else {
                 selectAppLanguageHeader
             }
-            GeometryReader { scrollContainerGeometryReader in
-                ScrollView {
-                    LazyVGrid(columns: Array(repeating: GridItem(.fixed((scrollContainerGeometryReader.size.width-20)/2), spacing: 20), count: 2), spacing: 20) {
-                        ForEach(Array(viewModel.languages.enumerated()), id: \.offset) { index, language in
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 10)
-                                    .fill(.white)
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 10)
-                                            .stroke(((selectedLanguageIndex == index) ? MeiColor.red : MeiColor.lightGray), lineWidth: (selectedLanguageIndex == index) ? 2 : 1)
-                                    )
-                                VStack(spacing:20){
-                                    Image(language.0)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fill)
-                                        .clipShape(Circle())
-                                        .padding(0)
-                                        .frame(width: 64, height: 64)
-                                    
-                                    Text(language.1)
-                                        .font(MeiFontMontserrat.semiBold(size:18))
-                                        .multilineTextAlignment(.center)
+            VStack(spacing: 0){
+                GeometryReader { scrollContainerGeometryReader in
+                    ScrollView {
+                        LazyVGrid(columns: Array(repeating: GridItem(.fixed((scrollContainerGeometryReader.size.width-20)/2), spacing: 20), count: 2), spacing: 20) {
+                            ForEach(Array(viewModel.languages.enumerated()), id: \.offset) { index, language in
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .fill(.white)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 10)
+                                                .stroke(((selectedLanguageIndex == index) ? MeiColor.red : MeiColor.lightGray), lineWidth: (selectedLanguageIndex == index) ? 2 : 1)
+                                        )
+                                    VStack(spacing:20){
+                                        Image(language.0)
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fill)
+                                            .clipShape(Circle())
+                                            .padding(0)
+                                            .frame(width: 64, height: 64)
+                                        
+                                        Text(language.1)
+                                            .font(MeiFontMontserrat.semiBold(size:18))
+                                            .multilineTextAlignment(.center)
+                                    }
                                 }
+                                .onTapGesture(perform: {
+                                    self.selectedLanguageIndex = index
+                                })
+                                .frame(width: (scrollContainerGeometryReader.size.width-24)/2, height: 153)
+                                .padding(.vertical, 1.0)
                             }
-                            .onTapGesture(perform: {
-                                self.selectedLanguageIndex = index
-                            })
-                            .frame(width: (scrollContainerGeometryReader.size.width-24)/2, height: 153)
-                            .padding(.vertical, 1.0)
+                            
                         }
-                        
+                        .padding(0)
                     }
-                    .padding(0)
+                    .frame(width: scrollContainerGeometryReader.size.width)
+//                    .frame(minHeight: scrollContainerGeometryReader.size.height)
+                    .padding(.vertical, isComingFrom == .SettingsView ? 0 : 30)
                 }
-                .frame(width: scrollContainerGeometryReader.size.width, height: scrollContainerGeometryReader.size.height)
-                .padding(.vertical, isComingFrom == .SettingsView ? 20 : 50)
             }
+//            Spacer().frame(height: 20)
             Button {
                 if self.selectedLanguageIndex != nil {
                     handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!)
@@ -74,7 +78,7 @@ struct SelectAppLanguage: View {
             .frame(height: 50)
             .background(LinearGradient.buttonGradient)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
-            
+            Spacer().frame(height: 20)
             
         }
         .padding(.horizontal, 20)

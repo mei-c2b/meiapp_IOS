@@ -12,6 +12,7 @@ struct PlacedOrdersView: View {
     @ObservedObject var viewModel = PlacedOrdersViewModel()
     @State var isActiveSortbyView: Bool = false
     @State private var isActiveLoginView: Bool = false
+    @State private var isActivePlacedOrderDetailsView: Bool = false
     
     //MARK: View
     var body: some View {
@@ -22,6 +23,9 @@ struct PlacedOrdersView: View {
                 }
                 guestUserPlacedOrdersView
             } else {
+                NavigationLink(destination: PlacedOrderDetailsView(), isActive: $isActivePlacedOrderDetailsView){
+                    EmptyView()
+                }
                 topHeaderView
                 ordersList
             }
@@ -220,6 +224,9 @@ struct PlacedOrdersView: View {
                 }
                 .padding(.horizontal, 15)
                 .padding(.vertical, 14)
+            }
+            .onTapGesture {
+                self.isActivePlacedOrderDetailsView = true
             }
             .frame(minHeight: 125)
         }

@@ -223,6 +223,14 @@ struct LocalizedText {
     static let pending_payment = "Pending Payment".localized()
     static let review_posted = "Review Posted".localized()
     static let rejected = "Rejected".localized()
+    static let delivery_is_not_required_for_this_order = "Delivery is not required for this order".localized()
+    static let total = "Total".localized()
+    static let order_not_completed = "Order Not Completed".localized()
+    static let raise_dispute = "Raise Dispute".localized()
+    static let supplier_name = "Supplier Name".localized()
+    static let pay_online = "Pay online".localized()
+    static let in_complete = "In Complete".localized()
+    static let in_dispute = "In Dispute".localized()
     
 }
 
@@ -239,6 +247,7 @@ struct LocalizedAlertText {
     static let please_enter_your_apartmentzone_name = "Please enter your Apartment/Zone".localized()
     static let please_enter_your_additional_direction = "Please enter your additional direction".localized()
     static let please_enter_your_city_name = "Please enter your city".localized()
+    static let additional_fees_for_administrative_and_payment_gateway_services_will_be_applied_to_your_account = "Additional fees for administrative and payment gateway services will be applied to your account.".localized()
     
     
     

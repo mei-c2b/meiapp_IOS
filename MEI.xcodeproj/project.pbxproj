@@ -41,6 +41,21 @@
 		2A44629B2C464FDF00AAB719 /* ChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629A2C464FDF00AAB719 /* ChatListView.swift */; };
 		2A44629D2C46501A00AAB719 /* ChatListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629C2C46501A00AAB719 /* ChatListViewModel.swift */; };
 		2A44629F2C4650C500AAB719 /* ChatModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629E2C4650C500AAB719 /* ChatModel.swift */; };
+		2A4F4E1E2C5CA549001BF261 /* ToolTip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E1D2C5CA549001BF261 /* ToolTip.swift */; };
+		2A4F4E222C5CA69C001BF261 /* SwiftUITooltip in Frameworks */ = {isa = PBXBuildFile; productRef = 2A4F4E212C5CA69C001BF261 /* SwiftUITooltip */; };
+		2A4F4E2A2C5CB0F1001BF261 /* DarkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E232C5CB0F0001BF261 /* DarkView.swift */; };
+		2A4F4E2B2C5CB0F1001BF261 /* TooltipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E242C5CB0F1001BF261 /* TooltipView.swift */; };
+		2A4F4E2C2C5CB0F1001BF261 /* UIViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E252C5CB0F1001BF261 /* UIViewExtensions.swift */; };
+		2A4F4E2D2C5CB0F1001BF261 /* TooltipManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E262C5CB0F1001BF261 /* TooltipManager.swift */; };
+		2A4F4E2E2C5CB0F1001BF261 /* TooltipDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E272C5CB0F1001BF261 /* TooltipDirection.swift */; };
+		2A4F4E2F2C5CB0F1001BF261 /* TriangleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E282C5CB0F1001BF261 /* TriangleView.swift */; };
+		2A4F4E302C5CB0F1001BF261 /* SnapshotView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E292C5CB0F1001BF261 /* SnapshotView.swift */; };
+		2A4F4E342C5CB102001BF261 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 2A4F4E312C5CB102001BF261 /* Main.storyboard */; };
+		2A4F4E352C5CB102001BF261 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E322C5CB102001BF261 /* ViewController.swift */; };
+		2A4F4E362C5CB102001BF261 /* ViewControllerTooltip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E332C5CB102001BF261 /* ViewControllerTooltip.swift */; };
+		2A4F4E382C5CB209001BF261 /* PlacedOrderDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E372C5CB209001BF261 /* PlacedOrderDetailsView.swift */; };
+		2A4F4E3A2C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E392C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift */; };
+		2A4F4E3D2C5CBDCD001BF261 /* ShapeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E3C2C5CBDCD001BF261 /* ShapeView.swift */; };
 		2A5CE75A2C53707900B8948D /* ServiceSupplierFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5CE7592C53707900B8948D /* ServiceSupplierFilterView.swift */; };
 		2A5CE75D2C5377C900B8948D /* RatingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5CE75C2C5377C900B8948D /* RatingsView.swift */; };
 		2A5CE7602C53C86B00B8948D /* SupplierDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5CE75F2C53C86A00B8948D /* SupplierDetailsView.swift */; };
@@ -183,6 +198,20 @@
 		2A44629A2C464FDF00AAB719 /* ChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListView.swift; sourceTree = "<group>"; };
 		2A44629C2C46501A00AAB719 /* ChatListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListViewModel.swift; sourceTree = "<group>"; };
 		2A44629E2C4650C500AAB719 /* ChatModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatModel.swift; sourceTree = "<group>"; };
+		2A4F4E1D2C5CA549001BF261 /* ToolTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolTip.swift; sourceTree = "<group>"; };
+		2A4F4E232C5CB0F0001BF261 /* DarkView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DarkView.swift; sourceTree = "<group>"; };
+		2A4F4E242C5CB0F1001BF261 /* TooltipView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TooltipView.swift; sourceTree = "<group>"; };
+		2A4F4E252C5CB0F1001BF261 /* UIViewExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UIViewExtensions.swift; sourceTree = "<group>"; };
+		2A4F4E262C5CB0F1001BF261 /* TooltipManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TooltipManager.swift; sourceTree = "<group>"; };
+		2A4F4E272C5CB0F1001BF261 /* TooltipDirection.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TooltipDirection.swift; sourceTree = "<group>"; };
+		2A4F4E282C5CB0F1001BF261 /* TriangleView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TriangleView.swift; sourceTree = "<group>"; };
+		2A4F4E292C5CB0F1001BF261 /* SnapshotView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SnapshotView.swift; sourceTree = "<group>"; };
+		2A4F4E312C5CB102001BF261 /* Main.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		2A4F4E322C5CB102001BF261 /* ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		2A4F4E332C5CB102001BF261 /* ViewControllerTooltip.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ViewControllerTooltip.swift; sourceTree = "<group>"; };
+		2A4F4E372C5CB209001BF261 /* PlacedOrderDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacedOrderDetailsView.swift; sourceTree = "<group>"; };
+		2A4F4E392C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacedOrderDetailsViewModel.swift; sourceTree = "<group>"; };
+		2A4F4E3C2C5CBDCD001BF261 /* ShapeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapeView.swift; sourceTree = "<group>"; };
 		2A5CE7592C53707900B8948D /* ServiceSupplierFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSupplierFilterView.swift; sourceTree = "<group>"; };
 		2A5CE75C2C5377C900B8948D /* RatingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingsView.swift; sourceTree = "<group>"; };
 		2A5CE75F2C53C86A00B8948D /* SupplierDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierDetailsView.swift; sourceTree = "<group>"; };
@@ -280,6 +309,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A4F4E222C5CA69C001BF261 /* SwiftUITooltip in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -335,6 +365,8 @@
 		2A27DED52C36787A00BF3006 /* CommonClasses */ = {
 			isa = PBXGroup;
 			children = (
+				2A4F4E3B2C5CBDBB001BF261 /* Shape */,
+				2A4F4E1C2C5CA539001BF261 /* ToolTip */,
 				2AE8700A2C4E66BA00E436AC /* verticalList */,
 				2A4462962C463C1300AAB719 /* Utility */,
 				2AC22A922C37F86700F8C929 /* Singleton */,
@@ -462,6 +494,7 @@
 			isa = PBXGroup;
 			children = (
 				2A4462902C4634E700AAB719 /* PlacedOrdersView.swift */,
+				2A4F4E372C5CB209001BF261 /* PlacedOrderDetailsView.swift */,
 			);
 			path = PlacedOrders;
 			sourceTree = "<group>";
@@ -488,6 +521,32 @@
 				2A1E7DD72C5A1C0300118486 /* ChatView.swift */,
 			);
 			path = Chat;
+			sourceTree = "<group>";
+		};
+		2A4F4E1C2C5CA539001BF261 /* ToolTip */ = {
+			isa = PBXGroup;
+			children = (
+				2A4F4E312C5CB102001BF261 /* Main.storyboard */,
+				2A4F4E322C5CB102001BF261 /* ViewController.swift */,
+				2A4F4E332C5CB102001BF261 /* ViewControllerTooltip.swift */,
+				2A4F4E232C5CB0F0001BF261 /* DarkView.swift */,
+				2A4F4E292C5CB0F1001BF261 /* SnapshotView.swift */,
+				2A4F4E272C5CB0F1001BF261 /* TooltipDirection.swift */,
+				2A4F4E262C5CB0F1001BF261 /* TooltipManager.swift */,
+				2A4F4E242C5CB0F1001BF261 /* TooltipView.swift */,
+				2A4F4E282C5CB0F1001BF261 /* TriangleView.swift */,
+				2A4F4E252C5CB0F1001BF261 /* UIViewExtensions.swift */,
+				2A4F4E1D2C5CA549001BF261 /* ToolTip.swift */,
+			);
+			path = ToolTip;
+			sourceTree = "<group>";
+		};
+		2A4F4E3B2C5CBDBB001BF261 /* Shape */ = {
+			isa = PBXGroup;
+			children = (
+				2A4F4E3C2C5CBDCD001BF261 /* ShapeView.swift */,
+			);
+			path = Shape;
 			sourceTree = "<group>";
 		};
 		2A5CE7582C53705600B8948D /* ServiceSupplierFilter */ = {
@@ -775,6 +834,7 @@
 				2AFD19DA2C5255090056DE09 /* ServiceSupplierViewModel.swift */,
 				2A5CE7612C53C8A200B8948D /* SupplierDetailsViewModel.swift */,
 				2AA61D892C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift */,
+				2A4F4E392C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -920,6 +980,7 @@
 			);
 			name = MEI;
 			packageProductDependencies = (
+				2A4F4E212C5CA69C001BF261 /* SwiftUITooltip */,
 			);
 			productName = MEI;
 			productReference = 2AC55AC12C365A4E0066EB0C /* MEI.app */;
@@ -999,6 +1060,7 @@
 			);
 			mainGroup = 2AC55AB82C365A4E0066EB0C;
 			packageReferences = (
+				2A4F4E202C5CA69C001BF261 /* XCRemoteSwiftPackageReference "SwiftUI-Tooltip" */,
 			);
 			productRefGroup = 2AC55AC22C365A4E0066EB0C /* Products */;
 			projectDirPath = "";
@@ -1021,6 +1083,7 @@
 				2AC55ACC2C365A4F0066EB0C /* Preview Assets.xcassets in Resources */,
 				2A27DEED2C36982B00BF3006 /* Colors.xcassets in Resources */,
 				2A27DF022C369B1200BF3006 /* Montserrat-Light.ttf in Resources */,
+				2A4F4E342C5CB102001BF261 /* Main.storyboard in Resources */,
 				2A27DF032C369B1200BF3006 /* Montserrat-Bold.ttf in Resources */,
 				2A27DF042C369B1200BF3006 /* Montserrat-Medium.ttf in Resources */,
 				2AC55AC92C365A4F0066EB0C /* Assets.xcassets in Resources */,
@@ -1070,6 +1133,8 @@
 				2AE870052C4E1F2500E436AC /* PortfolioModel.swift in Sources */,
 				2AE859062C492A8C009767A5 /* MyQualificationView.swift in Sources */,
 				2A6184CC2C47D48A00234D0F /* AccountViewModel.swift in Sources */,
+				2A4F4E2A2C5CB0F1001BF261 /* DarkView.swift in Sources */,
+				2A4F4E352C5CB102001BF261 /* ViewController.swift in Sources */,
 				2A62898E2C3EABFE00717869 /* PersonalDetailView.swift in Sources */,
 				2A27DF0D2C36CBCC00BF3006 /* Dialogs.swift in Sources */,
 				2ABE81CE2C40FBAF0020F66B /* NoDataFoundView.swift in Sources */,
@@ -1078,12 +1143,15 @@
 				2A27DEEA2C368CAF00BF3006 /* Colors.swift in Sources */,
 				2A44629F2C4650C500AAB719 /* ChatModel.swift in Sources */,
 				2AE870122C4E66E400E436AC /* FontWeight.swift in Sources */,
+				2A4F4E2B2C5CB0F1001BF261 /* TooltipView.swift in Sources */,
 				2A27DEDE2C36789E00BF3006 /* APIEndpoint.swift in Sources */,
 				2A27DEDC2C36789E00BF3006 /* APIClient.swift in Sources */,
 				2AFD19CA2C5213B30056DE09 /* BankDetailsView.swift in Sources */,
+				2A4F4E2E2C5CB0F1001BF261 /* TooltipDirection.swift in Sources */,
 				2AFD19D62C52356D0056DE09 /* ImagePicker.swift in Sources */,
 				2AE870012C4E1E6200E436AC /* SupplierPortfolioView.swift in Sources */,
 				2AB964282C4A2E9E00102DB4 /* SupplierAddBusinessInformationView.swift in Sources */,
+				2A4F4E3D2C5CBDCD001BF261 /* ShapeView.swift in Sources */,
 				2AC22A942C37F98C00F8C929 /* SharedPreference.swift in Sources */,
 				2A6184D02C47DCC200234D0F /* QualificationModel.swift in Sources */,
 				2A4462912C4634E700AAB719 /* PlacedOrdersView.swift in Sources */,
@@ -1094,6 +1162,7 @@
 				2AFD19CC2C5214FB0056DE09 /* BankDetailsViewModel.swift in Sources */,
 				2ADDEC5A2C576FF2009495C2 /* ChooseServiceView.swift in Sources */,
 				2A44629B2C464FDF00AAB719 /* ChatListView.swift in Sources */,
+				2A4F4E2D2C5CB0F1001BF261 /* TooltipManager.swift in Sources */,
 				2A1E7DD82C5A1C0300118486 /* ChatView.swift in Sources */,
 				2AF9AD682C3BF766003A3F5E /* LoginView.swift in Sources */,
 				2A3982522C3FAE2D009B98DD /* Extension_View.swift in Sources */,
@@ -1109,6 +1178,7 @@
 				2A3982552C3FC0EB009B98DD /* HomeView.swift in Sources */,
 				2A27DEDB2C36789E00BF3006 /* UserServiceProtocol.swift in Sources */,
 				2AD4C24C2C50D32700E91ED7 /* SettingsModel.swift in Sources */,
+				2A4F4E362C5CB102001BF261 /* ViewControllerTooltip.swift in Sources */,
 				2AA61D8A2C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift in Sources */,
 				2A44629D2C46501A00AAB719 /* ChatListViewModel.swift in Sources */,
 				2AE870092C4E44C300E436AC /* SupplierAddServiceViewModel.swift in Sources */,
@@ -1119,6 +1189,7 @@
 				2ADDEC5D2C578E06009495C2 /* AdditionalDeliveryFeePopUpView.swift in Sources */,
 				2AD4C2482C50CFBD00E91ED7 /* SettingsView.swift in Sources */,
 				2A27DEDD2C36789E00BF3006 /* UserEndpoint.swift in Sources */,
+				2A4F4E1E2C5CA549001BF261 /* ToolTip.swift in Sources */,
 				2A85034B2C4F815A00427F8B /* PaymentViewModel.swift in Sources */,
 				2AE714C32C44E3F2000F9898 /* ReceivedOrdersView.swift in Sources */,
 				2AB9642C2C4A687700102DB4 /* KeyboardObserver.swift in Sources */,
@@ -1126,17 +1197,21 @@
 				2AD4C24A2C50D2A600E91ED7 /* SettingsViewModel.swift in Sources */,
 				2AE859032C48F431009767A5 /* PaddingLabelHtmlStringView.swift in Sources */,
 				2A39825A2C3FFAFF009B98DD /* DashboardView.swift in Sources */,
+				2A4F4E382C5CB209001BF261 /* PlacedOrderDetailsView.swift in Sources */,
 				2A27DEE12C3678B900BF3006 /* NetworkMonitor.swift in Sources */,
 				2AA61D882C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift in Sources */,
 				2AB964252C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift in Sources */,
 				2A27DEE72C367DEA00BF3006 /* Constant.swift in Sources */,
+				2A4F4E2F2C5CB0F1001BF261 /* TriangleView.swift in Sources */,
 				2AE870112C4E66E400E436AC /* SelectableModel.swift in Sources */,
 				2AF9AD632C3BC625003A3F5E /* OnboardingView.swift in Sources */,
 				2AE8700F2C4E66E400E436AC /* String+Extensions.swift in Sources */,
 				2AC22A982C3821DE00F8C929 /* SelectAppLanguageViewModel.swift in Sources */,
 				2AE859082C49383F009767A5 /* MyQualificationViewModel.swift in Sources */,
 				2A62898B2C3E88B500717869 /* ForgotPasswordViewModel.swift in Sources */,
+				2A4F4E302C5CB0F1001BF261 /* SnapshotView.swift in Sources */,
 				2AE870032C4E1EEF00E436AC /* SupplierPortfolioViewModel.swift in Sources */,
+				2A4F4E3A2C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift in Sources */,
 				2AFD19D92C5253AB0056DE09 /* ServiceSupplierView.swift in Sources */,
 				2AA0048D2C3D0EBF00DFB209 /* TextFieldView.swift in Sources */,
 				2A6184CA2C4786A700234D0F /* AccountView.swift in Sources */,
@@ -1153,6 +1228,7 @@
 				2AC55AC52C365A4E0066EB0C /* MEIApp.swift in Sources */,
 				2AB964302C4A746E00102DB4 /* SupplierAddBusinessInformationViewModel.swift in Sources */,
 				2AC22A8F2C37CF2C00F8C929 /* Shape.swift in Sources */,
+				2A4F4E2C2C5CB0F1001BF261 /* UIViewExtensions.swift in Sources */,
 				2A6289892C3E844500717869 /* ForgotPasswordView.swift in Sources */,
 				2AC55B022C366D630066EB0C /* UserModel.swift in Sources */,
 				2A8503492C4F7CF500427F8B /* PaymentView.swift in Sources */,
@@ -1495,6 +1571,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2A4F4E202C5CA69C001BF261 /* XCRemoteSwiftPackageReference "SwiftUI-Tooltip" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/quassum/SwiftUI-Tooltip.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2A4F4E212C5CA69C001BF261 /* SwiftUITooltip */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A4F4E202C5CA69C001BF261 /* XCRemoteSwiftPackageReference "SwiftUI-Tooltip" */;
+			productName = SwiftUITooltip;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2AC55AB92C365A4E0066EB0C /* Project object */;
 }

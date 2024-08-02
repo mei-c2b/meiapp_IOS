@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftUITooltip
 
 struct ReceivedOrderDetailsView: View {
     @Environment(\.dismiss) var dismiss
@@ -16,10 +17,26 @@ struct ReceivedOrderDetailsView: View {
     @State private var isRequestOnlinePayment: Bool = false
     @State private var isActiveChatView: Bool = false
     @State private var isActiveRatingView: Bool = false
+    @State private var showingAlertRequestOnlinePayment: Bool = false
+    @State private var toolTipDeliveryInfo: Bool = false
     @State private var scrollViewProxy: ScrollViewProxy?
     @State private var demoOrderStatus: Int = 0
     @State private var demoOrderStatusString: String = ""
     @State private var demoOrderStatusColor: Color = MeiColor.orange
+    @State var infoSize: CGSize = CGSize.zero
+    @State var deliveryInfoCenter: CGPoint = CGPoint()
+    @State var deliveryInfoSize: CGSize = CGSizeZero
+    
+    var tooltipConfig = DefaultTooltipConfig()
+        
+        init() {
+//            self.tooltipConfig.enableAnimation = true
+//            self.tooltipConfig.animationOffset = 10
+//            self.tooltipConfig.animationTime = 1
+            self.tooltipConfig.backgroundColor = MeiColor.lightPink
+            self.tooltipConfig.borderColor = .clear
+            self.tooltipConfig.side = .left
+        }
     
     var body: some View {
         VStack(spacing:0) {
@@ -66,15 +83,68 @@ struct ReceivedOrderDetailsView: View {
                         }.padding(.horizontal,20)
                         Spacer()
                     }
+                    
+                    .overlay {
+                        Group {
+                            VStack(spacing:0) {
+                                HStack {
+                                    Spacer()
+                                    VStack{
+                                        Text("Delivery  is not required for this order ")
+                                            .font(MeiFontMontserrat.medium(size: 8))
+                                            .foregroundColor(MeiColor.gray)
+                                    }
+                                    .padding(.all,6)
+                                    .frame(width: 107)
+                                    .background(MeiColor.lightPink)
+                                    .cornerRadius(7)
+                                    .readSize(onChange: { size in
+//                                        self.infoSize = size
+                                    })
+                                    
+                                }
+                                HStack {
+                                    Spacer()
+                                    Triangle()
+                                        .fill(MeiColor.lightPink)
+                                        .frame(width: 20, height: 15)
+                                        .rotationEffect(Angle(degrees: 180))
+                                }
+                                .padding(.horizontal, 20)
+                            }
+                        }
+                        .readSize(onChange: { size in
+                            deliveryInfoSize = size
+                        })
+                        .offset(y: -(deliveryInfoCenter.y - deliveryInfoSize.height))
+                        .padding(.horizontal, 20)
+                    }
                 }
                 .onAppear{
                     self.scrollViewProxy = proxy
                     self.demoStatusUpdate()
                 }
             }
+            // Saves the positions of the boxes to the state, so we can draw the line
+            .onPreferenceChange(AbsolutePositionKey.self) { preferences in
+              for pref in preferences {
+                if (pref.id == "deliveryInfo") { deliveryInfoCenter = pref.absolutePosition }
+              }
+            }
             Spacer()
         }
         .navigationBarHidden(true)
+        .overlay {
+            if showingAlertRequestOnlinePayment == true {
+                AdditionalDeliveryFeePopUpView(message:LocalizedAlertText.additional_fees_for_administrative_and_payment_gateway_services_will_be_applied_to_your_account, actionYes: {
+                    self.isRequestOnlinePayment = true
+                    self.showingAlertRequestOnlinePayment = false
+                }, actionNo: {
+                    self.isRequestOnlinePayment = false
+                    self.showingAlertRequestOnlinePayment = false
+                })
+            }
+        }
     }
     
     var receivedOrderHeader: some View {
@@ -296,12 +366,27 @@ struct ReceivedOrderDetailsView: View {
                 .font(MeiFontMontserrat.bold(size: 15))
                 .foregroundColor(MeiColor.black)
             Spacer()
-            Button(action: {}) {
+            Button(action: { 
+                self.toolTipDeliveryInfo.toggle()
+            }) {
                 Image(.iconDeliveryInfo)
                     .renderingMode(.template)
                     .foregroundColor(MeiColor.black)
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 9, height: 9)
+                    .overlay(AbsolutePositionReader("deliveryInfo"))
+                    .tooltip(self.toolTipDeliveryInfo, config: tooltipConfig) {
+//                            VStack{
+                                Text("Delivery  is not required for this order ")
+                                    .font(MeiFontMontserrat.medium(size: 8))
+                                    .foregroundColor(MeiColor.gray)
+//                            }
+//                            .padding(.all,6)
+                            .frame(width: 80)
+//                            .background(MeiColor.lightPink)
+//                            .cornerRadius(7)
+                        
+                        }
             }
             Text(LocalizedText.no)
                 .font(MeiFontMontserrat.medium(size: 13))
@@ -310,6 +395,7 @@ struct ReceivedOrderDetailsView: View {
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 20)
+        
     }
     
     var receivedOrderAdditionalInformation: some View {
@@ -448,7 +534,7 @@ struct ReceivedOrderDetailsView: View {
                 }
                 Spacer()
                 Button(action: {
-                    self.isRequestOnlinePayment.toggle()
+                    self.showingAlertRequestOnlinePayment.toggle()
                 }) {
                     Image(self.isRequestOnlinePayment ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
                         .aspectRatio(contentMode: .fit)
@@ -544,8 +630,8 @@ struct ReceivedOrderDetailsView: View {
                 VStack(alignment:.leading,spacing:18) {
                     HStack(alignment:.top,spacing:10){
                         Text(LocalizedText.additional_fee+":")
-                            .font(MeiFontMontserrat.bold(size: 13))
-                            .foregroundColor(MeiColor.black)
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
                         Spacer()
                         Text("+$\(10.00, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
@@ -553,8 +639,8 @@ struct ReceivedOrderDetailsView: View {
                     }
                     HStack(alignment:.top,spacing:10){
                         Text(LocalizedText.discount+":")
-                            .font(MeiFontMontserrat.bold(size: 13))
-                            .foregroundColor(MeiColor.black)
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
                         Spacer()
                         Text("-$\(5.00, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
@@ -562,8 +648,8 @@ struct ReceivedOrderDetailsView: View {
                     }
                     HStack(alignment:.top,spacing:10){
                         Text(LocalizedText.reason+":")
-                            .font(MeiFontMontserrat.bold(size: 13))
-                            .foregroundColor(MeiColor.black)
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
                         Spacer()
                         Text("\("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim porttitor")")
                             .font(MeiFontMontserrat.medium(size: 13))
@@ -585,7 +671,7 @@ struct ReceivedOrderDetailsView: View {
         switch demoOrderStatus {
         case 0:
             self.demoOrderStatusString = LocalizedText.pending
-            self.demoOrderStatusColor = MeiColor.orange
+            self.demoOrderStatusColor = MeiColor.yellow
         case 1:
             if isRequestOnlinePayment {
                 self.demoOrderStatusString = LocalizedText.pending_payment
