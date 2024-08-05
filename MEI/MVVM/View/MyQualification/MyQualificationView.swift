@@ -10,7 +10,7 @@ import SwiftUI
 struct MyQualificationView: View {
     //MARK: Property
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = MyQualificationViewModel()
+    @StateObject private var viewModel = MyQualificationViewModel()
     
     //MARK: View
     
@@ -23,30 +23,25 @@ struct MyQualificationView: View {
     }
     
     var qualificationHeaderView: some View {
-        VStack {
-            HStack(spacing: 20) {
-                Button {
-                    actionBackButton()
-                } label: {
+        VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                Button { actionBackButton() } label: {
                     Image(.iconBack)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Spacer()
                 Text(LocalizedText.my_qualification)
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
-                Spacer()
-               Spacer()
-                    .frame(width: 20)
-                
+                    .frame(maxWidth: .infinity)
+                Spacer().frame(width: 20)
             }
-            .frame(height: 21)
-            .padding(20)
+            .padding(.horizontal,20)
         }
+        .frame(height: 60)
     }
     
     var qualificationList: some View {

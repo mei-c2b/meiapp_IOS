@@ -14,6 +14,7 @@ struct PlacedOrderDetailsView: View {
     @State private var isRequestOnlinePayment: Bool = false
     @State private var ispayedOnlinePayment: Bool = false
     @State private var isActiveChatView: Bool = false
+    @State private var isActiveRaiseDisputeView: Bool = false
     @State private var isActiveRatingView: Bool = false
     @State private var showingAlertRequestOnlinePayment: Bool = false
     @State private var toolTipDeliveryInfo: Bool = false
@@ -23,6 +24,7 @@ struct PlacedOrderDetailsView: View {
     @State private var demoOrderStatusColor: Color = MeiColor.orange
     @State var infoSize: CGSize = CGSize.zero
     @State var isReviewPosted: Bool = true
+    @State var showingAlertRaiseDisputePopUpView: Bool = false
     @State var isShowDemo: Bool = true
     
     var tooltipConfig = DefaultTooltipConfig()
@@ -36,6 +38,12 @@ struct PlacedOrderDetailsView: View {
     var body: some View {
         VStack(spacing:0) {
             NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
+                EmptyView()
+            }
+            NavigationLink(destination: RaiseDisputeView(onSubmit: {
+                self.demoOrderStatus = 7
+                self.demoStatusUpdate()
+            }), isActive: $isActiveRaiseDisputeView) {
                 EmptyView()
             }
             NavigationLink(destination: RatingView(onAddReview: { isReview in
@@ -158,6 +166,15 @@ struct PlacedOrderDetailsView: View {
                 }
             } else {
                 EmptyView()
+            }
+            
+            if showingAlertRaiseDisputePopUpView {
+                RaiseDisputePopUpView(actionYes: {
+                    self.showingAlertRaiseDisputePopUpView = false
+                    self.isActiveRaiseDisputeView = true
+                }, actionNo: {
+                    self.showingAlertRaiseDisputePopUpView = false
+                })
             }
         }
     }
@@ -607,7 +624,7 @@ struct PlacedOrderDetailsView: View {
             self.demoOrderStatusColor = MeiColor.yellow
         case 7:
             self.demoOrderStatusString = LocalizedText.in_dispute
-            self.demoOrderStatusColor = MeiColor.yellow
+            self.demoOrderStatusColor = MeiColor.red
         case 8:
             self.demoOrderStatusString = LocalizedText.completed
             self.demoOrderStatusColor = MeiColor.green
@@ -659,8 +676,7 @@ struct PlacedOrderDetailsView: View {
     }
     
     func actionOrderRaiseDisputeButton() {
-        self.demoOrderStatus = 7
-        self.demoStatusUpdate()
+        self.showingAlertRaiseDisputePopUpView = true
     }
     
     func actionOrderNotCompletedButton() {

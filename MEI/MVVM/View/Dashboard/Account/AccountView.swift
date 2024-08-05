@@ -16,7 +16,7 @@ struct AccountView: View {
     @State private var isActiveSupplierReviewView: Bool = false
     @State private var isActiveSupplierAddInformationView: Bool = false
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
-    @State private var isCustomerAccount: Bool = true
+    @State private var isCustomerAccount: Bool = false
     @State private var isActiveSettingsView: Bool = false
     @State private var isActiveLoginView: Bool = false
     

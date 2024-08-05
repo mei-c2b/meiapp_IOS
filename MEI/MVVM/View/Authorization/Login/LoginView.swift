@@ -108,7 +108,7 @@ struct LoginView: View {
                                 Button {
                                     actionForgotPasswordButton()
                                 } label: {
-                                    Text(LocalizedText.forgotPassword)
+                                    Text(LocalizedText.forgotPassword+"?")
                                         .font(MeiFontMontserrat.medium(size: 13.0))
                                         .foregroundColor(MeiColor.red)
                                 }

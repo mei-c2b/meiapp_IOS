@@ -30,6 +30,9 @@
 		2A27DF072C36AB0300BF3006 /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DF062C36AB0300BF3006 /* Fonts.swift */; };
 		2A27DF0B2C36BFE500BF3006 /* NoNetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DF0A2C36BFE500BF3006 /* NoNetworkView.swift */; };
 		2A27DF0D2C36CBCC00BF3006 /* Dialogs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DF0C2C36CBCC00BF3006 /* Dialogs.swift */; };
+		2A31098B2C60943B009B2BBA /* RaiseDisputePopUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A31098A2C60943B009B2BBA /* RaiseDisputePopUpView.swift */; };
+		2A31098E2C609BC3009B2BBA /* RaiseDisputeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A31098D2C609BC3009B2BBA /* RaiseDisputeView.swift */; };
+		2A3109932C60DA86009B2BBA /* DropDownPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3109922C60DA86009B2BBA /* DropDownPicker.swift */; };
 		2A3982522C3FAE2D009B98DD /* Extension_View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982512C3FAE2D009B98DD /* Extension_View.swift */; };
 		2A3982552C3FC0EB009B98DD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982542C3FC0EB009B98DD /* HomeView.swift */; };
 		2A3982572C3FECE8009B98DD /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982562C3FECE8009B98DD /* HomeViewModel.swift */; };
@@ -187,6 +190,9 @@
 		2A27DF082C36B6FC00BF3006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2A27DF0A2C36BFE500BF3006 /* NoNetworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoNetworkView.swift; sourceTree = "<group>"; };
 		2A27DF0C2C36CBCC00BF3006 /* Dialogs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dialogs.swift; sourceTree = "<group>"; };
+		2A31098A2C60943B009B2BBA /* RaiseDisputePopUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaiseDisputePopUpView.swift; sourceTree = "<group>"; };
+		2A31098D2C609BC3009B2BBA /* RaiseDisputeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaiseDisputeView.swift; sourceTree = "<group>"; };
+		2A3109922C60DA86009B2BBA /* DropDownPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropDownPicker.swift; sourceTree = "<group>"; };
 		2A3982512C3FAE2D009B98DD /* Extension_View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extension_View.swift; sourceTree = "<group>"; };
 		2A3982542C3FC0EB009B98DD /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		2A3982562C3FECE8009B98DD /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
@@ -365,6 +371,7 @@
 		2A27DED52C36787A00BF3006 /* CommonClasses */ = {
 			isa = PBXGroup;
 			children = (
+				2A31098F2C60B48B009B2BBA /* DropDown */,
 				2A4F4E3B2C5CBDBB001BF261 /* Shape */,
 				2A4F4E1C2C5CA539001BF261 /* ToolTip */,
 				2AE8700A2C4E66BA00E436AC /* verticalList */,
@@ -465,8 +472,25 @@
 				2A27DF0A2C36BFE500BF3006 /* NoNetworkView.swift */,
 				2A27DF0C2C36CBCC00BF3006 /* Dialogs.swift */,
 				2ADDEC612C57BF38009495C2 /* CategorySubCategoryPopView.swift */,
+				2A31098A2C60943B009B2BBA /* RaiseDisputePopUpView.swift */,
 			);
 			path = Dialogs;
+			sourceTree = "<group>";
+		};
+		2A31098C2C609BA0009B2BBA /* RaiseDispute */ = {
+			isa = PBXGroup;
+			children = (
+				2A31098D2C609BC3009B2BBA /* RaiseDisputeView.swift */,
+			);
+			path = RaiseDispute;
+			sourceTree = "<group>";
+		};
+		2A31098F2C60B48B009B2BBA /* DropDown */ = {
+			isa = PBXGroup;
+			children = (
+				2A3109922C60DA86009B2BBA /* DropDownPicker.swift */,
+			);
+			path = DropDown;
 			sourceTree = "<group>";
 		};
 		2A3982532C3FC0CA009B98DD /* Home */ = {
@@ -779,6 +803,7 @@
 		2AC55AF02C365A780066EB0C /* View */ = {
 			isa = PBXGroup;
 			children = (
+				2A31098C2C609BA0009B2BBA /* RaiseDispute */,
 				2A1E7DD42C59F1A100118486 /* Rating */,
 				2A084BF62C59068F0037D12B /* Congratulations */,
 				2A084BF32C58BA270037D12B /* PickServiceAddress */,
@@ -1138,6 +1163,7 @@
 				2A62898E2C3EABFE00717869 /* PersonalDetailView.swift in Sources */,
 				2A27DF0D2C36CBCC00BF3006 /* Dialogs.swift in Sources */,
 				2ABE81CE2C40FBAF0020F66B /* NoDataFoundView.swift in Sources */,
+				2A31098B2C60943B009B2BBA /* RaiseDisputePopUpView.swift in Sources */,
 				2A6289852C3E5A1A00717869 /* SignupViewModel.swift in Sources */,
 				2A6184CE2C47D4A100234D0F /* ReviewModel.swift in Sources */,
 				2A27DEEA2C368CAF00BF3006 /* Colors.swift in Sources */,
@@ -1199,6 +1225,7 @@
 				2A39825A2C3FFAFF009B98DD /* DashboardView.swift in Sources */,
 				2A4F4E382C5CB209001BF261 /* PlacedOrderDetailsView.swift in Sources */,
 				2A27DEE12C3678B900BF3006 /* NetworkMonitor.swift in Sources */,
+				2A3109932C60DA86009B2BBA /* DropDownPicker.swift in Sources */,
 				2AA61D882C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift in Sources */,
 				2AB964252C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift in Sources */,
 				2A27DEE72C367DEA00BF3006 /* Constant.swift in Sources */,
@@ -1214,6 +1241,7 @@
 				2A4F4E3A2C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift in Sources */,
 				2AFD19D92C5253AB0056DE09 /* ServiceSupplierView.swift in Sources */,
 				2AA0048D2C3D0EBF00DFB209 /* TextFieldView.swift in Sources */,
+				2A31098E2C609BC3009B2BBA /* RaiseDisputeView.swift in Sources */,
 				2A6184CA2C4786A700234D0F /* AccountView.swift in Sources */,
 				2AFD19D12C522A1F0056DE09 /* EditAccountView.swift in Sources */,
 				2A5CE7652C53D55600B8948D /* DoubledSlider.swift in Sources */,

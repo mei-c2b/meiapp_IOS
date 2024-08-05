@@ -17,6 +17,7 @@ struct SupplierDetailsView: View {
     @State private var isActiveSupplierReviewView: Bool = false
     @State private var isActiveSupplierAddInformationView: Bool = false
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
+    @State private var isActiveChatView: Bool = false
     @State private var isCustomerAccount: Bool = false
     @State private var isActiveSettingsView: Bool = false
     
@@ -42,6 +43,9 @@ struct SupplierDetailsView: View {
                 EmptyView()
             }
             NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
+                EmptyView()
+            }
+            NavigationLink(destination: ChatView(), isActive: $isActiveChatView){
                 EmptyView()
             }
             VStack(spacing: 0) {
@@ -93,6 +97,7 @@ struct SupplierDetailsView: View {
                         Spacer()
                         Button {
                          //navigate to chat
+                            actionChatButton()
                         } label: {
                             Image(.iconChat)
                                 .renderingMode(.template)
@@ -200,55 +205,11 @@ struct SupplierDetailsView: View {
                     .frame(height: 36)
                     .background(LinearGradient.buttonGradient)
                     .clipShape(RoundedRectangle(cornerRadius: 7.0))
-//                    .padding(20.0)
-                    Spacer()
-                        .frame(height: 11)
-                    HStack(spacing: 20) {
-                        Button {
-                            if isCustomerAccount {
-                                actionBecomeASupplierButton()
-                            } else {
-                                actionBusinessInfoButton()
-                            }
-                        } label: {
-                            HStack(spacing: 6) {
-                                VStack {
-                                    Image(.iconEdit)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 9, height: 9)
-                                }
-                                .frame(width: 22, height: 22)
-                                .background(MeiColor.red)
-                                .cornerRadius(5)
-                                Text((isCustomerAccount ? LocalizedText.become_a_supplier : LocalizedText.business_info).underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
-                            }
-                        }
-                        Spacer()
-                        Button {
-                            actionPersonalInfoButton()
-                        } label: {
-                            HStack(spacing: 6) {
-                                VStack {
-                                    Image(.iconEdit)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 9, height: 9)
-                                }
-                                .frame(width: 22, height: 22)
-                                .background(MeiColor.red)
-                                .cornerRadius(5)
-                                Text(LocalizedText.personal_info.underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
-                            }
-                        }
-                        
-                    }
-                    .padding(.horizontal, 20)
                 }
                 
             }
         }
-        .frame(height: 200)
+        .frame(height: 160)
     }
     
     var aboutView: some View {
@@ -554,6 +515,10 @@ struct SupplierDetailsView: View {
         self.dismiss()
     }
     
+    func actionChatButton() {
+        //navigate to Chat
+        self.isActiveChatView = true
+    }
     
     func actionBuyButton() {
        //buy service

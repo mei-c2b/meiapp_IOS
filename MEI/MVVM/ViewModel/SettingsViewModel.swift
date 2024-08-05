@@ -17,6 +17,7 @@ class SettingsViewModel: ObservableObject {
             Setting(title: LocalizedText.change_language, subTitle: LocalizedText.change_app_language, rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.bank_account_details, subTitle: LocalizedText.add_change_bank_details, rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.push_notifications, subTitle: LocalizedText.set_up_push_notifications, rightImage: .iconRightArrow, showToggle: true, toggleStatus: false),
+            Setting(title: LocalizedText.dispute, subTitle: LocalizedText.view_disputes_conversation, rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.faqs, subTitle: LocalizedText.frequently_asked_questions, rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.privacy_policy, subTitle: LocalizedText.view_privacy_policy, rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.terms_and_conditions, subTitle: LocalizedText.view_terms_and_conditions, rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),

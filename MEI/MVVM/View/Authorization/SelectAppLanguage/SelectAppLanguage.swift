@@ -104,34 +104,25 @@ struct SelectAppLanguage: View {
     }
     
     var changeLanguageHeader: some View {
-        VStack {
-            HStack(spacing: 20) {
-                Button {
-                    actionBackButton()
-                } label: {
+        VStack(spacing:0) {
+            HStack(spacing: 0) {
+                Button { actionBackButton() } label: {
                     Image(.iconBack)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Spacer()
                 Text(LocalizedText.change_language)
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
                     .lineLimit(1)
-                Spacer()
-               Spacer()
-                    .frame(width: 20)
-                
-            }
-            .frame(height: 21)
-//            .padding(20)
-            .padding(.top, 20)
-            .padding(.bottom, 10)
+                    .frame(maxWidth: .infinity)
+               Spacer() .frame(width: 20)
+            } 
         }
-//        .padding(.bottom, 10)
+        .frame(height: 60)
     }
     
     func handleAppLanguage(selectedlanguage index: Int) {

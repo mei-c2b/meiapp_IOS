@@ -12,16 +12,15 @@ struct OnboardingView: View {
     //MARK: Property
     @State private var isActiveLoginView: Bool = false
     @State private var selectedSlideIndex: Int = 0
-    @State private var slides: [(String,String)] = [
-        (LocalizedText.get_anything_done, LocalizedText.tell_us_what_you_need_and_when_do_you_need_it),
-        (LocalizedText.browse_trusted_providers, LocalizedText.instantly_browse_available_providers_near_you_for_what_you_need),
-        (LocalizedText.compare_and_hire, LocalizedText.compare_rates_reviews_and_qualifications_then_hire_the_right_provider_for_you)
+    @State private var slides: [(String,String, ImageResource)] = [
+        (LocalizedText.welcome_to_mei_app, LocalizedText.the_app_that_connects_amazing_customers_with_exceptional_suppliers, .placeholderOnboarding1),
+        (LocalizedText.for_customers, LocalizedText.have_everything_you_need__Tell_us_what_you_need__where_you_need_it_and_when_you_need_it_, .placeholderOnboarding2),
+        (LocalizedText.for_suppliers, LocalizedText.be_found_easily_by_your_customers_the_success_of_your_business_in_just_a_few_clicks_, .placeholderOnboarding3)
     ]
     @State private var isHiddenBackButton: Bool = true
     @State private var offset = CGFloat.zero
     @State private var scrollOffset: CGFloat = 0
     @State private var scrollDisabled: Bool = true
-    
     
     //MARK: View
     var body: some View {
@@ -55,7 +54,7 @@ struct OnboardingView: View {
                                 ForEach(Array(slides.enumerated()), id: \.offset) { index, slide in
                                     //SlideView: image, title and subtitle
                                     VStack {
-                                        Image(.onboarding)
+                                        Image(slide.2)
                                             .resizable()
                                             .aspectRatio(contentMode: .fit)
                                             .frame(width: size.width, height: 238)

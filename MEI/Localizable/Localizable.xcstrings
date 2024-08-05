@@ -1400,37 +1400,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort vergessen?"
+            "value" : "Passwort vergessen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forgot Password?"
+            "value" : "Forgot Password"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Has olvidado tu contraseña?"
+            "state" : "needs_review",
+            "value" : "¿Has olvidado tu contraseña"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mot de passe oublié?"
+            "value" : "Mot de passe oublié"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ha dimenticato la password?"
+            "value" : "Ha dimenticato la password"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esqueceu-se da sua senha?"
+            "value" : "Esqueceu-se da sua senha"
           }
         }
       }
@@ -3087,7 +3087,7 @@
     "Upload Photo..." : {
       "extractionState" : "manual"
     },
-    "We will send instructions to reset password on your email address" : {
+    "We will send instructions to reset password\\non your email address" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {

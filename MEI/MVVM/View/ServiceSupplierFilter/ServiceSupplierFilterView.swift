@@ -25,6 +25,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
     @Published var selectAll:Bool = false
     
     
+    
     var europeCapitals: [FilterItemList] = [
         FilterItemList(id: "0", item: "Liechtenstein"),
         FilterItemList(id: "1", item: "Monaco"),
@@ -62,6 +63,13 @@ class ServiceSupplierFilterViewModel: ObservableObject {
             FilterItemList(id: "3", item: "Oceana")
         ]
     }
+    
+    
+    var selectionOptions = [
+           "Private",
+           "Goverment",
+           "Private Limited"
+       ]
     
     func updateStateList() {
         guard let selectedNationality = selectedNationality else {
@@ -152,6 +160,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
         selectedStates = []
         states = []
         selectedNationality = nil
+        
     }
     
 }
@@ -166,6 +175,9 @@ struct ServiceSupplierFilterView: View {
     @StateObject private var viewModel = ServiceSupplierFilterViewModel()
     
   
+    @State private var rating: Double = 0.0
+    @State var selectedOption: String?
+    
     @State var minRange: CGFloat = 0.0
     @State var maxRange: CGFloat = 400
     
@@ -177,7 +189,7 @@ struct ServiceSupplierFilterView: View {
     var body: some View {
         VStack(spacing:0){
             ServiceSupplierFilterHeader
-            rating
+            ratingStar
             range
             filterOrganization
             filterNationality
@@ -212,6 +224,8 @@ struct ServiceSupplierFilterView: View {
                     Spacer()
                     Button {
                         actionResetButton()
+                        self.rating = 0.0
+                        self.selectedOption = nil
                     } label: {
                         HStack(spacing:4) {
                             Image(.iconReset)
@@ -231,30 +245,22 @@ struct ServiceSupplierFilterView: View {
         }
     }
     
-    var rating: some View {
- 
-            VStack(alignment: .leading, spacing: 12) {
-                HStack{
-                    Text(LocalizedText.rating)
-                        .font(MeiFontMontserrat.bold(size: 15))
-                        .foregroundColor(MeiColor.black)
-                        .lineLimit(1)
-                    Spacer()
-                }
-                .padding(.top, 10)
-                HStack(spacing: 2, content: {
-                    ForEach(0..<5) { item in
-                        Image(.iconFilledStar)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 18,height: 18)
-                    }
-                    Spacer()
-                })
-//                RatingsView(value: 0.2)
-//                FiveStarView(rating: 3.2, color: .cyan, backgroundColor: .green)
+    var ratingStar: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack{
+                Text(LocalizedText.rating)
+                    .font(MeiFontMontserrat.bold(size: 15))
+                    .foregroundColor(MeiColor.black)
+                    .lineLimit(1)
+                Spacer()
             }
-            .padding(.horizontal, 20)
+            .padding(.top, 10)
+            
+            HStack {
+                RatingsBindingView(value: $rating, spacing: 2, starSize: 18)
+            }.frame(height: 23)
+        }
+        .padding(.horizontal, 20)
     }
     
     var range: some View {
@@ -290,38 +296,14 @@ struct ServiceSupplierFilterView: View {
     }
     
     var filterOrganization: some View {
-        VStack(spacing: 6.0) {
-            HStack {
-                Text(LocalizedText.organization)
-                    .font(MeiFontMontserrat.bold(size: 15.0))
-                Spacer()
-            }
-            HStack(spacing: 14.0) {
-                TextField(LocalizedText.__Select__, text: $organization, onEditingChanged: { (editingChanged) in
-                    debugPrint("organization text editingChanged")
-                })
-                .font(MeiFontMontserrat.medium(size: 13.0))
-                Button(action: {
-                    debugPrint("organization down button tapped")
-                }) {
-                    Image(.iconDown)
-                        .renderingMode(.template)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .foregroundColor(MeiColor.gray)
-                        .frame(width: 9, height: 4)
-                }
-            }
-            .padding(.horizontal, 14.0)
-            .frame(height: 48.0)
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(Color.gray, lineWidth: 1) // Border color and width
-            )
+        VStack(alignment: .leading, spacing: 6.0) {
+            Text(LocalizedText.organization)
+                .font(MeiFontMontserrat.bold(size: 15.0))
+                .padding(.top, 20)
+            DropDownPicker(selection: $selectedOption, options: viewModel.selectionOptions, maxWidth: .infinity, maxHeight: 48)
+            .frame(maxWidth: .infinity)
         }
-        .id(Field.organizationField)
         .padding(.horizontal, 20)
-        .padding(.top, 20)
     }
     
     var filterNationality: some View {

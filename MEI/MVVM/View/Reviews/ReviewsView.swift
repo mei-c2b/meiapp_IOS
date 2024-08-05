@@ -10,7 +10,7 @@ import SwiftUI
 struct ReviewsView: View {
     //MARK: Property
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = ReviewsViewModel()
+    @StateObject private var viewModel = ReviewsViewModel()
     @State var isCustomerReviews: Bool = false
 
     //MARK: View
@@ -25,31 +25,26 @@ struct ReviewsView: View {
     }
     
     var reviewsHeaderView: some View {
-        VStack {
-            HStack(spacing: 20) {
-                Button {
-                    actionBackButton()
-                } label: {
+        VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                Button { actionBackButton() } label: {
                     Image(.iconBack)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Spacer()
                 Text(LocalizedText.reviews)
-                    .font(MeiFontMontserrat.bold(size: 15))
+                    .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
                     .lineLimit(1)
-                Spacer()
-               Spacer()
-                    .frame(width: 20)
-                
+                    .frame(maxWidth: .infinity)
+                Spacer().frame(width: 20)
             }
-            .frame(height: 21)
-            .padding(20)
+            .padding(.horizontal,20)
         }
+        .frame(height: 60)
     }
     
     
