@@ -20,7 +20,7 @@ struct RangeSliderView: View {
     var leftKnobHeight: Double = 28
     var rightKnobWidth: Double = 28
     var rightKnobHeight: Double = 28
-    var barWidth: Double = Constants.Range.size
+    var barWidth: Double
     var leftKnobColor = Color.white
     var rightKnobColor = Color.white
     var backgroundTrackColor = Color.DesignSystem.Divider
@@ -31,19 +31,19 @@ struct RangeSliderView: View {
     var lableWidth: Double = 55
     var lableColor = Color.DesignSystem.FieldBg
 
-    var minLabel: String {
-        String(format: "%.0f", (CGFloat(scaleMinValue) / barWidth) * 100)
-    }
-    var maxLabel: String {
-        String(format: "%.0f", (CGFloat(scaleMaxValue) / barWidth) * 100)
-    }
-    private let heightformatStyle = Measurement<UnitLength>.FormatStyle(width: .abbreviated, usage: .personHeight)
-    var heightMinValue: Measurement<UnitLength> {
-        Measurement(value: (scaleMinValue / barWidth) * 100, unit: UnitLength.inches)
-    }
-    var heightMaxValue: Measurement<UnitLength> {
-        Measurement(value: (scaleMaxValue / barWidth) * 100, unit: UnitLength.inches)
-    }
+//    var minLabel: String {
+//        String(format: "%.0f", (CGFloat(scaleMinValue) / barWidth) * 100)
+//    }
+//    var maxLabel: String {
+//        String(format: "%.0f", (CGFloat(scaleMaxValue) / barWidth) * 100)
+//    }
+//    private let heightformatStyle = Measurement<UnitLength>.FormatStyle(width: .abbreviated, usage: .personHeight)
+//    var heightMinValue: Measurement<UnitLength> {
+//        Measurement(value: (scaleMinValue / barWidth) * 100, unit: UnitLength.inches)
+//    }
+//    var heightMaxValue: Measurement<UnitLength> {
+//        Measurement(value: (scaleMaxValue / barWidth) * 100, unit: UnitLength.inches)
+//    }
     var body: some View {
         VStack {
 //            /// `Slider` start & end static values show in view
@@ -135,12 +135,12 @@ struct RangeSliderView: View {
     private func minRange() -> CGFloat {
             let trackWidth = barWidth
             let minThumbPositionWidth = scaleMinValue
-            
+        
             let percentageMinThumbPosition = (100 * minThumbPositionWidth)/trackWidth
             let minRange = (percentageMinThumbPosition*100)/slideMaxRange
 //            let actualRange = barWidth - scaleMinValue
 //            let minRange = (percentageMinThumbPosition * actualRange)/100
-      
+//        let minRange = (scaleMinValue/barWidth)*scaleMaxValue
             self.minValue = minRange
         print("minValue: ",minValue)
             return minRange
@@ -151,11 +151,10 @@ struct RangeSliderView: View {
             let maxThumbPositionWidth = barWidth - abs(scaleMaxValue)
             
             let percentageMaxThumbPosition = (100 * maxThumbPositionWidth)/trackWidth
-            
             let maxRange = slideMaxRange-(percentageMaxThumbPosition/slideMaxRange)
 //            let actualRange = barWidth - scaleMaxValue
 //            let maxRange = (percentageMaxThumbPosition * actualRange)/100
-         
+//            let maxRange = (scaleMaxValue/barWidth)*scaleMaxValue
             self.maxValue = maxRange
             print("maxValue: ",maxValue)
             return maxRange

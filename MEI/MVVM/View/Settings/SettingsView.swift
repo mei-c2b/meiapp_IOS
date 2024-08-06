@@ -14,7 +14,7 @@ struct SettingsView: View {
     @State private var isActiveChangeLanguageView: Bool = false
     @State private var isActiveBankDetailsView: Bool = false
     @State private var isActiveLoginView: Bool = false
-    @State private var isActiveRaiseDisputeView: Bool = false
+    @State private var isActiveDisputeView: Bool = false
     @State private var pushnotification: Bool = false
     @State private var showDeleteAccountAlert: Bool = false
     @State private var showLogoutAlert: Bool = false
@@ -33,7 +33,7 @@ struct SettingsView: View {
             NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
                 EmptyView()
             }
-            NavigationLink(destination: RaiseDisputeView(), isActive: $isActiveRaiseDisputeView) {
+            NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
                 EmptyView()
             }
             settingsHeader
@@ -193,7 +193,7 @@ struct SettingsView: View {
             print("-- push notifications --")
         case LocalizedText.dispute:
             print("-- dispute --")
-            self.isActiveRaiseDisputeView = true
+            self.isActiveDisputeView = true
         case LocalizedText.faqs:
             print("-- faqs --")
         case LocalizedText.privacy_policy:

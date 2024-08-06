@@ -241,7 +241,11 @@ struct LocalizedText {
     static let for_suppliers = "For Suppliers".localized()
     static let be_found_easily_by_your_customers_the_success_of_your_business_in_just_a_few_clicks_ = "Be found easily by your customers. The success of your business in just a few clicks!".localized()
     static let view_disputes_conversation = "View disputes conversation".localized()
-    
+    static let conversation  = "Conversation ".localized()
+    static let _continue = "Continue".localized()
+    static let please_enter_additional_information___  = "Please enter Additional information... ".localized()
+    static let not_mandatory = "Not mandatory".localized()
+    static let all = "All".localized()
 }
 
 struct LocalizedAlertText {
@@ -293,6 +297,7 @@ enum Field: Hashable {
     case additionalFeeField
     case discountField
     case reasonField
+    case additionalInformationField
 }
 
 enum FocusedView: Hashable {

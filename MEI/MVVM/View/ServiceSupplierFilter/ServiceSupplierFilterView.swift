@@ -178,12 +178,12 @@ struct ServiceSupplierFilterView: View {
     @State private var rating: Double = 0.0
     @State var selectedOption: String?
     
-    @State var minRange: CGFloat = 0.0
-    @State var maxRange: CGFloat = 400
+//    @State var minRange: CGFloat = 0.0
+//    @State var maxRange: CGFloat = 200
     
     
     @State var minValue: Double = 0
-    @State var maxValue: Double = 400
+    @State var maxValue: Double = 100
     
     
     var body: some View {
@@ -279,7 +279,7 @@ struct ServiceSupplierFilterView: View {
                 }
                 GeometryReader { geometry in
                     VStack {
-                        RangeSliderView(scaleMinValue: 0, scaleMaxValue: 0,slideMinRange: 0, slideMaxRange: 400, minValue: $minValue, maxValue: $maxValue, minimumpercentageVal: 40, backgroundTrackColor: MeiColor.lightPink2, selectedTrackColor: MeiColor.red, lableWidth: 89)
+                        RangeSliderView(scaleMinValue: 0, scaleMaxValue: 0,slideMinRange: 0, slideMaxRange: 400, minValue: $minValue, maxValue: $maxValue, minimumpercentageVal: 40, barWidth: 300, backgroundTrackColor: MeiColor.lightPink2, selectedTrackColor: MeiColor.red, lableWidth: 89)
                     }
                 }
                 Spacer().frame(height: 20)

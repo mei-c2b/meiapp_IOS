@@ -853,6 +853,9 @@
         }
       }
     },
+    "Custom Range Selector" : {
+
+    },
     "Day on/off" : {
 
     },
@@ -1722,6 +1725,9 @@
 
     },
     "Lorem ipdaum additional direction" : {
+
+    },
+    "Lorem ipsum dolor sit amet, consectetur adipisci amt. Lorem ipsum dolor sit amet, consectetur cin  ipsum." : {
 
     },
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia" : {
@@ -2939,6 +2945,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Selecione o idioma do seu aplicativo em\na lista abaixo."
+          }
+        }
+      }
+    },
+    "Selected Range: %lld - %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Selected Range: %1$lld - %2$lld"
           }
         }
       }

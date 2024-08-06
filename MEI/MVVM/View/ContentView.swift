@@ -5,6 +5,8 @@
 //  Created by Visions  IOS on 04/07/24.
 //
 
+import SwiftUI
+
 
 
 //struct ContentView: View {
@@ -288,3 +290,143 @@
 //dependencies: [
 //    .package(url: "https://github.com/yonat/MultiSlider", from: "2.1.9")
 //]
+
+
+struct NewSlider: View {
+    @State private var lowerValue: CGFloat = 0.2
+    @State private var upperValue: CGFloat = 0.8
+    
+    let trackColor = Color.gray.opacity(0.3)
+    let activeColor = Color.blue.opacity(0.5)
+    let knobSize: CGFloat = 24.0
+    
+     var testrange: ClosedRange<Double> = 0...120
+    @State var mins: Double = 20
+    @State var maxs: Double = 80
+    
+    var body: some View {
+        VStack {
+           
+            conversationView(rangeValue: testrange, lowerRange: $mins, upperRange: $maxs, trackWidth: 100, trackHeight: 8.0)
+                .padding(20)
+            Text("Custom Range Selector")
+                .font(.title)
+                .padding()
+            
+            ZStack {
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(trackColor)
+                    .frame(height: 8)
+                
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(activeColor)
+                    .frame(width: knobPosition(for: lowerValue), height: 8)
+                
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(activeColor)
+                    .frame(width: knobPosition(for: upperValue), height: 8)
+                
+                RoundedRectangle(cornerRadius: knobSize / 2)
+                    .fill(Color.white)
+                    .frame(width: knobSize, height: knobSize)
+                    .shadow(radius: 2)
+                    .offset(x: knobPosition(for: lowerValue) - knobSize / 2, y: 0)
+                    .gesture(DragGesture()
+                        .onChanged { value in
+                            let offset = value.location.x / UIScreen.main.bounds.width
+                            self.lowerValue = max(0, min(CGFloat(offset), self.upperValue))
+                        }
+                    )
+                
+                RoundedRectangle(cornerRadius: knobSize / 2)
+                    .fill(Color.white)
+                    .frame(width: knobSize, height: knobSize)
+                    .shadow(radius: 2)
+                    .offset(x: knobPosition(for: upperValue) - knobSize / 2, y: 0)
+                    .gesture(DragGesture()
+                        .onChanged { value in
+                            let offset = value.location.x / UIScreen.main.bounds.width
+                            self.lowerValue = max(0, min(CGFloat(offset), self.upperValue))
+                        }
+                    )
+                
+                RoundedRectangle(cornerRadius: knobSize / 2)
+                    .fill(Color.white)
+                    .frame(width: knobSize, height: knobSize)
+                    .shadow(radius: 2)
+                    .offset(x: knobPosition(for: upperValue) - knobSize / 2, y: 0)
+                    .gesture(DragGesture()
+                        .onChanged { value in
+                            let offset = value.location.x / UIScreen.main.bounds.width
+                            self.upperValue = min(1, max(CGFloat(offset), self.lowerValue))
+                        }
+                    )
+            }
+            .padding()
+            
+            Text("Selected Range: \(Int(lowerValue * 100)) - \(Int(upperValue * 100))")
+                .padding()
+        }
+        .padding()
+    }
+    
+    private func knobPosition(for value: CGFloat) -> CGFloat {
+        return value * UIScreen.main.bounds.width
+    }
+}
+//struct NewSlider: View {
+//    @State private var rangeValue: ClosedRange<Double> = 20.0...80.0
+//    
+//    var body: some View {
+//        VStack {
+//            Text("Range Slider Example")
+//                .font(.title)
+//                .padding()
+//            
+//            ZStack {
+//                
+//                Slider(value: Binding(
+//                    get: { self.rangeValue.lowerBound },
+//                    set: { self.rangeValue = min($0, self.rangeValue.upperBound)...self.rangeValue.upperBound }
+//                ), in: 0...100, step: 1)
+//                .zIndex(0)
+//                .layoutPriority(1)
+//                Slider(value: Binding(
+//                    get: { self.rangeValue.upperBound },
+//                    set: { self.rangeValue = self.rangeValue.lowerBound...max($0, self.rangeValue.lowerBound) }
+//                ), in: 0...100, step: 1)
+//                .rotationEffect(Angle(degrees: 180))
+//                .zIndex(1)
+//            }
+//            .padding()
+//            
+//            HStack {
+//                Text("Min: \(Int(rangeValue.lowerBound))")
+//                Slider(value: Binding(
+//                    get: { self.rangeValue.lowerBound },
+//                    set: { self.rangeValue = min($0, self.rangeValue.upperBound)...self.rangeValue.upperBound }
+//                ), in: 0...100, step: 1)
+//            }
+//            .padding()
+//            
+//            
+//            HStack {
+//                Text("Max: \(Int(rangeValue.upperBound))")
+//                Slider(value: Binding(
+//                    get: { self.rangeValue.upperBound },
+//                    set: { self.rangeValue = self.rangeValue.lowerBound...max($0, self.rangeValue.lowerBound) }
+//                ), in: 0...100, step: 1)
+//                .rotationEffect(Angle(degrees: 180))
+//            }
+//            .padding()
+//            
+//            Text("Selected Range: \(Int(rangeValue.lowerBound)) - \(Int(rangeValue.upperBound))")
+//                .padding()
+//        }
+//        .padding()
+//    }
+//}
+
+#Preview {
+    NewSlider()
+}

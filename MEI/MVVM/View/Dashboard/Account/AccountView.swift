@@ -287,56 +287,64 @@ struct AccountView: View {
     
     func availability(_ index: Int,_ availability: Availability) -> some View {
         return VStack(spacing: 0) {
-            VStack(alignment: .center, spacing: 7) {
-                    HStack {
-                        Text(availability.day)
-                            .font(MeiFontMontserrat.semiBold(size: 14))
-                            .foregroundColor(MeiColor.black)
-                            .frame(alignment: .leading)
-                            .lineLimit(1)
-                        Spacer()
-                    }
-                    if self.selectedTimeSlotIndex == index {
-                        AttributedText(html: htmlText, numberOfLines: 0)
-                            .padding(0)
-                    } else {
-                        AttributedText(html: htmlText, numberOfLines: 1)
-                            .padding(0)
-                    }
-                    /* used this scroll view foreach loop if slot time is not html string
-                    ScrollView(.vertical,showsIndicators: false) {
-                        LazyVStack(spacing: 3) {
-                            ForEach(Array(availability.slots.enumerated()), id: \.offset) { index, slot in
-                                availabilityTimeSlot(slot)
-                            }
-                        }
+            VStack(alignment: .center, spacing: 0) {
+                HStack {
+                    Text(availability.day)
+                        .font(MeiFontMontserrat.semiBold(size: 14))
+                        .foregroundColor(MeiColor.black)
+                        .frame(alignment: .leading)
+                        .lineLimit(1)
+                    Spacer()
+                }
+                Spacer().frame(height: 7)
+                if self.selectedTimeSlotIndex == index {
+                    AttributedText(html: htmlText, numberOfLines: 0)
                         .padding(0)
-                    }.padding(0)
-                     */
-                    Button {
-                        self.selectedTimeSlotIndex = (self.selectedTimeSlotIndex == index) ? nil : index
-                    } label: {
-                        if (selectedTimeSlotIndex ==  index) {
-                            Image(.iconDown)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 9,height: 4)
-                                .rotationEffect(.degrees(180))
-                        } else {
-                            Image(.iconDown)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 9,height: 4)
-                        }
+                } else {
+                    AttributedText(html: htmlText, numberOfLines: 1)
+                        .padding(0)
+                }
+                /* used this scroll view foreach loop if slot time is not html string
+                 ScrollView(.vertical,showsIndicators: false) {
+                 LazyVStack(spacing: 3) {
+                 ForEach(Array(availability.slots.enumerated()), id: \.offset) { index, slot in
+                 availabilityTimeSlot(slot)
+                 }
+                 }
+                 .padding(0)
+                 }.padding(0)
+                 */
+                
+                Button {
+                    self.selectedTimeSlotIndex = (self.selectedTimeSlotIndex == index) ? nil : index
+                } label: {
+                    if (selectedTimeSlotIndex ==  index) {
+                        Image(.iconDown)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 9,height: 4)
+                            .rotationEffect(.degrees(180))
+                            .padding(.top,7)
+                            .padding(.horizontal,10)
+                            .padding(.bottom,10)
+                    } else {
+                        Image(.iconDown)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 9,height: 4)
+                            .padding(.top,7)
+                            .padding(.horizontal,10)
+                            .padding(.bottom,10)
                     }
                 }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 10)
-                .clipShape(RoundedRectangle(cornerRadius: 15))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 15)
-                        .stroke(MeiColor.lightGray, lineWidth: 1)
-                )
+            }
+            .padding(.horizontal, 10)
+            .padding(.top, 10)
+            .clipShape(RoundedRectangle(cornerRadius: 15))
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(MeiColor.lightGray, lineWidth: 1)
+            )
         }.frame(width: 130)
     }
     

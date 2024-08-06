@@ -12,6 +12,7 @@ struct ChooseServiceView: View {
     let data : [String] = ["Csd","cs","Csd","cs","Csd","cs","Csd","cs","Csd","cs"]
     
     @State private var showingAlert: Bool = false
+    @State private var showingAlertAdditionalInformationPopUpView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
     @State private var agreeWithAdditionalFee: Bool = false
     @State private var isActiveDropServiceAddressView: Bool = false
@@ -36,6 +37,7 @@ struct ChooseServiceView: View {
                 AdditionalDeliveryFeePopUpView(actionYes: {
                     self.agreeWithAdditionalFee = true
                     self.showingAlert = false
+                    self.showingAlertAdditionalInformationPopUpView = true
                 }, actionNo: {
                     self.agreeWithAdditionalFee = false
                     self.showingAlert = false
@@ -43,6 +45,10 @@ struct ChooseServiceView: View {
             } else if showingCategorySubcategoryDetail == true {
                 CategorySubCategoryPopView {
                     self.showingCategorySubcategoryDetail = false
+                }
+            } else if showingAlertAdditionalInformationPopUpView {
+                AdditionalInformationPopUpView { text in
+                    self.showingAlertAdditionalInformationPopUpView = false
                 }
             }
         })

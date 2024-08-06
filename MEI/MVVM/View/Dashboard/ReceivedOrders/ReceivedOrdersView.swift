@@ -122,12 +122,12 @@ struct ReceivedOrdersView: View {
                         .cornerRadius(20)
                         .sheet(isPresented: $isActiveSortbyView) {
                             if #available(iOS 16.4, *) {
-                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                SortbyViewSecond()                         .presentationDetents([.height(200), .large])
                                     .presentationDragIndicator(.visible)
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
-                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                SortbyViewSecond()                         .presentationDetents([.height(200), .large])
                                     .presentationDragIndicator(.visible)
                             }
                         }
