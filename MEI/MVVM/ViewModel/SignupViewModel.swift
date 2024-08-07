@@ -45,11 +45,20 @@ class SignupViewModel: ObservableObject {
     var signupAttributtedString: AttributedString {
         let string = LocalizedText.login
         var attributedString = AttributedString(string)
+        var attributedString2 = AttributedString(LocalizedText.already_have_an_account + " ")
+        var attributedString3 = AttributedString(" " + LocalizedText.now + ".")
+        
+        attributedString2.foregroundColor = MeiColor.black
+        attributedString2.font = MeiFontMontserrat.medium(size: 13.0)
+        
+        attributedString3.foregroundColor = MeiColor.black
+        attributedString3.font = MeiFontMontserrat.medium(size: 13.0)
+        
         // 1
         attributedString.foregroundColor = MeiColor.black
         attributedString.font = MeiFontMontserrat.semiBold(size: 13.0)
         attributedString.underlineStyle = .single
-        return attributedString
+        return (attributedString2 + attributedString + attributedString3)
     }
     
     func callSignupApi(compilation: @escaping (_ status: Bool) -> Void) {

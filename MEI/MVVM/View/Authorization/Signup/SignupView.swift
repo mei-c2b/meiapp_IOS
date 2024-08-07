@@ -105,31 +105,11 @@ struct SignupView: View {
                         //
                         //                })
                         VStack(spacing: 18.0) {
-                            
-                            //don't have an account button
-                            //                    //Method one
-                            //                    Text(self.alreadyHaveAccountAttributedString)
-                            ////                        .font(MeiFontMontserrat.medium(size: 13.0))
-                            //                        .foregroundColor(MeiColor.black)
-                            //                        .gesture(
-                            //                            TapGesture()
-                            //                                .onEnded({ value in
-                            //                                })
-                            //                        )
-                            //Method two
-                            HStack(spacing: 5.0) {
-                                Text(LocalizedText.already_have_an_account)
-                                    .font(MeiFontMontserrat.medium(size: 13.0))
-                                    .foregroundColor(MeiColor.black)
-                                Text(self.viewModel.signupAttributtedString)
+                            HStack(spacing: 5.0) {                                Text(self.viewModel.signupAttributtedString)
                                     .onTapGesture {
                                         actionLogin()
                                     }
-                                Text(LocalizedText.now + ".")
-                                    .font(MeiFontMontserrat.medium(size: 13.0))
-                                    .foregroundColor(MeiColor.black)
                             }
-                            
                             Button {
                                 actionSignupButton()
                             } label: {

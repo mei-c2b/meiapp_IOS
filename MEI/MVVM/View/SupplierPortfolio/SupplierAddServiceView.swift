@@ -10,14 +10,14 @@ import SwiftUI
 struct SupplierAddServiceView: View {
     
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = SupplierAddServiceViewModel()
+    @StateObject var viewModel = SupplierAddServiceViewModel()
     @FocusState var isServiceFocused:Bool
     @FocusState var isCategoryFocused:Bool
     @FocusState var isSubCategoryFocused:Bool
     @FocusState var isUnityMeasureFocused:Bool
     @FocusState var isPriceFocused:Bool
     @State var itemWith: CGFloat = 50
-    @State var data: [String] = ["Afds","Art","Art","Afds","Art","Art", "d","njdksncjdks","cdscdsjk"]
+//    @State var data: [String] = ["Afds","Art","Art","Afds","Art","Art", "d","njdksncjdks","cdscdsjk"]
     @State var categoryHeight: CGFloat = 60
     var body: some View {
         VStack{
@@ -87,7 +87,7 @@ struct SupplierAddServiceView: View {
                                                     .font(MeiFontMontserrat.medium(size: 12.0))
                                                     .padding(.horizontal, 12)
                                                 Button {
-                                                    
+                                                    viewModel.data.removeLast()
                                                 } label: {
                                                     Image(.iconClose)
                                                         .renderingMode(.template)

@@ -108,7 +108,7 @@ struct LoginView: View {
                                 Button {
                                     actionForgotPasswordButton()
                                 } label: {
-                                    Text(LocalizedText.forgotPassword+"?")
+                                    Text(LocalizedText.forgotPassword_)
                                         .font(MeiFontMontserrat.medium(size: 13.0))
                                         .foregroundColor(MeiColor.red)
                                 }
@@ -121,31 +121,12 @@ struct LoginView: View {
                         //
                         //                })
                         VStack(spacing: 18.0) {
-                            
-                            //don't have an account button
-                            //                    //Method one
-                            //                    Text(self.dontHaveAccountAttributedString)
-                            ////                        .font(MeiFontMontserrat.medium(size: 13.0))
-                            //                        .foregroundColor(MeiColor.black)
-                            //                        .gesture(
-                            //                            TapGesture()
-                            //                                .onEnded({ value in
-                            //                                })
-                            //                        )
-                            //Method two
-                            HStack(spacing: 5.0) {
-                                Text(LocalizedText.don_not_have_an_account)
-                                    .font(MeiFontMontserrat.medium(size: 13.0))
-                                    .foregroundColor(MeiColor.black)
+                            HStack(spacing: 0) {
                                 Text(self.viewModel.signupAttributtedString)
                                     .onTapGesture {
                                         actionSignup()
                                     }
-                                Text(LocalizedText.now + ".")
-                                    .font(MeiFontMontserrat.medium(size: 13.0))
-                                    .foregroundColor(MeiColor.black)
                             }
-                            
                             Button {
                                 actionLoginButton()
                             } label: {

@@ -26,15 +26,24 @@ class LoginViewModel: ObservableObject {
 
         return attributedString
     }
-        
+    
     var signupAttributtedString: AttributedString {
         let string = LocalizedText.sign_up
         var attributedString = AttributedString(string)
+        var attributedString2 = AttributedString(LocalizedText.don_not_have_an_account + " ")
+        var attributedString3 = AttributedString(" " + LocalizedText.now + ".")
         // 1
+        
+        attributedString2.foregroundColor = MeiColor.black
+        attributedString2.font = MeiFontMontserrat.medium(size: 13.0)
+        
+        attributedString3.foregroundColor = MeiColor.black
+        attributedString3.font = MeiFontMontserrat.medium(size: 13.0)
+        
         attributedString.foregroundColor = MeiColor.black
         attributedString.font = MeiFontMontserrat.semiBold(size: 13.0)
         attributedString.underlineStyle = .single
-        return attributedString
+        return (attributedString2 + attributedString + attributedString3)
     }
     
     func callLoginApi(compilation: @escaping (_ status: Bool) -> Void) {

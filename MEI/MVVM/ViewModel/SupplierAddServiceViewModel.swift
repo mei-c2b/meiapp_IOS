@@ -18,7 +18,7 @@ class SupplierAddServiceViewModel: ObservableObject {
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @Published var categorySubcategaoryCount: Int = 0
-    @State var data:[String] = ["Art | Craft"]
+    @Published var data:[String] = []//["Art | Craft"]
     
 //    func validate() -> Bool {
 //        var isValid: Bool = false
@@ -48,8 +48,8 @@ class SupplierAddServiceViewModel: ObservableObject {
     }
     
     func appendCategory() {
-        let textArr = ["Art | Craft", "Art | painting","Art | drawing","Art | model","Art | design"]
-        data = data + ["Art | painting"]
+        let textArr: [String] = ["Art | Craft", "Art | painting","Art | drawing","Art | model","Art | design"]
+        data = data + [textArr.randomElement() ?? "Art | painting"]
         print("Appended data: \(data)")
     }
 }

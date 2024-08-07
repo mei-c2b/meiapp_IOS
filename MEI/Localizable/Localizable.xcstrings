@@ -155,6 +155,47 @@
         }
       }
     },
+    "Accept" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annehmen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accetta"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceitar"
+          }
+        }
+      }
+    },
+    "Accept Order" : {
+      "extractionState" : "manual"
+    },
+    "Access waits before\\nlogging in" : {
+      "extractionState" : "manual"
+    },
     "Account" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -186,6 +227,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conta"
+          }
+        }
+      }
+    },
+    "Account setting and login" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto- und Verbindungsaufbau"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuración de cuenta y conexión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuration du compte et de la connexion"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account e configurazione della connessione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configuração de conta e conexão"
+          }
+        }
+      }
+    },
+    "Account will be charged for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Konto wird innerhalb von 24 Stunden vor Ablauf des aktuellen Zeitraums für die Erneuerung belastet, wobei die Kosten für die Erneuerung angegeben werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La renovación se cargará en la cuenta dentro de las 24 horas anteriores a la finalización del período actual, e identificará el coste de la renovación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le compte sera facturé pour le renouvellement dans les 24 heures précédant la fin de la période en cours, et identifiera le coût du renouvellement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'account verrà addebitato per il rinnovo entro 24 ore prima della scadenza del periodo in corso, con l'indicazione del costo del rinnovo."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A renovação da conta será cobrada dentro de 24 horas antes do final do período atual, e identificará o custo da renovação."
           }
         }
       }
@@ -260,7 +371,77 @@
         }
       }
     },
+    "Add Review" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewertung hinzufügen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir una reseña"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un commentaire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi recensione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar revisão"
+          }
+        }
+      }
+    },
     "Add something about you and your experience" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügen Sie etwas über sich und Ihre Erfahrungen hinzu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega algo sobre ti y tu experiencia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione algo sobre você e sua experiência"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi qualcosa su di te e sulla tua esperienza"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione algo sobre você e sua experiência"
+          }
+        }
+      }
+    },
+    "Add/Change Bank Details" : {
       "extractionState" : "manual"
     },
     "Additional Direction" : {
@@ -298,6 +479,47 @@
         }
       }
     },
+    "Additional Directions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusätzliche Informationen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informaciones adicionales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Information additionnelle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni aggiuntive"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informações adicionais"
+          }
+        }
+      }
+    },
+    "Additional Fee" : {
+      "extractionState" : "manual"
+    },
+    "Additional Information" : {
+      "extractionState" : "manual"
+    },
     "Address" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -310,7 +532,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DIRECCIÓN"
+            "value" : "Dirección"
           }
         },
         "fr" : {
@@ -328,7 +550,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Morada"
+            "value" : "Endereço"
           }
         }
       }
@@ -368,6 +590,9 @@
         }
       }
     },
+    "All" : {
+      "extractionState" : "manual"
+    },
     "Already have an account?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -399,6 +624,44 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "já tem conta?"
+          }
+        }
+      }
+    },
+    "An additional delivery fee may be charged later by the supplier." : {
+      "extractionState" : "manual"
+    },
+    "Annual Subscription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jahresabonnement"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscripción anual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement annuel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbonamento annuale"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinatura Anual"
           }
         }
       }
@@ -438,11 +701,116 @@
         }
       }
     },
-    "Are you sure you want to delete your account? This will permanently erase your account." : {
-
+    "Apply" : {
+      "extractionState" : "manual"
     },
-    "Are you sure you want to logout your account?" : {
-
+    "Are you sure you want to Cancel Request?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sind Sie sicher, dass Sie die Bestellung stornieren möchten?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Estás seguro de que deseas cancelar el pedido?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Êtes-vous sûr de vouloir annuler la commande ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei sicuro di voler annullare l'ordine?"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tem certeza que você quer cancelar o pedido?"
+          }
+        }
+      }
+    },
+    "Are you sure you want to delete your account? All of your data will be permanently deleted." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möchten Sie Ihr Konto wirklich löschen? Alle Ihre Daten werden dauerhaft gelöscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Está seguro de que desea eliminar su cuenta? Todos sus datos serán eliminados permanentemente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voulez-vous vraiment supprimer votre compte ? Toutes vos données seront définitivement supprimées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei sicuro di voler eliminare il tuo account? Tutti i tuoi dati verranno eliminati definitivamente."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tem certeza de que deseja excluir sua conta? Todos os seus dados serão excluídos permanentemente."
+          }
+        }
+      }
+    },
+    "Are you sure you want to logout?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sind Sie sicher, dass Sie gehen wollen?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Seguro que quieres desconectarse?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Êtes-vous sûr de vouloir vous déconnecter?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei sicuro di voler disconnetterti?"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tem certeza que deseja sair?"
+          }
+        }
+      }
+    },
+    "Are you sure you want to raise\\nthe dispute?" : {
+      "extractionState" : "manual"
     },
     "Avenida das Flores, 730 - Bom Jardim sector 47 dk" : {
 
@@ -482,8 +850,90 @@
         }
       }
     },
+    "Bank Account Details" : {
+      "extractionState" : "manual"
+    },
+    "Bank Details" : {
+      "extractionState" : "manual"
+    },
+    "Bank details are verified" : {
+      "extractionState" : "manual"
+    },
+    "Be found easily by your customers. The success of your business in just a few clicks!" : {
+      "extractionState" : "manual"
+    },
     "Become a Supplier" : {
       "extractionState" : "manual"
+    },
+    "Book for" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrieren durch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libro para"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réserver"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riservare"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reserve para"
+          }
+        }
+      }
+    },
+    "Booking Address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchungsadresse"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirección de reserva"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse de réservation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indirizzo di prenotazione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endereço para reserva"
+          }
+        }
+      }
     },
     "Booking Date" : {
       "extractionState" : "manual",
@@ -561,11 +1011,48 @@
     "Business Info" : {
       "extractionState" : "manual"
     },
+    "Buy" : {
+      "extractionState" : "manual"
+    },
     "Camera" : {
 
     },
     "Cancel" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancelar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Annuler"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Annulla"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Cancel order" : {
+      "extractionState" : "manual"
     },
     "Canceled" : {
       "extractionState" : "manual",
@@ -605,6 +1092,111 @@
     "Category" : {
       "extractionState" : "manual"
     },
+    "Change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiare"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trocar"
+          }
+        }
+      }
+    },
+    "Change App Language" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sprache ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar el idioma de la aplicación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer la langue de l'application"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia la lingua dell'app"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alterar idioma do aplicativo"
+          }
+        }
+      }
+    },
+    "Change Language" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar idioma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer de langue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia lingua"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mudar idioma"
+          }
+        }
+      }
+    },
     "Chats" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -636,6 +1228,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bate-papos"
+          }
+        }
+      }
+    },
+    "Check your mail address again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfen Sie noch einmal Ihre Mailadresse"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compruebe de nuevo su dirección de correo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez à nouveau votre adresse e-mail"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricontrollate il vostro indirizzo di posta elettronica"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique novamente seu endereço postal"
           }
         }
       }
@@ -684,31 +1311,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name der Firma"
+            "value" : "Unternehmen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "nombre de empresa"
+            "value" : "Empresa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nom de l'entreprise"
+            "value" : "Société"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome della ditta"
+            "value" : "Società"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "nome da empresa"
+            "value" : "Empresa"
           }
         }
       }
@@ -783,6 +1410,44 @@
         }
       }
     },
+    "Complete this job" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertigstellung der Dienstleistung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completar el servicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer ce travail"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminare il servizio"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluir o serviço"
+          }
+        }
+      }
+    },
+    "Complete this order" : {
+      "extractionState" : "manual"
+    },
     "Completed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -818,6 +1483,53 @@
         }
       }
     },
+    "Confirmed" : {
+      "extractionState" : "manual"
+    },
+    "Continue" : {
+      "extractionState" : "manual"
+    },
+    "Conversation" : {
+      "extractionState" : "manual"
+    },
+    "Cost" : {
+      "extractionState" : "manual"
+    },
+    "Cost/Hour" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wert / Stunde"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor / Hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarif / Heure"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valore/Ora"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valor / Hora"
+          }
+        }
+      }
+    },
     "Create a new account" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -848,7 +1560,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Criar uma nova conta"
+            "value" : "Crie uma nova conta"
           }
         }
       }
@@ -856,17 +1568,70 @@
     "Custom Range Selector" : {
 
     },
+    "Date/Time" : {
+      "extractionState" : "manual"
+    },
     "Day on/off" : {
 
     },
-    "Delete" : {
-
+    "Decline" : {
+      "extractionState" : "manual"
     },
-    "Delete Account" : {
-
+    "Delete Your Account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lösche deinen Account"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar su cuenta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer votre compte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancella il tuo account"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluir sua conta"
+          }
+        }
+      }
+    },
+    "Delivery" : {
+      "extractionState" : "manual"
     },
     "Delivery  is not required for this order " : {
 
+    },
+    "Delivery at your address" : {
+      "extractionState" : "manual"
+    },
+    "Delivery is not required for this order" : {
+      "extractionState" : "manual"
+    },
+    "Discount" : {
+      "extractionState" : "manual"
+    },
+    "Dispute" : {
+      "extractionState" : "manual"
+    },
+    "Do you want to proceed?" : {
+      "extractionState" : "manual"
     },
     "Document" : {
       "extractionState" : "manual"
@@ -985,6 +1750,9 @@
         }
       }
     },
+    "Email Address" : {
+      "extractionState" : "manual"
+    },
     "English" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1096,31 +1864,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geben Sie den Firmennamen ein ..."
+            "value" : "Firmenname eingeben…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduzca el nombre de la empresa..."
+            "value" : "Introduzca el nombre de la empresa…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrez le nom de l'entreprise..."
+            "value" : "Entrez le nom de la société…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci il nome dell'azienda..."
+            "value" : "Inserire il nome della società…"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduza o nome da empresa..."
+            "value" : "Digite o nome da empresa…"
           }
         }
       }
@@ -1204,37 +1972,40 @@
         }
       }
     },
+    "Enter Fee..." : {
+      "extractionState" : "manual"
+    },
     "Enter First Name..." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitte Vornamen eingeben..."
+            "value" : "Vornamen eingeben…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduzca el nombre..."
+            "value" : "Introduzca el nombre…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrez votre prénom..."
+            "value" : "Entrez le prénom…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci il nome..."
+            "value" : "Inserire il cognome…"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduza o primeiro nome..."
+            "value" : "Digite o primeiro nome…"
           }
         }
       }
@@ -1245,19 +2016,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nachnamen eingeben..."
+            "value" : "Nachname eingeben…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduzca el apellido..."
+            "value" : "Introduzca el apellido…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrer le nom de famille..."
+            "value" : "Entrez le nom de famille…"
           }
         },
         "it" : {
@@ -1269,7 +2040,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduza o último nome..."
+            "value" : "Digite o sobrenome…"
           }
         }
       }
@@ -1280,40 +2051,45 @@
     "Enter Password" : {
       "extractionState" : "manual",
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passwort eingeben..."
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter Password..."
+            "value" : "Enter Password"
+          }
+        }
+      }
+    },
+    "Enter Password…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort eingeben…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introducir la contraseña..."
+            "value" : "Introduce la contraseña…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entrer le mot de passe..."
+            "value" : "Informez le mot de passe…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserire la password..."
+            "value" : "Inserisci la password…"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduza a senha..."
+            "value" : "Informe a senha…"
           }
         }
       }
@@ -1324,8 +2100,49 @@
     "Enter Service..." : {
       "extractionState" : "manual"
     },
+    "Enter Your Reason..." : {
+      "extractionState" : "manual"
+    },
+    "Enter_Discount..." : {
+      "extractionState" : "manual"
+    },
     "error" : {
       "extractionState" : "manual"
+    },
+    "FAQs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FAQs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FAQ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FAQ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FAQ"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FAQs"
+          }
+        }
+      }
     },
     "Fill your personal details" : {
       "extractionState" : "manual",
@@ -1362,19 +2179,89 @@
         }
       }
     },
+    "Filter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtro"
+          }
+        }
+      }
+    },
+    "Finish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finitura"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Término"
+          }
+        }
+      }
+    },
     "First Name" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vorname"
+            "value" : "Name"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre de pila"
+            "value" : "Nombre"
           }
         },
         "fr" : {
@@ -1386,16 +2273,22 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome di battesimo"
+            "value" : "Nome"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nome próprio"
+            "value" : "Nome"
           }
         }
       }
+    },
+    "For Customers" : {
+      "extractionState" : "manual"
+    },
+    "For Suppliers" : {
+      "extractionState" : "manual"
     },
     "Forgot Password" : {
       "extractionState" : "manual",
@@ -1414,8 +2307,8 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "¿Has olvidado tu contraseña"
+            "state" : "translated",
+            "value" : "Has olvidado tu contraseña"
           }
         },
         "fr" : {
@@ -1433,13 +2326,159 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esqueceu-se da sua senha"
+            "value" : "Esqueceu sua senha"
+          }
+        }
+      }
+    },
+    "Forgot Password?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haben Sie Ihr Passwort vergessen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgot Password?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Olvido la contraseña?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mot de passe oublié ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha dimenticato la password?"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esqueceu a senha?"
+          }
+        }
+      }
+    },
+    "Form your Schedule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen Sie uns Ihre Verfügbarkeit mit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informa su disponibilidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informez vos disponibilités"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comunica la tua disponibilità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe sua disponibilidade"
           }
         }
       }
     },
     "French" : {
       "extractionState" : "manual"
+    },
+    "Frequently Asked Questions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Häufig gestellte Fragen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preguntas frecuentes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questions courantes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domande comuni"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perguntas frequentes"
+          }
+        }
+      }
+    },
+    "Friday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freitag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viernes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vendredi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venerdì"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sexta-feira"
+          }
+        }
+      }
     },
     "German" : {
       "extractionState" : "manual"
@@ -1475,6 +2514,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faça qualquer coisa"
+          }
+        }
+      }
+    },
+    "Give your Rating" : {
+      "extractionState" : "manual"
+    },
+    "Have everything you need! Tell us what you need, where you need it and when you need it." : {
+      "extractionState" : "manual"
+    },
+    "Hey" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Hola"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonjour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciao"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olá"
           }
         }
       }
@@ -1549,6 +2629,50 @@
         }
       }
     },
+    "Hours" : {
+      "extractionState" : "manual"
+    },
+    "In case you want to switch account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falls Sie sich mit einem anderen Konto anmelden möchten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectarse O conectarse con otra cuenta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou se connecter avec un autre compte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nel caso in cui desideri cambiare account"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você quiser mudar de conta"
+          }
+        }
+      }
+    },
+    "In Complete" : {
+      "extractionState" : "manual"
+    },
+    "In Dispute" : {
+      "extractionState" : "manual"
+    },
     "Information" : {
       "extractionState" : "manual"
     },
@@ -1587,6 +2711,9 @@
         }
       }
     },
+    "isVerified" : {
+      "extractionState" : "manual"
+    },
     "Italian" : {
       "extractionState" : "manual"
     },
@@ -1610,13 +2737,48 @@
     "Johny Mira" : {
 
     },
+    "Km" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "km"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "km"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "km"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "km"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "km"
+          }
+        }
+      }
+    },
     "Last Name" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Familienname, Nachname"
+            "value" : "Nachname"
           }
         },
         "es" : {
@@ -1628,7 +2790,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nom de famille"
+            "value" : "Nom"
           }
         },
         "it" : {
@@ -1640,7 +2802,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Último nome"
+            "value" : "Sobrenome"
           }
         }
       }
@@ -1676,6 +2838,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conectar-se"
+          }
+        }
+      }
+    },
+    "Login required for any service you want." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für jeden gewünschten Dienst ist eine Anmeldung erforderlich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es necesario iniciar sesión para cualquier servicio que desee."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion requise pour tout service que vous souhaitez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Login richiesto per qualsiasi servizio desiderato."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Login necessário para qualquer serviço que você desejar."
           }
         }
       }
@@ -1716,10 +2913,39 @@
       }
     },
     "Logout" : {
-
-    },
-    "Logout Account" : {
-
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung auflösen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectarse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se déconnecter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnettersi"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconectar-se"
+          }
+        }
+      }
     },
     "Lorem im dolor sit amet, consectetur adipising elit. Pellentesque et ligula id psunulla" : {
 
@@ -1777,8 +3003,112 @@
     "MEI App" : {
 
     },
+    "Minutes" : {
+      "extractionState" : "manual"
+    },
     "Monday" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lunes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lundi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lunedì"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segunda-feira"
+          }
+        }
+      }
+    },
+    "Monthly Subscription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monatliches Abonnement"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscripción mensual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement mensuel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbonamento mensile"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinatura Mensal"
+          }
+        }
+      }
+    },
+    "My Qualification" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Qualifikation"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis calificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ma qualification"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mie qualifiche"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minha qualificação"
+          }
+        }
+      }
     },
     "My Reviews" : {
       "extractionState" : "manual"
@@ -1819,7 +3149,39 @@
       }
     },
     "Nationality" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nationalität"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacionalidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nationalité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nazionalità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacionalidade"
+          }
+        }
+      }
     },
     "Network connection seems to be offline." : {
       "localizations" : {
@@ -1925,12 +3287,15 @@
         }
       }
     },
+    "No" : {
+      "extractionState" : "manual"
+    },
     "No data found" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Daten gefunden"
+            "value" : "keine Daten gefunden"
           }
         },
         "es" : {
@@ -1942,19 +3307,54 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune donnée disponible"
+            "value" : "Aucun"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun dato trovato"
+            "value" : "nessun dato trovato"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhum dado encontrado"
+            "value" : "nenhum dado encontrado"
+          }
+        }
+      }
+    },
+    "No reviews yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Bewertung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay reseñas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore d'avis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessuna recensione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma avaliação ainda"
           }
         }
       }
@@ -1993,6 +3393,9 @@
           }
         }
       }
+    },
+    "Not mandatory" : {
+      "extractionState" : "manual"
     },
     "Notification" : {
       "extractionState" : "manual",
@@ -2070,7 +3473,7 @@
         }
       }
     },
-    "ok" : {
+    "Ok" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2088,7 +3491,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "d'accord"
+            "value" : "Ok"
           }
         },
         "it" : {
@@ -2100,7 +3503,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ok"
+            "value" : "Ok"
           }
         }
       }
@@ -2175,6 +3578,53 @@
         }
       }
     },
+    "Order Cancelled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auftrag storniert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedido cancelado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande annulée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordine annullato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pedido cancelado"
+          }
+        }
+      }
+    },
+    "Order Date" : {
+      "extractionState" : "manual"
+    },
+    "Order Details" : {
+      "extractionState" : "manual"
+    },
+    "Order Not Completed" : {
+      "extractionState" : "manual"
+    },
+    "Order Summary" : {
+      "extractionState" : "manual"
+    },
     "Organization" : {
       "extractionState" : "manual"
     },
@@ -2231,7 +3681,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La contraseña debe contener al menos 8 caracteres"
+            "value" : "Introduzca el nombre…"
           }
         },
         "fr" : {
@@ -2249,7 +3699,118 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A palavra-passe deve conter pelo menos 8 caracteres"
+            "value" : "A senha deve conter pelo menos 8 caracteres"
+          }
+        }
+      }
+    },
+    "Pay online" : {
+      "extractionState" : "manual"
+    },
+    "Payment" : {
+      "extractionState" : "manual"
+    },
+    "Payment Type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art der Zahlung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de pago"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type de paiement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità di pagamento"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo de Pagamento"
+          }
+        }
+      }
+    },
+    "Payment will be charged to iTunes Account at confirmation of purchase" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahlung wird nach der Kaufbestätigung von Ihrem iTunes-Konto abgebucht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El pago se cargará a su cuenta de iTunes en la confirmación de la compra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement sera débité de votre compte iTunes lors de la confirmation de l'achat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il pagamento verrà addebitato sul tuo account iTunes alla conferma dell'acquisto"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O pagamento será cobrado da sua conta iTunes no momento da confirmação da compra"
+          }
+        }
+      }
+    },
+    "Payment will be charged to Play Store Account at confirmation of purchase." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zahlung wird dem Play Store-Konto bei der Kaufbestätigung belastet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El pago se cargará a la cuenta de Play Store al confirmar la compra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement sera débité du compte Play Store lors de la confirmation de l'achat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il pagamento verrà addebitato sul conto Play Store al momento della conferma dell'acquisto."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O pagamento será cobrado na conta da Play Store na confirmação da compra."
           }
         }
       }
@@ -2288,6 +3849,9 @@
           }
         }
       }
+    },
+    "Pending Payment" : {
+      "extractionState" : "manual"
     },
     "Personal Details" : {
       "extractionState" : "manual",
@@ -2328,7 +3892,39 @@
       "extractionState" : "manual"
     },
     "Personalize your profile" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalisieren Sie Ihr Profil"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personaliza tu perfil"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnalisez votre profil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizza il tuo profilo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalize seu perfil"
+          }
+        }
+      }
     },
     "Photo Library" : {
 
@@ -2374,13 +3970,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitte überprüfen Sie Ihre E-Mail-Adresse"
+            "value" : "Bitte überprüfen Sie Ihre E-Mail Adresse"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por favor, compruebe su dirección de correo electrónico"
+            "value" : "Compruebe su dirección de correo electrónico"
           }
         },
         "fr" : {
@@ -2392,16 +3988,22 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controlla il tuo indirizzo email"
+            "value" : "Controllare l'indirizzo e-mail"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifique o seu endereço de e-mail"
+            "value" : "Por favor, verifique seu endereço de e-mail"
           }
         }
       }
+    },
+    "Please choose the services and/or products you want." : {
+      "extractionState" : "manual"
+    },
+    "Please enter Additional information..." : {
+      "extractionState" : "manual"
     },
     "Please enter your company name" : {
       "extractionState" : "manual",
@@ -2578,6 +4180,76 @@
         }
       }
     },
+    "Please login to continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte anmelden, um fortzufahren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor inicie sesión para continuar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez vous connecter pour continuer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effettua il login per continuare"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, faça login para continuar"
+          }
+        }
+      }
+    },
+    "Please select subscription type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte wählen Sie die Art des Abonnements"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccione el tipo de suscripción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez sélectionner le type d'abonnement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selezionare il tipo di abbonamento"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favor selecionar o tipo de assinatura"
+          }
+        }
+      }
+    },
     "Please select your address" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2613,13 +4285,244 @@
         }
       }
     },
+    "Please select your nationality" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte wählen Sie Ihre Staatsangehörigkeit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccione su nacionalidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez sélectionner votre nationalité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selezionare la nazionalità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, selecione sua nacionalidade"
+          }
+        }
+      }
+    },
+    "Please upload your National ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte fügen Sie Ihr Identitätsdokument oder Reisepass bei"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjunte su documento de identidad o..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez joindre votre pièce d'identité ou votre passeport"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si prega di allegare il documento di identità o il passaporto"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favor anexar seu documento de identidade ou passaporte"
+          }
+        }
+      }
+    },
     "Portfolio" : {
       "extractionState" : "manual"
     },
     "Portuguese" : {
       "extractionState" : "manual"
     },
+    "Post Review" : {
+      "extractionState" : "manual"
+    },
+    "Post Review as Anonymous" : {
+      "extractionState" : "manual"
+    },
     "Price" : {
+      "extractionState" : "manual"
+    },
+    "Price Adjustments" : {
+      "extractionState" : "manual"
+    },
+    "Privacy Policy" : {
+      "extractionState" : "manual"
+    },
+    "Proceed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avancer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procedere"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prosseguir"
+          }
+        }
+      }
+    },
+    "Push Notifications" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push-Benachrichtigungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificaciones push"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications push"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifiche push"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações Push"
+          }
+        }
+      }
+    },
+    "Qty" : {
+      "extractionState" : "manual"
+    },
+    "Raise Dispute" : {
+      "extractionState" : "manual"
+    },
+    "Range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereich"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rayon"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raggio"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcance"
+          }
+        }
+      }
+    },
+    "Rating" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewertung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clasificación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classification"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classificazione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classificação"
+          }
+        }
+      }
+    },
+    "Reason" : {
       "extractionState" : "manual"
     },
     "Received Orders" : {
@@ -2657,11 +4560,128 @@
         }
       }
     },
+    "Reject Order" : {
+      "extractionState" : "manual"
+    },
+    "Rejected" : {
+      "extractionState" : "manual"
+    },
+    "Request online payment" : {
+      "extractionState" : "manual"
+    },
+    "Reset" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revenir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprendere"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar"
+          }
+        }
+      }
+    },
+    "Review Posted" : {
+      "extractionState" : "manual"
+    },
+    "Review Submitted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewertung gesendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reseña enviada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Évaluation envoyée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recensione inviata"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaliação enviada"
+          }
+        }
+      }
+    },
     "Reviews as Customer" : {
       "extractionState" : "manual"
     },
     "Reviews as Supplier" : {
       "extractionState" : "manual"
+    },
+    "Saturday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samstag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sábado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samedi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sabato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sábado"
+          }
+        }
+      }
     },
     "Save" : {
       "extractionState" : "manual",
@@ -2675,19 +4695,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ahorrar"
+            "value" : "Guardar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sauvegarder"
+            "value" : "S’inscrire"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salva"
+            "value" : "Registrati"
           }
         },
         "pt" : {
@@ -2771,6 +4791,41 @@
         }
       }
     },
+    "Search Location" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienstleistung suchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrar ubicacion"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouver l'emplacement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trova posizione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurar localização"
+          }
+        }
+      }
+    },
     "Search Orders..." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2802,6 +4857,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pesquisar encomendas..."
+          }
+        }
+      }
+    },
+    "Search…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchen…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Búsqueda…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca…"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca…"
           }
         }
       }
@@ -2879,6 +4969,41 @@
         }
       }
     },
+    "Select All" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle auswählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccionar todo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionner tout"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona tutti"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione Todos"
+          }
+        }
+      }
+    },
     "Select App Language" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2949,6 +5074,76 @@
         }
       }
     },
+    "Select your Nationality" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wählen Sie Ihre Staatsangehörigkeit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccione su nacionalidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez votre nationalité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selezionare la nazionalità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione sua nacionalidade"
+          }
+        }
+      }
+    },
+    "Select your qualifications" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wählen Sie Ihre Qualifikationen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleccione sus habilidades"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez vos compétences"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona le tue abilità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione suas qualificações"
+          }
+        }
+      }
+    },
     "Selected Range: %lld - %lld" : {
       "localizations" : {
         "en" : {
@@ -2959,37 +5154,145 @@
         }
       }
     },
+    "Service Time" : {
+      "extractionState" : "manual"
+    },
+    "Services" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienstleistungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prestations de service"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servizi"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviços"
+          }
+        }
+      }
+    },
+    "Set up push notification" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push-Benachrichtigungen zulassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorizar notificaciones push"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser les notifications push"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorizza le notifiche push"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorizar notificações Push"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurações"
+          }
+        }
+      }
+    },
     "Sign up" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Melden Sie sich an"
+            "value" : "Konto erstellen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inscribirse"
+            "value" : "Crear una cuenta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "S'inscrire"
+            "value" : "Créer un compte"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iscrizione"
+            "value" : "Creare un account"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inscrever-se"
+            "value" : "Criar conta"
           }
         }
       }
@@ -3000,19 +5303,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überspringen"
+            "value" : "überspringen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saltar"
+            "value" : "Omitir"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sauter"
+            "value" : "sauter"
           }
         },
         "it" : {
@@ -3024,7 +5327,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignorar"
+            "value" : "pular"
           }
         }
       }
@@ -3032,7 +5335,223 @@
     "Spanish" : {
       "extractionState" : "manual"
     },
+    "Start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginn"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Début"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizio"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Início"
+          }
+        }
+      }
+    },
+    "Start time and End time cannot be same" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startzeit und Endzeit können nicht identisch sein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La hora de inicio y la hora de finalización no pueden ser iguales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'heure de début et l'heure de fin ne peuvent pas être identiques"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'ora di inizio e l'ora di fine non possono essere uguali"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hora inicial e a hora final não podem ser as mesmas"
+          }
+        }
+      }
+    },
+    "Start time should be less than end time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Startzeit sollte kleiner als die Endzeit sein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La hora de inicio debe ser menor que la hora de finalización"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'heure de début doit être inférieure à l'heure de fin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'ora di inizio deve essere inferiore all'ora di fine"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O tempo de início deve ser menor que o tempo final"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        }
+      }
+    },
     "Sub Category" : {
+      "extractionState" : "manual"
+    },
+    "Submit" : {
+      "extractionState" : "manual"
+    },
+    "Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Abonnement wird automatisch verlängert, es sei denn, die automatische Verlängerung wird mindestens 24 Stunden vor Ablauf des aktuellen Zeitraums deaktiviert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La suscripción se renueva automáticamente a menos que la renovación automática se desactive al menos 24 horas antes del final del período actual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'abonnement se renouvelle automatiquement sauf si le renouvellement automatique est désactivé au moins 24 heures avant la fin de la période en cours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'abbonamento si rinnova automaticamente a meno che il rinnovo automatico non venga disattivato almeno 24 ore prima della fine del periodo in corso"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A assinatura é renovada automaticamente, a menos que a renovação automática seja desativada pelo menos 24 horas antes do término do período atual"
+          }
+        }
+      }
+    },
+    "Sunday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonntag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domingo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimanche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domenica"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domingo"
+          }
+        }
+      }
+    },
+    "Supplier Name" : {
       "extractionState" : "manual"
     },
     "Supplier: Accpet Order" : {
@@ -3085,11 +5604,90 @@
         }
       }
     },
+    "Terms and Conditions" : {
+      "extractionState" : "manual"
+    },
     "text sdfsf" : {
 
     },
+    "The app that connects amazing customers with exceptional suppliers" : {
+      "extractionState" : "manual"
+    },
+    "Thursday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donnerstag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jueves"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeudi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giovedì"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quinta-feira"
+          }
+        }
+      }
+    },
     "toggle" : {
 
+    },
+    "Total" : {
+      "extractionState" : "manual"
+    },
+    "Total hours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stunden insgesamt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total de horas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre total d'heures"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ore totali"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total de horas"
+          }
+        }
+      }
     },
     "Transfer Center" : {
 
@@ -3097,11 +5695,198 @@
     "Transport  |  Transfer" : {
 
     },
+    "Tuesday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienstag"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Martes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mardi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Martedì"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terça-feira"
+          }
+        }
+      }
+    },
+    "Type your message here..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreiben Sie Ihre Nachricht hier"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escriba su mensaje aquí"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrivez votre message ici"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi qui il tuo messaggio"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escreva sua mensagem aqui"
+          }
+        }
+      }
+    },
     "Unity of Measure" : {
       "extractionState" : "manual"
     },
+    "Update" : {
+      "extractionState" : "manual"
+    },
+    "Upload National ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identitätsdokument / Reisepass"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documento de identidad / pasaporte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document d'identité / passeport"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documento d'identità/passaporto"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documento de identidade / passaporte"
+          }
+        }
+      }
+    },
     "Upload Photo..." : {
       "extractionState" : "manual"
+    },
+    "View disputes conversation" : {
+      "extractionState" : "manual"
+    },
+    "View Privacy Policy" : {
+      "extractionState" : "manual"
+    },
+    "View Terms and Conditions" : {
+      "extractionState" : "manual"
+    },
+    "Wait for the job to complete." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten, bis der Dienst abgeschlossen ist"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espere a que se complete el trabajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendez que la commande soit achevée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si prega di attendere la fine del servizio."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguarde a conclusão do trabalho."
+          }
+        }
+      }
+    },
+    "We will send instructions to reset password on your email address" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir werden Ihnen Anweisungen zum Zurücksetzen des Passworts an Ihre E-Mail-Adresse senden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le enviaremos las instrucciones para restablecer la contraseña a su dirección de correo electrónico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous vous enverrons les instructions pour réinitialiser votre mot de passe à votre adresse électronique."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invieremo le istruzioni per reimpostare la password al vostro indirizzo e-mail."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nós enviaremos instruções para redefinir a senha em seu endereço de e-mail"
+          }
+        }
+      }
     },
     "We will send instructions to reset password\\non your email address" : {
       "extractionState" : "manual",
@@ -3179,6 +5964,44 @@
         }
       }
     },
+    "Wednesday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittwoch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miércoles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mercredi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mercoledì"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quarta-feira"
+          }
+        }
+      }
+    },
+    "Welcome to Mei-App" : {
+      "extractionState" : "manual"
+    },
     "What are you looking for today?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3214,6 +6037,85 @@
         }
       }
     },
+    "What are you looking for?" : {
+      "extractionState" : "manual"
+    },
+    "Work exactly in work hours you'd like to." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeiten Sie nur so viel, wie Sie wollen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabaja solo durante el tiempo que quieras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travaillez seulement pendant la période que vous le souhaitez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavora solo per il tempo che vuoi."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabalhe apenas no horário em que desejar"
+          }
+        }
+      }
+    },
+    "Work in the time slots that are most convenient for you" : {
+      "extractionState" : "manual"
+    },
+    "Yes" : {
+      "extractionState" : "manual"
+    },
+    "You don't have any messages yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie haben noch keine Nachrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no tienes mensajes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous n'avez pas encore de messages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai ancora messaggi"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você não tem mensagens ainda"
+          }
+        }
+      }
+    },
     "You don't have\\nany messages yet." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3245,6 +6147,114 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não tem nenhum\nmensagens ainda."
+          }
+        }
+      }
+    },
+    "Your nationality document verification is rejected by the admin. So please refill the details again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Überprüfung Ihres Staatsangehörigkeitsdokuments wird vom Administrator abgelehnt. Füllen Sie daher bitte die Angaben erneut aus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El administrador rechaza la verificación de su documento de nacionalidad. Así que por favor vuelve a rellenar los datos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vérification de votre document de nationalité est rejetée par l’administrateur. Veuillez donc remplir à nouveau les détails."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La verifica del tuo documento di nazionalità è stata rifiutata dall’amministratore. Quindi, per favore, riempi nuovamente i dettagli."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A verificação do seu documento de nacionalidade foi rejeitada pelo administrador. Então, por favor, preencha os detalhes novamente."
+          }
+        }
+      }
+    },
+    "Your picked time should be different" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die von Ihnen gewählte Zeit sollte anders sein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su tiempo de recogida debe ser diferente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre heure de prélèvement devrait être différente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'orario di prelievo dovrebbe essere diverso"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu tempo escolhido deve ser diferente"
+          }
+        }
+      }
+    },
+    "Your Review" : {
+      "extractionState" : "manual"
+    },
+    "Your start time should be less than end time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Startzeit sollte kleiner als die Endzeit sein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La hora de inicio debe ser menor que la hora de finalización."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre heure de début doit être inférieure à l'heure de fin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'ora di inizio deve essere inferiore all'ora di fine."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu tempo de início deve ser menor que o tempo final"
           }
         }
       }

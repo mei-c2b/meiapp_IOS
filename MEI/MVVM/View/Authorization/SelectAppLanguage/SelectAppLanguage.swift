@@ -25,6 +25,7 @@ struct SelectAppLanguage: View {
                 selectAppLanguageHeader
             }
             VStack(spacing: 0){
+                Text("").frame(height: isComingFrom == .SettingsView ? 10 : 0)
                 GeometryReader { scrollContainerGeometryReader in
                     ScrollView {
                         LazyVGrid(columns: Array(repeating: GridItem(.fixed((scrollContainerGeometryReader.size.width-20)/2), spacing: 20), count: 2), spacing: 20) {

@@ -154,25 +154,25 @@ struct SettingsView: View {
             RoundedRectangle(cornerRadius: 8)
                 .stroke(MeiColor.lightGray, lineWidth: 1)
         )
-        .alert(Text("Delete Account"),isPresented: $showDeleteAccountAlert) {
+        .alert(Text(LocalizedText.delete_account),isPresented: $showDeleteAccountAlert) {
             Button(role: .destructive) {
                 // Handle the deletion.
                 actionDeteleButton()
             } label: {
-                Text("Delete")
+                Text(LocalizedText.delete)
             }
         } message: {
-            Text("Are you sure you want to delete your account? This will permanently erase your account.")
+            Text(LocalizedText.are_you_sure_you_want_to_delete_your_account__All_of_your_data_will_be_permanently_deleted_)
         }
-        .alert(Text("Logout Account"),isPresented: $showLogoutAlert) {
+        .alert(Text(LocalizedText.logout_account),isPresented: $showLogoutAlert) {
             Button(role: .destructive) {
                 // Handle the deletion.
                 actionLoginButton()
             } label: {
-                Text("Logout")
+                Text(LocalizedText.logout)
             }
         } message: {
-            Text("Are you sure you want to logout your account?")
+            Text(LocalizedText.are_you_sure_you_want_to_logout_)
         }
 
     }

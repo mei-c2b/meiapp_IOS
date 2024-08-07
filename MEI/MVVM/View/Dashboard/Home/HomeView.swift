@@ -10,7 +10,7 @@ import SwiftUI
 struct HomeView: View {
     @ObservedObject var viewModel = HomeViewModel()
     @State private var isActiveLoginView: Bool = false
-    @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? "Hey" : "Hey, John Doe"
+    @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? LocalizedText.hey : "\(LocalizedText.hey), John Doe"
     @State var isActiveServiceSupplierView: Bool = false
         
     //MARK: View
