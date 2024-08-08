@@ -163,6 +163,7 @@ struct TextFieldWithIconButtons: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 8)
                     .stroke(Color.gray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
             )
             .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
         }
@@ -225,6 +226,7 @@ struct TextEditorFieldView: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 8)
                     .stroke(Color.gray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
             )
             .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
         }
@@ -304,6 +306,7 @@ struct TextEditorField: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 8)
                     .stroke(Color.gray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
             )
             .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
         }

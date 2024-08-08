@@ -33,6 +33,7 @@ struct SupplierAddBusinessInformationView: View {
         VStack {
             supplierAddInfoView
             supplierAddInfoTextFields
+            supplierDocumentStatus
             supplierNextBottomButton
         }
         .onTapGesture {
@@ -97,36 +98,10 @@ struct SupplierAddBusinessInformationView: View {
                         .id(Field.informationField)
                         .frame(height: 108)
                         //nationality
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconNationality),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.nationality.uppercased(),
-                            text: $viewModel.nationality,
-                            placeholder: LocalizedText.__Select__, 
-                            rightButtonIcon: Image(.iconDown),
-                            frameRightButtonIcon: CGSize(width: 9, height:4),
-                            onRightButtonTap: {
-                                print("nationality down button tapped")
-                            }, 
-                            rightIconColor: MeiColor.gray,
-                            focusedField: isNationalityFocused
-                        )
+                        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.uppercased(),selectionOption: viewModel.selectionNationality, selectedOption: $viewModel.nationality)
                         .id(Field.nationalityField)
                         //document_type
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconDocument),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.document_type.uppercased(),
-                            text: $viewModel.documentType,
-                            placeholder: LocalizedText.__Select__,
-                            rightButtonIcon:Image(.iconDown),
-                            frameRightButtonIcon: CGSize(width: 9, height:4),
-                            onRightButtonTap: {
-                                print("document_type down button tapped")
-                            },
-                            rightIconColor: MeiColor.gray,
-                            focusedField: isDocumentTypeFocused
-                        )
+                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.uppercased(),selectionOption: viewModel.selectionDocumentType, selectedOption: $viewModel.documentType)
                         .id(Field.documentTypeField)
                         //document_number
                         TextFieldWithIconButtons(
@@ -147,20 +122,7 @@ struct SupplierAddBusinessInformationView: View {
                         )
                         .id(Field.documentField)
                         //organization
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconOrganization),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.organization.uppercased(),
-                            text: $viewModel.organization,
-                            placeholder: LocalizedText.__Select__,
-                            rightButtonIcon: Image(.iconDown),
-                            frameRightButtonIcon: CGSize(width: 9, height:4),
-                            onRightButtonTap: {
-                                print("organization down button tapped")
-                            },
-                            rightIconColor: MeiColor.gray,
-                            focusedField: isOrganizationFocused
-                        )
+                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.uppercased(),selectionOption: viewModel.selectionOrganization, selectedOption: $viewModel.organization)
                         .id(Field.organizationField)
                         //organization Doc Number
                         TextFieldWithIconButtons(
@@ -188,6 +150,22 @@ struct SupplierAddBusinessInformationView: View {
             }
         }
         
+    }
+    
+    var supplierDocumentStatus: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(.iconInfo2)
+                .renderingMode(.template)
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 20,height: 20)
+                .tint(MeiColor.black)
+            Text(LocalizedText.documents_approval_pending)
+                .font(MeiFontMontserrat.semiBold(size: 13.0))
+                .foregroundColor(MeiColor.black)
+                .padding(.horizontal,2)
+            Spacer()
+        }
+        .padding(EdgeInsets(top: 20, leading: 20, bottom: 0, trailing: 20))
     }
     
     var supplierNextBottomButton: some View {

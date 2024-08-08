@@ -13,6 +13,7 @@ struct PlacedOrdersView: View {
     @State var isActiveSortbyView: Bool = false
     @State private var isActiveLoginView: Bool = false
     @State private var isActivePlacedOrderDetailsView: Bool = false
+    @State private var isActiveFilterView: Bool = false
     
     //MARK: View
     var body: some View {
@@ -30,6 +31,40 @@ struct PlacedOrdersView: View {
                 ordersList
             }
         }
+        .overlay {
+            placedOrderFilterView
+        }
+    }
+    
+    var placedOrderFilterView: some View {
+        VStack {
+            Spacer()
+            HStack {
+                Spacer()
+                //next arrow right icon
+                Button(action: { actionFilterButton() }, label: {
+                    Image(.iconFilter)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 30, height: 24)
+                })
+                .frame(width: 50, height: 50)
+                .background(MeiColor.red)
+                .cornerRadius(7.0)
+                .sheet(isPresented: $isActiveFilterView) {
+                    if #available(iOS 16.4, *) {
+                        OrderFilterView()                         .presentationDetents([.height(300), .large])
+                            .presentationDragIndicator(.visible)
+                            .presentationCornerRadius(40)
+                    } else {
+                        // Fallback on earlier versions
+                        OrderFilterView()                         .presentationDetents([.height(300), .large])
+                            .presentationDragIndicator(.visible)
+                    }
+                }
+            }
+        }
+        .padding(.all, 20)
     }
     
     var guestUserPlacedOrdersView: some View {
@@ -120,12 +155,12 @@ struct PlacedOrdersView: View {
                         .cornerRadius(20)
                         .sheet(isPresented: $isActiveSortbyView) {
                             if #available(iOS 16.4, *) {
-                                SortbyViewSecond()                         .presentationDetents([.height(200), .large])
+                                SortbyView()                         .presentationDetents([.height(500), .large])
                                     .presentationDragIndicator(.visible)
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
-                                SortbyViewSecond()                         .presentationDetents([.height(200), .large])
+                                SortbyView()                         .presentationDetents([.height(500), .large])
                                     .presentationDragIndicator(.visible)
                             }
                         }
@@ -247,6 +282,10 @@ struct PlacedOrdersView: View {
         //navigate to Login screen
         debugPrint("action Login")
         self.isActiveLoginView = true
+    }
+    
+    func actionFilterButton() {
+        self.isActiveFilterView = true
     }
 }
 

@@ -12,6 +12,7 @@ struct PaymentView: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = PaymentViewModel()
     @State var selectedSubscriptionIndex: Int?
+    @State var isActiveDashboardView: Bool = false
     
     @State var subscriptions = [
         MeiSubscription(id: "1", price: 500.00, name: "Monthly Subscription", currency_code: "US", currency_symbol: "$", creation_date: "23 july 2023", isActive: true),
@@ -20,6 +21,9 @@ struct PaymentView: View {
     
     var body: some View {
         VStack {
+            NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView) {
+                EmptyView()
+            }
             paymentHeaderView
             ScrollView() {
                 aboutPayment
@@ -162,6 +166,9 @@ struct PaymentView: View {
     //this function called when proceed button on tapped.
     func actionProceedButton() {
         debugPrint("action proceed button")
+        if selectedSubscriptionIndex != nil {
+            self.isActiveDashboardView = true
+        }
     }
 
 }

@@ -1,5 +1,5 @@
 //
-//  SortbyViewSecond.swift
+//  OrderFilterView.swift
 //  MEI
 //
 //  Created by Visions  IOS on 06/08/24.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct SortbyViewSecond: View {
+struct OrderFilterView: View {
     
     @State var isSelectedID: Int?
     @State private var sortbyOrderStatus: [String] = [
@@ -23,7 +23,7 @@ struct SortbyViewSecond: View {
         GeometryReader { proxy in
             VStack {
                 Spacer().frame(height: 27)
-                Text(LocalizedText.sort_by)
+                Text(LocalizedText.filter)
                     .font(MeiFontMontserrat.semiBold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                 Spacer().frame(height: 15)
@@ -31,15 +31,16 @@ struct SortbyViewSecond: View {
                 ScrollView {
                     VStack {
                         Spacer().frame(height: 26)
-                        sortByOrderStatus()
+                        filterByOrderStatus
                         Spacer()
                     }
                 }
+                filterByApplyBottomButton
             }
         }
     }
     
-    func sortByOrderStatus() -> some View {
+    var filterByOrderStatus: some View {
         VStack(alignment:.leading,spacing:10) {
             Text(LocalizedText.order_status)
                 .font(MeiFontMontserrat.semiBold(size: 14.0))
@@ -72,8 +73,30 @@ struct SortbyViewSecond: View {
         }
         .padding(.horizontal,20)
     }
+    
+    var filterByApplyBottomButton: some View {
+            Button {
+                actionApplyButton()
+            } label: {
+                Text(LocalizedText.apply.uppercased())
+                    .font(MeiFontMontserrat.extraBold(size: 16.0))
+                    .foregroundColor(MeiColor.white)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 50)
+            .background(LinearGradient.buttonGradient)
+            .clipShape(RoundedRectangle(cornerRadius: 7.0))
+            .padding(20.0)
+    }
+    
+    //MARK: Acition
+    func actionApplyButton() {
+        //apply
+        debugPrint("action apply button")
+        
+    }
 }
 
 #Preview {
-    SortbyViewSecond()
+    OrderFilterView()
 }

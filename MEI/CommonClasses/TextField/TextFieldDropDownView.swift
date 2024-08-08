@@ -1,0 +1,80 @@
+//
+//  TextFieldDropDownView.swift
+//  MEI
+//
+//  Created by Visions  IOS on 08/08/24.
+//
+
+import SwiftUI
+
+struct TextFieldDropDownView: View {
+    
+    var titleIcon: Image?
+    var frameTitleIcon: CGSize?
+    var title: String?
+    
+    var selectionOption : [String]
+    @Binding var selectedOption : String?
+    @State private var showingDropDown: Bool = false
+    var placeholderText: String = LocalizedText.__Select__
+    
+    @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
+    
+    var body: some View {
+        VStack(spacing: 6.0) {
+            if let title = title {
+                HStack {
+                    if let titleIcon = titleIcon {
+                        titleIcon
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: titleIconSize.width, height: titleIconSize.height)
+                            .onAppear {
+                                if let newSize = frameTitleIcon {
+                                    titleIconSize = newSize
+                                }
+                            }
+                    }
+                    Text(title)
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Spacer()
+                }
+            }
+            Menu {
+                ForEach(selectionOption, id: \.self){ client in
+                    Button(client) {
+                        self.selectedOption = client
+                        self.showingDropDown = false
+                    }
+                }
+            } label: {
+                HStack(spacing: 14.0) {
+                    Text("\(selectedOption ?? placeholderText)")
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundColor(selectedOption != nil ? Color.black : Color.gray)
+                        .lineLimit(1)
+                    Spacer()
+                    Image(.iconDown)
+                        .renderingMode(.template)
+                        .aspectRatio(contentMode: .fit)
+                        .tint(Color.gray)
+                        .frame(width: 9, height: 4)
+                        .rotationEffect(Angle(degrees: showingDropDown ? 180 : 0))
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(Color.gray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            }
+            .background(MeiColor.white)
+            .cornerRadius(8)
+            .onTapGesture(perform: {
+                self.showingDropDown = true
+            })
+        }
+        
+    }
+}

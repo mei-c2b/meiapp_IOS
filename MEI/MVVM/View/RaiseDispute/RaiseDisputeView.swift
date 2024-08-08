@@ -11,8 +11,8 @@ struct RaiseDisputeView: View {
     @Environment(\.dismiss) var dismiss
     var onSubmit: (() -> Void)?
     
-    @State private var selectedOption: String?
-    var selectionOptions = [
+    @State private var selectedReason: String?
+    var selectionReason = [
            "order not received",
            "order not matched with order product",
            "some parts missing",
@@ -67,17 +67,20 @@ struct RaiseDisputeView: View {
     }
     
     var raiseDisputeReason: some View {
-        VStack(spacing: 6.0) {
-            HStack {
-                Text(LocalizedText.reason)
-                    .font(MeiFontMontserrat.bold(size: 15.0))
-                    .padding(.top, 20)
-                Spacer()
-            }
-            DropDownPicker(selection: $selectedOption, options: selectionOptions, maxWidth: .infinity, maxHeight: 48)
-            .frame(maxWidth: .infinity)
-        }
+//        VStack(spacing: 6.0) {
+//            HStack {
+//                Text(LocalizedText.reason)
+//                    .font(MeiFontMontserrat.bold(size: 15.0))
+//                    .padding(.top, 20)
+//                Spacer()
+//            }
+//            DropDownPicker(selection: $selectedReason, options: selectionReason, maxWidth: .infinity, maxHeight: 48)
+//            .frame(maxWidth: .infinity)
+//        }
+        TextFieldDropDownView(title: LocalizedText.reason,selectionOption: selectionReason, selectedOption: $selectedReason)
+        .id(Field.reasonField)
         .padding(.horizontal, 20)
+        .padding(.top, 20)
     }
     
     var submitBottomButton: some View {

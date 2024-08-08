@@ -65,7 +65,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
     }
     
     
-    var selectionOptions = [
+    var selectionOrganization = [
            "Private",
            "Goverment",
            "Private Limited"
@@ -170,7 +170,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
 struct ServiceSupplierFilterView: View {
     @Environment(\.dismiss) var dismiss
    
-    @State private var organization: String = ""
+//    @State private var organization: String = ""
     @FocusState var isOrganizationFocused:Bool
     @StateObject private var viewModel = ServiceSupplierFilterViewModel()
     
@@ -184,6 +184,10 @@ struct ServiceSupplierFilterView: View {
     
     @State var minValue: Double = 0
     @State var maxValue: Double = 100
+    
+    @State private var showingOrganization: Bool = false
+    @State private var selectedOrganization: String?
+  
     
     
     var body: some View {
@@ -296,14 +300,9 @@ struct ServiceSupplierFilterView: View {
     }
     
     var filterOrganization: some View {
-        VStack(alignment: .leading, spacing: 6.0) {
-            Text(LocalizedText.organization)
-                .font(MeiFontMontserrat.bold(size: 15.0))
-                .padding(.top, 20)
-            DropDownPicker(selection: $selectedOption, options: viewModel.selectionOptions, maxWidth: .infinity, maxHeight: 48)
-            .frame(maxWidth: .infinity)
-        }
-        .padding(.horizontal, 20)
+        TextFieldDropDownView(title: LocalizedText.organization.uppercased(),selectionOption: self.viewModel.selectionOrganization, selectedOption: $selectedOrganization)
+            .id(Field.categoryField)
+            .padding(.horizontal, 20)
     }
     
     var filterNationality: some View {

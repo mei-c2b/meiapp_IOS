@@ -10,17 +10,39 @@ import SwiftUI
 
 class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var information: String = ""
-    @Published var nationality: String = ""
-    @Published var documentType: String = ""
+    @Published var nationality: String?
+    @Published var documentType: String?
     @Published var documentNumber: String = ""
     @Published var document: String = ""
-    @Published var organization: String = ""
+    @Published var organization: String?
     @Published var organizationDocNumber: String = ""
     @Published var organizationDocument: String = ""
     
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @Published var alertMessage: String?
+    
+    
+    var selectionNationality = [
+           "United State",
+           "Germany",
+           "Spain",
+           "India",
+       ]
+    
+    var selectionDocumentType = [
+           "Passport",
+           "Id Card",
+           "Pan Card",
+           "Birth Certificate",
+           "Driving Licence"
+       ]
+  
+    var selectionOrganization = [
+           "Private",
+           "Goverment",
+           "Private Limited",
+       ]
     
     
 //    func validate() -> Bool {

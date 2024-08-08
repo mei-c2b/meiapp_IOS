@@ -307,7 +307,7 @@ struct NewSlider: View {
     var body: some View {
         VStack {
            
-            conversationView(rangeValue: testrange, lowerRange: $mins, upperRange: $maxs, trackWidth: 100, trackHeight: 8.0)
+            conversationView(rangeValue: testrange, lowerRange: $mins, upperRange: $maxs, trackHeight: 8.0)
                 .padding(20)
             Text("Custom Range Selector")
                 .font(.title)

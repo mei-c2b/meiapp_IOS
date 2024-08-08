@@ -441,6 +441,9 @@
         }
       }
     },
+    "Add to Favorites" : {
+
+    },
     "Add/Change Bank Details" : {
       "extractionState" : "manual"
     },
@@ -971,7 +974,38 @@
       }
     },
     "Booking Date:" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum / Uhrzeit des Dienstes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha / hora de servicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date / Heure"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data / Ora del servizio"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data / Horário do serviço:"
+          }
+        }
+      }
     },
     "Browse Trusted Providers" : {
       "extractionState" : "manual",
@@ -1203,31 +1237,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chats"
+            "value" : "Konversationen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Charlas"
+            "value" : "Conversaciones"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Discussions"
+            "value" : "Conversations"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chat"
+            "value" : "Conversazioni"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bate-papos"
+            "value" : "Conversas"
           }
         }
       }
@@ -1575,7 +1609,39 @@
 
     },
     "Decline" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ablehnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechazar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejeter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rifiuta"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejeitar"
+          }
+        }
+      }
     },
     "Delete Your Account" : {
       "extractionState" : "manual",
@@ -1640,6 +1706,9 @@
       "extractionState" : "manual"
     },
     "Document Type" : {
+      "extractionState" : "manual"
+    },
+    "Documents Approval pending" : {
       "extractionState" : "manual"
     },
     "Don’t have an account?" : {
@@ -5261,6 +5330,9 @@
           }
         }
       }
+    },
+    "Show in Maps" : {
+
     },
     "Sign up" : {
       "extractionState" : "manual",

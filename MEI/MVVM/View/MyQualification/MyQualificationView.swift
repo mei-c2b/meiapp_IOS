@@ -11,7 +11,7 @@ struct MyQualificationView: View {
     //MARK: Property
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = MyQualificationViewModel()
-    
+    @State private var showingCategorySubcategoryDetail: Bool = false
     //MARK: View
     
     var body: some View {
@@ -20,6 +20,13 @@ struct MyQualificationView: View {
             qualificationList
         }
         .navigationBarHidden(true)
+        .overlay {
+            if showingCategorySubcategoryDetail == true {
+                CategorySubCategoryPopView {
+                    self.showingCategorySubcategoryDetail = false
+                }
+            }
+        }
     }
     
     var qualificationHeaderView: some View {
@@ -100,7 +107,7 @@ struct MyQualificationView: View {
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {
-                                       
+                                       actionMoreButton(index, qualification)
                                    }
                         }
                     })
@@ -127,6 +134,9 @@ struct MyQualificationView: View {
         self.dismiss()
     }
     
+    func actionMoreButton(_ index: Int,_ supplierService: Qualification) {
+        self.showingCategorySubcategoryDetail = true
+    }
 }
 
 #Preview {

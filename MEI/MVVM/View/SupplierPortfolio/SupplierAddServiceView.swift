@@ -19,6 +19,44 @@ struct SupplierAddServiceView: View {
     @State var itemWith: CGFloat = 50
 //    @State var data: [String] = ["Afds","Art","Art","Afds","Art","Art", "d","njdksncjdks","cdscdsjk"]
     @State var categoryHeight: CGFloat = 60
+    
+    @State private var selectedCategory: String?
+    var selectionCategories = [
+           "Driver",
+           "Art",
+           "Games",
+           "Mobile"
+       ]
+ 
+    @State private var selectedSubCategory: String?
+    var selectionSubCategories = [
+           "sub cat type one",
+           "sub cat type two",
+           "sub cat type three",
+           "sub cat type four"
+       ]
+    
+    @State private var selectedUnityMeasure: String?
+    var selectionUnityMeasure = [
+           "hours",
+           "quantity",
+           "kg"
+       ]
+    
+    private let menuItems = ContextMenu {
+        Button {
+            // Add this item to a list of favorites.
+        } label: {
+            Label("Add to Favorites", systemImage: "heart")
+        }
+        Button {
+            // Open Maps and center it on this item.
+        } label: {
+            Label("Show in Maps", systemImage: "mappin")
+        }
+    }
+    @State private var shouldShowMenu = true
+    
     var body: some View {
         VStack{
             addServiceHeaderView
@@ -79,7 +117,7 @@ struct SupplierAddServiceView: View {
                         VStack {
                             VStack(spacing:0) {
                                 if viewModel.data.count != 0 {
-//                                    categorySubCategoryList
+                                    //                                    categorySubCategoryList
                                     GeometryReader { gr in
                                         FlexibleView(availableWidth: gr.size.width, data: viewModel.data, spacing: 10, alignment: .leading) { element in
                                             HStack(spacing: 0) {
@@ -99,13 +137,13 @@ struct SupplierAddServiceView: View {
                                                 .background(MeiColor.red)
                                                 .cornerRadius(5)
                                                 .padding(EdgeInsets(top: 3, leading: 0, bottom: 3, trailing: 3))
-
+                                                
                                             }
                                             .background(MeiColor.white)
                                             .cornerRadius(7.0)
                                             .shadow(color: MeiColor.shadow, radius: 4)
                                             .fixedSize()
-                                                
+                                            
                                         }.readSize { size in
                                             print(size.height)
                                             categoryHeight = size.height
@@ -114,39 +152,17 @@ struct SupplierAddServiceView: View {
                                     .frame(height: categoryHeight)
                                     Spacer().frame(height: 20)
                                 }
+                                
                                 //category
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconCategory),
-                                    frameTitleIcon: CGSize(width: 16, height: 16),
-                                    title: LocalizedText.category.uppercased(),
-                                    text: $viewModel.category,
-                                    placeholder: LocalizedText.__Select__,
-                                    rightButtonIcon: Image(.iconDown),
-                                    frameRightButtonIcon: CGSize(width: 9, height:4),
-                                    onRightButtonTap: {
-                                        print("category down button tapped")
-                                    },
-                                    rightIconColor: MeiColor.gray,
-                                    focusedField: isCategoryFocused
-                                ).id(Field.categoryField)
+                                TextFieldDropDownView(titleIcon: Image(.iconCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.category.uppercased(),selectionOption: selectionCategories, selectedOption: $selectedCategory)
+                                    .id(Field.categoryField)
                                 Spacer().frame(height: 20)
+                                
                                 //sub category
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconSubCategory),
-                                    frameTitleIcon: CGSize(width: 16, height: 16),
-                                    title: LocalizedText.sub_category.uppercased(),
-                                    text: $viewModel.subCategory,
-                                    placeholder: LocalizedText.__Select__,
-                                    rightButtonIcon: Image(.iconDown),
-                                    frameRightButtonIcon: CGSize(width: 9, height:4),
-                                    onRightButtonTap: {
-                                        print("sub category down button tapped")
-                                    },
-                                    rightIconColor: MeiColor.gray,
-                                    focusedField: isSubCategoryFocused
-                                ).id(Field.subCategoryField)
-                                Spacer()
-                                    .frame(height: 14)
+                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.uppercased(),selectionOption: selectionSubCategories, selectedOption: $selectedSubCategory)
+                                    .id(Field.subCategoryField)
+                                Spacer().frame(height: 14)
+                                
                                 HStack {
                                     Spacer()
                                     Button {
@@ -168,20 +184,8 @@ struct SupplierAddServiceView: View {
                         .cornerRadius(5.0)
                         
                         //unity_measure
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconMeasure),
-                            frameTitleIcon: CGSize(width: 18, height: 13),
-                            title: LocalizedText.unity_of_measure.uppercased(),
-                            text: $viewModel.unityMeasure,
-                            placeholder: LocalizedText.__Select__,
-                            rightButtonIcon: Image(.iconDown),
-                            frameRightButtonIcon: CGSize(width: 9, height:4),
-                            onRightButtonTap: {
-                                print("unity measure down button tapped")
-                            },
-                            rightIconColor: MeiColor.gray,
-                            focusedField: isUnityMeasureFocused
-                        ).id(Field.addressField)
+                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.uppercased(),selectionOption: selectionUnityMeasure, selectedOption: $selectedUnityMeasure)
+                            .id(Field.unityMeasureField)
                         
                         //price
                         TextFieldWithIconButtons(
@@ -195,17 +199,21 @@ struct SupplierAddServiceView: View {
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
                     .navigationBarHidden(true)
-//                    .onAppear{
-//                        self.keyboard.addObserver()
-//                    }.onDisappear {
-//                        self.keyboard.removeObserver()
-//                    }
-//                    .padding(.bottom, keyboard.height > 0 ? (keyboard.height - 90) : keyboard.height)
+                    //                    .onAppear{
+                    //                        self.keyboard.addObserver()
+                    //                    }.onDisappear {
+                    //                        self.keyboard.removeObserver()
+                    //                    }
+                    //                    .padding(.bottom, keyboard.height > 0 ? (keyboard.height - 90) : keyboard.height)
                 }
             }
         }
         
     }
+  
+    
+
+    
     
 //    var categorySubCategoryList: some View {}
 //    
@@ -255,170 +263,3 @@ struct SupplierAddServiceView: View {
 #Preview {
     SupplierAddServiceView()
 }
-
-//======================================================================================
-//struct FlexibleCategoryPicker<T: Selectable>: View {
-//    
-//    @Binding var inputData: [T]
-//    
-//    var fontWeight: FontWeight = .medium
-//    var fontSize: CGFloat = 12
-//    var spacing: CGFloat = 0
-//    var textPadding: CGFloat = 0
-//    var textColor: Color = .black
-////    var selectedColor: Color = .black
-////    var notSelectedColor: Color = .clear
-//    var borderWidth: CGFloat = 0
-////    var borderColor: Color = .blue
-//    var alignment: HorizontalAlignment = .leading
-//    var cornerRadius: CGFloat = 7
-////    var isSelectable: Bool = true
-//    
-//    var body: some View {
-//        GeometryReader { geo in
-//            VStack(alignment: alignment, spacing: spacing) {
-//                ForEach(
-//                    divideDataIntoLines(lineWidth: geo.size.width)
-//                        .map { (data: $0, id: UUID()) },
-//                    id: \.id
-//                ) { dataArray in
-//                    Group {
-//                        HStack(spacing: spacing) {
-//                            ForEach(dataArray.data, id: \.id) { data in
-//                                HStack(spacing:0) {
-////                                    Spacer().frame(height: 13)
-//                                    Text("Art  |  Craft")
-//                                        .font(MeiFontMontserrat.medium(size: fontSize))
-//                                        .foregroundColor(MeiColor.black)
-//                                        .lineLimit(1)
-////                                        .padding(.leading,10)
-////                                    Spacer().frame(height: 12)
-//                                    Button {
-//                                        //delete supplier service category and subcategory action
-//                                        
-//                                    } label: {
-//                                        Image(.iconAdd2)
-//                                            .frame(width: 9.12, height: 9.12)
-//                                            .aspectRatio(contentMode: .fit)
-//                                    }
-//                                    .frame(width: 19, height: 19)
-//                                    .background(MeiColor.red)
-//                                    .cornerRadius(5)
-//                                    .padding(EdgeInsets(top: 3, leading: 0, bottom: 3, trailing: 3))
-//                                }
-//                                .background(MeiColor.white)
-//                                .cornerRadius(7.0)
-//                                .shadow(color: MeiColor.shadow, radius: 4)
-//                            }
-//                            Spacer()
-//                        }
-//                    }
-//                }
-//            }
-//            .frame(width: geo.size.width, height: calculateVStackHeight(width: geo.size.width))
-//        }
-//        .background(.yellow)
-//    }
-//    
-//    private func updateSelectedData(with data: T) {
-//        guard let index = inputData.indices
-//                .first(where: { inputData[$0] == data }) else { return }
-//        inputData[index].isSelected.toggle()
-//    }
-//    
-//    private func divideDataIntoLines(lineWidth: CGFloat) -> [[T]] {
-//        let data = calculateWidths(for: inputData)
-//        var singleLineWidth = lineWidth
-//        var allLinesResult = [[T]]()
-//        var singleLineResult = [T]()
-//        var partialWidthResult: CGFloat = 0
-//        data.forEach { (selectableType, width) in
-//            partialWidthResult = singleLineWidth - width
-//            if partialWidthResult > 0 {
-//                singleLineResult.append(selectableType)
-//                singleLineWidth -= width
-//            } else {
-//                allLinesResult.append(singleLineResult)
-//                singleLineResult = [selectableType]
-//                singleLineWidth = lineWidth - width
-//            }
-//        }
-//        guard !singleLineResult.isEmpty else { return allLinesResult }
-//        allLinesResult.append(singleLineResult)
-//        return allLinesResult
-//    }
-//    
-//    private func calculateWidths(for data: [T]) -> [(value: T, width: CGFloat)] {
-//        return data.map { selectableType -> (T, CGFloat) in
-////            let font = UIFont.systemFont(ofSize: fontSize, weight: fontWeight.uiFontWeight)
-//            let font = UIFont(name: "Montserrat-Medium", size: fontSize)!
-//            let textWidth = selectableType.displayedName.getWidth(with: font)
-//            let width = [textPadding, textPadding, borderWidth, borderWidth, spacing]
-//                .reduce(textWidth, +)
-//            return (selectableType, width)
-//        }
-//    }
-//    
-//    private func calculateVStackHeight(width: CGFloat) -> CGFloat {
-//        let data = divideDataIntoLines(lineWidth: width)
-////        let font = UIFont.systemFont(ofSize: fontSize, weight: fontWeight.uiFontWeight)
-//        let font = UIFont(name: "Montserrat-Medium", size: fontSize)!
-//        guard let textHeight = data.first?.first?.displayedName
-//                .getHeight(with: font) else { return 16 }
-//        let result = [textPadding, textPadding, borderWidth, borderWidth, spacing]
-//            .reduce(textHeight, +)
-//        return result * CGFloat(data.count)
-//    }
-//}
-//
-//struct FlexibleCategoryPicker_Previews: PreviewProvider {
-//    static var previews: some View {
-//        FlexibleCategoryPicker<SelectableModel>(inputData: .constant([]))
-//    }
-//}
-//
-//
-/////bdcjsk
-/////
-/////
-/////
-/////
-
-
-
-
-//
-
-
-
-
-
-//
-
-//struct GridViewCell: View {
-//    var text: String
-//    
-//    var body: some View {
-//        Text(text)
-//            .font(.title)
-//            .foregroundColor(.white)
-//            .frame(maxWidth: .infinity, minHeight: 100)
-//            .background(Color.blue)
-//            .cornerRadius(10)
-//    }
-//}
-//
-//struct FlexibleView2: View {
-//    var text: String
-//    
-//    var body: some View {
-//        Text(text)
-//            .font(.title)
-//            .foregroundColor(.white)
-//            .padding(10)
-//            .background(Color.blue)
-//            .cornerRadius(10)
-//            .frame(maxWidth: .infinity)
-//            .lineLimit(1)
-//    }
-//}

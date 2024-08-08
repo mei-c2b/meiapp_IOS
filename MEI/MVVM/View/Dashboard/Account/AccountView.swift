@@ -19,6 +19,7 @@ struct AccountView: View {
     @State private var isCustomerAccount: Bool = false
     @State private var isActiveSettingsView: Bool = false
     @State private var isActiveLoginView: Bool = false
+    @State private var showingCategorySubcategoryDetail: Bool = false
     
     
     let htmlText = """
@@ -77,6 +78,13 @@ struct AccountView: View {
                     viewModel.fetchAvailability()
                     viewModel.fetchQualification()
                     viewModel.fetchReview()
+                }
+                .overlay {
+                    if showingCategorySubcategoryDetail == true {
+                        CategorySubCategoryPopView {
+                            self.showingCategorySubcategoryDetail = false
+                        }
+                    }
                 }
             }
         }
@@ -429,7 +437,7 @@ struct AccountView: View {
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {
-                                       
+                                       self.actionMoreButton(index, qualification)
                                    }
                         }
                     })
@@ -587,6 +595,10 @@ struct AccountView: View {
         //navigate to Login screen
         debugPrint("action Login")
         self.isActiveLoginView = true
+    }
+    
+    func actionMoreButton(_ index: Int,_ supplierService: Qualification) {
+        self.showingCategorySubcategoryDetail = true
     }
   
 }

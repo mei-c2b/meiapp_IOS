@@ -14,6 +14,7 @@ struct SupplierPortfolioView: View {
     @StateObject var viewModel = SupplierPortfolioViewModel()
     @State private var isActiveSupplierAddServiceView: Bool = false
     @State private var isActiveSupplierSlotsScheduleView: Bool = false
+    @State private var showingCategorySubcategoryDetail: Bool = false
    
     
     //MARK: View
@@ -30,6 +31,13 @@ struct SupplierPortfolioView: View {
                 portfolioNextBottomButton
             }
             .navigationBarHidden(true)
+            .overlay {
+                if showingCategorySubcategoryDetail == true {
+                    CategorySubCategoryPopView {
+                        self.showingCategorySubcategoryDetail = false
+                    }
+                }
+            }
         
     }
     
@@ -130,12 +138,14 @@ struct SupplierPortfolioView: View {
                                 .foregroundColor(MeiColor.gray)
                                 .lineLimit(1)
                             Spacer()
-                            Text(LocalizedText.more___)
-                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                   .foregroundColor(MeiColor.red)
-                                   .onTapGesture {
-                                       
-                                   }
+                            if supplierService.service_categories.count > 1 {
+                                Text(LocalizedText.more___)
+                                    .font(MeiFontMontserrat.medium(size: 13.0))
+                                    .foregroundColor(MeiColor.red)
+                                    .onTapGesture {
+                                        self.actionMoreButton(index, supplierService)
+                                    }
+                            }
                         }
                     })
                 })
@@ -209,6 +219,11 @@ struct SupplierPortfolioView: View {
         debugPrint("action next button")
         self.isActiveSupplierSlotsScheduleView = true
     }
+    
+    func actionMoreButton(_ index: Int,_ supplierService: SupplierService) {
+        self.showingCategorySubcategoryDetail = true
+    }
+    
     //this function called when add icon button on tapped.
     func actionAddIconButton() {
         debugPrint("action add icon button")

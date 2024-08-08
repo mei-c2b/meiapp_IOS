@@ -310,6 +310,7 @@ struct LocalizedText {
     static let are_you_sure_you_want_to_logout_ = "Are you sure you want to logout?".localized()
     static let are_you_sure_you_want_to_delete_your_account__All_of_your_data_will_be_permanently_deleted_ = "Are you sure you want to delete your account? All of your data will be permanently deleted.".localized()
     static let delete = "Delete".localized()
+    static let documents_approval_pending = "Documents Approval pending".localized()
 }
 
 struct LocalizedAlertText {

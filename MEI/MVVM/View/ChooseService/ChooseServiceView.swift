@@ -278,7 +278,7 @@ struct ChooseServiceView: View {
     
     var chooseServiceInfo: some View {
         HStack(alignment: .top, spacing: 8) {
-            Image(.iconInfo)
+            Image(.iconInfo2)
                 .renderingMode(.template)
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 20,height: 20)

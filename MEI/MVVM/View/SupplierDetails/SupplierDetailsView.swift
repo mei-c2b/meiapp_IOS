@@ -20,6 +20,7 @@ struct SupplierDetailsView: View {
     @State private var isActiveChatView: Bool = false
     @State private var isCustomerAccount: Bool = false
     @State private var isActiveSettingsView: Bool = false
+    @State private var showingCategorySubcategoryDetail: Bool = false
     
     //MyQualificationView
     var body: some View {
@@ -73,6 +74,13 @@ struct SupplierDetailsView: View {
                 viewModel.fetchReview()
             }
             .navigationBarHidden(true)
+            .overlay {
+                if showingCategorySubcategoryDetail == true {
+                    CategorySubCategoryPopView {
+                        self.showingCategorySubcategoryDetail = false
+                    }
+                }
+            }
         }
     }
     
@@ -397,7 +405,7 @@ struct SupplierDetailsView: View {
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {
-                                       
+                                       self.actionMoreButton(index, qualification)
                                    }
                         }
                     })
@@ -553,6 +561,10 @@ struct SupplierDetailsView: View {
     }
     func actionSupplierReviews() {
         self.isActiveSupplierReviewView = true
+    }
+    
+    func actionMoreButton(_ index: Int,_ supplierService: Qualification) {
+        self.showingCategorySubcategoryDetail = true
     }
     
   

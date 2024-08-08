@@ -37,6 +37,9 @@ struct DropDownPicker: View {
     var options: [String]
     var maxWidth: CGFloat = 180
     var maxHeight: CGFloat = 50
+    var placeholderColor: Color = Color.gray
+    var boarderColor: Color = Color.gray
+    var iconColor: Color = Color.gray
     
     @State var showDropdown = false
     
@@ -57,7 +60,7 @@ struct DropDownPicker: View {
                 HStack {
 //                    Text(selection == nil ? "Select" : selection!)
                     Text(selection == nil ? LocalizedText.__Select__ : selection!)
-                        .foregroundColor(selection != nil ? .black : .gray)
+                        .foregroundColor(selection != nil ? .black : placeholderColor)
                         .font(MeiFontMontserrat.semiBold(size: 13.0))
                     
                     Spacer(minLength: 0)
@@ -67,7 +70,7 @@ struct DropDownPicker: View {
                         .renderingMode(.template)
                         .aspectRatio(contentMode: .fit)
                         .font(.title3)
-                        .foregroundColor(.gray)
+                        .foregroundColor(iconColor)
                         .rotationEffect(.degrees((showDropdown ? -180 : 0)))
                 }
                 .padding(.horizontal, 15)
@@ -106,7 +109,7 @@ struct DropDownPicker: View {
             .cornerRadius(10)
             .overlay {
                 RoundedRectangle(cornerRadius: 10)
-                    .stroke(.gray)
+                    .stroke(boarderColor)
             }
             .frame(height: size.height, alignment: state == .top ? .bottom : .top)
             
@@ -127,7 +130,7 @@ struct DropDownPicker: View {
                     Image(systemName: "checkmark")
                         .opacity(selection == option ? 1 : 0)
                 }
-                .foregroundStyle(selection == option ? Color.primary : Color.gray)
+                .foregroundStyle(selection == option ? Color.primary : placeholderColor)
                 .animation(.none, value: selection)
                 .frame(height: 40)
                 .contentShape(.rect)
