@@ -20,10 +20,10 @@ struct DashboardView: View {
                     HomeView()
                         .tag(0)
                         .tabItem {
-                            VStack {
+                            VStack(alignment: .center) {
                                 Image(.iconHome)
                                     .renderingMode(.template)
-                                Text(LocalizedText.home)
+                                Text(LocalizedText.home.prefix(16))
                                     .lineLimit(1)
                                     .frame(alignment: .center)
                             }
@@ -34,9 +34,9 @@ struct DashboardView: View {
                     ReceivedOrdersView()
                         .tag(1)
                         .tabItem {
-                            VStack {
+                            VStack(alignment: .center) {
                                 Image(.iconReceivedOrder).renderingMode(.template)
-                                Text(LocalizedText.received_orders)
+                                Text(LocalizedText.received_orders.prefix(16))
                                     .lineLimit(1)
                                     .frame(alignment: .center)
                             }
@@ -46,9 +46,9 @@ struct DashboardView: View {
                     ChatListView()
                         .tag(2)
                         .tabItem {
-                            VStack {
+                            VStack(alignment: .center) {
                                 Image(.iconChat).renderingMode(.template)
-                                Text(LocalizedText.chats)
+                                Text(LocalizedText.chats.prefix(16))
                                     .lineLimit(1)
                                     .frame(alignment: .center)
                             }
@@ -58,9 +58,9 @@ struct DashboardView: View {
                     PlacedOrdersView()
                         .tag(3)
                         .tabItem {
-                            VStack {
+                            VStack(alignment: .center) {
                                 Image(.iconPlaceOrder).renderingMode(.template)
-                                Text(LocalizedText.placed_orders)
+                                Text(LocalizedText.placed_orders.prefix(16))
                                     .lineLimit(1)
                                     .frame(alignment: .center)
                             }
@@ -71,9 +71,9 @@ struct DashboardView: View {
                     AccountView()
                         .tag(4)
                         .tabItem {
-                            VStack {
+                            VStack(alignment: .center) {
                                 Image(.iconTabUser).renderingMode(.template)
-                                Text(LocalizedText.account)
+                                Text(LocalizedText.account.prefix(16))
                                     .frame(alignment: .center)
                             }
                             .background(.yellow)

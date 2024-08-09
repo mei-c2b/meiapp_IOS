@@ -153,12 +153,6 @@ struct DisputeConversationView: View {
                 .font(MeiFontMontserrat.medium(size: 16))
                 .foregroundColor(MeiColor.gray)
                 .padding(.horizontal,15)
-                Button(action: { actionAttachmentButton() }) {
-                    Image(.iconAttachment)
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 20, height: 20)
-                }
-                .padding(.trailing,13)
                 Button(action: { actionSendMessageButton() }) {
                     Image(.iconSend)
                         .aspectRatio(contentMode: .fit)
@@ -184,10 +178,6 @@ struct DisputeConversationView: View {
         //navigate to previous open screen
         debugPrint("action back button")
         self.dismiss()
-    }
-    
-    func actionAttachmentButton() {
-       
     }
     
     func actionSendMessageButton() {

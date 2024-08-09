@@ -3034,6 +3034,9 @@
     "Lorem ipsum dolor sit amet, consectetur adipiscing." : {
 
     },
+    "lower range: %.2f" : {
+
+    },
     "Lowest to Hight" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5404,6 +5407,9 @@
         }
       }
     },
+    "slide value: %.2f" : {
+
+    },
     "Spanish" : {
       "extractionState" : "manual"
     },
@@ -5880,6 +5886,9 @@
     },
     "Upload Photo..." : {
       "extractionState" : "manual"
+    },
+    "upper range: %.2f" : {
+
     },
     "View disputes conversation" : {
       "extractionState" : "manual"

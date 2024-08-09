@@ -14,9 +14,9 @@ struct ServiceSupplierView: View {
     @State var isActiveSortbyView: Bool = false
     @State var isActiveServiceSupplierFilterView: Bool = false
     @State var isActiveSupplierDetailsView: Bool = false
-    @State var selectedRange: CGFloat = 0.0
-    @State var minRange: CGFloat = 0.0
-    @State var maxRange: CGFloat = 10.0
+    @State var selectedRange: Double = 0.0
+    @State var minRange: Double = 0.0
+    @State var maxRange: Double = 10.0
     
     @State var headerSize: CGSize = CGSizeZero
     @State var safeAreaInsets: EdgeInsets = EdgeInsets()
@@ -123,7 +123,7 @@ struct ServiceSupplierView: View {
             .frame(height: 40)
             Spacer().frame(height: 20)
             HStack(spacing: 20) {
-                VStack {
+                VStack(spacing:5) {
                     HStack {
                         Text(LocalizedText.range)
                             .foregroundColor(MeiColor.white)
@@ -133,9 +133,16 @@ struct ServiceSupplierView: View {
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                     }
-                    Slider(value: $selectedRange, in: -minRange...maxRange)
-                        .accentColor(MeiColor.white)
-                    //                                .tint(MeiColor.green)
+//                    Slider(value: $selectedRange, in: -minRange...maxRange)
+//                        .accentColor(MeiColor.white)
+                    DavSlider(
+                        rangeValue: minRange...maxRange,
+                        slideValue: $selectedRange,
+                        trackColor: MeiColor.midRed,
+                        activeTrackColor: MeiColor.white,
+                        trackHeight: 8.0,
+                        knobImage: Image(.iconSliderThumb)
+                    )
                     HStack {
                         Text("\(minRange) " + LocalizedText.km)
                             .foregroundColor(MeiColor.white)

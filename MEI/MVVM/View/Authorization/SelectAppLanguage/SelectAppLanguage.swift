@@ -8,14 +8,22 @@
 import SwiftUI
 
 struct SelectAppLanguage: View {
+    @EnvironmentObject private var appRootManager: AppRootManager
+    @EnvironmentObject var localizationManager: LocalizationManager
+//    @AppStorage("selectedLanguage") private var language = LocalizationManager.shared.language
+//    @EnvironmentObject var languageManager: LanguageManager
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = SelectAppLanguageViewModel()
     @State private var selectedLanguageIndex: Int?
     @State private var isActiveOnboardingView: Bool = false
+    @State private var isActiveDashboardView: Bool = false
     @State var isComingFrom: ViewIdentifier?
     
     var body: some View {
         NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
+            EmptyView()
+        }
+        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
             EmptyView()
         }
         VStack(spacing: 0) {
@@ -85,7 +93,11 @@ struct SelectAppLanguage: View {
         .padding(.horizontal, 20)
 //        .navigationBarBackButtonHidden()
         .navigationBarHidden(true)
+//        .onAppear {
+//                    Bundle.setLanguage(languageManager.currentLanguage)
+//                }
     }
+    
     
     var selectAppLanguageHeader: some View {
         VStack(spacing: 0) {
@@ -115,6 +127,7 @@ struct SelectAppLanguage: View {
                 }
                 .frame(width: 20)
                 Text(LocalizedText.change_language)
+//                Text("Change Language".localized(localizationManager.language))
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -130,16 +143,36 @@ struct SelectAppLanguage: View {
         switch "\(index)" {
         case "0": //english
             Prefs.shared.isSelectedAppLanguage = "en"
+            localizationManager.language = .english
+//            LocalizationManager.shared.language = .english
+//            languageManager.currentLanguage = "en"
         case "1": //french
             Prefs.shared.isSelectedAppLanguage = "fr"
+            localizationManager.language = .french
+//            LocalizationManager.shared.language = .french
+//            languageManager.currentLanguage = "fr"
+         
         case "2": //portuguese
             Prefs.shared.isSelectedAppLanguage = "pt"
+            localizationManager.language = .portuguese
+//            LocalizationManager.shared.language = .portuguese
+//            languageManager.currentLanguage = "pt"
         case "3": //spanish
             Prefs.shared.isSelectedAppLanguage = "es"
+            localizationManager.language = .spanish
+//            LocalizationManager.shared.language = .spanish
+//            languageManager.currentLanguage = "es"
+           
         case "4": //italian
             Prefs.shared.isSelectedAppLanguage = "it"
+            localizationManager.language = .italian
+//            LocalizationManager.shared.language = .italian
+//            languageManager.currentLanguage = "it"
         case "5": //german
             Prefs.shared.isSelectedAppLanguage = "de"
+            localizationManager.language = .german
+//            LocalizationManager.shared.language = .german
+//            languageManager.currentLanguage = "de"
         default:
             print("something's went wrong!")
         }
@@ -149,6 +182,10 @@ struct SelectAppLanguage: View {
         if isComingFrom == .SettingsView {
             //back to previous view
             self.dismiss()
+//            self.isActiveDashboardView = true
+//            withAnimation(.spring()) {
+//                                appRootManager.currentRoot = .home
+//                            }
             
         } else {
             //navigate to onboarding screen
@@ -164,9 +201,10 @@ struct SelectAppLanguage: View {
         debugPrint("action back button")
         self.dismiss()
     }
-    
+
 }
 
 #Preview {
     SelectAppLanguage()
 }
+

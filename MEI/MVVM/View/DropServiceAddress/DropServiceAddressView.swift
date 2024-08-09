@@ -102,11 +102,11 @@ struct DropServiceAddressView: View {
                     Spacer()
                 }
                 .frame(width: 24, height: 22)
-                Text(LocalizedText.organization)
+                Text(LocalizedText.apartmentzone)
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
-            TextField(LocalizedText.__Select__, text: $apartmentZoneNumber, onEditingChanged: { (editingChanged) in
+            TextField(LocalizedText.enter_apartment_zone, text: $apartmentZoneNumber, onEditingChanged: { (editingChanged) in
                 debugPrint("ApartmentZoneNumber text editingChanged")
             })
             .font(MeiFontMontserrat.medium(size: 13.0))

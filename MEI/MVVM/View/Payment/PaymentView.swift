@@ -97,12 +97,11 @@ struct PaymentView: View {
                     HStack(spacing: 0) {
                         HStack(spacing: 0){
                                 Spacer().frame(width: 14)
-                                Button {
-                                    self.selectedSubscriptionIndex = selectedSubscriptionIndex == index ? nil : index
-                                } label: {
+                                Button { } label: {
                                     Image(selectedSubscriptionIndex == index ? .iconSelectedSubscription : .iconUnselectedSubscription)
                                         .frame(width: 20, height: 20)
                                 }
+                                .allowsHitTesting(false)
                                 Spacer().frame(width: 9)
                                 Text(subscription.currency_symbol)
                                     .font(MeiFontMontserrat.medium(size: 16))
@@ -115,6 +114,7 @@ struct PaymentView: View {
                                     .multilineTextAlignment(.leading)
                             }
                             .frame(width: 154)
+                           
                             HStack(spacing: 0) {
                                 Spacer().frame(width: 10)
                                 Divider().padding(.vertical, 16)
@@ -127,12 +127,18 @@ struct PaymentView: View {
                                 Spacer().frame(width: 14)
                             }
                             .frame(width:proxy.size.width - 184)
+                            
                     }
                     .frame(width: proxy.size.width-40)
                     .frame(minHeight: 62)
                     .overlay {
                         RoundedRectangle(cornerRadius: 15.0)
                             .stroke(selectedSubscriptionIndex == index ? MeiColor.red : MeiColor.gray, lineWidth: 1)
+                            
+                    }
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        self.selectedSubscriptionIndex = selectedSubscriptionIndex == index ? nil : index
                     }
                 }
             }

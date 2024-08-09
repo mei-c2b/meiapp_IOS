@@ -23,7 +23,7 @@ struct PlacedOrderDetailsView: View {
     @State private var demoOrderStatusString: String = ""
     @State private var demoOrderStatusColor: Color = MeiColor.orange
     @State var infoSize: CGSize = CGSize.zero
-    @State var isReviewPosted: Bool = true
+    @State var isReviewPosted: Bool = false
     @State var showingAlertRaiseDisputePopUpView: Bool = false
     @State var isShowDemo: Bool = true
     
@@ -80,16 +80,16 @@ struct PlacedOrderDetailsView: View {
                                 placedOrderNotCompleted
                             } else if demoOrderStatus == 6 {
                                 if isReviewPosted {
-                                    placedOrderAddReview
-                                } else {
                                     placedOrderReviewPosted
+                                } else {
+                                    placedOrderAddReview
                                 }
                                 placedOrderRaiseDispute
                             } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
                                 if isReviewPosted {
-                                    placedOrderAddReview
-                                } else {
                                     placedOrderReviewPosted
+                                } else {
+                                    placedOrderAddReview
                                 }
                             }
                         }.padding(.horizontal,20)

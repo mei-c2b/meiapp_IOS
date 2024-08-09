@@ -182,11 +182,15 @@ struct ServiceSupplierFilterView: View {
 //    @State var maxRange: CGFloat = 200
     
     
-    @State var minValue: Double = 0
-    @State var maxValue: Double = 100
+//    @State var minValue: Double = 0
+//    @State var maxValue: Double = 100
     
     @State private var showingOrganization: Bool = false
     @State private var selectedOrganization: String?
+    
+    let rangeValue: ClosedRange<Double> = 0...200
+    @State var minRange: Double = 20
+    @State var maxRange: Double = 80
   
     
     
@@ -276,16 +280,27 @@ struct ServiceSupplierFilterView: View {
                         .foregroundColor(MeiColor.black)
                         .lineLimit(1)
                     Spacer()
-                    Text("$\(minValue, specifier: "%.2f") - $\(maxValue, specifier: "%.2f")")
+                    Text("$\(minRange, specifier: "%.2f") - $\(maxRange, specifier: "%.2f")")
                         .font(MeiFontMontserrat.medium(size: 12))
                         .foregroundColor(MeiColor.gray)
                         .lineLimit(1)
                 }
-                GeometryReader { geometry in
-                    VStack {
-                        RangeSliderView(scaleMinValue: 0, scaleMaxValue: 0,slideMinRange: 0, slideMaxRange: 400, minValue: $minValue, maxValue: $maxValue, minimumpercentageVal: 40, barWidth: 300, backgroundTrackColor: MeiColor.lightPink2, selectedTrackColor: MeiColor.red, lableWidth: 89)
-                    }
-                }
+                DavRangeSlider(
+                    rangeValue: rangeValue,
+                    lowerRange: $minRange,
+                    upperRange: $maxRange,
+                    trackColor: MeiColor.lightPink2,
+                    activeTrackColor: MeiColor.red,
+                    trackHeight: 8,
+                    leftKnobImage: Image(.iconSliderThumb),
+                    rightKnobImage: Image(.iconSliderThumb),
+                    thumbShadowColor: MeiColor.lightPink2
+                )
+//                GeometryReader { geometry in
+//                    VStack {
+//                        RangeSliderView(scaleMinValue: 0, scaleMaxValue: 0,slideMinRange: 0, slideMaxRange: 400, minValue: $minValue, maxValue: $maxValue, minimumpercentageVal: 40, barWidth: 300, backgroundTrackColor: MeiColor.lightPink2, selectedTrackColor: MeiColor.red, lableWidth: 89)
+//                    }
+//                }
                 Spacer().frame(height: 20)
             }
             .frame(height: 90)
@@ -303,6 +318,7 @@ struct ServiceSupplierFilterView: View {
         TextFieldDropDownView(title: LocalizedText.organization.uppercased(),selectionOption: self.viewModel.selectionOrganization, selectedOption: $selectedOrganization)
             .id(Field.categoryField)
             .padding(.horizontal, 20)
+            .padding(.top, 20)
     }
     
     var filterNationality: some View {

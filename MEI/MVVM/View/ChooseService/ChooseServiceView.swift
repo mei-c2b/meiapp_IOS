@@ -156,6 +156,8 @@ struct ChooseServiceView: View {
                                                 .foregroundColor(MeiColor.gray)
                                                 .lineLimit(1)
                                             Image(.iconDown)
+                                                .renderingMode(.template)
+                                                .tint(MeiColor.gray)
                                                 .aspectRatio(contentMode: .fit)
                                                 .frame(width: 9,height: 4)
                                         }
@@ -180,6 +182,8 @@ struct ChooseServiceView: View {
                                                 .foregroundColor(MeiColor.gray)
                                                 .lineLimit(1)
                                             Image(.iconDown)
+                                                .renderingMode(.template)
+                                                .tint(MeiColor.gray)
                                                 .aspectRatio(contentMode: .fit)
                                                 .frame(width: 9,height: 4)
                                         }

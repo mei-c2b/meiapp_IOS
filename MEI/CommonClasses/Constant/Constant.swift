@@ -69,7 +69,7 @@ struct LocalizedText {
     static let connected = "connected".localized()
     static let not = "not".localized()
     static let toTheInternet = "We're %@ to the Internet.".localized()
-    static let english = "English".localized()
+    static let english = "English".localizedStr(language: Prefs.shared.isSelectedAppLanguage)
     static let german = "German".localized()
     static let french = "French".localized()
     static let spanish = "Spanish".localized()
