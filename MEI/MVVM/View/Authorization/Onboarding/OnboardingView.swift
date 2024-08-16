@@ -61,7 +61,7 @@ struct OnboardingView: View {
                                         Spacer()
                                             .frame(height: 100)
                                         Text(slide.0)
-                                            .font(MeiFontMontserrat.extraBold(size: 22))
+                                            .font(MeiFontMontserrat.bold(size: 22))
                                             .multilineTextAlignment(.center)
                                             .padding(.horizontal, 70)
                                         Spacer().frame(height: 6.0)

@@ -50,12 +50,13 @@ struct DisputeConversationView: View {
     }
     
     var disputeConversationInfomation: some View {
-        VStack(alignment:.leading,spacing:20) {
+        VStack(alignment:.leading,spacing:10) {
             HStack {
                 Text(LocalizedText.order_number+":")
                     .font(MeiFontMontserrat.bold(size: 13.0))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
+                    .padding(.bottom,10)
                 Spacer()
                 Text("#307-002-123")
                     .font(MeiFontMontserrat.medium(size: 13.0))
@@ -150,7 +151,7 @@ struct DisputeConversationView: View {
             HStack {
                 TextField(LocalizedText.type_your_message_here___, text: $textMessage, onEditingChanged: { (editingChanged) in
                 })
-                .font(MeiFontMontserrat.medium(size: 16))
+                .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
                 .padding(.horizontal,15)
                 Button(action: { actionSendMessageButton() }) {

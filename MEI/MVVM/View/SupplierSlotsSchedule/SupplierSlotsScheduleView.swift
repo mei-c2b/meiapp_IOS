@@ -48,7 +48,7 @@ struct SupplierSlotsScheduleView: View {
                 .frame(width: 20)
                 Spacer()
                 Text(LocalizedText.form_your_schedule)
-                    .font(MeiFontMontserrat.bold(size: 15))
+                    .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
                     .lineLimit(1)
@@ -98,8 +98,16 @@ struct SupplierSlotsScheduleView: View {
                         Text("Day on/off")
                             .font(MeiFontMontserrat.medium(size: 11.0))
                             .foregroundColor(MeiColor.gray)
-                        Toggle("", isOn: $istoggle)
-                            .frame(width:50, height: 30)
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 25.0)
+                                .frame(width:50, height: 30)
+                                .background(.black)
+                                .cornerRadius(25)
+                                .offset(x:5)
+                            Toggle("", isOn: $istoggle)
+                                .tint(MeiColor.green)
+                                .frame(width:50, height: 30)
+                        }
                     }
                     if istoggle {
                         ForEach(0..<2, id:\.self) { index in
@@ -164,8 +172,16 @@ struct SupplierSlotsScheduleView: View {
                                     .cornerRadius(5)
                                 }
                                 .frame(width: 19, height: 19)
-                                Toggle("", isOn: $istoggle)
-                                    .frame(width:50, height: 30)
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 25.0)
+                                        .frame(width:50, height: 30)
+                                        .background(.black)
+                                        .cornerRadius(25)
+                                        .offset(x:5)
+                                    Toggle("", isOn: $istoggle)
+                                        .tint(MeiColor.green)
+                                        .frame(width:50, height: 30)
+                                }
                             }
                         }
                     }
@@ -187,6 +203,8 @@ struct SupplierSlotsScheduleView: View {
                 Text(LocalizedText.next.uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)

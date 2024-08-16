@@ -9,7 +9,7 @@ import SwiftUI
 
 struct DashboardView: View {
     
-    @State private var selectedTab = 0
+    @State var selectedTab = 0
     @State var networkMonitor = NetworkMonitor()
     
     var body: some View {

@@ -7,193 +7,21 @@
 
 import SwiftUI
 
-struct FilterItemList: Equatable {
-    let id: String
-    let item : String
-    
-    init(id: String, item: String) {
-        self.id = id
-        self.item = item
-    }
-}
-
-class ServiceSupplierFilterViewModel: ObservableObject {
-    @Published var nationalityArray: [FilterItemList] = []
-    @Published var states: [FilterItemList] = []
-    @Published var selectedStates: [FilterItemList] = []
-    @Published var selectedNationality: FilterItemList?
-    @Published var selectAll:Bool = false
-    
-    
-    
-    var europeCapitals: [FilterItemList] = [
-        FilterItemList(id: "0", item: "Liechtenstein"),
-        FilterItemList(id: "1", item: "Monaco"),
-        FilterItemList(id: "2", item: "San Marino"),
-        FilterItemList(id: "3", item: "Holy See"),
-        FilterItemList(id: "4", item: "Belgium"),
-        FilterItemList(id: "5", item: "Sweden"),
-        FilterItemList(id: "6", item: "Portugal"),
-    ]
-    var asiaCapitals: [FilterItemList] = [
-        FilterItemList(id: "0", item: "Liechtenstein"),
-        FilterItemList(id: "1", item: "Monaco"),
-        FilterItemList(id: "2", item: "San Marino"),
-        FilterItemList(id: "5", item: "Sweden"),
-        FilterItemList(id: "6", item: "Portugal")
-    ]
-    var africaCapitals: [FilterItemList] = [
-        FilterItemList(id: "0", item: "Liechtenstein"),
-        FilterItemList(id: "1", item: "Monaco"),
-        FilterItemList(id: "2", item: "San Marino"),
-        FilterItemList(id: "3", item: "Holy See"),
-        FilterItemList(id: "4", item: "Belgium")
-    ]
-    var oceanaCapitals: [FilterItemList] = [
-        FilterItemList(id: "4", item: "Belgium"),
-        FilterItemList(id: "5", item: "Sweden"),
-        FilterItemList(id: "6", item: "Portugal")
-    ]
-    
-    func fetchNationality() {
-        nationalityArray = [
-            FilterItemList(id: "0", item: "Europe"),
-            FilterItemList(id: "1", item: "Asia"),
-            FilterItemList(id: "2", item: "Africa"),
-            FilterItemList(id: "3", item: "Oceana")
-        ]
-    }
-    
-    
-    var selectionOrganization = [
-           "Private",
-           "Goverment",
-           "Private Limited"
-       ]
-    
-    func updateStateList() {
-        guard let selectedNationality = selectedNationality else {
-            return
-        }
-        
-        switch selectedNationality.id {
-        case "0":
-            if states != europeCapitals {
-                states = europeCapitals
-                selectedStates = []
-                selectAll = false
-            }
-        case "1":
-            if states != asiaCapitals {
-                states = asiaCapitals
-                selectedStates = []
-                selectAll = false
-            }
-        case "2":
-            if states != africaCapitals {
-                states = africaCapitals
-                selectedStates = []
-                selectAll = false
-            }
-        case "3":
-            if states != oceanaCapitals {
-                states = oceanaCapitals
-                selectedStates = []
-                selectAll = false
-            }
-        default:
-            states = []
-        }
-      
-        print("states count:",states.count)
-    }
-    
-    func toggleState(_ item: FilterItemList) {
-        if isStateSelected(item) {
-            removeItemState(item)
-        } else {
-            addItemState(item)
-        }
-    }
-    
-    private func removeItemState(_ item: FilterItemList) {
-        self.selectedStates.removeAll { value in
-            value.id == item.id
-        }
-        self.updateSelectAllStatus()
-    }
-    
-    private func addItemState(_ item: FilterItemList) {
-        self.selectedStates.append(item)
-        self.updateSelectAllStatus()
-    }
-    
-    private func updateSelectAllStatus() {
-        selectAll = selectedStates.count == states.count
-    }
-    
-    func toggleSelectAll() {
-        if selectedStates.count == states.count {
-            selectedStates.removeAll()
-        } else {
-            selectedStates.removeAll()
-            for item in states {
-                selectedStates.append(item)
-            }
-        }
-        self.updateSelectAllStatus()
-    }
-    
-    func isStateSelected(_ item: FilterItemList) -> Bool {
-        var values: [Bool] = selectedStates.compactMap({ value in
-            if value.id == item.id {
-                return true
-            } else {
-                return nil
-            }
-        })
-        return values.first ?? false
-    }
-    
-    func reset() {
-        selectAll = false
-        selectedStates = []
-        states = []
-        selectedNationality = nil
-        
-    }
-    
-}
-
-
-
 struct ServiceSupplierFilterView: View {
     @Environment(\.dismiss) var dismiss
    
 //    @State private var organization: String = ""
-    @FocusState var isOrganizationFocused:Bool
+    @FocusState private var isOrganizationFocused:Bool
     @StateObject private var viewModel = ServiceSupplierFilterViewModel()
-    
+    @State private var showingOrganization: Bool = false
   
-    @State private var rating: Double = 0.0
-    @State var selectedOption: String?
-    
 //    @State var minRange: CGFloat = 0.0
 //    @State var maxRange: CGFloat = 200
-    
     
 //    @State var minValue: Double = 0
 //    @State var maxValue: Double = 100
     
-    @State private var showingOrganization: Bool = false
-    @State private var selectedOrganization: String?
-    
-    let rangeValue: ClosedRange<Double> = 0...200
-    @State var minRange: Double = 20
-    @State var maxRange: Double = 80
-  
-    
-    
+   
     var body: some View {
         VStack(spacing:0){
             ServiceSupplierFilterHeader
@@ -213,7 +41,8 @@ struct ServiceSupplierFilterView: View {
                     actionBackButton()
                 } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -232,8 +61,8 @@ struct ServiceSupplierFilterView: View {
                     Spacer()
                     Button {
                         actionResetButton()
-                        self.rating = 0.0
-                        self.selectedOption = nil
+                        self.viewModel.rating = 0.0
+                        self.viewModel.selectedOption = nil
                     } label: {
                         HStack(spacing:4) {
                             Image(.iconReset)
@@ -265,7 +94,7 @@ struct ServiceSupplierFilterView: View {
             .padding(.top, 10)
             
             HStack {
-                RatingsBindingView(value: $rating, spacing: 2, starSize: 18)
+                RatingsBindingView(value: $viewModel.rating, spacing: 2, starSize: 18)
             }.frame(height: 23)
         }
         .padding(.horizontal, 20)
@@ -280,15 +109,15 @@ struct ServiceSupplierFilterView: View {
                         .foregroundColor(MeiColor.black)
                         .lineLimit(1)
                     Spacer()
-                    Text("$\(minRange, specifier: "%.2f") - $\(maxRange, specifier: "%.2f")")
+                    Text("$\(viewModel.minRange, specifier: "%.2f") - $\(viewModel.maxRange, specifier: "%.2f")")
                         .font(MeiFontMontserrat.medium(size: 12))
                         .foregroundColor(MeiColor.gray)
                         .lineLimit(1)
                 }
                 DavRangeSlider(
-                    rangeValue: rangeValue,
-                    lowerRange: $minRange,
-                    upperRange: $maxRange,
+                    rangeValue: viewModel.rangeValue,
+                    lowerRange: $viewModel.minRange,
+                    upperRange: $viewModel.maxRange,
                     trackColor: MeiColor.lightPink2,
                     activeTrackColor: MeiColor.red,
                     trackHeight: 8,
@@ -315,7 +144,7 @@ struct ServiceSupplierFilterView: View {
     }
     
     var filterOrganization: some View {
-        TextFieldDropDownView(title: LocalizedText.organization.uppercased(),selectionOption: self.viewModel.selectionOrganization, selectedOption: $selectedOrganization)
+        TextFieldDropDownView(title: LocalizedText.organization,selectionOption: self.viewModel.selectionOrganization, selectedOption: $viewModel.selectedOrganization)
             .id(Field.categoryField)
             .padding(.horizontal, 20)
             .padding(.top, 20)
@@ -357,7 +186,7 @@ struct ServiceSupplierFilterView: View {
                             Text(item.item)
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundColor(MeiColor.gray)
-                            Spacer()
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             if viewModel.selectedNationality?.id == item.id {
                                 Text("\(viewModel.selectedStates.count)")
                                     .font(MeiFontMontserrat.medium(size: 13))
@@ -366,17 +195,18 @@ struct ServiceSupplierFilterView: View {
                         }
                         .frame(height: 40)
                         .padding(.horizontal, 14)
-                        .onTapGesture {
-                            print("select nationality")
-                            viewModel.selectedNationality = item
-                            viewModel.updateStateList()
-                        }
                         .overlay(
                             RoundedRectangle(cornerRadius: 8)
-                                .stroke(viewModel.selectedNationality?.id == item.id ? MeiColor.red : MeiColor.gray, lineWidth: 1)
+                                .stroke(viewModel.selectedNationality?.id == item.id ? MeiColor.red : MeiColor.gray, lineWidth: 0.3)
                         )
                     }
+                    .contentShape(Rectangle())
                     .padding(.all, 1)
+                    .onTapGesture {
+                        print("select nationality")
+                        viewModel.selectedNationality = item
+                        viewModel.updateStateList()
+                    }
                 }
             }
             .onAppear(perform: {
@@ -430,6 +260,8 @@ struct ServiceSupplierFilterView: View {
                 Text(LocalizedText.apply.uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -461,6 +293,7 @@ struct ServiceSupplierFilterView: View {
     func actionApplyButton() {
         //apply
         debugPrint("action apply button")
+        self.dismiss()
         
     }
     

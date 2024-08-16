@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct OrderFilterView: View {
-    
+    @Environment(\.dismiss) var dismiss
     @State var isSelectedID: Int?
     @State private var sortbyOrderStatus: [String] = [
         LocalizedText.all,
         LocalizedText.pending,
         LocalizedText.accpeted,
-        LocalizedText.rejected,
-        LocalizedText.canceled
+        LocalizedText.completed,
+        LocalizedText.cancelled
     ]
     @State var categoryHeight: CGFloat = 60
     
@@ -36,6 +36,9 @@ struct OrderFilterView: View {
                     }
                 }
                 filterByApplyBottomButton
+            }
+            .onAppear {
+                isSelectedID = 0
             }
         }
     }
@@ -81,6 +84,8 @@ struct OrderFilterView: View {
                 Text(LocalizedText.apply.uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -93,7 +98,7 @@ struct OrderFilterView: View {
     func actionApplyButton() {
         //apply
         debugPrint("action apply button")
-        
+        self.dismiss()
     }
 }
 

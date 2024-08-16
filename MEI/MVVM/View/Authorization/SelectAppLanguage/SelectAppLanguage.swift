@@ -75,6 +75,7 @@ struct SelectAppLanguage: View {
             }
 //            Spacer().frame(height: 20)
             Button {
+                print("action select button")
                 if self.selectedLanguageIndex != nil {
                     handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!)
                 }
@@ -82,6 +83,8 @@ struct SelectAppLanguage: View {
                 Text(isComingFrom == .SettingsView ? LocalizedText.update : LocalizedText.select)
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)

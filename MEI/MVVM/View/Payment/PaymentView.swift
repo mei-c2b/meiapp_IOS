@@ -21,7 +21,7 @@ struct PaymentView: View {
     
     var body: some View {
         VStack {
-            NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView) {
+            NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
                 EmptyView()
             }
             paymentHeaderView
@@ -53,8 +53,8 @@ struct PaymentView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.payment)
-                    .font(MeiFontMontserrat.bold(size: 15))
+                Text(LocalizedText.payment_type)
+                    .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
                     .lineLimit(1)
@@ -120,7 +120,7 @@ struct PaymentView: View {
                                 Divider().padding(.vertical, 16)
                                 Spacer().frame(width: 10)
                                 Text(subscription.name)
-                                    .font(MeiFontMontserrat.medium(size: 13))
+                                    .font(MeiFontMontserrat.medium(size: 15))
                                     .foregroundColor(MeiColor.black)
                                     .padding(0)
                                 Spacer()
@@ -153,6 +153,8 @@ struct PaymentView: View {
                 Text(LocalizedText.proceed.uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)

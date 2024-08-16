@@ -86,7 +86,7 @@ struct SignupView: View {
                                     frameTitleIcon: CGSize(width: 13, height: 14),
                                     title: LocalizedText.password.uppercased(),
                                     text: $viewModel.password,
-                                    placeholder: LocalizedText.enterPassword,
+                                    placeholder: LocalizedText.enter_password___,
                                     rightButtonIcon: Image(self.isSecurePasswordEntry ? .iconShowpassword : .iconHidepassword),
                                     frameRightButtonIcon: CGSize(width: 19, height:19),
                                     isSecureTextEntry: isSecurePasswordEntry,
@@ -116,6 +116,8 @@ struct SignupView: View {
                                 Text(LocalizedText.sign_up.uppercased())
                                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                                     .foregroundColor(MeiColor.white)
+                                    .frame(maxWidth: .infinity)
+                                    .contentShape(Rectangle())
                             }
                             .frame(maxWidth: .infinity)
                             .frame(height: 50)

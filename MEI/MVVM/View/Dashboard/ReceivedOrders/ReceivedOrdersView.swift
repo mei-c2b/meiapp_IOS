@@ -33,7 +33,9 @@ struct ReceivedOrdersView: View {
             }
         }
         .overlay {
-            receivedOrderFilterView
+            if Prefs.shared.isDeviceToken.isEmpty == false {
+                receivedOrderFilterView
+            }
         }
         
     }
@@ -55,12 +57,12 @@ struct ReceivedOrdersView: View {
                 .cornerRadius(7.0)
                 .sheet(isPresented: $isActiveFilterView) {
                     if #available(iOS 16.4, *) {
-                        OrderFilterView()                         .presentationDetents([.height(300), .large])
+                        OrderFilterView()                         .presentationDetents([.height(300)])
                             .presentationDragIndicator(.visible)
                             .presentationCornerRadius(40)
                     } else {
                         // Fallback on earlier versions
-                        OrderFilterView()                         .presentationDetents([.height(300), .large])
+                        OrderFilterView()                         .presentationDetents([.height(300)])
                             .presentationDragIndicator(.visible)
                     }
                 }
@@ -158,12 +160,12 @@ struct ReceivedOrdersView: View {
                         .cornerRadius(20)
                         .sheet(isPresented: $isActiveSortbyView) {
                             if #available(iOS 16.4, *) {
-                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                ReceivedOrderSortbyView()                         .presentationDetents([.height(600)])
                                     .presentationDragIndicator(.visible)
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
-                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                ReceivedOrderSortbyView()                         .presentationDetents([.height(600)])
                                     .presentationDragIndicator(.visible)
                             }
                         }
@@ -236,7 +238,7 @@ struct ReceivedOrdersView: View {
                             Spacer()
                         }
                         HStack(spacing:2) {
-                            Text("Booking Date:")
+                            Text(LocalizedText.order_date)
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                 .frame(alignment: .top)
                             Text("10 Jun 24")
@@ -246,7 +248,7 @@ struct ReceivedOrdersView: View {
                         }
 
                         HStack(alignment:.top,spacing:2) {
-                                Text("Schedule Date:")
+                            Text(LocalizedText.booking_date_)
                                     .font(MeiFontMontserrat.semiBold(size: 13))
                                 Text("15 Jun 24  |  10:00")
                                     .font(MeiFontMontserrat.medium(size: 13))
@@ -254,7 +256,7 @@ struct ReceivedOrdersView: View {
                                 Spacer()
                             }
                         HStack() {
-                            Text("+ $" + "50")
+                            Text("+ $" + "50.00")
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.red)
                             Spacer()

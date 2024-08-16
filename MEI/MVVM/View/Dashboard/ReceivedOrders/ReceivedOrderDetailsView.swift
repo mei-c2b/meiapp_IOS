@@ -154,7 +154,8 @@ struct ReceivedOrderDetailsView: View {
                     actionBackButton()
                 } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -178,7 +179,7 @@ struct ReceivedOrderDetailsView: View {
     }
     
     var receivedOrderAmount: some View {
-        Text("+$50")
+        Text("+ $50.00")
             .font(MeiFontMontserrat.semiBold(size: 24))
             .foregroundColor(MeiColor.red)
             .padding(.horizontal, 20)
@@ -194,7 +195,7 @@ struct ReceivedOrderDetailsView: View {
                         .foregroundColor(MeiColor.red)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 14, height: 14)
-                    Text(LocalizedText.personal_details)
+                    Text(LocalizedText.personal_details.uppercased())
                         .font(MeiFontMontserrat.bold(size: 14))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -237,7 +238,7 @@ struct ReceivedOrderDetailsView: View {
                 }
                 VStack(alignment: .leading,spacing:10) {
                     Text(LocalizedText.additional_directions+":")
-                        .font(MeiFontMontserrat.extraBold(size: 13))
+                        .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Text("\("Additional directionsLorem ipsum dolor sit amet, consectetur adipisci elit. Morbi luctus ")")
                         .font(MeiFontMontserrat.semiBold(size: 13))
@@ -260,7 +261,7 @@ struct ReceivedOrderDetailsView: View {
                         .foregroundColor(MeiColor.red)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 14, height: 14)
-                    Text(LocalizedText.order_details)
+                    Text(LocalizedText.order_details.uppercased())
                         .font(MeiFontMontserrat.bold(size: 14))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -316,7 +317,7 @@ struct ReceivedOrderDetailsView: View {
     
     var receivedOrderSummary: some View {
         VStack(alignment:.leading,spacing:10) {
-            Text(LocalizedText.order_summary)
+            Text(LocalizedText.order_summary_)
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             VStack(spacing:1){
@@ -362,8 +363,8 @@ struct ReceivedOrderDetailsView: View {
     
     var receivedOrderDelivery: some View {
         HStack(spacing:0){
-            Text(LocalizedText.delivery)
-                .font(MeiFontMontserrat.bold(size: 15))
+            Text(LocalizedText.delivery_)
+                .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             Spacer()
             Button(action: { 
@@ -404,8 +405,8 @@ struct ReceivedOrderDetailsView: View {
                 .fill(MeiColor.lightGray)
                 .frame(height: 1)
                 .padding(.bottom, 10)
-            Text(LocalizedText.add_information)
-                .font(MeiFontMontserrat.extraBold(size: 15))
+            Text(LocalizedText.add_information_)
+                .font(MeiFontMontserrat.bold(size: 15))
                 .foregroundColor(MeiColor.black)
             Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia")
                 .font(MeiFontMontserrat.medium(size: 13))
@@ -437,8 +438,8 @@ struct ReceivedOrderDetailsView: View {
                         .frame(width: 4.51, height: 9.44)
                     Spacer()
                 }
-                .frame(width: 24, height: 22)
-                Text(LocalizedText.additional_fee)
+                .frame(width: 5, height: 10)
+                Text(LocalizedText.additional_fee.uppercased())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
@@ -468,8 +469,8 @@ struct ReceivedOrderDetailsView: View {
                         .frame(width: 16.31, height: 17)
                     Spacer()
                 }
-                .frame(width: 24, height: 22)
-                Text(LocalizedText.discount)
+                .frame(width: 17, height: 18)
+                Text(LocalizedText.discount.uppercased())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
@@ -499,8 +500,8 @@ struct ReceivedOrderDetailsView: View {
                         .frame(width: 16, height: 16)
                     Spacer()
                 }
-                .frame(width: 24, height: 22)
-                Text(LocalizedText.reason)
+                .frame(width: 16, height: 16)
+                Text(LocalizedText.reason.uppercased())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
@@ -553,6 +554,8 @@ struct ReceivedOrderDetailsView: View {
             Text(LocalizedText.accept_order.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -564,6 +567,8 @@ struct ReceivedOrderDetailsView: View {
             Text(LocalizedText.complete_this_order.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -575,6 +580,8 @@ struct ReceivedOrderDetailsView: View {
             Text(LocalizedText.add_review.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -586,6 +593,8 @@ struct ReceivedOrderDetailsView: View {
             Text(LocalizedText.review_posted.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -600,6 +609,8 @@ struct ReceivedOrderDetailsView: View {
             Text(LocalizedText.reject_order.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -613,6 +624,8 @@ struct ReceivedOrderDetailsView: View {
             Text(LocalizedText.cancel_order.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -624,32 +637,38 @@ struct ReceivedOrderDetailsView: View {
     
     var receivedOrderPriceAdjustments: some View {
         VStack(alignment:.leading,spacing:10) {
-            Text(LocalizedText.price_adjustments)
+            Text(LocalizedText.price_adjustments_)
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
                 VStack(alignment:.leading,spacing:18) {
-                    HStack(alignment:.top,spacing:10){
+                    HStack(alignment:.top,spacing:4){
                         Text(LocalizedText.additional_fee+":")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
+                            .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
+                            .lineLimit(1)
                         Spacer()
                         Text("+$\(10.00, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
-                    HStack(alignment:.top,spacing:10){
+                    HStack(alignment:.top,spacing:4){
                         Text(LocalizedText.discount+":")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
+                            .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
+                            .lineLimit(1)
                         Spacer()
                         Text("-$\(5.00, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
-                    HStack(alignment:.top,spacing:10){
+                    HStack(alignment:.top,spacing:4){
                         Text(LocalizedText.reason+":")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
+                            .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
+                            .lineLimit(1)
                         Spacer()
                         Text("\("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim porttitor")")
                             .font(MeiFontMontserrat.medium(size: 13))
@@ -660,7 +679,6 @@ struct ReceivedOrderDetailsView: View {
                 .padding(.all, 18)
                 .background(MeiColor.lightPink)
                 .cornerRadius(10.0)
-            
         }
         .padding(.horizontal, 20)
     }
@@ -686,7 +704,7 @@ struct ReceivedOrderDetailsView: View {
             self.demoOrderStatusString = LocalizedText.rejected
             self.demoOrderStatusColor = MeiColor.red
         case 4:
-            self.demoOrderStatusString = LocalizedText.canceled
+            self.demoOrderStatusString = LocalizedText.cancelled
             self.demoOrderStatusColor = MeiColor.red
         case 5:
             print("check it")

@@ -55,7 +55,8 @@ struct SupplierAddInformationView: View {
                     actionBackButton()
                 } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -149,7 +150,7 @@ struct SupplierAddInformationView: View {
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconApartmentzone),
                             frameTitleIcon: CGSize(width: 16.67, height: 16.67),
-                            title: LocalizedText.apartmentzone.uppercased(),
+                            title: LocalizedText.apartmentzone_Number.uppercased(),
                             text: $viewModel.apartmentzone,
                             placeholder: LocalizedText.enter_apartment_zone, focusedField: isApartmentzoneFocused
                         )
@@ -158,7 +159,7 @@ struct SupplierAddInformationView: View {
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconInfo),
                             frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.additional_direction.uppercased(),
+                            title: LocalizedText.additional_directions.uppercased(),
                             text: $viewModel.additionalDirection,
                             placeholder: LocalizedText.enter_directions, focusedField: isAdditionalDirectionFocused
                         )
@@ -189,12 +190,15 @@ struct SupplierAddInformationView: View {
     }
     
     var supplierNextBottomButton: some View {
+       
             Button {
                 actionNextButton()
             } label: {
                 Text(LocalizedText.next.uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -204,6 +208,7 @@ struct SupplierAddInformationView: View {
                 Alert(title: Text(LocalizedText.alert.capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
             }
             .padding(20.0)
+            
     }
 
     //MARK: Action

@@ -65,6 +65,7 @@ struct LocalizedText {
     
     // in used
     static let next = "Next".localized()
+    static let add_item = "Add Item".localized()
     static let notification = "Notification".localized()
     static let connected = "connected".localized()
     static let not = "not".localized()
@@ -120,7 +121,10 @@ struct LocalizedText {
     static let company_name = "Company Name".localized()
     static let address = "Address".localized()
     static let apartmentzone = "Apartment/Zone".localized()
+    static let apartmentzone_Number = "Apartment/Zone Number".localized()
     static let additional_direction = "Additional Direction".localized()
+    static let additional_directions = "Additional Directions".localized()
+    static let additional_directions_ = "Additional Directions:".localized()
     static let city = "City".localized()
     static let what_are_you_looking_for_today = "What are you looking for today?".localized()
     static let search_by_productservice = "Search by Product/Service..".localized()
@@ -136,7 +140,7 @@ struct LocalizedText {
     static let schedule_date = "Schedule Date".localized()
     static let accpeted = "Accpeted".localized()
     static let pending = "Pending".localized()
-    static let canceled = "Canceled".localized()
+    static let cancelled = "Cancelled".localized()
     static let completed = "Completed".localized()
     
     static let sort_by = "Sort By".localized()
@@ -150,6 +154,10 @@ struct LocalizedText {
     static let newest_to_oldest = "Newest to Oldest".localized()
     static let lowest_to_hight = "Lowest to Hight".localized()
     static let hight_to_lowest = "Hight to Lowest".localized()
+    static let closest_to_furthest = "Closest to Furthest".localized()
+    static let furthest_to_closest = "Furthest to Closest".localized()
+    static let low_to_high = "Low to High".localized()
+    static let high_to_low = "High to Low".localized()
     static let a_to_z = "A to Z".localized()
     static let z_to_a = "Z to A".localized()
     
@@ -157,6 +165,7 @@ struct LocalizedText {
     static let you_dont_have_any_messages_yet = "You don't have\nany messages yet.".localized()
     
     static let add_information = "Add Information".localized()
+    static let add_information_ = "Add Information:".localized()
     static let reviews = "Reviews".localized()
     static let supplier_reviews = "Supplier Reviews".localized()
     static let customer_reviews = "Customer Reviews".localized()
@@ -234,11 +243,16 @@ struct LocalizedText {
     static let what_are_you_looking_for = "What are you looking for?".localized()
     static let minutes = "Minutes".localized()
     static let hours = "Hours".localized()
+    static let hrs = "Hrs".localized()
+    static let mins = "Mins".localized()
     static let qty = "Qty".localized()
+    static let qty_ = "Qty:".localized()
+    static let hourly = "Hourly".localized()
     static let delivery_at_your_address = "Delivery at your address".localized()
     static let date_time = "Date/Time".localized()
     static let an_additional_delivery_fee_may_be_charged_later_by_the_supplier = "An additional delivery fee may be charged later by the supplier.".localized()
     static let please_choose_the_services_and_or_products_you_want = "Please choose the services and/or products you want.".localized()
+    static let select_what_you_need = "Select what you need".localized()
     static let no = "No".localized()
     static let yes = "Yes".localized()
     static let do_you_want_to_proceed = "Do you want to proceed?".localized()
@@ -258,12 +272,15 @@ struct LocalizedText {
     static let order_details = "Order Details".localized()
     static let email_address = "Email Address".localized()
     static let booking_address = "Booking Address".localized()
-    static let additional_directions = "Additional Directions".localized()
     static let order_date = "Order Date".localized()
+    static let order_date_ = "Order Date:".localized()
     static let service_time = "Service Time".localized()
     static let order_summary = "Order Summary".localized()
+    static let order_summary_ = "Order Summary:".localized()
     static let delivery = "Delivery".localized()
+    static let delivery_ = "Delivery:".localized()
     static let additional_information = "Additional Information".localized()
+    static let additional_information_ = "Additional Information:".localized()
     static let additional_fee = "Additional Fee".localized()
     static let enter_fee___ = "Enter Fee...".localized()
     static let discount = "Discount".localized()
@@ -275,6 +292,7 @@ struct LocalizedText {
     static let accept_order = "Accept Order".localized()
     static let reject_order = "Reject Order".localized()
     static let price_adjustments = "Price Adjustments".localized()
+    static let price_adjustments_ = "Price Adjustments:".localized()
     static let complete_this_order = "Complete this order".localized()
     static let cancel_order = "Cancel order".localized()
     static let add_review = "Add Review".localized()
@@ -287,6 +305,7 @@ struct LocalizedText {
     static let order_not_completed = "Order Not Completed".localized()
     static let raise_dispute = "Raise Dispute".localized()
     static let dispute = "Dispute".localized()
+    static let disputes = "Disputes".localized()
     static let supplier_name = "Supplier Name".localized()
     static let pay_online = "Pay online".localized()
     static let in_complete = "In Complete".localized()
@@ -311,6 +330,7 @@ struct LocalizedText {
     static let are_you_sure_you_want_to_delete_your_account__All_of_your_data_will_be_permanently_deleted_ = "Are you sure you want to delete your account? All of your data will be permanently deleted.".localized()
     static let delete = "Delete".localized()
     static let documents_approval_pending = "Documents Approval pending".localized()
+    static let distance = "Distance".localized()
 }
 
 struct LocalizedAlertText {
@@ -332,6 +352,13 @@ struct LocalizedAlertText {
     
 }
 
+enum DashboardScreens: Int {
+    case home = 0
+    case receivedOrders = 1
+    case chats = 2
+    case placeOrders = 3
+    case account = 4
+}
 
 
 enum Field: Hashable {

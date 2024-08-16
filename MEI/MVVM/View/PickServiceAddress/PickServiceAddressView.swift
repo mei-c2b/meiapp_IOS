@@ -26,7 +26,7 @@ struct PickServiceAddressView: View {
                         .foregroundColor(MeiColor.gray)
                     pickSerivceAddress
                     VStack(alignment: .leading,spacing: 4) {
-                        Text(LocalizedText.additional_direction)
+                        Text(LocalizedText.additional_directions)
                             .font(MeiFontMontserrat.bold(size: 15))
                             .foregroundColor(MeiColor.black)
                         Text("Lorem ipdaum additional direction")
@@ -48,7 +48,8 @@ struct PickServiceAddressView: View {
                     actionBackButton()
                 } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -64,7 +65,8 @@ struct PickServiceAddressView: View {
                 
             }
             .frame(height: 21)
-            .padding(20)
+//            .padding(20)
+            .padding(EdgeInsets(top: 20, leading: 13, bottom: 20, trailing: 20))
         }
     }
     
@@ -74,9 +76,9 @@ struct PickServiceAddressView: View {
                 Image(.iconLocation)
                     .renderingMode(.template)
                     .aspectRatio(contentMode: .fit)
-                    .tint(MeiColor.red)
+                    .foregroundColor(MeiColor.red)
                     .frame(width: 14, height: 17)
-                Text(LocalizedText.address)
+                Text(LocalizedText.address.uppercased())
                     .font(MeiFontMontserrat.bold(size: 14))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -97,6 +99,8 @@ struct PickServiceAddressView: View {
             Text("\(LocalizedText.book_for.uppercased()) $\(100.00, specifier: "%.2f")")
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -116,6 +120,7 @@ struct PickServiceAddressView: View {
     
     func actionBooKForButton() {
         //navigate to
+        print("action book for")
         self.isActiveCongratulationsView = true
     }
 }

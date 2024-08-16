@@ -198,7 +198,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text(LocalizedText.creation_date)
+                        Text(LocalizedText.order_date)
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)

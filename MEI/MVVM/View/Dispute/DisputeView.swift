@@ -33,7 +33,7 @@ struct DisputeView: View {
                         .frame(width: 6,height: 11)
                 }
                 .frame(width: 20,height: 20)
-                Text(LocalizedText.dispute)
+                Text(LocalizedText.disputes)
                     .font(MeiFontMontserrat.bold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -59,12 +59,13 @@ struct DisputeView: View {
     }
     
     func dispute(_ index: Int,_ dispute: Int) -> some View {
-        VStack(alignment:.leading,spacing:20) {
+        VStack(alignment:.leading,spacing:10) {
             HStack {
                 Text(LocalizedText.order_number+":")
                     .font(MeiFontMontserrat.bold(size: 13.0))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
+                    .padding(.bottom,10)
                 Spacer()
                 Text("#307-002-123")
                     .font(MeiFontMontserrat.medium(size: 13.0))

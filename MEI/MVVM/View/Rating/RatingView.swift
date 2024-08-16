@@ -97,6 +97,8 @@ struct RatingView: View {
             Text(LocalizedText.post_review.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -116,6 +118,7 @@ struct RatingView: View {
     
     func actionPostReviewButton() {
         //navigate to previous open screen
+        print("action post review button")
         self.onAddReview?(true)
         self.dismiss()
         print(rating)

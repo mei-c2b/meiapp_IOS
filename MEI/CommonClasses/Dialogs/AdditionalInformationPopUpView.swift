@@ -36,10 +36,12 @@ struct AdditionalInformationPopUpView: View {
                                 }
                             }
                                 Button(action: {self.actionContinue(textAdditionalInformation)}) {
-                                    Text(LocalizedText._continue)
+                                    Text(LocalizedText._continue.uppercased())
                                         .font(MeiFontMontserrat.bold(size: 16))
                                         .foregroundColor(MeiColor.white)
                                         .lineLimit(1)
+                                        .frame(maxWidth: .infinity)
+                                        .contentShape(Rectangle())
                                 }
                                 .frame(width:(geometryReader.size.width-80),height: 50)
                                 .background(LinearGradient.buttonGradient)

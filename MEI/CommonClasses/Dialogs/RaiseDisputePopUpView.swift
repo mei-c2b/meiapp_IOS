@@ -23,10 +23,12 @@ struct RaiseDisputePopUpView: View {
                                 .multilineTextAlignment(.center)
                             HStack(spacing: 15) {
                                 Button(action: {self.actionNo()}) {
-                                    Text(LocalizedText.no)
+                                    Text(LocalizedText.no.uppercased())
                                         .font(MeiFontMontserrat.bold(size: 16))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
+                                        .frame(maxWidth: .infinity)
+                                        .contentShape(Rectangle())
                                 }
                                 .frame(width: (geometryReader.size.width-95)/2, height: 50)
                                 .cornerRadius(7)
@@ -35,10 +37,12 @@ struct RaiseDisputePopUpView: View {
                                         .stroke(MeiColor.black, lineWidth: 1)
                                 }
                                 Button(action: {self.actionYes()}) {
-                                    Text(LocalizedText.yes)
+                                    Text(LocalizedText.yes.uppercased())
                                         .font(MeiFontMontserrat.bold(size: 16))
                                         .foregroundColor(MeiColor.white)
                                         .lineLimit(1)
+                                        .frame(maxWidth: .infinity)
+                                        .contentShape(Rectangle())
                                 }
                                 .frame(width: (geometryReader.size.width-95)/2, height: 50)
                                 .background(LinearGradient.buttonGradient)

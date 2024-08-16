@@ -88,6 +88,8 @@ struct RaiseDisputeView: View {
             Text(LocalizedText.submit.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -107,6 +109,7 @@ struct RaiseDisputeView: View {
     
     func actionSubmitButton() {
         //navigate to previous open screen
+        print("action submit button")
         self.onSubmit?()
         self.dismiss()
     }

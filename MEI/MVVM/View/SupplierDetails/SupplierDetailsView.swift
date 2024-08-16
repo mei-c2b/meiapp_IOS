@@ -61,7 +61,7 @@ struct SupplierDetailsView: View {
                             aboutView
                             availabilityList
                             qualificationList
-                            customerReviewList
+//                            customerReviewList
                             supplierReviewList
                         }
                         Spacer()
@@ -262,7 +262,7 @@ struct SupplierDetailsView: View {
         }
     }
     
-    func availability(_ index: Int,_ availability: Availability) -> some View {
+    /*func availability(_ index: Int,_ availability: Availability) -> some View { // old availability use for html text
         return VStack(spacing: 0) {
             VStack(alignment: .center, spacing: 0) {
                 HStack {
@@ -323,16 +323,78 @@ struct SupplierDetailsView: View {
             )
         }.frame(width: 130)
     }
+    */
+    
+    func availability(_ index: Int,_ availability: Availability) -> some View {
+        return VStack(spacing: 0) {
+            VStack(alignment: .center, spacing: 0) {
+                HStack {
+                    Text(availability.day)
+                        .font(MeiFontMontserrat.semiBold(size: 14))
+                        .foregroundColor(MeiColor.black)
+                        .frame(alignment: .leading)
+                        .lineLimit(1)
+                    Spacer()
+                }
+                Spacer().frame(height: 7)
+              
+               
+                VStack(spacing: 5) {
+                    if selectedTimeSlotIndex == index {
+                        ForEach(Array(availability.slots.enumerated()), id: \.offset) { index, slot in
+                            availabilityTimeSlot(slot)
+                        }
+                    } else {
+                        if let slot = availability.slots.first {
+                            availabilityTimeSlot(slot)
+                        }
+                    }
+                }
+                
+                
+                Button {
+                    self.selectedTimeSlotIndex = (self.selectedTimeSlotIndex == index) ? nil : index
+                } label: {
+                    if (selectedTimeSlotIndex ==  index) {
+                        Image(.iconDown)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 9,height: 4)
+                            .rotationEffect(.degrees(180))
+                            .padding(.top,7)
+                            .padding(.horizontal,10)
+                            .padding(.bottom,10)
+                    } else {
+                        Image(.iconDown)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 9,height: 4)
+                            .padding(.top,7)
+                            .padding(.horizontal,10)
+                            .padding(.bottom,10)
+                    }
+                }
+            }
+            .padding(.horizontal, 10)
+            .padding(.top, 10)
+            .clipShape(RoundedRectangle(cornerRadius: 15))
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(MeiColor.lightGray, lineWidth: 1)
+            )
+        }.frame(width: 130)
+    }
+
     
     func availabilityTimeSlot(_ slot: Slot) -> some View {
         return HStack(spacing: 10) {
             Text(slot.start_time)
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.gray)
-            Image(.iconRightArrow2)
+            Image(.iconRightArrow4)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-                .frame(width: 17,height: 9)
+                .frame(width: 13,height: 9)
             Text(slot.end_time)
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.gray)
@@ -385,12 +447,12 @@ struct SupplierDetailsView: View {
                         }
                     VStack(alignment: .leading,spacing: nil, content: {
                         Text("Transfer Center")
-                               .font(MeiFontMontserrat.bold(size: 15.0))
+                               .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("10.00 / Hourly")
-                               .font(MeiFontMontserrat.bold(size: 13.0))
+                        Text("$10.00 / Hourly")
+                               .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
                         Spacer().frame(height: 7.0)
@@ -501,7 +563,7 @@ struct SupplierDetailsView: View {
                                 }
                             })
                             Text("5.0")
-                                .font(MeiFontMontserrat.medium(size: 12.0))
+                                .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)
                             Spacer()

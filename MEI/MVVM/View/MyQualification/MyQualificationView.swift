@@ -34,7 +34,8 @@ struct MyQualificationView: View {
             HStack(spacing: 0) {
                 Button { actionBackButton() } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -87,12 +88,12 @@ struct MyQualificationView: View {
                     }
                     VStack(alignment: .leading,spacing: nil, content: {
                         Text("Transfer Center")
-                               .font(MeiFontMontserrat.bold(size: 15.0))
+                               .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
                         Text("$10.00 / Hourly")
-                               .font(MeiFontMontserrat.bold(size: 13.0))
+                               .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
                         Spacer().frame(height: 7.0)

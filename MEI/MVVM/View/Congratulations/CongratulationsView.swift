@@ -43,6 +43,8 @@ struct CongratulationsView: View {
             Text(LocalizedText.done.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -55,6 +57,7 @@ struct CongratulationsView: View {
     
     func actionDoneButton() {
         //navigate to
+        print("action done button")
         self.isActiveDashboardView = true
     }
 }

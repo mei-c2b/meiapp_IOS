@@ -55,7 +55,7 @@ struct SupplierPortfolioView: View {
                 .frame(width: 20)
                 Spacer()
                 Text(LocalizedText.portfolio)
-                    .font(MeiFontMontserrat.bold(size: 15))
+                    .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
                     .lineLimit(1)
@@ -122,12 +122,12 @@ struct SupplierPortfolioView: View {
                     }
                     VStack(alignment: .leading,spacing: nil, content: {
                         Text(supplierService.service_name)
-                               .font(MeiFontMontserrat.bold(size: 15.0))
+                               .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text(supplierService.estimate_time)
-                               .font(MeiFontMontserrat.bold(size: 13.0))
+                        Text("$"+supplierService.estimate_time+" / "+LocalizedText.hourly)
+                               .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
                         Spacer().frame(height: 7.0)
@@ -198,6 +198,8 @@ struct SupplierPortfolioView: View {
                 Text(LocalizedText.next.uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)

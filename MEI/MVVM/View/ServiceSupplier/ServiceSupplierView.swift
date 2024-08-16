@@ -43,12 +43,12 @@ struct ServiceSupplierView: View {
         .navigationBarHidden(true)
         .sheet(isPresented: $isActiveSortbyView) {
             if #available(iOS 16.4, *) {
-                SortbyView()                         .presentationDetents([.height(500), .large])
+                ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
                     .presentationDragIndicator(.visible)
                     .presentationCornerRadius(40)
             } else {
                 // Fallback on earlier versions
-                SortbyView()                         .presentationDetents([.height(500), .large])
+                ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
                     .presentationDragIndicator(.visible)
             }
         }
@@ -100,6 +100,7 @@ struct ServiceSupplierView: View {
                     .foregroundColor(MeiColor.white)
                     .lineLimit(1)
                     .frame(height: 20)
+                    .padding(.trailing, 6)
                 
                 Button {
                     
@@ -129,7 +130,8 @@ struct ServiceSupplierView: View {
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.bold(size: 14))
                         Spacer()
-                        Text("\(preciseRound(selectedRange, precision: .tenths)) " + LocalizedText.km)
+//                        Text("\(preciseRound(selectedRange, precision: .ones)) " + LocalizedText.km)
+                        Text("\(Int(selectedRange)) " + LocalizedText.km)
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                     }
@@ -148,7 +150,7 @@ struct ServiceSupplierView: View {
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                         Spacer()
-                        Text("\(maxRange) " + LocalizedText.km)
+                        Text("\(Int(maxRange)) " + LocalizedText.km)
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                     }

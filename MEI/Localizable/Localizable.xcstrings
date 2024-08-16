@@ -4,13 +4,13 @@
     "" : {
 
     },
+    "- $50.00" : {
+
+    },
     "--Select--" : {
       "extractionState" : "manual"
     },
     "-$%.2f" : {
-
-    },
-    "-$50" : {
 
     },
     "#307-002-123" : {
@@ -71,10 +71,10 @@
     "%lld" : {
 
     },
-    "+$%.2f" : {
+    "+ $50.00" : {
 
     },
-    "+$50" : {
+    "+$%.2f" : {
 
     },
     "$%.2f" : {
@@ -89,6 +89,9 @@
           }
         }
       }
+    },
+    "$10.00 / %@" : {
+
     },
     "$10.00 / Hourly" : {
 
@@ -106,9 +109,6 @@
 
     },
     "10:50" : {
-
-    },
-    "10.00 / Hourly" : {
 
     },
     "15 Jan 24" : {
@@ -371,6 +371,9 @@
         }
       }
     },
+    "Add Item" : {
+      "extractionState" : "manual"
+    },
     "Add Review" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -517,10 +520,16 @@
         }
       }
     },
+    "Additional Directions:" : {
+      "extractionState" : "manual"
+    },
     "Additional Fee" : {
       "extractionState" : "manual"
     },
     "Additional Information" : {
+      "extractionState" : "manual"
+    },
+    "Additional Information:" : {
       "extractionState" : "manual"
     },
     "Address" : {
@@ -703,6 +712,9 @@
           }
         }
       }
+    },
+    "Apartment/Zone Number" : {
+      "extractionState" : "manual"
     },
     "Apply" : {
       "extractionState" : "manual"
@@ -974,6 +986,7 @@
       }
     },
     "Booking Date:" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1088,7 +1101,7 @@
     "Cancel order" : {
       "extractionState" : "manual"
     },
-    "Canceled" : {
+    "Cancelled" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1338,6 +1351,9 @@
           }
         }
       }
+    },
+    "Closest to Furthest" : {
+      "extractionState" : "manual"
     },
     "Company Name" : {
       "extractionState" : "manual",
@@ -1690,10 +1706,19 @@
     "Delivery is not required for this order" : {
       "extractionState" : "manual"
     },
+    "Delivery:" : {
+      "extractionState" : "manual"
+    },
     "Discount" : {
       "extractionState" : "manual"
     },
     "Dispute" : {
+      "extractionState" : "manual"
+    },
+    "Disputes" : {
+      "extractionState" : "manual"
+    },
+    "Distance" : {
       "extractionState" : "manual"
     },
     "Do you want to proceed?" : {
@@ -2549,6 +2574,9 @@
         }
       }
     },
+    "Furthest to Closest" : {
+      "extractionState" : "manual"
+    },
     "German" : {
       "extractionState" : "manual"
     },
@@ -2628,6 +2656,9 @@
         }
       }
     },
+    "High to Low" : {
+      "extractionState" : "manual"
+    },
     "Hight to Lowest" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2698,7 +2729,13 @@
         }
       }
     },
+    "Hourly" : {
+      "extractionState" : "manual"
+    },
     "Hours" : {
+      "extractionState" : "manual"
+    },
+    "Hrs" : {
       "extractionState" : "manual"
     },
     "In case you want to switch account" : {
@@ -3034,6 +3071,9 @@
     "Lorem ipsum dolor sit amet, consectetur adipiscing." : {
 
     },
+    "Low to High" : {
+      "extractionState" : "manual"
+    },
     "lower range: %.2f" : {
 
     },
@@ -3074,6 +3114,9 @@
     },
     "MEI App" : {
 
+    },
+    "Mins" : {
+      "extractionState" : "manual"
     },
     "Minutes" : {
       "extractionState" : "manual"
@@ -3688,6 +3731,9 @@
     "Order Date" : {
       "extractionState" : "manual"
     },
+    "Order Date:" : {
+      "extractionState" : "manual"
+    },
     "Order Details" : {
       "extractionState" : "manual"
     },
@@ -3695,6 +3741,9 @@
       "extractionState" : "manual"
     },
     "Order Summary" : {
+      "extractionState" : "manual"
+    },
+    "order_summary_" : {
       "extractionState" : "manual"
     },
     "Organization" : {
@@ -4445,6 +4494,9 @@
     "Price Adjustments" : {
       "extractionState" : "manual"
     },
+    "Price Adjustments:" : {
+      "extractionState" : "manual"
+    },
     "Privacy Policy" : {
       "extractionState" : "manual"
     },
@@ -4519,6 +4571,9 @@
       }
     },
     "Qty" : {
+      "extractionState" : "manual"
+    },
+    "Qty:" : {
       "extractionState" : "manual"
     },
     "Raise Dispute" : {
@@ -4824,9 +4879,6 @@
           }
         }
       }
-    },
-    "Schedule Date:" : {
-
     },
     "Search by Product/Service.." : {
       "extractionState" : "manual",
@@ -5145,6 +5197,9 @@
           }
         }
       }
+    },
+    "Select what you need" : {
+      "extractionState" : "manual"
     },
     "Select your Nationality" : {
       "extractionState" : "manual",
@@ -5632,19 +5687,7 @@
     "Supplier Name" : {
       "extractionState" : "manual"
     },
-    "Supplier: Accpet Order" : {
-
-    },
-    "Supplier: Accpet Order with online payment" : {
-
-    },
-    "Supplier: Cancel order" : {
-
-    },
-    "Supplier: completed this order" : {
-
-    },
-    "Supplier: Reject Order" : {
+    "Sweet Dolls" : {
 
     },
     "Tell us what you need, and when do you need it." : {

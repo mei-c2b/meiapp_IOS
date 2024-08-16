@@ -61,7 +61,7 @@ struct SupplierAddServiceView: View {
         VStack{
             addServiceHeaderView
             addSupplierServiceTextFields
-            portfolioNextBottomButton
+            portfolioAddItemBottomButton
         }
         .navigationBarHidden(true)
     }
@@ -193,7 +193,7 @@ struct SupplierAddServiceView: View {
                             frameTitleIcon: CGSize(width: 17, height: 17),
                             title: LocalizedText.price.uppercased(),
                             text: $viewModel.price,
-                            placeholder: LocalizedText.__Select__, focusedField: isPriceFocused
+                            placeholder: LocalizedText.enter_price___, focusedField: isPriceFocused
                         ).id(Field.priceField)
                     })
                     .padding(.top, 10)
@@ -219,13 +219,15 @@ struct SupplierAddServiceView: View {
 //    
 //    func categorySubCategory() -> some View {}
     
-    var portfolioNextBottomButton: some View {
+    var portfolioAddItemBottomButton: some View {
             Button {
-                actionNextButton()
+                actionAddItemButton()
             } label: {
-                Text(LocalizedText.next.uppercased())
+                Text(LocalizedText.add_item.uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)
@@ -243,8 +245,9 @@ struct SupplierAddServiceView: View {
         self.dismiss()
     }
     //this function called when next button on tapped.
-    func actionNextButton() {
-        debugPrint("action next button")
+    func actionAddItemButton() {
+        debugPrint("action add item button")
+        self.dismiss()
     }
     
     //this function called when add icon button on tapped.

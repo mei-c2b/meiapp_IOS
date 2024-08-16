@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CategorySubCategoryPopView: View {
     
-    @State var data: [String] = ["Afds","Art","Art","Afds","Art","Art", "d","njdksncjdks","cdscdsjk"]
+    @State var data: [String] = ["Art | Craft", "Art | painting","Art | drawing","Art | model","Art | design"]
     @State var categoryHeight: CGFloat = 60
     
     var actionDone: (() -> (Void))
@@ -25,7 +25,7 @@ struct CategorySubCategoryPopView: View {
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)
                             Rectangle()
-                                .fill(MeiColor.gray)
+                                .fill(MeiColor.lightGray)
                                 .frame(height: 1)
                            
                             GeometryReader { gr in
@@ -52,10 +52,12 @@ struct CategorySubCategoryPopView: View {
                             .padding(.horizontal, 20)
                                
                                 Button(action: {self.actionDone()}) {
-                                    Text(LocalizedText.done)
+                                    Text(LocalizedText.done.uppercased())
                                         .font(MeiFontMontserrat.bold(size: 16))
                                         .foregroundColor(MeiColor.white)
                                         .lineLimit(1)
+                                        .frame(maxWidth: .infinity)
+                                        .contentShape(Rectangle())
                                 }
                                 .frame(width: (geometryReader.size.width-80), height: 50)
                                 .background(LinearGradient.buttonGradient)

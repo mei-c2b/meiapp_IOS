@@ -126,7 +126,7 @@ struct PersonalDetailView: View {
                                         TextFieldWithIconButtons(
                                             titleIcon: Image(.iconApartmentzone),
                                             frameTitleIcon: CGSize(width: 16.67, height: 16.67),
-                                            title: LocalizedText.apartmentzone.uppercased(),
+                                            title: LocalizedText.apartmentzone_Number.uppercased(),
                                             text: $viewModel.apartmentzone,
                                             placeholder: LocalizedText.enter_apartment_zone, focusedField: isApartmentzoneFocused
                                         )
@@ -172,6 +172,8 @@ struct PersonalDetailView: View {
                     Text(LocalizedText.save.uppercased())
                         .font(MeiFontMontserrat.extraBold(size: 16.0))
                         .foregroundColor(MeiColor.white)
+                        .frame(maxWidth: .infinity)
+                        .contentShape(Rectangle())
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 50)

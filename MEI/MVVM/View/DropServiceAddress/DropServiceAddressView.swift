@@ -37,7 +37,8 @@ struct DropServiceAddressView: View {
                     actionBackButton()
                 } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -53,7 +54,8 @@ struct DropServiceAddressView: View {
                 
             }
             .frame(height: 21)
-            .padding(20)
+            .padding(EdgeInsets(top: 20, leading: 13, bottom: 20, trailing: 20))
+//            .padding(20)
         }
     }
     
@@ -98,11 +100,11 @@ struct DropServiceAddressView: View {
                 HStack(spacing: 0) {
                     Image(.iconApartmentzone)
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 16.67, height: 16.67)
+                        .frame(width: 15, height: 16.67)
                     Spacer()
                 }
                 .frame(width: 24, height: 22)
-                Text(LocalizedText.apartmentzone)
+                Text(LocalizedText.apartmentzone_Number.uppercased())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
@@ -130,7 +132,7 @@ struct DropServiceAddressView: View {
                     Spacer()
                 }
                 .frame(width: 24, height: 22)
-                Text(LocalizedText.additional_direction)
+                Text(LocalizedText.additional_directions.uppercased())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
@@ -158,7 +160,7 @@ struct DropServiceAddressView: View {
                     Spacer()
                 }
                 .frame(width: 24, height: 22)
-                Text(LocalizedText.city)
+                Text(LocalizedText.city.uppercased())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
@@ -183,6 +185,8 @@ struct DropServiceAddressView: View {
             Text("\(LocalizedText.book_for.uppercased()) $\(100.00, specifier: "%.2f")")
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -202,6 +206,7 @@ struct DropServiceAddressView: View {
     
     func actionBooKForButton() {
         //navigate to
+        print("action book for")
         self.isActiveCongratulationsView = true
     }
 }

@@ -109,64 +109,64 @@ struct PlacedOrderDetailsView: View {
                 additionalDeliveryFeeAlert
             }
 //            demoPlacedOrder
-            if isShowDemo == true {
-                VStack {
-                    HStack {
-                        Spacer()
-                        VStack {
-                            Button(action: {
-                                if demoOrderStatus == 0 {
-                                    self.demoOrderStatus = 1
-                                    self.isRequestOnlinePayment = true
-                                    self.demoStatusUpdate()
-                                } else if demoOrderStatus == 1 {
-                                    self.demoOrderStatus = 2
-                                    self.demoStatusUpdate()
-                                }
-                            }) {
-                                if demoOrderStatus == 0 {
-                                    Text("Supplier: Accpet Order with online payment")
-                                } else {
-                                    Text("Supplier: completed this order")
-                                }
-                            }
-                            Button(action: {
-                                if demoOrderStatus == 0 {
-                                    self.demoOrderStatus = 1
-                                    self.demoStatusUpdate()
-                                    self.isShowDemo = false
-                                    self.isShowDemo = true
-                                } else if demoOrderStatus == 1 {
-                                    self.demoOrderStatus = 4
-                                    self.demoStatusUpdate()
-                                }
-                            }) {
-                                if demoOrderStatus == 0 {
-                                    Text("Supplier: Accpet Order")
-                                } else {
-                                    Text("Supplier: Cancel order")
-                                }
-                            }
-                            if demoOrderStatus == 0 {
-                                Button(action: {
-                                    self.demoOrderStatus = 3
-                                    self.demoStatusUpdate()
-                                }) {
-                                    Text("Supplier: Reject Order")
-                                }
-                            }
-                        }
-                    }
-                    Spacer()
-                }
-                .onAppear {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
-                        self.isShowDemo = false
-                    }
-                }
-            } else {
-                EmptyView()
-            }
+//            if isShowDemo == true {
+//                VStack {
+//                    HStack {
+//                        Spacer()
+//                        VStack {
+//                            Button(action: {
+//                                if demoOrderStatus == 0 {
+//                                    self.demoOrderStatus = 1
+//                                    self.isRequestOnlinePayment = true
+//                                    self.demoStatusUpdate()
+//                                } else if demoOrderStatus == 1 {
+//                                    self.demoOrderStatus = 2
+//                                    self.demoStatusUpdate()
+//                                }
+//                            }) {
+//                                if demoOrderStatus == 0 {
+//                                    Text("Supplier: Accpet Order with online payment")
+//                                } else {
+//                                    Text("Supplier: completed this order")
+//                                }
+//                            }
+//                            Button(action: {
+//                                if demoOrderStatus == 0 {
+//                                    self.demoOrderStatus = 1
+//                                    self.demoStatusUpdate()
+//                                    self.isShowDemo = false
+//                                    self.isShowDemo = true
+//                                } else if demoOrderStatus == 1 {
+//                                    self.demoOrderStatus = 4
+//                                    self.demoStatusUpdate()
+//                                }
+//                            }) {
+//                                if demoOrderStatus == 0 {
+//                                    Text("Supplier: Accpet Order")
+//                                } else {
+//                                    Text("Supplier: Cancel order")
+//                                }
+//                            }
+//                            if demoOrderStatus == 0 {
+//                                Button(action: {
+//                                    self.demoOrderStatus = 3
+//                                    self.demoStatusUpdate()
+//                                }) {
+//                                    Text("Supplier: Reject Order")
+//                                }
+//                            }
+//                        }
+//                    }
+//                    Spacer()
+//                }
+//                .onAppear {
+//                    DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
+//                        self.isShowDemo = false
+//                    }
+//                }
+//            } else {
+//                EmptyView()
+//            }
             
             if showingAlertRaiseDisputePopUpView {
                 RaiseDisputePopUpView(actionYes: {
@@ -210,7 +210,7 @@ struct PlacedOrderDetailsView: View {
     }
     
     var placedOrderAmount: some View {
-        Text("-$50")
+        Text("- $50.00")
             .font(MeiFontMontserrat.semiBold(size: 24))
             .foregroundColor(MeiColor.red)
             .padding(.horizontal, 20)
@@ -226,7 +226,7 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.red)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 14, height: 14)
-                    Text(LocalizedText.personal_details)
+                    Text(LocalizedText.personal_details.uppercased())
                         .font(MeiFontMontserrat.bold(size: 14))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -266,8 +266,8 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.gray)
                 }
                 VStack(alignment: .leading,spacing:10) {
-                    Text(LocalizedText.additional_directions+":")
-                        .font(MeiFontMontserrat.extraBold(size: 13))
+                    Text(LocalizedText.additional_directions_)
+                        .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Text("\("Additional directionsLorem ipsum dolor sit amet, consectetur adipisci elit. Morbi luctus ")")
                         .font(MeiFontMontserrat.semiBold(size: 13))
@@ -290,7 +290,7 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.red)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 14, height: 14)
-                    Text(LocalizedText.order_details)
+                    Text(LocalizedText.order_details.uppercased())
                         .font(MeiFontMontserrat.bold(size: 14))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -346,7 +346,7 @@ struct PlacedOrderDetailsView: View {
     
     var placedOrderSummary: some View {
         VStack(alignment:.leading,spacing:10) {
-            Text(LocalizedText.order_summary)
+            Text(LocalizedText.order_summary_)
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             VStack(spacing:1){
@@ -393,7 +393,7 @@ struct PlacedOrderDetailsView: View {
     var placedOrderDelivery: some View {
         HStack(spacing:0){
             Text(LocalizedText.delivery)
-                .font(MeiFontMontserrat.bold(size: 15))
+                .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             Spacer()
             Button(action: {
@@ -427,8 +427,8 @@ struct PlacedOrderDetailsView: View {
                 .fill(MeiColor.lightGray)
                 .frame(height: 1)
                 .padding(.bottom, 10)
-            Text(LocalizedText.additional_information)
-                .font(MeiFontMontserrat.extraBold(size: 15))
+            Text(LocalizedText.additional_information_)
+                .font(MeiFontMontserrat.bold(size: 15))
                 .foregroundColor(MeiColor.black)
             Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia")
                 .font(MeiFontMontserrat.medium(size: 13))
@@ -457,6 +457,8 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.complete_this_order.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -468,6 +470,8 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.add_review.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -479,6 +483,8 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.review_posted.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -493,6 +499,8 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.pay_online.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -504,6 +512,8 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.cancel_order.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -517,6 +527,8 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.order_not_completed.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -530,6 +542,8 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.raise_dispute.uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
         }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
@@ -550,6 +564,8 @@ struct PlacedOrderDetailsView: View {
                         Text(LocalizedText.additional_fee+":")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
+                            .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
+                            .lineLimit(1)
                         Spacer()
                         Text("+$\(10.00, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
@@ -559,6 +575,8 @@ struct PlacedOrderDetailsView: View {
                         Text(LocalizedText.discount+":")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
+                            .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
+                            .lineLimit(1)
                         Spacer()
                         Text("-$\(5.00, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
@@ -568,6 +586,8 @@ struct PlacedOrderDetailsView: View {
                         Text(LocalizedText.reason+":")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
+                            .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
+                            .lineLimit(1)
                         Spacer()
                         Text("\("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim porttitor")")
                             .font(MeiFontMontserrat.medium(size: 13))
@@ -615,7 +635,7 @@ struct PlacedOrderDetailsView: View {
             self.demoOrderStatusColor = MeiColor.red
         case 4:
             print("Supplier: cancel order")
-            self.demoOrderStatusString = LocalizedText.canceled
+            self.demoOrderStatusString = LocalizedText.cancelled
             self.demoOrderStatusColor = MeiColor.red
         case 5:
             print("Supplier: add review to customer")
@@ -629,7 +649,7 @@ struct PlacedOrderDetailsView: View {
             self.demoOrderStatusString = LocalizedText.completed
             self.demoOrderStatusColor = MeiColor.green
         case 9:
-            self.demoOrderStatusString = LocalizedText.canceled
+            self.demoOrderStatusString = LocalizedText.cancelled
             self.demoOrderStatusColor = MeiColor.red
         default:
             print("demoOrderStatus not matched.")

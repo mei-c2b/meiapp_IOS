@@ -33,7 +33,8 @@ struct ChatView: View {
                     actionBackButton()
                 } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -114,7 +115,7 @@ struct ChatView: View {
             HStack {
                 TextField(LocalizedText.type_your_message_here___, text: $textMessage, onEditingChanged: { (editingChanged) in
                 })
-                .font(MeiFontMontserrat.medium(size: 16))
+                .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
                 .padding(.horizontal,15)
                 Button(action: { actionAttachmentButton() }) {

@@ -29,7 +29,8 @@ struct ReviewsView: View {
             HStack(spacing: 0) {
                 Button { actionBackButton() } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -131,6 +132,7 @@ struct ReviewsView: View {
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)
+                                   .padding(.bottom,20)
                         }
                         HStack {
                             HStack(spacing: 2, content: {
@@ -142,7 +144,7 @@ struct ReviewsView: View {
                                 }
                             })
                             Text("5.0")
-                                .font(MeiFontMontserrat.medium(size: 12.0))
+                                .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)
                             Spacer()

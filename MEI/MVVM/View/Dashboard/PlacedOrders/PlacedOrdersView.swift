@@ -32,7 +32,9 @@ struct PlacedOrdersView: View {
             }
         }
         .overlay {
-            placedOrderFilterView
+            if Prefs.shared.isDeviceToken.isEmpty == false {
+                placedOrderFilterView
+            }
         }
     }
     
@@ -155,12 +157,12 @@ struct PlacedOrdersView: View {
                         .cornerRadius(20)
                         .sheet(isPresented: $isActiveSortbyView) {
                             if #available(iOS 16.4, *) {
-                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                PlaceOrderSortbyView()                         .presentationDetents([.height(600)])
                                     .presentationDragIndicator(.visible)
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
-                                SortbyView()                         .presentationDetents([.height(500), .large])
+                                PlaceOrderSortbyView()                         .presentationDetents([.height(600)])
                                     .presentationDragIndicator(.visible)
                             }
                         }
@@ -231,7 +233,7 @@ struct PlacedOrdersView: View {
                             Spacer()
                         }
                         HStack(spacing:2) {
-                            Text(LocalizedText.booking_date+":")
+                            Text(LocalizedText.order_date_)
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                 .frame(alignment: .top)
                             Text(order.booking_date)
@@ -241,7 +243,7 @@ struct PlacedOrdersView: View {
                         }
 
                         HStack(alignment:.top,spacing:2) {
-                                Text(LocalizedText.schedule_date+":")
+                                Text(LocalizedText.booking_date_)
                                     .font(MeiFontMontserrat.semiBold(size: 13))
                             Text(order.schedule_date)
                                     .font(MeiFontMontserrat.medium(size: 13))

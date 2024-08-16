@@ -37,7 +37,6 @@ struct ChooseServiceView: View {
                 AdditionalDeliveryFeePopUpView(actionYes: {
                     self.agreeWithAdditionalFee = true
                     self.showingAlert = false
-                    self.showingAlertAdditionalInformationPopUpView = true
                 }, actionNo: {
                     self.agreeWithAdditionalFee = false
                     self.showingAlert = false
@@ -49,6 +48,11 @@ struct ChooseServiceView: View {
             } else if showingAlertAdditionalInformationPopUpView {
                 AdditionalInformationPopUpView { text in
                     self.showingAlertAdditionalInformationPopUpView = false
+                    if agreeWithAdditionalFee == true {
+                        self.isActiveDropServiceAddressView = true
+                    } else {
+                        self.isActivePickServiceAddressView = true
+                    }
                 }
             }
         })
@@ -63,14 +67,15 @@ struct ChooseServiceView: View {
                         actionBackButton()
                     } label: {
                         Image(.iconBack)
-                            .resizable()
+                            .renderingMode(.template)
+                            .tint(MeiColor.black)
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 6, height: 11)
                     }
                     .frame(width: 20)
                     Spacer()
-                    Text(LocalizedText.what_are_you_looking_for)
-                        .font(MeiFontMontserrat.bold(size: 15))
+                    Text(LocalizedText.select_what_you_need)
+                        .font(MeiFontMontserrat.bold(size: 16))
                         .foregroundColor(MeiColor.black)
                         .padding(.horizontal, 20)
                         .lineLimit(1)
@@ -86,20 +91,22 @@ struct ChooseServiceView: View {
     }
     
     var chooseServiceList: some View {
-        ScrollView {
-            VStack {
-                Text(LocalizedText.please_choose_the_services_and_or_products_you_want)
-                    .font(MeiFontMontserrat.medium(size: 15))
-                    .foregroundColor(MeiColor.gray)
-                    .padding(.horizontal, 20)
-                LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                    ForEach(Array(data.enumerated()), id: \.offset) { index, service in
-                        self.service(index, service)
+            ScrollView {
+                VStack {
+                    Text(LocalizedText.please_choose_the_services_and_or_products_you_want)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(MeiFontMontserrat.medium(size: 15))
+                        .foregroundColor(MeiColor.gray)
+                        .padding(.horizontal,20)
+                    LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
+                        ForEach(Array(data.enumerated()), id: \.offset) { index, service in
+                            self.service(index, service)
+                        }
                     }
+                    .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
                 }
-                .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
             }
-        }
     }
     
     func service(_ index: Int, _ service: String) -> some View {
@@ -118,13 +125,13 @@ struct ChooseServiceView: View {
                             .stroke(MeiColor.red, lineWidth: 1.3)
                     }
                     VStack(alignment: .leading,spacing: nil, content: {
-                        Text("Transfer Center")
-                               .font(MeiFontMontserrat.bold(size: 15.0))
+                        Text(index == 2 ? "Sweet Dolls" : "Transfer Center")
+                               .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("$10.00 / Hourly")
-                               .font(MeiFontMontserrat.bold(size: 13.0))
+                        Text("$10.00 / \(index == 2 ? "\(LocalizedText.qty_) 1" : LocalizedText.hourly)")
+                               .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
                         Spacer().frame(height: 7.0)
@@ -145,7 +152,7 @@ struct ChooseServiceView: View {
                         if index == 2 {
                             HStack(spacing: 15) {
                                 HStack(spacing:4) {
-                                    Text("\(LocalizedText.hours):")
+                                    Text("\(LocalizedText.hrs):")
                                         .font(MeiFontMontserrat.semiBold(size: 12.0))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
@@ -171,7 +178,7 @@ struct ChooseServiceView: View {
                                 }
                                 
                                 HStack(spacing:4) {
-                                    Text("\(LocalizedText.minutes):")
+                                    Text("\(LocalizedText.mins):")
                                         .font(MeiFontMontserrat.semiBold(size: 12.0))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
@@ -198,7 +205,7 @@ struct ChooseServiceView: View {
                             }
                         } else {
                             HStack(spacing: 6.0) {
-                                Text("\(LocalizedText.qty):")
+                                Text(LocalizedText.qty_)
                                     .font(MeiFontMontserrat.semiBold(size: 12.0))
                                     .foregroundColor(MeiColor.black)
                                     .lineLimit(1)
@@ -288,7 +295,7 @@ struct ChooseServiceView: View {
                 .frame(width: 20,height: 20)
                 .tint(MeiColor.black)
             Text(LocalizedText.an_additional_delivery_fee_may_be_charged_later_by_the_supplier)
-                .font(MeiFontMontserrat.semiBold(size: 13.0))
+                .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.black)
                 .padding(.horizontal,2)
         }
@@ -302,12 +309,15 @@ struct ChooseServiceView: View {
                 Text(LocalizedText.proceed.uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)
             .background(LinearGradient.buttonGradient)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
             .padding(20.0)
+            .contentShape(Rectangle())
     }
     
     //MARK: Action
@@ -321,11 +331,7 @@ struct ChooseServiceView: View {
     func actionProceedButton() {
         //navigate to
         debugPrint("action procced button")
-        if agreeWithAdditionalFee == true {
-            self.isActiveDropServiceAddressView = true
-        } else {
-            self.isActivePickServiceAddressView = true
-        }
+        self.showingAlertAdditionalInformationPopUpView = true
     }
 }
 

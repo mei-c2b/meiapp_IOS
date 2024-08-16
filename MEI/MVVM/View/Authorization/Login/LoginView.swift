@@ -88,7 +88,7 @@ struct LoginView: View {
                                     frameTitleIcon: CGSize(width: 13, height: 14),
                                     title: LocalizedText.password.uppercased(),
                                     text: $viewModel.password,
-                                    placeholder: LocalizedText.enterPassword,
+                                    placeholder: LocalizedText.enter_password___,
                                     rightButtonIcon: Image(self.isSecurePasswordEntry ? .iconShowpassword : .iconHidepassword),
                                     frameRightButtonIcon: CGSize(width: 19, height:19),
                                     isSecureTextEntry: isSecurePasswordEntry,
@@ -133,6 +133,8 @@ struct LoginView: View {
                                 Text(LocalizedText.login.uppercased())
                                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                                     .foregroundColor(MeiColor.white)
+                                    .frame(maxWidth: .infinity)
+                                    .contentShape(Rectangle())
                             }
                             .frame(maxWidth: .infinity)
                             .frame(height: 50)
@@ -179,11 +181,11 @@ struct LoginView: View {
     func actionSkip() {
         //navigate to Main screen
         debugPrint("action skip")
-        if (isComingFrom == .HomeView || isComingFrom == .ChatListView) {
-            self.dismiss()
-        } else {
+//        if (isComingFrom == .HomeView || isComingFrom == .ChatListView) {
+//            self.dismiss()
+//        } else {
             self.isActiveDashboardView = true
-        }
+//        }
     }
     //this function called when signup button onTapGesture call
     func actionSignup() {

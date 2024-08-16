@@ -64,7 +64,7 @@ struct TextFieldDropDownView: View {
                 .frame(height: 48.0)
                 .overlay(
                     RoundedRectangle(cornerRadius: 8)
-                        .stroke(Color.gray, lineWidth: 1) // Border color and width
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
                         .padding(.all, 1)
                 )
                 .cornerRadius(8) // Match the overlay's corner radius for consistent appearance

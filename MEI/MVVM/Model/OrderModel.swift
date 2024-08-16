@@ -13,10 +13,10 @@ struct Order {
     let order_id: String
     let booking_date: String
     let schedule_date: String
-    let price: CGFloat
+    let price: Double
     let order_status: OrderStatus
     
-    init(user_name: String, order_id: String, booking_date: String, schedule_date: String, price: CGFloat, order_status: OrderStatus) {
+    init(user_name: String, order_id: String, booking_date: String, schedule_date: String, price: Double, order_status: OrderStatus) {
         self.user_name = user_name
         self.order_id = order_id
         self.booking_date = booking_date

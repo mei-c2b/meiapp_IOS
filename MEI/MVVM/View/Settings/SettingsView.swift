@@ -50,7 +50,8 @@ struct SettingsView: View {
                     actionBackButton()
                 } label: {
                     Image(.iconBack)
-                        .resizable()
+                        .renderingMode(.template)
+                        .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 6, height: 11)
                 }
@@ -127,8 +128,16 @@ struct SettingsView: View {
             }
             Spacer()
             if data.showToggle == true {
-                Toggle("", isOn: $pushnotification)
-                    .frame(width:50, height: 30)
+                ZStack {
+                    RoundedRectangle(cornerRadius: 25.0)
+                        .frame(width:50, height: 30)
+                        .background(.black)
+                        .cornerRadius(25)
+                        .offset(x:5)
+                    Toggle("", isOn: $pushnotification)
+                        .tint(MeiColor.green)
+                        .frame(width:50, height: 30)
+                }
             } else {
                 Button {
                     
