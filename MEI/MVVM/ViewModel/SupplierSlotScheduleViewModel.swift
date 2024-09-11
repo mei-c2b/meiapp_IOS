@@ -73,13 +73,13 @@ class SupplierSlotScheduleViewModel: ObservableObject {
         ]
         
         actualSlotSchedules = [
-            Availability.init(id: "123", day: "Sunday", status: true, slots: slots),
-            Availability.init(id: "234", day: "Monday", status: true, slots: slots1),
-            Availability.init(id: "345", day: "Tuesday", status: true, slots: slots2),
-            Availability.init(id: "456", day: "Wednesday", status: true, slots: slots3),
-            Availability.init(id: "567", day: "Thursday", status: true, slots: slots4),
-            Availability.init(id: "678", day: "Friday", status: true, slots: slots5),
-            Availability.init(id: "789", day: "Saturday", status: true, slots: slots6)
+            Availability.init(id: "123", day: LocalizedText.sunday.localized(), status: true, slots: slots),
+            Availability.init(id: "234", day: LocalizedText.monday.localized(), status: true, slots: slots1),
+            Availability.init(id: "345", day: LocalizedText.tuesday.localized(), status: true, slots: slots2),
+            Availability.init(id: "456", day: LocalizedText.wednesday.localized(), status: true, slots: slots3),
+            Availability.init(id: "567", day: LocalizedText.thursday.localized(), status: true, slots: slots4),
+            Availability.init(id: "678", day: LocalizedText.friday.localized(), status: true, slots: slots5),
+            Availability.init(id: "789", day: LocalizedText.saturday.localized(), status: true, slots: slots6)
         ]
         slotSchedules = actualSlotSchedules
     }

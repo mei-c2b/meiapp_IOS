@@ -126,6 +126,7 @@
 		2AD4C2482C50CFBD00E91ED7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD4C2472C50CFBD00E91ED7 /* SettingsView.swift */; };
 		2AD4C24A2C50D2A600E91ED7 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD4C2492C50D2A600E91ED7 /* SettingsViewModel.swift */; };
 		2AD4C24C2C50D32700E91ED7 /* SettingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD4C24B2C50D32700E91ED7 /* SettingsModel.swift */; };
+		2ADA34682C90695F005AAB83 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADA34672C90695F005AAB83 /* AppState.swift */; };
 		2ADDEC572C5760A3009495C2 /* customeSlide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADDEC562C5760A2009495C2 /* customeSlide.swift */; };
 		2ADDEC5A2C576FF2009495C2 /* ChooseServiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADDEC592C576FF2009495C2 /* ChooseServiceView.swift */; };
 		2ADDEC5D2C578E06009495C2 /* AdditionalDeliveryFeePopUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADDEC5C2C578E06009495C2 /* AdditionalDeliveryFeePopUpView.swift */; };
@@ -301,6 +302,7 @@
 		2AD4C2472C50CFBD00E91ED7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		2AD4C2492C50D2A600E91ED7 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
 		2AD4C24B2C50D32700E91ED7 /* SettingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModel.swift; sourceTree = "<group>"; };
+		2ADA34672C90695F005AAB83 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		2ADDEC562C5760A2009495C2 /* customeSlide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = customeSlide.swift; sourceTree = "<group>"; };
 		2ADDEC592C576FF2009495C2 /* ChooseServiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseServiceView.swift; sourceTree = "<group>"; };
 		2ADDEC5C2C578E06009495C2 /* AdditionalDeliveryFeePopUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdditionalDeliveryFeePopUpView.swift; sourceTree = "<group>"; };
@@ -397,6 +399,7 @@
 		2A27DED52C36787A00BF3006 /* CommonClasses */ = {
 			isa = PBXGroup;
 			children = (
+				2ADA34662C90694F005AAB83 /* AppState */,
 				2A9372482C64CA9C003A9EEA /* TextField */,
 				2A31098F2C60B48B009B2BBA /* DropDown */,
 				2A4F4E3B2C5CBDBB001BF261 /* Shape */,
@@ -967,6 +970,14 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		2ADA34662C90694F005AAB83 /* AppState */ = {
+			isa = PBXGroup;
+			children = (
+				2ADA34672C90695F005AAB83 /* AppState.swift */,
+			);
+			path = AppState;
+			sourceTree = "<group>";
+		};
 		2ADDEC582C576FDC009495C2 /* ChooseService */ = {
 			isa = PBXGroup;
 			children = (
@@ -1296,6 +1307,7 @@
 				2AE859012C48F3AE009767A5 /* PaddingLabel.swift in Sources */,
 				2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */,
 				2AC22A892C37B75A00F8C929 /* SelectAppLanguage.swift in Sources */,
+				2ADA34682C90695F005AAB83 /* AppState.swift in Sources */,
 				2AA65F282C61EE95000C2D81 /* DisputeConversationView.swift in Sources */,
 				2A27DF0B2C36BFE500BF3006 /* NoNetworkView.swift in Sources */,
 				2A5CE7682C53D9C800B8948D /* RangeSlider.swift in Sources */,

@@ -20,7 +20,7 @@ struct CategorySubCategoryPopView: View {
                 VStack {
                     VStack {
                         VStack(spacing: 20) {
-                            Text(LocalizedText.categories_sub_categories_n_of_driver_vip)
+                            Text(LocalizedText.categories_sub_categories_n_of_driver_vip.localized())
                                 .font(MeiFontMontserrat.bold(size: 16))
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)
@@ -52,7 +52,7 @@ struct CategorySubCategoryPopView: View {
                             .padding(.horizontal, 20)
                                
                                 Button(action: {self.actionDone()}) {
-                                    Text(LocalizedText.done.uppercased())
+                                    Text(LocalizedText.done.localized().uppercased())
                                         .font(MeiFontMontserrat.bold(size: 16))
                                         .foregroundColor(MeiColor.white)
                                         .lineLimit(1)

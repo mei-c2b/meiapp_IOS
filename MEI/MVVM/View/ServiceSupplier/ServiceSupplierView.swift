@@ -126,12 +126,12 @@ struct ServiceSupplierView: View {
             HStack(spacing: 20) {
                 VStack(spacing:5) {
                     HStack {
-                        Text(LocalizedText.range)
+                        Text(LocalizedText.range.localized())
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.bold(size: 14))
                         Spacer()
-//                        Text("\(preciseRound(selectedRange, precision: .ones)) " + LocalizedText.km)
-                        Text("\(Int(selectedRange)) " + LocalizedText.km)
+//                        Text("\(preciseRound(selectedRange, precision: .ones)) " + LocalizedText.km.localized())
+                        Text("\(Int(selectedRange)) " + LocalizedText.km.localized())
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                     }
@@ -146,11 +146,11 @@ struct ServiceSupplierView: View {
                         knobImage: Image(.iconSliderThumb)
                     )
                     HStack {
-                        Text("\(minRange) " + LocalizedText.km)
+                        Text("\(minRange) " + LocalizedText.km.localized())
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                         Spacer()
-                        Text("\(Int(maxRange)) " + LocalizedText.km)
+                        Text("\(Int(maxRange)) " + LocalizedText.km.localized())
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                     }
@@ -228,7 +228,7 @@ struct ServiceSupplierView: View {
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)
                             Spacer()
-                            Text("2 " + LocalizedText.km)
+                            Text("2 " + LocalizedText.km.localized())
                                 .font(MeiFontMontserrat.semiBold(size: 12.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)

@@ -74,7 +74,7 @@ struct ChooseServiceView: View {
                     }
                     .frame(width: 20)
                     Spacer()
-                    Text(LocalizedText.select_what_you_need)
+                    Text(LocalizedText.select_what_you_need.localized())
                         .font(MeiFontMontserrat.bold(size: 16))
                         .foregroundColor(MeiColor.black)
                         .padding(.horizontal, 20)
@@ -93,7 +93,7 @@ struct ChooseServiceView: View {
     var chooseServiceList: some View {
             ScrollView {
                 VStack {
-                    Text(LocalizedText.please_choose_the_services_and_or_products_you_want)
+                    Text(LocalizedText.please_choose_the_services_and_or_products_you_want.localized())
                         .multilineTextAlignment(.leading)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .font(MeiFontMontserrat.medium(size: 15))
@@ -130,7 +130,7 @@ struct ChooseServiceView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("$10.00 / \(index == 2 ? "\(LocalizedText.qty_) 1" : LocalizedText.hourly)")
+                        Text("$10.00 / \(index == 2 ? "\(LocalizedText.qty_.localized()) 1" : LocalizedText.hourly.localized())")
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -142,7 +142,7 @@ struct ChooseServiceView: View {
                                 .foregroundColor(MeiColor.gray)
                                 .lineLimit(1)
                             Spacer()
-                            Text(LocalizedText.more___)
+                            Text(LocalizedText.more___.localized())
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {
@@ -152,7 +152,7 @@ struct ChooseServiceView: View {
                         if index == 2 {
                             HStack(spacing: 15) {
                                 HStack(spacing:4) {
-                                    Text("\(LocalizedText.hrs):")
+                                    Text(LocalizedText.hrs_colon.localized())
                                         .font(MeiFontMontserrat.semiBold(size: 12.0))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
@@ -178,7 +178,7 @@ struct ChooseServiceView: View {
                                 }
                                 
                                 HStack(spacing:4) {
-                                    Text("\(LocalizedText.mins):")
+                                    Text(LocalizedText.mins_colon.localized())
                                         .font(MeiFontMontserrat.semiBold(size: 12.0))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
@@ -205,7 +205,7 @@ struct ChooseServiceView: View {
                             }
                         } else {
                             HStack(spacing: 6.0) {
-                                Text(LocalizedText.qty_)
+                                Text(LocalizedText.qty_.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 12.0))
                                     .foregroundColor(MeiColor.black)
                                     .lineLimit(1)
@@ -251,7 +251,7 @@ struct ChooseServiceView: View {
         VStack {
             VStack(spacing:10) {
                 HStack {
-                    Text(LocalizedText.delivery_at_your_address)
+                    Text(LocalizedText.delivery_at_your_address.localized())
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.black)
                         .lineLimit(1)
@@ -267,7 +267,7 @@ struct ChooseServiceView: View {
                     }
                 }
                 HStack {
-                    Text(LocalizedText.date_time)
+                    Text(LocalizedText.date_time.localized())
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.black)
                         .lineLimit(1)
@@ -294,7 +294,7 @@ struct ChooseServiceView: View {
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 20,height: 20)
                 .tint(MeiColor.black)
-            Text(LocalizedText.an_additional_delivery_fee_may_be_charged_later_by_the_supplier)
+            Text(LocalizedText.an_additional_delivery_fee_may_be_charged_later_by_the_supplier.localized())
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.black)
                 .padding(.horizontal,2)
@@ -306,7 +306,7 @@ struct ChooseServiceView: View {
             Button {
                 actionProceedButton()
             } label: {
-                Text(LocalizedText.proceed.uppercased())
+                Text(LocalizedText.proceed.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)

@@ -44,7 +44,7 @@ struct DropServiceAddressView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.address)
+                Text(LocalizedText.address.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -61,7 +61,7 @@ struct DropServiceAddressView: View {
     
     var chooseYourAddress: some View {
         VStack {
-            HStack {                Text(LocalizedText.choose_your_address)
+            HStack {                Text(LocalizedText.choose_your_address.localized())
                     .font(MeiFontMontserrat.bold(size: 14))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -108,7 +108,7 @@ struct DropServiceAddressView: View {
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
-            TextField(LocalizedText.enter_apartment_zone, text: $apartmentZoneNumber, onEditingChanged: { (editingChanged) in
+            TextField(LocalizedText.enter_apartment_zone.localized(), text: $apartmentZoneNumber, onEditingChanged: { (editingChanged) in
                 debugPrint("ApartmentZoneNumber text editingChanged")
             })
             .font(MeiFontMontserrat.medium(size: 13.0))
@@ -132,11 +132,11 @@ struct DropServiceAddressView: View {
                     Spacer()
                 }
                 .frame(width: 24, height: 22)
-                Text(LocalizedText.additional_directions.uppercased())
+                Text(LocalizedText.additional_directions.localized().uppercased())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
-            TextField(LocalizedText.enter_directions, text: $additionalDirections, onEditingChanged: { (editingChanged) in
+            TextField(LocalizedText.enter_directions.localized(), text: $additionalDirections, onEditingChanged: { (editingChanged) in
                 debugPrint("AdditionalDirections text editingChanged")
             })
             .font(MeiFontMontserrat.medium(size: 13.0))
@@ -160,11 +160,11 @@ struct DropServiceAddressView: View {
                     Spacer()
                 }
                 .frame(width: 24, height: 22)
-                Text(LocalizedText.city.uppercased())
+                Text(LocalizedText.city.localized().uppercased())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }
-            TextField(LocalizedText.enter_city, text: $city, onEditingChanged: { (editingChanged) in
+            TextField(LocalizedText.enter_city.localized(), text: $city, onEditingChanged: { (editingChanged) in
                 debugPrint("City text editingChanged")
             })
             .font(MeiFontMontserrat.medium(size: 13.0))
@@ -182,7 +182,7 @@ struct DropServiceAddressView: View {
         Button {
             actionBooKForButton()
         } label: {
-            Text("\(LocalizedText.book_for.uppercased()) $\(100.00, specifier: "%.2f")")
+            Text("\(LocalizedText.book_for.localized().uppercased()) $\(100.00, specifier: "%.2f")")
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)

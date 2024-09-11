@@ -10,26 +10,26 @@ import SwiftUI
 struct ServiceSupplierSortbyView: View {
     
     @State private var sortbyPrice: [String] = [
-        LocalizedText.lowest_to_hight,
-        LocalizedText.hight_to_lowest
+        LocalizedText.lowest_to_hight.localized(),
+        LocalizedText.hight_to_lowest.localized()
     ]
     @State var byPriceHeight: CGFloat = 60
     
     @State private var sortbyDistance: [String] = [
-        LocalizedText.closest_to_furthest,
-        LocalizedText.furthest_to_closest
+        LocalizedText.closest_to_furthest.localized(),
+        LocalizedText.furthest_to_closest.localized()
     ]
     @State var byDistanceHeight: CGFloat = 60
     
     @State private var sortbyRating: [String] = [
-        LocalizedText.low_to_high,
-        LocalizedText.high_to_low
+        LocalizedText.low_to_high.localized(),
+        LocalizedText.high_to_low.localized()
     ]
     @State var byRatingHeight: CGFloat = 60
     
     @State private var sortbyName: [String] = [
-        LocalizedText.a_to_z,
-        LocalizedText.z_to_a
+        LocalizedText.a_to_z.localized(),
+        LocalizedText.z_to_a.localized()
     ]
     @State var byNameHeight: CGFloat = 60
     
@@ -44,7 +44,7 @@ struct ServiceSupplierSortbyView: View {
         GeometryReader { proxy in
             VStack {
                 Spacer().frame(height: 27)
-                Text(LocalizedText.sort_by)
+                Text(LocalizedText.sort_by.localized())
                     .font(MeiFontMontserrat.bold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                 Spacer().frame(height: 15)
@@ -76,7 +76,7 @@ struct ServiceSupplierSortbyView: View {
     var byPrice: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.price)
+                Text(LocalizedText.price.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -115,7 +115,7 @@ struct ServiceSupplierSortbyView: View {
     var byDistance: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.distance)
+                Text(LocalizedText.distance.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -153,7 +153,7 @@ struct ServiceSupplierSortbyView: View {
     var byRating: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.rating)
+                Text(LocalizedText.rating.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -191,7 +191,7 @@ struct ServiceSupplierSortbyView: View {
     var byName: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.name)
+                Text(LocalizedText.name.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)

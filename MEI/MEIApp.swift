@@ -11,6 +11,7 @@ import SwiftUI
 struct MEIApp: App {
     @StateObject private var appRootManager = AppRootManager()
     @StateObject var networkMonitor = NetworkMonitor()
+    @StateObject private var localizationManager = LocalizationManager()
 //    @StateObject private var languageManager = LanguageManager()
     
     var body: some Scene {
@@ -27,16 +28,19 @@ struct MEIApp: App {
                            SplashView()
                                .environmentObject(LocalizationManager.shared) // Making the object available in SwiftUI's environment for all child views
                                .environmentObject(networkMonitor)
-               //                .environmentObject(languageManager)
+                               .environmentObject(localizationManager)
                            
                        case .authentication:
                            LoginView()
                                .environmentObject(LocalizationManager.shared)
                                .environmentObject(networkMonitor)
+                               .environmentObject(localizationManager)
                        case .home:
                            DashboardView()
                                .environmentObject(LocalizationManager.shared)
                                .environmentObject(networkMonitor)
+                               .environmentObject(localizationManager)
+                               .environmentObject(appRootManager)
                        }
                    }
                    .environmentObject(appRootManager)

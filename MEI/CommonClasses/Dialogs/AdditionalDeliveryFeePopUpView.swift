@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AdditionalDeliveryFeePopUpView: View {
-    @State var message: String = LocalizedText.an_additional_delivery_fee_may_be_charged_later_by_the_supplier
+    @State var message: String = LocalizedText.an_additional_delivery_fee_may_be_charged_later_by_the_supplier.localized()
     var actionYes: (() -> (Void))
     var actionNo: (() -> (Void))
     
@@ -22,13 +22,13 @@ struct AdditionalDeliveryFeePopUpView: View {
                                 .font(MeiFontMontserrat.medium(size: 15))
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)
-                            Text(LocalizedText.do_you_want_to_proceed)
+                            Text(LocalizedText.do_you_want_to_proceed.localized())
                                 .font(MeiFontMontserrat.semiBold(size: 15))
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)
                             HStack(spacing: 15) {
                                 Button(action: {self.actionNo()}) {
-                                    Text(LocalizedText.no.uppercased())
+                                    Text(LocalizedText.no.localized().uppercased())
                                         .font(MeiFontMontserrat.bold(size: 16))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
@@ -43,7 +43,7 @@ struct AdditionalDeliveryFeePopUpView: View {
                                         .stroke(MeiColor.black, lineWidth: 1)
                                 }
                                 Button(action: {self.actionYes()}) {
-                                    Text(LocalizedText.yes.uppercased())
+                                    Text(LocalizedText.yes.localized().uppercased())
                                         .font(MeiFontMontserrat.bold(size: 16))
                                         .foregroundColor(MeiColor.white)
                                         .lineLimit(1)

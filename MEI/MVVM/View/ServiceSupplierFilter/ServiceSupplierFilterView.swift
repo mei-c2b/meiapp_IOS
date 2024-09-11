@@ -48,7 +48,7 @@ struct ServiceSupplierFilterView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.filter)
+                Text(LocalizedText.filter.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -69,7 +69,7 @@ struct ServiceSupplierFilterView: View {
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                                 .frame(width: 14, height: 14)
-                            Text(LocalizedText.reset)
+                            Text(LocalizedText.reset.localized())
                                 .font(MeiFontMontserrat.medium(size: 16))
                                 .foregroundColor(MeiColor.black)
                                 .lineLimit(1)
@@ -85,7 +85,7 @@ struct ServiceSupplierFilterView: View {
     var ratingStar: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack{
-                Text(LocalizedText.rating)
+                Text(LocalizedText.rating.localized())
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -104,7 +104,7 @@ struct ServiceSupplierFilterView: View {
         VStack {
             VStack {
                 HStack {
-                    Text(LocalizedText.cost)
+                    Text(LocalizedText.cost.localized())
                         .font(MeiFontMontserrat.bold(size: 14))
                         .foregroundColor(MeiColor.black)
                         .lineLimit(1)
@@ -144,7 +144,7 @@ struct ServiceSupplierFilterView: View {
     }
     
     var filterOrganization: some View {
-        TextFieldDropDownView(title: LocalizedText.organization,selectionOption: self.viewModel.selectionOrganization, selectedOption: $viewModel.selectedOrganization)
+        TextFieldDropDownView(title: LocalizedText.organization.localized(),selectionOption: self.viewModel.selectionOrganization, selectedOption: $viewModel.selectedOrganization)
             .id(Field.categoryField)
             .padding(.horizontal, 20)
             .padding(.top, 20)
@@ -154,7 +154,7 @@ struct ServiceSupplierFilterView: View {
         GeometryReader { geometry in
             VStack(spacing:8) {
                 HStack {
-                    Text(LocalizedText.nationality)
+                    Text(LocalizedText.nationality.localized())
                         .font(MeiFontMontserrat.bold(size: 15.0))
                     Spacer()
                 }
@@ -219,7 +219,7 @@ struct ServiceSupplierFilterView: View {
         VStack(spacing:0){
             if viewModel.states.count > 1 {
                 HStack {
-                    Text(LocalizedText.select_all.underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.red))
+                    Text(LocalizedText.select_all.localized().underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.red))
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                     Spacer()
@@ -257,7 +257,7 @@ struct ServiceSupplierFilterView: View {
             Button {
                 actionApplyButton()
             } label: {
-                Text(LocalizedText.apply.uppercased())
+                Text(LocalizedText.apply.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)

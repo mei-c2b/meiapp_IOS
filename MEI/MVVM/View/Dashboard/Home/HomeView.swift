@@ -10,7 +10,7 @@ import SwiftUI
 struct HomeView: View {
     @ObservedObject var viewModel = HomeViewModel()
     @State private var isActiveLoginView: Bool = false
-    @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? LocalizedText.hey : "\(LocalizedText.hey), John Doe"
+    @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? LocalizedText.hey.localized() : "\(LocalizedText.hey.localized()), John Doe"
     @State var isActiveServiceSupplierView: Bool = false
         
     //MARK: View
@@ -36,33 +36,33 @@ struct HomeView: View {
                                                 .font(MeiFontMontserrat.bold(size: 22.0))
                                                 .foregroundColor(MeiColor.white)
                                             Spacer()
+                                            if (Prefs.shared.isDeviceToken.isEmpty == true) {
+                                                HStack(content: {
+                                                    Image(.iconUser)
+                                                        .resizable()
+                                                        .renderingMode(.template)
+                                                        .foregroundColor(MeiColor.white)
+                                                        .frame(width: 16, height: 16)
+                                                    Text(viewModel.loginAttributedString)
+                                                        .font(MeiFontMontserrat.medium(size: 16.0))
+                                                        .foregroundColor(MeiColor.white)
+                                                })
+                                                .onTapGesture {
+                                                    actionLogin()
+                                                }
+                                            }
                                         }
                                         HStack {
-                                            Text(LocalizedText.what_are_you_looking_for_today)
+                                            Text(LocalizedText.what_are_you_looking_for_today.localized())
                                                 .font(MeiFontMontserrat.medium(size: 14.0))
                                                 .foregroundColor(MeiColor.white)
                                             Spacer()
                                         }
                                     }
                                     .frame(height: 102)
-                                    if (Prefs.shared.isDeviceToken.isEmpty == true) {
-                                        HStack(content: {
-                                            Image(.iconUser)
-                                                .resizable()
-                                                .renderingMode(.template)
-                                                .foregroundColor(MeiColor.white)
-                                                .frame(width: 16, height: 16)
-                                            Text(viewModel.loginAttributedString)
-                                                .font(MeiFontMontserrat.medium(size: 16.0))
-                                                .foregroundColor(MeiColor.white)
-                                        })
-                                        .onTapGesture {
-                                            actionLogin()
-                                        }
-                                    }
                                 }
                                 HStack{
-                                    TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search_by_productservice).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
+                                    TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search_by_productservice.localized()).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
                                         .font(MeiFontMontserrat.medium(size: 12.0))
                                         .foregroundColor(MeiColor.white)
                                         .onSubmit {
@@ -91,7 +91,7 @@ struct HomeView: View {
                     .ignoresSafeArea()
                     .frame(width: mainGeometryReader.size.width, height: 170)
                     HStack {
-                        Text(LocalizedText.or_choose_by_category)
+                        Text(LocalizedText.or_choose_by_category.localized())
                             .font(MeiFontMontserrat.bold(size: 15.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)

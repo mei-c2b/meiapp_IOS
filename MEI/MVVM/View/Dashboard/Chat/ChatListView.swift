@@ -34,7 +34,7 @@ struct ChatListView: View {
     var guestUserChatView: some View {
         GeometryReader { geometryReader in
             VStack {
-                Text(LocalizedText.chats)
+                Text(LocalizedText.chats.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                 VStack {
@@ -49,14 +49,14 @@ struct ChatListView: View {
                 ZStack {
                     
                     VStack(spacing: 20.0) {
-                        Text(LocalizedText.you_dont_have_any_messages_yet)
+                        Text(LocalizedText.you_dont_have_any_messages_yet.localized())
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)
                         Button(action: {
                             actionLoginButton()
                         }, label: {
-                            Text(LocalizedText.login)
+                            Text(LocalizedText.login.localized())
                                 .font(MeiFontMontserrat.extraBold(size: 16))
                                 .foregroundColor(MeiColor.white)
                                 .padding(.horizontal, 20)
@@ -80,7 +80,7 @@ struct ChatListView: View {
                     Spacer()
                         .frame(height: geometryReader.safeAreaInsets.top)
                     VStack(spacing: 0) {
-                        Text(LocalizedText.chats)
+                        Text(LocalizedText.chats.localized())
                             .font(MeiFontMontserrat.bold(size: 16.0))
                             .foregroundColor(MeiColor.white)
                             .frame(height: 20)
@@ -88,7 +88,7 @@ struct ChatListView: View {
                     }
                     HStack {
                         HStack{
-                            TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search___).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
+                            TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search___.localized()).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
                                 .font(MeiFontMontserrat.medium(size: 12.0))
                                 .foregroundColor(MeiColor.white)
                                 .onSubmit {

@@ -33,7 +33,7 @@ struct BankDetailsView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.bank_account_details)
+                Text(LocalizedText.bank_account_details.localized())
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -66,7 +66,7 @@ struct BankDetailsView: View {
     func bankDetail(_ index: Int,_ bankDetail: BankDetail) -> some View {
         VStack {
             HStack{
-                Text(LocalizedText.bank_details)
+                Text(LocalizedText.bank_details.localized())
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -86,7 +86,7 @@ struct BankDetailsView: View {
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
                 Spacer()
-                Text(bankDetail.isVerified ? LocalizedText.is_Verified : LocalizedText.pending)
+                Text(bankDetail.isVerified ? LocalizedText.verified.localized() : LocalizedText.pending.localized())
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(bankDetail.isVerified ? MeiColor.green : MeiColor.red)
             }

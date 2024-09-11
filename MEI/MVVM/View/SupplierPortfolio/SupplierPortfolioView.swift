@@ -54,7 +54,7 @@ struct SupplierPortfolioView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.portfolio)
+                Text(LocalizedText.portfolio.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -126,7 +126,7 @@ struct SupplierPortfolioView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("$"+supplierService.estimate_time+" / "+LocalizedText.hourly)
+                        Text("$"+supplierService.estimate_time+" / "+LocalizedText.hourly.localized())
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -139,7 +139,7 @@ struct SupplierPortfolioView: View {
                                 .lineLimit(1)
                             Spacer()
                             if supplierService.service_categories.count > 1 {
-                                Text(LocalizedText.more___)
+                                Text(LocalizedText.more___.localized())
                                     .font(MeiFontMontserrat.medium(size: 13.0))
                                     .foregroundColor(MeiColor.red)
                                     .onTapGesture {
@@ -195,7 +195,7 @@ struct SupplierPortfolioView: View {
             Button {
                 actionNextButton()
             } label: {
-                Text(LocalizedText.next.uppercased())
+                Text(LocalizedText.next.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)

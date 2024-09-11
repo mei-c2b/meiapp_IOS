@@ -59,7 +59,7 @@ struct DropDownPicker: View {
                 
                 HStack {
 //                    Text(selection == nil ? "Select" : selection!)
-                    Text(selection == nil ? LocalizedText.__Select__ : selection!)
+                    Text(selection == nil ? LocalizedText.__Select__.localized() : selection!)
                         .foregroundColor(selection != nil ? .black : placeholderColor)
                         .font(MeiFontMontserrat.semiBold(size: 13.0))
                     

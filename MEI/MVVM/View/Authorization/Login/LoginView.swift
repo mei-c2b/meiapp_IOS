@@ -44,7 +44,7 @@ struct LoginView: View {
                         //TopView : skip button view
                         HStack(content: {
                             Spacer()
-                            Text(LocalizedText.skip)
+                            Text(LocalizedText.skip.localized())
                                 .font(MeiFontMontserrat.medium(size: 16.0))
                             Image(.iconSkip)
                                 .resizable()
@@ -58,14 +58,14 @@ struct LoginView: View {
                         Spacer()
                             .frame(height: 66.0)
                         //LoginView : title and subtitle
-                        Text(LocalizedText.login)
+                        Text(LocalizedText.login.localized())
                             .font(MeiFontMontserrat.extraBold(size: 22))
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 30.0)
                         Spacer().frame(height: 6.0)
                         TitleUnderlineView()
                         Spacer().frame(height: 15.0)
-                        Text(LocalizedText.loginExistingAccount)
+                        Text(LocalizedText.loginExistingAccount.localized())
                             .font(MeiFontMontserrat.medium(size: 15.0))
                             .foregroundColor(MeiColor.gray)
                             .multilineTextAlignment(.center)
@@ -79,16 +79,16 @@ struct LoginView: View {
                                 TextFieldWithIconButtons(
                                     titleIcon: Image(.iconEmail),
                                     frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.email.uppercased(),
+                                    title: LocalizedText.email.localized().uppercased(),
                                     text: $viewModel.email,
-                                    placeholder: LocalizedText.enterEmailAddress___, focusedField: isEmailFocused
+                                    placeholder: LocalizedText.enterEmailAddress___.localized(), focusedField: isEmailFocused
                                 )
                                 TextFieldWithIconButtons(
                                     titleIcon: Image(.iconPassword),
                                     frameTitleIcon: CGSize(width: 13, height: 14),
-                                    title: LocalizedText.password.uppercased(),
+                                    title: LocalizedText.password.localized().uppercased(),
                                     text: $viewModel.password,
-                                    placeholder: LocalizedText.enter_password___,
+                                    placeholder: LocalizedText.enter_password___.localized(),
                                     rightButtonIcon: Image(self.isSecurePasswordEntry ? .iconShowpassword : .iconHidepassword),
                                     frameRightButtonIcon: CGSize(width: 19, height:19),
                                     isSecureTextEntry: isSecurePasswordEntry,
@@ -108,7 +108,7 @@ struct LoginView: View {
                                 Button {
                                     actionForgotPasswordButton()
                                 } label: {
-                                    Text(LocalizedText.forgotPassword_)
+                                    Text(LocalizedText.forgotPassword_.localized())
                                         .font(MeiFontMontserrat.medium(size: 13.0))
                                         .foregroundColor(MeiColor.red)
                                 }
@@ -130,7 +130,7 @@ struct LoginView: View {
                             Button {
                                 actionLoginButton()
                             } label: {
-                                Text(LocalizedText.login.uppercased())
+                                Text(LocalizedText.login.localized().uppercased())
                                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                                     .foregroundColor(MeiColor.white)
                                     .frame(maxWidth: .infinity)
@@ -141,7 +141,7 @@ struct LoginView: View {
                             .background(LinearGradient.buttonGradient)
                             .clipShape(RoundedRectangle(cornerRadius: 7.0))
                             .alert(isPresented: $showingAlert) {
-                                        Alert(title: Text(LocalizedText.alert.capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
+                                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
                                     }
                         }
                         .padding(20.0)
@@ -159,16 +159,16 @@ struct LoginView: View {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
             focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_enter_your_email_address
+            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
         } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
             focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_check_your_email_address
+            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
         } else if viewModel.password.isEmpty {
             focusedField = .passwordField
-            alertMessage = LocalizedAlertText.please_enter_your_password
+            alertMessage = LocalizedAlertText.please_enter_your_password.localized()
         } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
             focusedField = .passwordField
-            alertMessage = LocalizedAlertText.password_validation
+            alertMessage = LocalizedAlertText.password_validation.localized()
         } else {
             isValid = true
         }

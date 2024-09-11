@@ -24,7 +24,7 @@ class SignupViewModel: ObservableObject {
     }
     
     private var alreadyHaveAccountAttributedString: AttributedString {
-        let string = LocalizedText.already_have_an_account + LocalizedText.login + LocalizedText.now
+        let string = LocalizedText.already_have_an_account.localized() + LocalizedText.login.localized() + LocalizedText.now.localized()
         var attributedString = AttributedString(string)
         // 1
         attributedString.foregroundColor = MeiColor.black
@@ -32,7 +32,7 @@ class SignupViewModel: ObservableObject {
 
 
         // 2
-        if let range = attributedString.range(of: LocalizedText.login) {
+        if let range = attributedString.range(of: LocalizedText.login.localized()) {
             attributedString[range].foregroundColor = MeiColor.black
             attributedString[range].font = MeiFontMontserrat.semiBold(size: 13.0)
 
@@ -43,10 +43,10 @@ class SignupViewModel: ObservableObject {
     }
         
     var signupAttributtedString: AttributedString {
-        let string = LocalizedText.login
+        let string = LocalizedText.login.localized()
         var attributedString = AttributedString(string)
-        var attributedString2 = AttributedString(LocalizedText.already_have_an_account + " ")
-        var attributedString3 = AttributedString(" " + LocalizedText.now + ".")
+        var attributedString2 = AttributedString(LocalizedText.already_have_an_account.localized() + " ")
+        var attributedString3 = AttributedString(" " + LocalizedText.now.localized() + ".")
         
         attributedString2.foregroundColor = MeiColor.black
         attributedString2.font = MeiFontMontserrat.medium(size: 13.0)

@@ -21,12 +21,12 @@ struct PickServiceAddressView: View {
             ScrollView {
                 Spacer().frame(height: 10)
                 VStack(alignment: .leading,spacing: 20) {
-                    Text(LocalizedText.collect_services_and_products_at_the_following_address)
+                    Text(LocalizedText.collect_services_and_products_at_the_following_address.localized())
                         .font(MeiFontMontserrat.medium(size: 15))
                         .foregroundColor(MeiColor.gray)
                     pickSerivceAddress
                     VStack(alignment: .leading,spacing: 4) {
-                        Text(LocalizedText.additional_directions)
+                        Text(LocalizedText.additional_directions.localized())
                             .font(MeiFontMontserrat.bold(size: 15))
                             .foregroundColor(MeiColor.black)
                         Text("Lorem ipdaum additional direction")
@@ -55,7 +55,7 @@ struct PickServiceAddressView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.address)
+                Text(LocalizedText.address.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -78,7 +78,7 @@ struct PickServiceAddressView: View {
                     .aspectRatio(contentMode: .fit)
                     .foregroundColor(MeiColor.red)
                     .frame(width: 14, height: 17)
-                Text(LocalizedText.address.uppercased())
+                Text(LocalizedText.address.localized().uppercased())
                     .font(MeiFontMontserrat.bold(size: 14))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -96,7 +96,7 @@ struct PickServiceAddressView: View {
         Button {
             actionBooKForButton()
         } label: {
-            Text("\(LocalizedText.book_for.uppercased()) $\(100.00, specifier: "%.2f")")
+            Text("\(LocalizedText.book_for.localized().uppercased()) $\(100.00, specifier: "%.2f")")
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)

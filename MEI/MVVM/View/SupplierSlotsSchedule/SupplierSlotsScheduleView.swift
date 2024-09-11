@@ -47,7 +47,7 @@ struct SupplierSlotsScheduleView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.form_your_schedule)
+                Text(LocalizedText.form_your_schedule.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -64,7 +64,7 @@ struct SupplierSlotsScheduleView: View {
     
     var supplierSlotsScheduleSubHeaderView: some View {
         HStack {
-            Text(LocalizedText.work_in_the_time_slots_that_are_most_convenient_for_you)
+            Text(LocalizedText.work_in_the_time_slots_that_are_most_convenient_for_you.localized())
                 .font(MeiFontMontserrat.medium(size: 15.0))
                 .foregroundColor(MeiColor.gray)
             Spacer()
@@ -91,11 +91,11 @@ struct SupplierSlotsScheduleView: View {
                     .shadow(color: MeiColor.gray, radius: 4, x: 0, y: 0)
                 VStack {
                     HStack{
-                        Text("Monday")
+                        Text(LocalizedText.monday.localized())
                             .font(MeiFontMontserrat.semiBold(size: 15.0))
                             .foregroundColor(MeiColor.black)
                         Spacer()
-                        Text("Day on/off")
+                        Text(LocalizedText.day_on_off.localized())
                             .font(MeiFontMontserrat.medium(size: 11.0))
                             .foregroundColor(MeiColor.gray)
                         ZStack {
@@ -200,7 +200,7 @@ struct SupplierSlotsScheduleView: View {
             Button {
                 actionNextButton()
             } label: {
-                Text(LocalizedText.next.uppercased())
+                Text(LocalizedText.next.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)

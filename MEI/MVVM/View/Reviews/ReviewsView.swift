@@ -35,7 +35,7 @@ struct ReviewsView: View {
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Text(LocalizedText.reviews)
+                Text(LocalizedText.reviews.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -67,7 +67,7 @@ struct ReviewsView: View {
                            .font(MeiFontMontserrat.bold(size: 15.0))
                            .foregroundColor(MeiColor.black)
                            .lineLimit(1)
-                    Text(isCustomerReviews ? LocalizedText.supplier_reviews : LocalizedText.customer_reviews)
+                    Text(isCustomerReviews ? LocalizedText.supplier_reviews.localized() : LocalizedText.customer_reviews.localized())
                            .font(MeiFontMontserrat.medium(size: 13.0))
                            .foregroundColor(MeiColor.gray)
                            .lineLimit(1)

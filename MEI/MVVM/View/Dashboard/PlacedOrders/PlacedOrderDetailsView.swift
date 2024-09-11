@@ -67,33 +67,32 @@ struct PlacedOrderDetailsView: View {
                         }
                         placedOrderDelivery
                         placedOrderAdditionalInformation
-                        VStack(spacing:20) {
-                            if demoOrderStatus == 0 {
-                                placedOrderCancelOrder
-                            } else if demoOrderStatus == 1 {
-                                if isRequestOnlinePayment {
-                                    placedOrderPayOnlineOrder
-                                }
-                                placedOrderCancelOrder
-                            } else if demoOrderStatus == 2  {
-                                placedOrderCompleteThisOrder
-                                placedOrderNotCompleted
-                            } else if demoOrderStatus == 6 {
-                                if isReviewPosted {
-                                    placedOrderReviewPosted
-                                } else {
-                                    placedOrderAddReview
-                                }
-                                placedOrderRaiseDispute
-                            } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
-                                if isReviewPosted {
-                                    placedOrderReviewPosted
-                                } else {
-                                    placedOrderAddReview
-                                }
-                            }
-                        }.padding(.horizontal,20)
-                        Spacer()
+//                        VStack(spacing:20) {
+//                            if demoOrderStatus == 0 {
+//                                placedOrderCancelOrder
+//                            } else if demoOrderStatus == 1 {
+//                                if isRequestOnlinePayment {
+//                                    placedOrderPayOnlineOrder
+//                                }
+//                                placedOrderCancelOrder
+//                            } else if demoOrderStatus == 2  {
+//                                placedOrderCompleteThisOrder
+//                                placedOrderNotCompleted
+//                            } else if demoOrderStatus == 6 {
+//                                if isReviewPosted {
+//                                    placedOrderReviewPosted
+//                                } else {
+//                                    placedOrderAddReview
+//                                }
+//                                placedOrderRaiseDispute
+//                            } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
+//                                if isReviewPosted {
+//                                    placedOrderReviewPosted
+//                                } else {
+//                                    placedOrderAddReview
+//                                }
+//                            }
+//                        }.padding(.horizontal,20)
                     }
                 }
                 .onAppear{
@@ -101,7 +100,32 @@ struct PlacedOrderDetailsView: View {
                     self.demoStatusUpdate()
                 }
             }
-            Spacer()
+            VStack(spacing:20) {
+                if demoOrderStatus == 0 {
+                    placedOrderCancelOrder
+                } else if demoOrderStatus == 1 {
+                    if isRequestOnlinePayment {
+                        placedOrderPayOnlineOrder
+                    }
+                    placedOrderCancelOrder
+                } else if demoOrderStatus == 2  {
+                    placedOrderCompleteThisOrder
+                    placedOrderNotCompleted
+                } else if demoOrderStatus == 6 {
+                    if isReviewPosted {
+                        placedOrderReviewPosted
+                    } else {
+                        placedOrderAddReview
+                    }
+                    placedOrderRaiseDispute
+                } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
+                    if isReviewPosted {
+                        placedOrderReviewPosted
+                    } else {
+                        placedOrderAddReview
+                    }
+                }
+            }.padding(.all,20)
         }
         .navigationBarHidden(true)
         .overlay {
@@ -192,7 +216,7 @@ struct PlacedOrderDetailsView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.order_details)
+                Text(LocalizedText.order_details.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -226,7 +250,7 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.red)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 14, height: 14)
-                    Text(LocalizedText.personal_details.uppercased())
+                    Text(LocalizedText.personal_details.localized().uppercased())
                         .font(MeiFontMontserrat.bold(size: 14))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -240,7 +264,7 @@ struct PlacedOrderDetailsView: View {
                     }
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.supplier_name+":")
+                    Text(LocalizedText.supplier_name_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -249,7 +273,7 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.gray)
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.email_address+":")
+                    Text(LocalizedText.email_address_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -258,7 +282,7 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.gray)
                 }
                 VStack(alignment: .leading,spacing:10) {
-                    Text(LocalizedText.booking_address+":")
+                    Text(LocalizedText.booking_address_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Text("\("438 Bernhard Loaf, Lake Brigettetown, LA 32512 -7742")")
@@ -266,7 +290,7 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.gray)
                 }
                 VStack(alignment: .leading,spacing:10) {
-                    Text(LocalizedText.additional_directions_)
+                    Text(LocalizedText.additional_directions_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Text("\("Additional directionsLorem ipsum dolor sit amet, consectetur adipisci elit. Morbi luctus ")")
@@ -290,13 +314,13 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.red)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 14, height: 14)
-                    Text(LocalizedText.order_details.uppercased())
+                    Text(LocalizedText.order_details.localized().uppercased())
                         .font(MeiFontMontserrat.bold(size: 14))
                         .foregroundColor(MeiColor.black)
                     Spacer()
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.order_number+":")
+                    Text(LocalizedText.order_number_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -305,7 +329,7 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.gray)
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.order_status+":")
+                    Text(LocalizedText.order_status_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -319,7 +343,7 @@ struct PlacedOrderDetailsView: View {
                     }
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.order_date+":")
+                    Text(LocalizedText.order_date.localized()+":")
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -328,7 +352,7 @@ struct PlacedOrderDetailsView: View {
                         .foregroundColor(MeiColor.gray)
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.booking_date+":")
+                    Text(LocalizedText.booking_date.localized()+":")
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -346,7 +370,7 @@ struct PlacedOrderDetailsView: View {
     
     var placedOrderSummary: some View {
         VStack(alignment:.leading,spacing:10) {
-            Text(LocalizedText.order_summary_)
+            Text(LocalizedText.order_summary_.localized())
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             VStack(spacing:1){
@@ -377,7 +401,7 @@ struct PlacedOrderDetailsView: View {
                 Text("\("Driver VIP")")
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.black)
-                Text((index%2 == 0) ? "\(LocalizedText.qty): \(1)" : "\(LocalizedText.service_time): \(3.5, specifier: "%.1f") \(LocalizedText.hours)")
+                Text((index%2 == 0) ? "\(LocalizedText.qty.localized()): \(1)" : "\(LocalizedText.service_time.localized()): \(3.5, specifier: "%.1f") \(LocalizedText.hours.localized())")
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
             }
@@ -392,7 +416,7 @@ struct PlacedOrderDetailsView: View {
     
     var placedOrderDelivery: some View {
         HStack(spacing:0){
-            Text(LocalizedText.delivery)
+            Text(LocalizedText.delivery_colon.localized())
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             Spacer()
@@ -406,13 +430,13 @@ struct PlacedOrderDetailsView: View {
                     .frame(width: 9, height: 9)
                     .overlay(AbsolutePositionReader("deliveryInfo"))
                     .tooltip(self.toolTipDeliveryInfo, config: tooltipConfig) {
-                        Text("Delivery  is not required for this order ")
+                        Text(LocalizedText.delivery_is_not_required_for_this_order.localized())
                             .font(MeiFontMontserrat.medium(size: 8))
                             .foregroundColor(MeiColor.gray)
                             .frame(width: 80)
                     }
             }
-            Text(LocalizedText.no)
+            Text(LocalizedText.no.localized())
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
                 .padding(.leading,4)
@@ -427,7 +451,7 @@ struct PlacedOrderDetailsView: View {
                 .fill(MeiColor.lightGray)
                 .frame(height: 1)
                 .padding(.bottom, 10)
-            Text(LocalizedText.additional_information_)
+            Text(LocalizedText.additional_information_.localized())
                 .font(MeiFontMontserrat.bold(size: 15))
                 .foregroundColor(MeiColor.black)
             Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia")
@@ -442,7 +466,7 @@ struct PlacedOrderDetailsView: View {
                 .fill(MeiColor.lightGray)
                 .frame(height: 1)
                 .padding(.bottom, 10)
-            Text(LocalizedText.reason)
+            Text(LocalizedText.reason.localized())
                 .font(MeiFontMontserrat.extraBold(size: 15))
                 .foregroundColor(MeiColor.black)
             Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia")
@@ -454,7 +478,7 @@ struct PlacedOrderDetailsView: View {
 
     var placedOrderCompleteThisOrder: some View {
         Button(action: {actionCompleteThisOrderButton()}) {
-            Text(LocalizedText.complete_this_order.uppercased())
+            Text(LocalizedText.complete_this_order.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)
@@ -467,7 +491,7 @@ struct PlacedOrderDetailsView: View {
     }
     var placedOrderAddReview: some View {
         Button(action: {actionAddReviewButton()}) {
-            Text(LocalizedText.add_review.uppercased())
+            Text(LocalizedText.add_review.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)
@@ -480,7 +504,7 @@ struct PlacedOrderDetailsView: View {
     }
     var placedOrderReviewPosted: some View {
         Button(action: {}) {
-            Text(LocalizedText.review_posted.uppercased())
+            Text(LocalizedText.review_posted.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
                 .frame(maxWidth: .infinity)
@@ -496,7 +520,7 @@ struct PlacedOrderDetailsView: View {
     
     var placedOrderPayOnlineOrder: some View {
         Button(action: {actionPayOnlineButton()}) {
-            Text(LocalizedText.pay_online.uppercased())
+            Text(LocalizedText.pay_online.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)
@@ -509,7 +533,7 @@ struct PlacedOrderDetailsView: View {
     }
     var placedOrderCancelOrder: some View {
         Button(action: {actionCancelOrderButton()}) {
-            Text(LocalizedText.cancel_order.uppercased())
+            Text(LocalizedText.cancel_order.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
                 .frame(maxWidth: .infinity)
@@ -524,7 +548,7 @@ struct PlacedOrderDetailsView: View {
     }
     var placedOrderNotCompleted: some View {
         Button(action: {actionOrderNotCompletedButton()}) {
-            Text(LocalizedText.order_not_completed.uppercased())
+            Text(LocalizedText.order_not_completed.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
                 .frame(maxWidth: .infinity)
@@ -539,7 +563,7 @@ struct PlacedOrderDetailsView: View {
     }
     var placedOrderRaiseDispute: some View {
         Button(action: {actionOrderRaiseDisputeButton()}) {
-            Text(LocalizedText.raise_dispute.uppercased())
+            Text(LocalizedText.raise_dispute.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.black)
                 .frame(maxWidth: .infinity)
@@ -556,12 +580,12 @@ struct PlacedOrderDetailsView: View {
     
     var placedOrderPriceAdjustments: some View {
         VStack(alignment:.leading,spacing:10) {
-            Text(LocalizedText.price_adjustments)
+            Text(LocalizedText.price_adjustments.localized())
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
                 VStack(alignment:.leading,spacing:18) {
                     HStack(alignment:.top,spacing:10){
-                        Text(LocalizedText.additional_fee+":")
+                        Text(LocalizedText.additional_fee_colon.localized())
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
@@ -572,7 +596,7 @@ struct PlacedOrderDetailsView: View {
                             .foregroundColor(MeiColor.gray)
                     }
                     HStack(alignment:.top,spacing:10){
-                        Text(LocalizedText.discount+":")
+                        Text(LocalizedText.discount_colon.localized())
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
@@ -583,7 +607,7 @@ struct PlacedOrderDetailsView: View {
                             .foregroundColor(MeiColor.gray)
                     }
                     HStack(alignment:.top,spacing:10){
-                        Text(LocalizedText.reason+":")
+                        Text(LocalizedText.reason_colon.localized())
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
@@ -619,37 +643,37 @@ struct PlacedOrderDetailsView: View {
     private func demoStatusUpdate() {
         switch demoOrderStatus {
         case 0:
-            self.demoOrderStatusString = LocalizedText.pending
+            self.demoOrderStatusString = LocalizedText.pending.localized()
             self.demoOrderStatusColor = MeiColor.yellow
         case 1:
             if isRequestOnlinePayment && ispayedOnlinePayment == false {
-                self.demoOrderStatusString = LocalizedText.pending_payment
+                self.demoOrderStatusString = LocalizedText.pending_payment.localized()
             } else {
-                self.demoOrderStatusString = LocalizedText.confirmed
+                self.demoOrderStatusString = LocalizedText.confirmed.localized()
             }
             self.demoOrderStatusColor = MeiColor.yellow
         case 2:
             print("Supplier: completed this order")
         case 3:
-            self.demoOrderStatusString = LocalizedText.rejected
+            self.demoOrderStatusString = LocalizedText.rejected.localized()
             self.demoOrderStatusColor = MeiColor.red
         case 4:
             print("Supplier: cancel order")
-            self.demoOrderStatusString = LocalizedText.cancelled
+            self.demoOrderStatusString = LocalizedText.cancelled.localized()
             self.demoOrderStatusColor = MeiColor.red
         case 5:
             print("Supplier: add review to customer")
         case 6:
-            self.demoOrderStatusString = LocalizedText.in_complete
+            self.demoOrderStatusString = LocalizedText.in_complete.localized()
             self.demoOrderStatusColor = MeiColor.yellow
         case 7:
-            self.demoOrderStatusString = LocalizedText.in_dispute
+            self.demoOrderStatusString = LocalizedText.in_dispute.localized()
             self.demoOrderStatusColor = MeiColor.red
         case 8:
-            self.demoOrderStatusString = LocalizedText.completed
+            self.demoOrderStatusString = LocalizedText.completed.localized()
             self.demoOrderStatusColor = MeiColor.green
         case 9:
-            self.demoOrderStatusString = LocalizedText.cancelled
+            self.demoOrderStatusString = LocalizedText.cancelled.localized()
             self.demoOrderStatusColor = MeiColor.red
         default:
             print("demoOrderStatus not matched.")

@@ -204,7 +204,7 @@ struct SupplierDetailsView: View {
                     Button {
                         actionBuyButton()
                     } label: {
-                        Text(LocalizedText.buy.uppercased())
+                        Text(LocalizedText.buy.localized().uppercased())
                             .font(MeiFontMontserrat.bold(size: 16.0))
                             .foregroundColor(MeiColor.white)
                             .padding(.horizontal, 30)
@@ -224,7 +224,7 @@ struct SupplierDetailsView: View {
         VStack(alignment: .leading, spacing: 0) {
 //            Spacer().frame(height: 20)
             HStack {
-                Text(LocalizedText.about)
+                Text(LocalizedText.about.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -243,7 +243,7 @@ struct SupplierDetailsView: View {
     var availabilityList: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text(LocalizedText.availability)
+                Text(LocalizedText.availability.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -404,14 +404,14 @@ struct SupplierDetailsView: View {
     var qualificationList: some View {
         VStack {
             HStack {
-                Text(LocalizedText.my_qualification)
+                Text(LocalizedText.my_qualification.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                 Spacer()
                 Button(action: {
                     actionQualificationSeeAll()
                 }, label: {
-                    Text("\(LocalizedText.see_all) (20)")
+                    Text("\(LocalizedText.see_all.localized()) (20)")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })
@@ -463,7 +463,7 @@ struct SupplierDetailsView: View {
                                 .foregroundColor(MeiColor.gray)
                                 .lineLimit(1)
                             Spacer()
-                            Text(LocalizedText.more___)
+                            Text(LocalizedText.more___.localized())
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {
@@ -485,15 +485,15 @@ struct SupplierDetailsView: View {
     }
     
     var myReviewList: some View {
-        reviewList(title: LocalizedText.my_reviews, itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
+        reviewList(title: LocalizedText.my_reviews.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
     }
     
     var customerReviewList: some View {
-        reviewList(title: LocalizedText.reviews_as_customer, itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
+        reviewList(title: LocalizedText.reviews_as_customer.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
     }
     
     var supplierReviewList: some View {
-        reviewList(title: LocalizedText.reviews_as_supplier, itemCount: 20, reviews: viewModel.reviews, isCustomer: false)
+        reviewList(title: LocalizedText.reviews_as_supplier.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: false)
     }
     
     func reviewList(title:String, itemCount:Int, reviews: [Review], isCustomer: Bool) -> some View {
@@ -510,7 +510,7 @@ struct SupplierDetailsView: View {
                         actionSupplierReviews()
                     }
                 }, label: {
-                    Text("\(LocalizedText.see_all) (20)")
+                    Text("\(LocalizedText.see_all.localized()) (20)")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })

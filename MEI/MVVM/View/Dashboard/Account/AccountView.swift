@@ -16,7 +16,7 @@ struct AccountView: View {
     @State private var isActiveSupplierReviewView: Bool = false
     @State private var isActiveSupplierAddInformationView: Bool = false
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
-    @State private var isCustomerAccount: Bool = false
+    @State private var isCustomerAccount: Bool = true
     @State private var isActiveSettingsView: Bool = false
     @State private var isActiveLoginView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
@@ -31,12 +31,12 @@ struct AccountView: View {
     //MyQualificationView
     var body: some View {
         ZStack {
-//            if (Prefs.shared.isDeviceToken.isEmpty == true) {
-//                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
-//                    EmptyView()
-//                }
-//                guestUserAccountView
-//            } else {
+            if (Prefs.shared.isDeviceToken.isEmpty == true) {
+                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+                    EmptyView()
+                }
+                guestUserAccountView
+            } else {
                 NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
                     EmptyView()
                 }
@@ -60,17 +60,16 @@ struct AccountView: View {
                     accountProfileView
                     ScrollView {
                         VStack(spacing: 20) {
-                            if isCustomerAccount {
-                                aboutView
-                                myReviewList
-                            } else {
+//                            if isCustomerAccount {
+//                                aboutView
+//                                myReviewList
+//                            } else {
                                 aboutView
                                 availabilityList
                                 qualificationList
                                 customerReviewList
                                 supplierReviewList
-                            }
-                            Spacer()
+//                            }
                         }
                     }
                 }
@@ -86,14 +85,14 @@ struct AccountView: View {
                         }
                     }
                 }
-//            }
+            }
         }
     }
     
     var guestUserAccountView: some View {
         GeometryReader { geometryReader in
             VStack {
-                Text(LocalizedText.account)
+                Text(LocalizedText.account.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                 VStack {
@@ -108,14 +107,14 @@ struct AccountView: View {
                 ZStack {
                     
                     VStack(spacing: 20.0) {
-                        Text(LocalizedText.access_waits_before_logging_in)
+                        Text(LocalizedText.access_waits_before_logging_in.localized())
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)
                         Button(action: {
                             actionLoginButton()
                         }, label: {
-                            Text(LocalizedText.login)
+                            Text(LocalizedText.login.localized())
                                 .font(MeiFontMontserrat.extraBold(size: 16))
                                 .foregroundColor(MeiColor.white)
                                 .padding(.horizontal, 20)
@@ -203,45 +202,55 @@ struct AccountView: View {
                         .padding(.horizontal, 20)
                     Spacer()
                         .frame(height: 11)
-                    HStack(spacing: 20) {
-                        Button {
-                            if isCustomerAccount {
-                                actionBecomeASupplierButton()
-                            } else {
-                                actionBusinessInfoButton()
-                            }
-                        } label: {
-                            HStack(spacing: 6) {
-                                VStack {
-                                    Image(isCustomerAccount ? .iconEdit : .iconBusinessSupplier)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: isCustomerAccount ? 9 : 12, height: isCustomerAccount ? 9 : 12 )
+                    GeometryReader { hstackGR in
+                        HStack(spacing: 0) {
+                            HStack {
+                                Button {
+                                    if isCustomerAccount {
+                                        actionBecomeASupplierButton()
+                                    } else {
+                                        actionBusinessInfoButton()
+                                    }
+                                } label: {
+                                    HStack(spacing: 6) {
+                                        VStack {
+                                            Image(isCustomerAccount ? .iconEdit : .iconBusinessSupplier)
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                                .frame(width: isCustomerAccount ? 9 : 12, height: isCustomerAccount ? 9 : 12 )
+                                        }
+                                        .frame(width: 22, height: 22)
+                                        .background(MeiColor.red)
+                                        .cornerRadius(5)
+                                        Text((isCustomerAccount ? LocalizedText.become_a_supplier.localized() : LocalizedText.business_info.localized()).underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
+                                            .lineLimit(1)
+                                    }
                                 }
-                                .frame(width: 22, height: 22)
-                                .background(MeiColor.red)
-                                .cornerRadius(5)
-                                Text((isCustomerAccount ? LocalizedText.become_a_supplier : LocalizedText.business_info).underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
+                                Spacer()
                             }
-                        }
-                        Spacer()
-                        Button {
-                            actionPersonalInfoButton()
-                        } label: {
-                            HStack(spacing: 6) {
-                                VStack {
-                                    Image(.iconEdit)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 9, height: 9)
+                            .frame(width: hstackGR.size.width/2)
+                            HStack {
+                                Spacer()
+                                Button {
+                                    actionPersonalInfoButton()
+                                } label: {
+                                    HStack(spacing: 6) {
+                                        VStack {
+                                            Image(.iconEdit)
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                                .frame(width: 9, height: 9)
+                                        }
+                                        .frame(width: 22, height: 22)
+                                        .background(MeiColor.red)
+                                        .cornerRadius(5)
+                                        Text(LocalizedText.personal_info.localized().underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
+                                            .lineLimit(1)
+                                    }
                                 }
-                                .frame(width: 22, height: 22)
-                                .background(MeiColor.red)
-                                .cornerRadius(5)
-                                Text(LocalizedText.personal_info.underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
                             }
+                            .frame(width: hstackGR.size.width/2)
                         }
-                        
                     }
                     .padding(.horizontal, 20)
                 }
@@ -255,7 +264,7 @@ struct AccountView: View {
         VStack(alignment: .leading, spacing: 0) {
 //            Spacer().frame(height: 20)
             HStack {
-                Text(LocalizedText.about)
+                Text(LocalizedText.about.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -274,7 +283,7 @@ struct AccountView: View {
     var availabilityList: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text(LocalizedText.availability)
+                Text(LocalizedText.availability.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -433,14 +442,14 @@ struct AccountView: View {
     var qualificationList: some View {
         VStack {
             HStack {
-                Text(LocalizedText.my_qualification)
+                Text(LocalizedText.my_qualification.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                 Spacer()
                 Button(action: {
                     actionQualificationSeeAll()
                 }, label: {
-                    Text("\(LocalizedText.see_all) (20)")
+                    Text("\(LocalizedText.see_all.localized()) (20)")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })
@@ -492,7 +501,7 @@ struct AccountView: View {
                                 .foregroundColor(MeiColor.gray)
                                 .lineLimit(1)
                             Spacer()
-                            Text(LocalizedText.more___)
+                            Text(LocalizedText.more___.localized())
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {
@@ -514,15 +523,15 @@ struct AccountView: View {
     }
     
     var myReviewList: some View {
-        reviewList(title: LocalizedText.my_reviews, itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
+        reviewList(title: LocalizedText.my_reviews.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
     }
     
     var customerReviewList: some View {
-        reviewList(title: LocalizedText.reviews_as_customer, itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
+        reviewList(title: LocalizedText.reviews_as_customer.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
     }
     
     var supplierReviewList: some View {
-        reviewList(title: LocalizedText.reviews_as_supplier, itemCount: 20, reviews: viewModel.reviews, isCustomer: false)
+        reviewList(title: LocalizedText.reviews_as_supplier.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: false)
     }
     
     func reviewList(title:String, itemCount:Int, reviews: [Review], isCustomer: Bool) -> some View {
@@ -539,7 +548,7 @@ struct AccountView: View {
                         actionSupplierReviews()
                     }
                 }, label: {
-                    Text("\(LocalizedText.see_all) (20)")
+                    Text("\(LocalizedText.see_all.localized()) (20)")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })
@@ -623,7 +632,7 @@ struct AccountView: View {
     
     func actionShareButton() {
         //test
-        isCustomerAccount.toggle()
+//        isCustomerAccount.toggle()
     }
     
     func actionBusinessInfoButton() {

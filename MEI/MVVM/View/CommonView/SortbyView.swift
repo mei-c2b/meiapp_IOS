@@ -10,28 +10,28 @@ import SwiftUI
 struct SortbyView: View {
     
     @State private var sortbyOrderNo: [String] = [
-        LocalizedText.hight_to_lowest,
-        LocalizedText.lowest_to_hight
+        LocalizedText.hight_to_lowest.localized(),
+        LocalizedText.lowest_to_hight.localized()
     ]
     @State private var sortbyOrderStatus: [String] = [
-        LocalizedText.a_to_z,
-        LocalizedText.z_to_a
+        LocalizedText.a_to_z.localized(),
+        LocalizedText.z_to_a.localized()
     ]
     @State private var sortbyCreationDate: [String] = [
-        LocalizedText.oldest_to_newest,
-        LocalizedText.newest_to_oldest
+        LocalizedText.oldest_to_newest.localized(),
+        LocalizedText.newest_to_oldest.localized()
     ]
     @State private var sortbyBookingDate: [String] = [
-        LocalizedText.oldest_to_newest,
-        LocalizedText.newest_to_oldest
+        LocalizedText.oldest_to_newest.localized(),
+        LocalizedText.newest_to_oldest.localized()
     ]
     @State private var sortbyCustomerName: [String] = [
-        LocalizedText.a_to_z,
-        LocalizedText.z_to_a
+        LocalizedText.a_to_z.localized(),
+        LocalizedText.z_to_a.localized()
     ]
     @State private var sortbyAmount: [String] = [
-        LocalizedText.hight_to_lowest,
-        LocalizedText.lowest_to_hight
+        LocalizedText.hight_to_lowest.localized(),
+        LocalizedText.lowest_to_hight.localized()
     ]
     
     @State var isSelectedID: Int?
@@ -41,7 +41,7 @@ struct SortbyView: View {
         GeometryReader { proxy in
             VStack {
                 Spacer().frame(height: 27)
-                Text(LocalizedText.sort_by)
+                Text(LocalizedText.sort_by.localized())
                     .font(MeiFontMontserrat.semiBold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                 Spacer().frame(height: 15)
@@ -118,7 +118,7 @@ struct SortbyView: View {
         return VStack {
             VStack(spacing:10) {
                     HStack {
-                        Text(LocalizedText.order_number)
+                        Text(LocalizedText.order_number.localized())
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -160,7 +160,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text(LocalizedText.order_status)
+                        Text(LocalizedText.order_status.localized())
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -198,7 +198,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text(LocalizedText.order_date)
+                        Text(LocalizedText.order_date.localized())
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -238,7 +238,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text(LocalizedText.booking_date)
+                        Text(LocalizedText.booking_date.localized())
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -278,7 +278,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text(LocalizedText.customer_name)
+                        Text(LocalizedText.customer_name.localized())
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)
@@ -318,7 +318,7 @@ struct SortbyView: View {
                 }
             VStack(spacing:10) {
                     HStack {
-                        Text(LocalizedText.amount)
+                        Text(LocalizedText.amount.localized())
                             .font(MeiFontMontserrat.semiBold(size: 14.0))
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal,20)

@@ -43,6 +43,13 @@ struct SupplierAddServiceView: View {
            "kg"
        ]
     
+    @State private var selectedQuantity: String?
+    var selectionQuantity = [
+           "2",
+           "4",
+           "6"
+       ]
+    
     private let menuItems = ContextMenu {
         Button {
             // Add this item to a list of favorites.
@@ -79,7 +86,7 @@ struct SupplierAddServiceView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.portfolio)
+                Text(LocalizedText.portfolio.localized())
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -109,9 +116,9 @@ struct SupplierAddServiceView: View {
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconEditService),
                             frameTitleIcon: CGSize(width: 18, height: 18),
-                            title: LocalizedText.item.uppercased(),
+                            title: LocalizedText.item.localized().uppercased(),
                             text: $viewModel.service,
-                            placeholder: LocalizedText.enter_service___,focusedField: isServiceFocused
+                            placeholder: LocalizedText.enter_service___.localized(),focusedField: isServiceFocused
                         ).id(Field.serviceField)
                         
                         VStack {
@@ -154,12 +161,12 @@ struct SupplierAddServiceView: View {
                                 }
                                 
                                 //category
-                                TextFieldDropDownView(titleIcon: Image(.iconCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.category.uppercased(),selectionOption: selectionCategories, selectedOption: $selectedCategory)
+                                TextFieldDropDownView(titleIcon: Image(.iconCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.category.localized().uppercased(),selectionOption: selectionCategories, selectedOption: $selectedCategory)
                                     .id(Field.categoryField)
                                 Spacer().frame(height: 20)
                                 
                                 //sub category
-                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.uppercased(),selectionOption: selectionSubCategories, selectedOption: $selectedSubCategory)
+                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.localized().uppercased(),selectionOption: selectionSubCategories, selectedOption: $selectedSubCategory)
                                     .id(Field.subCategoryField)
                                 Spacer().frame(height: 14)
                                 
@@ -184,16 +191,20 @@ struct SupplierAddServiceView: View {
                         .cornerRadius(5.0)
                         
                         //unity_measure
-                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.uppercased(),selectionOption: selectionUnityMeasure, selectedOption: $selectedUnityMeasure)
+                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.localized().uppercased(),selectionOption: selectionUnityMeasure, selectedOption: $selectedUnityMeasure)
+                            .id(Field.unityMeasureField)
+                        
+                        //quantity
+                        TextFieldDropDownView(titleIcon: Image(.iconQuantity),frameTitleIcon: CGSize(width: 16, height: 18),title: LocalizedText.quantity.localized().uppercased(),selectionOption: selectionQuantity, selectedOption: $selectedQuantity,placeholderText: LocalizedText.enter_quantity___.localized())
                             .id(Field.unityMeasureField)
                         
                         //price
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconPriceTag),
                             frameTitleIcon: CGSize(width: 17, height: 17),
-                            title: LocalizedText.price.uppercased(),
+                            title: LocalizedText.price.localized().uppercased(),
                             text: $viewModel.price,
-                            placeholder: LocalizedText.enter_price___, focusedField: isPriceFocused
+                            placeholder: LocalizedText.enter_price___.localized(), focusedField: isPriceFocused
                         ).id(Field.priceField)
                     })
                     .padding(.top, 10)
@@ -223,7 +234,7 @@ struct SupplierAddServiceView: View {
             Button {
                 actionAddItemButton()
             } label: {
-                Text(LocalizedText.add_item.uppercased())
+                Text(LocalizedText.add_item.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)

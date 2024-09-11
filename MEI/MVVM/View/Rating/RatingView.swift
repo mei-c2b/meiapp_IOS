@@ -28,7 +28,7 @@ struct RatingView: View {
                         }
                         .frame(height: 114)
                         Spacer().frame(height: 60)
-                        Text(LocalizedText.give_your_rating)
+                        Text(LocalizedText.give_your_rating.localized())
                             .font(MeiFontMontserrat.bold(size: 15))
                             .foregroundColor(MeiColor.black)
                         Spacer().frame(height: 13)
@@ -38,7 +38,7 @@ struct RatingView: View {
                             }
                         }.frame(height: 23)
                         Spacer().frame(height: 50)
-                        TextEditorFieldView(text: $textReview,placeholder: LocalizedText.your_review)
+                        TextEditorFieldView(text: $textReview,placeholder: LocalizedText.your_review.localized())
                             .id(Field.reviewField)
                             .padding(.horizontal, 20)
                             .frame(height:110)
@@ -48,7 +48,7 @@ struct RatingView: View {
                                 Image(isAnonymous ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
                                     .frame(width: 15,height: 15)
                             }
-                            Text(LocalizedText.post_review_as_anonymous)
+                            Text(LocalizedText.post_review_as_anonymous.localized())
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundColor(MeiColor.gray)
                             Spacer()
@@ -77,7 +77,7 @@ struct RatingView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.rating)
+                Text(LocalizedText.rating.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                 Spacer()
@@ -94,7 +94,7 @@ struct RatingView: View {
         Button {
             actionPostReviewButton()
         } label: {
-            Text(LocalizedText.post_review.uppercased())
+            Text(LocalizedText.post_review.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)

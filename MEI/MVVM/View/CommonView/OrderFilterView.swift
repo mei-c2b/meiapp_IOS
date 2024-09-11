@@ -11,11 +11,11 @@ struct OrderFilterView: View {
     @Environment(\.dismiss) var dismiss
     @State var isSelectedID: Int?
     @State private var sortbyOrderStatus: [String] = [
-        LocalizedText.all,
-        LocalizedText.pending,
-        LocalizedText.accpeted,
-        LocalizedText.completed,
-        LocalizedText.cancelled
+        LocalizedText.all.localized(),
+        LocalizedText.pending.localized(),
+        LocalizedText.accpeted.localized(),
+        LocalizedText.completed.localized(),
+        LocalizedText.cancelled.localized()
     ]
     @State var categoryHeight: CGFloat = 60
     
@@ -23,7 +23,7 @@ struct OrderFilterView: View {
         GeometryReader { proxy in
             VStack {
                 Spacer().frame(height: 27)
-                Text(LocalizedText.filter)
+                Text(LocalizedText.filter.localized())
                     .font(MeiFontMontserrat.semiBold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                 Spacer().frame(height: 15)
@@ -45,7 +45,7 @@ struct OrderFilterView: View {
     
     var filterByOrderStatus: some View {
         VStack(alignment:.leading,spacing:10) {
-            Text(LocalizedText.order_status)
+            Text(LocalizedText.order_status.localized())
                 .font(MeiFontMontserrat.semiBold(size: 14.0))
                 .foregroundColor(MeiColor.black)
             GeometryReader { gr in
@@ -81,7 +81,7 @@ struct OrderFilterView: View {
             Button {
                 actionApplyButton()
             } label: {
-                Text(LocalizedText.apply.uppercased())
+                Text(LocalizedText.apply.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)

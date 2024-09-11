@@ -16,14 +16,14 @@ struct MeiSubscription: Codable, Identifiable {
     let creation_date: String
     let isActive: Bool
     
-    init(id: String, price: Double, name: String, currency_code: String, currency_symbol: String, creation_date: String, isActive: Bool) {
-        self.id = id
-        self.price = price
-        self.name = name
-        self.currency_code = currency_code
-        self.currency_symbol = currency_symbol
-        self.creation_date = creation_date
-        self.isActive = isActive
-    }
+//    init(id: String, price: Double, name: String, currency_code: String, currency_symbol: String, creation_date: String, isActive: Bool) {
+//        self.id = id
+//        self.price = price
+//        self.name = name
+//        self.currency_code = currency_code
+//        self.currency_symbol = currency_symbol
+//        self.creation_date = creation_date
+//        self.isActive = isActive
+//    }
 }
 

@@ -56,7 +56,7 @@ struct SupplierAddBusinessInformationView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.add_information)
+                Text(LocalizedText.add_information.localized())
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -79,7 +79,7 @@ struct SupplierAddBusinessInformationView: View {
                     VStack(spacing: 29, content: {
                         VStack(alignment: .leading,spacing: 6) {
                             HStack {
-                                Text(LocalizedText.personalize_your_profile)
+                                Text(LocalizedText.personalize_your_profile.localized())
                                     .font(MeiFontMontserrat.extraBold(size: 22))
                                     .multilineTextAlignment(.center)
                                 Spacer()
@@ -92,55 +92,55 @@ struct SupplierAddBusinessInformationView: View {
                         //information
                         TextEditorField(titleIcon: Image(.iconInfo),
                                         frameTitleIcon: CGSize(width: 16, height: 16),
-                                        title: LocalizedText.information.uppercased(),
+                                        title: LocalizedText.information.localized().uppercased(),
                                         text: $viewModel.information,
-                                        placeholder: LocalizedText.add_something_about_you_and_your_experience
+                                        placeholder: LocalizedText.add_something_about_you_and_your_experience.localized()
                         )
                         .id(Field.informationField)
                         .frame(height: 108)
                         //nationality
-                        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.uppercased(),selectionOption: viewModel.selectionNationality, selectedOption: $viewModel.nationality)
+                        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.localized().uppercased(),selectionOption: viewModel.selectionNationality, selectedOption: $viewModel.nationality)
                         .id(Field.nationalityField)
                         //document_type
-                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.uppercased(),selectionOption: viewModel.selectionDocumentType, selectedOption: $viewModel.documentType)
+                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.localized().uppercased(),selectionOption: viewModel.selectionDocumentType, selectedOption: $viewModel.documentType)
                         .id(Field.documentTypeField)
                         //document_number
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconDocument),
                             frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.document_number.uppercased(),
+                            title: LocalizedText.document_number.localized().uppercased(),
                             text: $viewModel.documentNumber,
-                            placeholder: LocalizedText.enter_number__, focusedField: isDocumentNumberFocused
+                            placeholder: LocalizedText.enter_doc_number___.localized(), focusedField: isDocumentNumberFocused
                         )
                         .id(Field.documentNumberField)
                         //document
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconDocument),
                             frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.document.uppercased(),
+                            title: LocalizedText.document.localized().uppercased(),
                             text: $viewModel.document,
-                            placeholder: LocalizedText.upload_photo___, focusedField: isDocumentFocused
+                            placeholder: LocalizedText.upload_photo___.localized(), focusedField: isDocumentFocused
                         )
                         .id(Field.documentField)
                         //organization
-                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.uppercased(),selectionOption: viewModel.selectionOrganization, selectedOption: $viewModel.organization)
+                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: viewModel.selectionOrganization, selectedOption: $viewModel.organization)
                         .id(Field.organizationField)
                         //organization Doc Number
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconOrganization),
                             frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.organization_doc_number.uppercased(),
+                            title: LocalizedText.organization_doc_number.localized().uppercased(),
                             text: $viewModel.organizationDocNumber,
-                            placeholder: LocalizedText.enter_doc_number___, focusedField: isOrganizationDocNumberFocused
+                            placeholder: LocalizedText.enter_org__doc_number___.localized(), focusedField: isOrganizationDocNumberFocused
                         )
                         .id(Field.organizationDocNumberField)
                         //organization document
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconOrganization),
                             frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.organization_document.uppercased(),
+                            title: LocalizedText.organization_document.localized().uppercased(),
                             text: $viewModel.organizationDocument,
-                            placeholder: LocalizedText.upload_photo___, focusedField: isOrganizationDocumentFocused
+                            placeholder: LocalizedText.upload_photo___.localized(), focusedField: isOrganizationDocumentFocused
                         )
                         .id(Field.organizationDocumentField)
                     })
@@ -160,7 +160,7 @@ struct SupplierAddBusinessInformationView: View {
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 20,height: 20)
                 .tint(MeiColor.black)
-            Text(LocalizedText.documents_approval_pending)
+            Text(LocalizedText.documents_approval_pending.localized())
                 .font(MeiFontMontserrat.semiBold(size: 13.0))
                 .foregroundColor(MeiColor.black)
                 .padding(.horizontal,2)
@@ -173,7 +173,7 @@ struct SupplierAddBusinessInformationView: View {
             Button {
                 actionNextButton()
             } label: {
-                Text(LocalizedText.next.uppercased())
+                Text(LocalizedText.next.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)
@@ -184,7 +184,7 @@ struct SupplierAddBusinessInformationView: View {
             .background(LinearGradient.buttonGradient)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
             .alert(isPresented: $showingAlert) {
-                Alert(title: Text(LocalizedText.alert.capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
             }
             .padding(20.0)
     }

@@ -40,7 +40,7 @@ struct RaiseDisputeView: View {
                         .frame(width: 6,height: 11)
                 }
                 .frame(width: 20,height: 20)
-                Text(LocalizedText.raise_dispute)
+                Text(LocalizedText.raise_dispute.localized())
                     .font(MeiFontMontserrat.bold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -54,7 +54,7 @@ struct RaiseDisputeView: View {
     
     var raiseDisputeOrderNumber: some View {
         HStack {
-            Text(LocalizedText.order_number+":")
+            Text(LocalizedText.order_number_colon.localized())
                 .font(MeiFontMontserrat.bold(size: 13.0))
                 .foregroundColor(MeiColor.black)
             Spacer()
@@ -69,7 +69,7 @@ struct RaiseDisputeView: View {
     var raiseDisputeReason: some View {
 //        VStack(spacing: 6.0) {
 //            HStack {
-//                Text(LocalizedText.reason)
+//                Text(LocalizedText.reason.localized())
 //                    .font(MeiFontMontserrat.bold(size: 15.0))
 //                    .padding(.top, 20)
 //                Spacer()
@@ -77,7 +77,7 @@ struct RaiseDisputeView: View {
 //            DropDownPicker(selection: $selectedReason, options: selectionReason, maxWidth: .infinity, maxHeight: 48)
 //            .frame(maxWidth: .infinity)
 //        }
-        TextFieldDropDownView(title: LocalizedText.reason,selectionOption: selectionReason, selectedOption: $selectedReason)
+        TextFieldDropDownView(title: LocalizedText.reason.localized(),selectionOption: selectionReason, selectedOption: $selectedReason)
         .id(Field.reasonField)
         .padding(.horizontal, 20)
         .padding(.top, 20)
@@ -85,7 +85,7 @@ struct RaiseDisputeView: View {
     
     var submitBottomButton: some View {
         Button { actionSubmitButton() } label: {
-            Text(LocalizedText.submit.uppercased())
+            Text(LocalizedText.submit.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)

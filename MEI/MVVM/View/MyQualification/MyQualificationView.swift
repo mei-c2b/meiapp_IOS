@@ -40,7 +40,7 @@ struct MyQualificationView: View {
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Text(LocalizedText.my_qualification)
+                Text(LocalizedText.my_qualification.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -104,7 +104,7 @@ struct MyQualificationView: View {
                                 .foregroundColor(MeiColor.gray)
                                 .lineLimit(1)
                             Spacer()
-                            Text(LocalizedText.more___)
+                            Text(LocalizedText.more___.localized())
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {

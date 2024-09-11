@@ -14,7 +14,7 @@ class HomeViewModel: ObservableObject {
     @Published var selectedCategoriesIds: [String] = []
     
     var loginAttributedString: AttributedString {
-        let string = LocalizedText.login
+        let string = LocalizedText.login.localized()
         var attributedString = AttributedString(string)
         attributedString.foregroundColor = MeiColor.white
         attributedString.font = MeiFontMontserrat.medium(size: 16.0)

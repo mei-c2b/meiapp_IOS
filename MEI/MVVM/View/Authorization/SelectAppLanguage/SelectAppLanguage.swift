@@ -23,7 +23,10 @@ struct SelectAppLanguage: View {
         NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
             EmptyView()
         }
-        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
+//        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
+//            EmptyView()
+//        }
+        NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
             EmptyView()
         }
         VStack(spacing: 0) {
@@ -43,7 +46,7 @@ struct SelectAppLanguage: View {
                                         .fill(.white)
                                         .overlay(
                                             RoundedRectangle(cornerRadius: 10)
-                                                .stroke(((selectedLanguageIndex == index) ? MeiColor.red : MeiColor.lightGray), lineWidth: (selectedLanguageIndex == index) ? 2 : 1)
+                                                .stroke(((selectedLanguageIndex == index) ? MeiColor.red : MeiColor.lightGray), lineWidth: (selectedLanguageIndex == index) ? 1 : 1)
                                         )
                                     VStack(spacing:20){
                                         Image(language.0)
@@ -80,7 +83,7 @@ struct SelectAppLanguage: View {
                     handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!)
                 }
             } label: {
-                Text(isComingFrom == .SettingsView ? LocalizedText.update : LocalizedText.select)
+                Text(isComingFrom == .SettingsView ? LocalizedText.update.localized() : LocalizedText.select.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)
@@ -92,6 +95,25 @@ struct SelectAppLanguage: View {
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
             Spacer().frame(height: 20)
             
+        }
+        .onAppear {
+            let lang = Prefs.shared.isSelectedAppLanguage
+            switch lang {
+            case SelectedLanguage.english.rawValue:
+                selectedLanguageIndex = 0
+            case SelectedLanguage.french.rawValue:
+                selectedLanguageIndex = 1
+            case SelectedLanguage.portuguese.rawValue:
+                selectedLanguageIndex = 2
+            case SelectedLanguage.spanish.rawValue:
+                selectedLanguageIndex = 3
+            case SelectedLanguage.italian.rawValue:
+                selectedLanguageIndex = 4
+            case SelectedLanguage.german.rawValue:
+                selectedLanguageIndex = 5
+            default:
+                print("language not matched")
+            }
         }
         .padding(.horizontal, 20)
 //        .navigationBarBackButtonHidden()
@@ -106,13 +128,13 @@ struct SelectAppLanguage: View {
         VStack(spacing: 0) {
             Text("")
                 .frame(height: 20)
-            Text(LocalizedText.selectAppLanguage)
+            Text(LocalizedText.selectAppLanguage.localized())
                 .font(MeiFontMontserrat.extraBold(size: 22.0))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 6.0)
             TitleUnderlineView()
             Spacer().frame(height: 15.0)
-            Text(LocalizedText.selectAppLanguageSubTitle)
+            Text(LocalizedText.selectAppLanguageSubTitle.localized())
                 .font(MeiFontMontserrat.medium(size: 15.0))
                 .foregroundColor(MeiColor.gray)
                 .multilineTextAlignment(.center)
@@ -129,7 +151,7 @@ struct SelectAppLanguage: View {
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Text(LocalizedText.change_language)
+                Text(LocalizedText.change_language.localized())
 //                Text("Change Language".localized(localizationManager.language))
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
@@ -184,14 +206,11 @@ struct SelectAppLanguage: View {
         
         if isComingFrom == .SettingsView {
             //back to previous view
-            self.dismiss()
-//            self.isActiveDashboardView = true
-//            withAnimation(.spring()) {
-//                                appRootManager.currentRoot = .home
-//                            }
+//             dismiss()
             
+            self.isActiveDashboardView = true
         } else {
-            //navigate to onboarding screen
+            //navigate to onboarding screen	
             self.isActiveOnboardingView = true
         }
     }

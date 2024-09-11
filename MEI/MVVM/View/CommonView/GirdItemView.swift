@@ -22,7 +22,7 @@ struct GirdItemView: View {
                     .clipShape(Circle())
                     .padding(0)
                     .frame(width: 64, height: 64)
-                Text(LocalizedText.english)
+                Text(LocalizedText.english.localized())
                     .font(MeiFontMontserrat.regular())
                     .multilineTextAlignment(.center)
             }

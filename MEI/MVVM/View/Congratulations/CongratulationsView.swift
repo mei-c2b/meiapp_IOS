@@ -23,11 +23,11 @@ struct CongratulationsView: View {
             }
             .frame(height: 176)
             Spacer().frame(height: 86)
-            Text(LocalizedText.congratulations_)
+            Text(LocalizedText.congratulations_.localized())
                 .font(MeiFontMontserrat.bold(size: 27))
                 .foregroundColor(MeiColor.black)
             Spacer().frame(height: 16)
-            Text(LocalizedText.your_order_id_has_been_placed__)
+            Text(LocalizedText.your_order_id_has_been_placed__.localized())
                 .font(MeiFontMontserrat.medium(size: 17))
                 .foregroundColor(MeiColor.gray)
             Spacer()
@@ -40,7 +40,7 @@ struct CongratulationsView: View {
         Button {
             actionDoneButton()
         } label: {
-            Text(LocalizedText.done.uppercased())
+            Text(LocalizedText.done.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)

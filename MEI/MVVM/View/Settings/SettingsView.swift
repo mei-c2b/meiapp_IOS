@@ -57,7 +57,7 @@ struct SettingsView: View {
                 }
                 .frame(width: 20, height: 20)
                 Spacer()
-                Text(LocalizedText.settings)
+                Text(LocalizedText.settings.localized())
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -163,25 +163,25 @@ struct SettingsView: View {
             RoundedRectangle(cornerRadius: 8)
                 .stroke(MeiColor.lightGray, lineWidth: 1)
         )
-        .alert(Text(LocalizedText.delete_account),isPresented: $showDeleteAccountAlert) {
+        .alert(Text(LocalizedText.delete_account.localized()),isPresented: $showDeleteAccountAlert) {
             Button(role: .destructive) {
                 // Handle the deletion.
                 actionDeteleButton()
             } label: {
-                Text(LocalizedText.delete)
+                Text(LocalizedText.delete.localized())
             }
         } message: {
-            Text(LocalizedText.are_you_sure_you_want_to_delete_your_account__All_of_your_data_will_be_permanently_deleted_)
+            Text(LocalizedText.are_you_sure_you_want_to_delete_your_account__All_of_your_data_will_be_permanently_deleted_.localized())
         }
-        .alert(Text(LocalizedText.logout_account),isPresented: $showLogoutAlert) {
+        .alert(Text(LocalizedText.logout.localized()),isPresented: $showLogoutAlert) {
             Button(role: .destructive) {
                 // Handle the deletion.
                 actionLoginButton()
             } label: {
-                Text(LocalizedText.logout)
+                Text(LocalizedText.logout.localized())
             }
         } message: {
-            Text(LocalizedText.are_you_sure_you_want_to_logout_)
+            Text(LocalizedText.are_you_sure_you_want_to_logout_.localized())
         }
 
     }
@@ -189,30 +189,30 @@ struct SettingsView: View {
     
     func tappedOnTitle(_ title: String) {
         switch title {
-        case LocalizedText.account:
+        case LocalizedText.account.localized():
             print("-- account --")
             self.isActiveEditAccountView = true
-        case LocalizedText.change_language:
+        case LocalizedText.change_language.localized():
             print("-- change language --")
             self.isActiveChangeLanguageView = true
-        case LocalizedText.bank_account_details:
+        case LocalizedText.bank_account_details.localized():
             print("-- bank account details --")
             self.isActiveBankDetailsView = true
-        case LocalizedText.push_notifications:
+        case LocalizedText.push_notifications.localized():
             print("-- push notifications --")
-        case LocalizedText.dispute:
+        case LocalizedText.disputes.localized():
             print("-- dispute --")
             self.isActiveDisputeView = true
-        case LocalizedText.faqs:
+        case LocalizedText.faqs.localized():
             print("-- faqs --")
-        case LocalizedText.privacy_policy:
+        case LocalizedText.privacy_policy.localized():
             print("-- privacy policy --")
-        case LocalizedText.terms_and_conditions:
+        case LocalizedText.terms_and_conditions.localized():
             print("-- terms and conditions --")
-        case LocalizedText.logout:
+        case LocalizedText.logout.localized():
             print("-- logout --")
             self.showLogoutAlert = true
-        case LocalizedText.delete_account:
+        case LocalizedText.delete_account.localized():
             print("-- delete account --")
             self.showDeleteAccountAlert = true
         default:

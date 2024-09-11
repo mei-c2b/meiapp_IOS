@@ -16,7 +16,7 @@ struct TextFieldDropDownView: View {
     var selectionOption : [String]
     @Binding var selectedOption : String?
     @State private var showingDropDown: Bool = false
-    var placeholderText: String = LocalizedText.__Select__
+    var placeholderText: String = LocalizedText.__Select__.localized()
     
     @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
     

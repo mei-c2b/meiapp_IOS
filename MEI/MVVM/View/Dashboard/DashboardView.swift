@@ -23,7 +23,7 @@ struct DashboardView: View {
                             VStack(alignment: .center) {
                                 Image(.iconHome)
                                     .renderingMode(.template)
-                                Text(LocalizedText.home.prefix(16))
+                                Text(LocalizedText.home.localized().prefix(12))
                                     .lineLimit(1)
                                     .frame(alignment: .center)
                             }
@@ -36,7 +36,7 @@ struct DashboardView: View {
                         .tabItem {
                             VStack(alignment: .center) {
                                 Image(.iconReceivedOrder).renderingMode(.template)
-                                Text(LocalizedText.received_orders.prefix(16))
+                                Text(LocalizedText.received_orders.localized().prefix(12))
                                     .lineLimit(1)
                                     .frame(alignment: .center)
                             }
@@ -48,7 +48,7 @@ struct DashboardView: View {
                         .tabItem {
                             VStack(alignment: .center) {
                                 Image(.iconChat).renderingMode(.template)
-                                Text(LocalizedText.chats.prefix(16))
+                                Text(LocalizedText.chats.localized().prefix(12))
                                     .lineLimit(1)
                                     .frame(alignment: .center)
                             }
@@ -60,7 +60,7 @@ struct DashboardView: View {
                         .tabItem {
                             VStack(alignment: .center) {
                                 Image(.iconPlaceOrder).renderingMode(.template)
-                                Text(LocalizedText.placed_orders.prefix(16))
+                                Text(LocalizedText.placed_orders.localized().prefix(12))
                                     .lineLimit(1)
                                     .frame(alignment: .center)
                             }
@@ -73,7 +73,7 @@ struct DashboardView: View {
                         .tabItem {
                             VStack(alignment: .center) {
                                 Image(.iconTabUser).renderingMode(.template)
-                                Text(LocalizedText.account.prefix(16))
+                                Text(LocalizedText.account.localized().prefix(12))
                                     .frame(alignment: .center)
                             }
                             .background(.yellow)
@@ -95,8 +95,15 @@ struct DashboardView: View {
     }
         .navigationBarHidden(true)
     }
+    
+    
 }
 
 #Preview {
     DashboardView()
+}
+
+
+extension Notification.Name {
+    static let languageChanged = Notification.Name("languageChanged")
 }

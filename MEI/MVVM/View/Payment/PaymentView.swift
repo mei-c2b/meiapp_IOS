@@ -15,8 +15,8 @@ struct PaymentView: View {
     @State var isActiveDashboardView: Bool = false
     
     @State var subscriptions = [
-        MeiSubscription(id: "1", price: 500.00, name: "Monthly Subscription", currency_code: "US", currency_symbol: "$", creation_date: "23 july 2023", isActive: true),
-        MeiSubscription(id: "1", price: 1500.00, name: "Annual Subscription", currency_code: "US", currency_symbol: "$", creation_date: "23 july 2023", isActive: true)
+        MeiSubscription(id: "1", price: 500.00, name: LocalizedText.monthly_subscription.localized(), currency_code: "US", currency_symbol: "$", creation_date: "23 july 2023", isActive: true),
+        MeiSubscription(id: "2", price: 1500.00, name: LocalizedText.annual_subscription.localized(), currency_code: "US", currency_symbol: "$", creation_date: "23 july 2023", isActive: true)
     ]
     
     var body: some View {
@@ -53,7 +53,7 @@ struct PaymentView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.payment_type)
+                Text(LocalizedText.payment_type.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -150,7 +150,7 @@ struct PaymentView: View {
             Button {
                 actionProceedButton()
             } label: {
-                Text(LocalizedText.proceed.uppercased())
+                Text(LocalizedText.proceed.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)

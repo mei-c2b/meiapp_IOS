@@ -13,9 +13,9 @@ struct OnboardingView: View {
     @State private var isActiveLoginView: Bool = false
     @State private var selectedSlideIndex: Int = 0
     @State private var slides: [(String,String, ImageResource)] = [
-        (LocalizedText.welcome_to_mei_app, LocalizedText.the_app_that_connects_amazing_customers_with_exceptional_suppliers, .placeholderOnboarding1),
-        (LocalizedText.for_customers, LocalizedText.have_everything_you_need__Tell_us_what_you_need__where_you_need_it_and_when_you_need_it_, .placeholderOnboarding2),
-        (LocalizedText.for_suppliers, LocalizedText.be_found_easily_by_your_customers_the_success_of_your_business_in_just_a_few_clicks_, .placeholderOnboarding3)
+        (LocalizedText.welcome_to_mei_app.localized(), LocalizedText.the_app_that_connects_amazing_customers_with_exceptional_suppliers.localized(), .placeholderOnboarding1),
+        (LocalizedText.for_customers.localized(), LocalizedText.have_everything_you_need__Tell_us_what_you_need__where_you_need_it_and_when_you_need_it_.localized(), .placeholderOnboarding2),
+        (LocalizedText.for_suppliers.localized(), LocalizedText.be_found_easily_by_your_customers_the_success_of_your_business_in_just_a_few_clicks_.localized(), .placeholderOnboarding3)
     ]
     @State private var isHiddenBackButton: Bool = true
     @State private var offset = CGFloat.zero
@@ -32,7 +32,7 @@ struct OnboardingView: View {
             //TopView : skip button view
             HStack(content: {
                 Spacer()
-                Text(LocalizedText.skip)
+                Text(LocalizedText.skip.localized())
                     .font(MeiFontMontserrat.medium(size: 16.0))
                 Image(.iconSkip)
                     .resizable()
@@ -131,7 +131,7 @@ struct OnboardingView: View {
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 6, height: 11)
-                        Text(LocalizedText.back)
+                        Text(LocalizedText.back.localized())
                             .font(MeiFontMontserrat.medium(size: 16.0))
                     }
                     .onTapGesture {

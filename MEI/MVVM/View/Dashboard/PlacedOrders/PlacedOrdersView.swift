@@ -72,7 +72,7 @@ struct PlacedOrdersView: View {
     var guestUserPlacedOrdersView: some View {
         GeometryReader { geometryReader in
             VStack {
-                Text(LocalizedText.placed_orders)
+                Text(LocalizedText.placed_orders.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                 VStack {
@@ -87,14 +87,14 @@ struct PlacedOrdersView: View {
                 ZStack {
                     
                     VStack(spacing: 20.0) {
-                        Text(LocalizedText.access_waits_before_logging_in)
+                        Text(LocalizedText.access_waits_before_logging_in.localized())
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)
                         Button(action: {
                             actionLoginButton()
                         }, label: {
-                            Text(LocalizedText.login)
+                            Text(LocalizedText.login.localized())
                                 .font(MeiFontMontserrat.extraBold(size: 16))
                                 .foregroundColor(MeiColor.white)
                                 .padding(.horizontal, 20)
@@ -118,7 +118,7 @@ struct PlacedOrdersView: View {
                     Spacer()
                         .frame(height: geometryReader.safeAreaInsets.top)
                     VStack(spacing: 0) {
-                        Text(LocalizedText.placed_orders)
+                        Text(LocalizedText.placed_orders.localized())
                             .font(MeiFontMontserrat.bold(size: 16.0))
                             .foregroundColor(MeiColor.white)
                             .frame(height: 20)
@@ -126,7 +126,7 @@ struct PlacedOrdersView: View {
                     }
                     HStack {
                         HStack{
-                            TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search_orders).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
+                            TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search_orders.localized()).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
                                 .font(MeiFontMontserrat.medium(size: 12.0))
                                 .foregroundColor(MeiColor.white)
                                 .onSubmit {
@@ -233,7 +233,7 @@ struct PlacedOrdersView: View {
                             Spacer()
                         }
                         HStack(spacing:2) {
-                            Text(LocalizedText.order_date_)
+                            Text(LocalizedText.order_date_.localized())
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                 .frame(alignment: .top)
                             Text(order.booking_date)
@@ -243,7 +243,7 @@ struct PlacedOrdersView: View {
                         }
 
                         HStack(alignment:.top,spacing:2) {
-                                Text(LocalizedText.booking_date_)
+                                Text(LocalizedText.booking_date_.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 13))
                             Text(order.schedule_date)
                                     .font(MeiFontMontserrat.medium(size: 13))

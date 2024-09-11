@@ -12,12 +12,12 @@ class LoginViewModel: ObservableObject {
     @Published var password: String = ""
     
     private var dontHaveAccountAttributedString: AttributedString {
-        let string = LocalizedText.dontHaveAccount
+        let string = LocalizedText.dontHaveAccount.localized()
         var attributedString = AttributedString(string)
         attributedString.foregroundColor = MeiColor.black
         attributedString.font = MeiFontMontserrat.medium(size: 13.0)
 
-        if let range = attributedString.range(of: LocalizedText.sign_up) {
+        if let range = attributedString.range(of: LocalizedText.sign_up.localized()) {
             attributedString[range].foregroundColor = MeiColor.black
             attributedString[range].font = MeiFontMontserrat.semiBold(size: 13.0)
 
@@ -28,10 +28,10 @@ class LoginViewModel: ObservableObject {
     }
     
     var signupAttributtedString: AttributedString {
-        let string = LocalizedText.sign_up
+        let string = LocalizedText.sign_up.localized()
         var attributedString = AttributedString(string)
-        var attributedString2 = AttributedString(LocalizedText.don_not_have_an_account + " ")
-        var attributedString3 = AttributedString(" " + LocalizedText.now + ".")
+        var attributedString2 = AttributedString(LocalizedText.don_not_have_an_account.localized() + " ")
+        var attributedString3 = AttributedString(" " + LocalizedText.now.localized())
         // 1
         
         attributedString2.foregroundColor = MeiColor.black

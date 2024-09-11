@@ -42,14 +42,14 @@ struct ForgotPasswordView: View {
                         Spacer()
                             .frame(height: 66.0)
                         //SignupView : title and subtitle
-                        Text(LocalizedText.forgotPassword)
+                        Text(LocalizedText.forgotPassword.localized())
                             .font(MeiFontMontserrat.extraBold(size: 22))
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 30.0)
                         Spacer().frame(height: 6.0)
                         TitleUnderlineView()
                         Spacer().frame(height: 15.0)
-                        Text(LocalizedText.we_will_send_instructions_to_reset_password_on_your_email_address)
+                        Text(LocalizedText.we_will_send_instructions_to_reset_password_on_your_email_address.localized())
                             .font(MeiFontMontserrat.medium(size: 15.0))
                             .foregroundColor(MeiColor.gray)
                             .multilineTextAlignment(.center)
@@ -63,9 +63,9 @@ struct ForgotPasswordView: View {
                                 TextFieldWithIconButtons(
                                     titleIcon: Image(.iconEmail),
                                     frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.email.uppercased(),
+                                    title: LocalizedText.email.localized().uppercased(),
                                     text: $viewModel.email,
-                                    placeholder: LocalizedText.enterEmailAddress___, focusedField: isEmailFocused
+                                    placeholder: LocalizedText.enterEmailAddress___.localized(), focusedField: isEmailFocused
                                 )
                             }
                             .padding(.horizontal,20.0)
@@ -79,7 +79,7 @@ struct ForgotPasswordView: View {
                             Button {
                                 actionForgotPasswordButton()
                             } label: {
-                                Text(LocalizedText.forgotPassword.uppercased())
+                                Text(LocalizedText.forgotPassword.localized().uppercased())
                                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                                     .foregroundColor(MeiColor.white)
                                     .frame(maxWidth: .infinity)
@@ -90,7 +90,7 @@ struct ForgotPasswordView: View {
                             .background(LinearGradient.buttonGradient)
                             .clipShape(RoundedRectangle(cornerRadius: 7.0))
                             .alert(isPresented: $showingAlert) {
-                                        Alert(title: Text(LocalizedText.alert.capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
+                                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
                                     }
                         }
                         .padding(20.0)

@@ -18,25 +18,25 @@ struct AdditionalInformationPopUpView: View {
                 VStack {
                     VStack {
                         VStack(spacing: 20) {
-                            Text(LocalizedText.additional_information)
+                            Text(LocalizedText.additional_information.localized())
                                 .font(MeiFontMontserrat.medium(size: 15))
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)
                             VStack(spacing: 6) {
-                                TextEditorFieldView(text: $textAdditionalInformation ,placeholder: LocalizedText.please_enter_additional_information___)
+                                TextEditorFieldView(text: $textAdditionalInformation ,placeholder: LocalizedText.please_enter_additional_information___.localized())
                                     .id(Field.additionalInformationField)
                                     .frame(height:110)
                                 HStack(spacing: 4){
                                     Image(.iconDeliveryInfo)
                                         .frame(width: 10,height: 10)
-                                    Text(LocalizedText.not_mandatory)
+                                    Text(LocalizedText.not_mandatory.localized())
                                         .font(MeiFontMontserrat.medium(size: 10))
                                         .foregroundColor(MeiColor.black)
                                     Spacer()
                                 }
                             }
                                 Button(action: {self.actionContinue(textAdditionalInformation)}) {
-                                    Text(LocalizedText._continue.uppercased())
+                                    Text(LocalizedText._continue.localized().uppercased())
                                         .font(MeiFontMontserrat.bold(size: 16))
                                         .foregroundColor(MeiColor.white)
                                         .lineLimit(1)

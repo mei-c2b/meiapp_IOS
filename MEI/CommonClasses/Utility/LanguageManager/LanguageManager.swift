@@ -112,4 +112,6 @@ public class LocalizationManager: ObservableObject { // Mark the class as Observ
             language = selectedLanguage
         }
     }
+    
+    
 }

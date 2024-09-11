@@ -37,7 +37,7 @@ struct DisputeConversationView: View {
                         .frame(width: 6,height: 11)
                 }
                 .frame(width: 20,height: 20)
-                Text(LocalizedText.dispute)
+                Text(LocalizedText.dispute.localized())
                     .font(MeiFontMontserrat.bold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -52,7 +52,7 @@ struct DisputeConversationView: View {
     var disputeConversationInfomation: some View {
         VStack(alignment:.leading,spacing:10) {
             HStack {
-                Text(LocalizedText.order_number+":")
+                Text(LocalizedText.order_number_colon.localized())
                     .font(MeiFontMontserrat.bold(size: 13.0))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -63,7 +63,7 @@ struct DisputeConversationView: View {
                     .foregroundColor(MeiColor.gray)
                     .lineLimit(1)
             }
-            Text(LocalizedText.reason)
+            Text(LocalizedText.reason.localized())
                 .font(MeiFontMontserrat.bold(size: 13.0))
                 .foregroundColor(MeiColor.black)
                 .lineLimit(1)
@@ -80,7 +80,7 @@ struct DisputeConversationView: View {
                 .frame(height: 1)
                 .background(MeiColor.lightGray)
             HStack {
-                Text(LocalizedText.conversation)
+                Text(LocalizedText.conversation.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -149,11 +149,17 @@ struct DisputeConversationView: View {
     var disputeConversationBottomView: some View {
         VStack {
             HStack {
-                TextField(LocalizedText.type_your_message_here___, text: $textMessage, onEditingChanged: { (editingChanged) in
+                TextField(LocalizedText.type_your_message_here___.localized(), text: $textMessage, onEditingChanged: { (editingChanged) in
                 })
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
                 .padding(.horizontal,15)
+                Button(action: { actionAttachmentButton() }) {
+                    Image(.iconAttachment)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 20, height: 20)
+                }
+                .padding(.trailing,13)
                 Button(action: { actionSendMessageButton() }) {
                     Image(.iconSend)
                         .aspectRatio(contentMode: .fit)
@@ -179,6 +185,10 @@ struct DisputeConversationView: View {
         //navigate to previous open screen
         debugPrint("action back button")
         self.dismiss()
+    }
+    
+    func actionAttachmentButton() {
+       
     }
     
     func actionSendMessageButton() {

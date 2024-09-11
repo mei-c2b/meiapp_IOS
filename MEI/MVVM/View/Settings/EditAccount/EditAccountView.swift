@@ -17,6 +17,13 @@ struct EditAccountView: View {
     
     @FocusState var isFirstNameFocused:Bool
     @FocusState var isLastNameFocused:Bool
+    @FocusState var isGenderFocused:Bool
+    @State private var gender: String?
+    var genderOption = [
+           "Male",
+           "Female",
+           "Other"
+       ]
     @FocusState var isCompanyNameFocused:Bool
     @FocusState var isAddressFocused:Bool
     @FocusState var isApartmentzoneFocused:Bool
@@ -50,7 +57,7 @@ struct EditAccountView: View {
 //            hideKeyboard()
         }
         .alert(isPresented: $showingAlert) {
-            Alert(title: Text(LocalizedText.alert.capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
         }
     }
     
@@ -67,7 +74,7 @@ struct EditAccountView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text(LocalizedText.account)
+                Text(LocalizedText.account.localized())
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
@@ -137,7 +144,7 @@ struct EditAccountView: View {
                                             }
                                         }
                                     }
-                                    Button("Cancel", role: .cancel) {}
+                                    Button(LocalizedText.cancel.localized(), role: .cancel) {}
                                 } message: {
                                     Text("Choose Photo By")
                                 }
@@ -147,9 +154,9 @@ struct EditAccountView: View {
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconUser),
                             frameTitleIcon: CGSize(width: 14, height: 14),
-                            title: LocalizedText.first_name.uppercased(),
+                            title: LocalizedText.first_name.localized().uppercased(),
                             text: $viewModel.firstName,
-                            placeholder: LocalizedText.enter_first_name, onEditingChanged: { (editingChanged) in
+                            placeholder: LocalizedText.enter_first_name.localized(), onEditingChanged: { (editingChanged) in
                                 if editingChanged {
                                     print("first_name TextField focused")
                                 } else {
@@ -163,61 +170,64 @@ struct EditAccountView: View {
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconUser),
                             frameTitleIcon: CGSize(width: 14, height: 14),
-                            title: LocalizedText.last_name.uppercased(),
+                            title: LocalizedText.last_name.localized().uppercased(),
                             text: $viewModel.lastName,
-                            placeholder: LocalizedText.enter_last_name, focusedField: isLastNameFocused
+                            placeholder: LocalizedText.enter_last_name.localized(), focusedField: isLastNameFocused
                         )
                         .id(Field.lastNameField)
+                        //gender
+                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $gender)
+                            .id(Field.genderField)
                         //company_name
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconCompany),
                             frameTitleIcon: CGSize(width: 17, height: 17),
-                            title: LocalizedText.company_name.uppercased(),
+                            title: LocalizedText.company_name.localized().uppercased(),
                             text: $viewModel.companyName,
-                            placeholder: LocalizedText.enter_company_name, focusedField: isCompanyNameFocused
+                            placeholder: LocalizedText.enter_company_name.localized(), focusedField: isCompanyNameFocused
                         )
                         .id(Field.companyNameField)
                         //address
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconAddress),
                             frameTitleIcon: CGSize(width: 13, height: 16),
-                            title: LocalizedText.address.uppercased(),
+                            title: LocalizedText.address.localized().uppercased(),
                             text: $viewModel.address,
-                            placeholder: LocalizedText.select_address, focusedField: isCompanyNameFocused
+                            placeholder: LocalizedText.select_address.localized(), focusedField: isCompanyNameFocused
                         )
                         .id(Field.addressField)
                         //                                        TextEditorField(titleIcon: Image(.iconAddress),
                         //                                                        frameTitleIcon: CGSize(width: 13, height: 16),
-                        //                                                        title: LocalizedText.address.uppercased(),
+                        //                                                        title: LocalizedText.address.localized().uppercased(),
                         //                                                        text: $viewModel.address,
-                        //                                                        placeholder: LocalizedText.select_address
+                        //                                                        placeholder: LocalizedText.select_address.localized()
                         //                                        )
                         //                                        .id(Field.addressField)
                         //apartment
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconApartmentzone),
                             frameTitleIcon: CGSize(width: 16.67, height: 16.67),
-                            title: LocalizedText.apartmentzone.uppercased(),
+                            title: LocalizedText.apartmentzone_Number.localized().uppercased(),
                             text: $viewModel.apartmentzone,
-                            placeholder: LocalizedText.enter_apartment_zone, focusedField: isApartmentzoneFocused
+                            placeholder: LocalizedText.enter_apartment_zone.localized(), focusedField: isApartmentzoneFocused
                         )
                         .id(Field.apartmentzoneField)
                         //additional_direction
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconInfo),
                             frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.additional_direction.uppercased(),
+                            title: LocalizedText.additional_direction.localized().uppercased(),
                             text: $viewModel.additionalDirection,
-                            placeholder: LocalizedText.enter_directions, focusedField: isAdditionalDirectionFocused
+                            placeholder: LocalizedText.enter_directions.localized(), focusedField: isAdditionalDirectionFocused
                         )
                         .id(Field.additionalDirectionField)
                         //city
                         TextFieldWithIconButtons(
                             titleIcon: Image(.iconCity),
                             frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.city.uppercased(),
+                            title: LocalizedText.city.localized().uppercased(),
                             text: $viewModel.city,
-                            placeholder: LocalizedText.enter_city, focusedField: isCityFocused
+                            placeholder: LocalizedText.enter_city.localized(), focusedField: isCityFocused
                         )
                         .id(Field.cityField)
                     })
@@ -240,7 +250,7 @@ struct EditAccountView: View {
             Button {
                 actionSaveButton()
             } label: {
-                Text(LocalizedText.next.uppercased())
+                Text(LocalizedText.save.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)
@@ -251,7 +261,7 @@ struct EditAccountView: View {
             .background(LinearGradient.buttonGradient)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
 //            .alert(isPresented: $showingAlert) {
-//                Alert(title: Text(LocalizedText.alert.capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.uppercased())))
+//                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
 //            }
             .padding(20.0)
     }

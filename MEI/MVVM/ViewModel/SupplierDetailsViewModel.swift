@@ -112,13 +112,13 @@ class SupplierDetailsViewModel: ObservableObject {
         ]
         
         availability = [
-            Availability.init(id: "csddc", day: "Sunday", status: true, slots: slots),
-            Availability.init(id: "csdsc", day: "Monday", status: true, slots: slots1),
-            Availability.init(id: "csdcdas", day: "Tuesday", status: true, slots: slots2),
-            Availability.init(id: "csddac", day: "Wednesday", status: true, slots: slots3),
-            Availability.init(id: "csdxxc", day: "Thursday", status: true, slots: slots4),
-            Availability.init(id: "csaxdc", day: "Friday", status: true, slots: slots5),
-            Availability.init(id: "csdcdvc", day: "Saturday", status: true, slots: slots6)
+            Availability.init(id: "csddc", day: LocalizedText.sunday.localized(), status: true, slots: slots),
+            Availability.init(id: "csdsc", day: LocalizedText.monday.localized(), status: true, slots: slots1),
+            Availability.init(id: "csdcdas", day: LocalizedText.tuesday.localized(), status: true, slots: slots2),
+            Availability.init(id: "csddac", day: LocalizedText.wednesday.localized(), status: true, slots: slots3),
+            Availability.init(id: "csdxxc", day: LocalizedText.thursday.localized(), status: true, slots: slots4),
+            Availability.init(id: "csaxdc", day: LocalizedText.friday.localized(), status: true, slots: slots5),
+            Availability.init(id: "csdcdvc", day: LocalizedText.saturday.localized(), status: true, slots: slots6)
         ]
     }
 }

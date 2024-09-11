@@ -9,22 +9,22 @@ import Foundation
 
 class SelectAppLanguageViewModel: ObservableObject {
     @Published var languages: [(ImageResource, String)] = [
-        (ImageResource.languageEnglish, LocalizedText.english),
-        (ImageResource.languageFrench, LocalizedText.french),
-        (ImageResource.languagePortuhuese, LocalizedText.portuguese),
-        (ImageResource.languageSpanish, LocalizedText.spanish),
-        (ImageResource.languageItalian, LocalizedText.italian),
-        (ImageResource.languageGerman, LocalizedText.german)
+        (ImageResource.languageEnglish, LocalizedText.english.localized()),
+        (ImageResource.languageFrench, LocalizedText.french.localized()),
+        (ImageResource.languagePortuhuese, LocalizedText.portuguese.localized()),
+        (ImageResource.languageSpanish, LocalizedText.spanish.localized()),
+        (ImageResource.languageItalian, LocalizedText.italian.localized()),
+        (ImageResource.languageGerman, LocalizedText.german.localized())
     ]
     
     func reloadLanguages() {
         languages = [
-            (ImageResource.languageEnglish, LocalizedText.english),
-            (ImageResource.languageFrench, LocalizedText.french),
-            (ImageResource.languagePortuhuese, LocalizedText.portuguese),
-            (ImageResource.languageSpanish, LocalizedText.spanish),
-            (ImageResource.languageItalian, LocalizedText.italian),
-            (ImageResource.languageGerman, LocalizedText.german)
+            (ImageResource.languageEnglish, LocalizedText.english.localized()),
+            (ImageResource.languageFrench, LocalizedText.french.localized()),
+            (ImageResource.languagePortuhuese, LocalizedText.portuguese.localized()),
+            (ImageResource.languageSpanish, LocalizedText.spanish.localized()),
+            (ImageResource.languageItalian, LocalizedText.italian.localized()),
+            (ImageResource.languageGerman, LocalizedText.german.localized())
         ]
     }
 }

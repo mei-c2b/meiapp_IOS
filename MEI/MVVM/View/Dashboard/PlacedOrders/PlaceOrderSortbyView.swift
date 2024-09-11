@@ -10,39 +10,39 @@ import SwiftUI
 struct PlaceOrderSortbyView: View {
     
     @State private var sortbyOrderNumber: [String] = [
-        LocalizedText.lowest_to_hight,
-        LocalizedText.hight_to_lowest
+        LocalizedText.lowest_to_hight.localized(),
+        LocalizedText.hight_to_lowest.localized()
     ]
     @State var byOrderNumberHeight: CGFloat = 60
     
     @State private var sortbyStatus: [String] = [
-        LocalizedText.a_to_z,
-        LocalizedText.z_to_a
+        LocalizedText.a_to_z.localized(),
+        LocalizedText.z_to_a.localized()
     ]
     @State var byStatusHeight: CGFloat = 60
     
     @State private var sortbyOrderDate: [String] = [
-        LocalizedText.oldest_to_newest,
-        LocalizedText.newest_to_oldest
+        LocalizedText.oldest_to_newest.localized(),
+        LocalizedText.newest_to_oldest.localized()
     ]
     @State var byOrderDateHeight: CGFloat = 60
     
     
     @State private var sortbyBookingDate: [String] = [
-        LocalizedText.oldest_to_newest,
-        LocalizedText.newest_to_oldest
+        LocalizedText.oldest_to_newest.localized(),
+        LocalizedText.newest_to_oldest.localized()
     ]
     @State var byBookingDateHeight: CGFloat = 60
     
     @State private var sortbySupplierName: [String] = [
-        LocalizedText.a_to_z,
-        LocalizedText.z_to_a
+        LocalizedText.a_to_z.localized(),
+        LocalizedText.z_to_a.localized()
     ]
     @State var bySupplierNameHeight: CGFloat = 60
     
     @State private var sortbyAmount: [String] = [
-        LocalizedText.lowest_to_hight,
-        LocalizedText.hight_to_lowest
+        LocalizedText.lowest_to_hight.localized(),
+        LocalizedText.hight_to_lowest.localized()
     ]
     @State var byAmountHeight: CGFloat = 60
   
@@ -55,7 +55,7 @@ struct PlaceOrderSortbyView: View {
         GeometryReader { proxy in
             VStack {
                 Spacer().frame(height: 27)
-                Text(LocalizedText.sort_by)
+                Text(LocalizedText.sort_by.localized())
                     .font(MeiFontMontserrat.bold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                 Spacer().frame(height: 15)
@@ -89,7 +89,7 @@ struct PlaceOrderSortbyView: View {
     var byOrderNumber: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.order_number)
+                Text(LocalizedText.order_number.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -128,7 +128,7 @@ struct PlaceOrderSortbyView: View {
     var byStatus: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.order_status)
+                Text(LocalizedText.order_status.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -166,7 +166,7 @@ struct PlaceOrderSortbyView: View {
     var byOrderDate: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.order_date)
+                Text(LocalizedText.order_date.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -204,7 +204,7 @@ struct PlaceOrderSortbyView: View {
     var byBookingDate: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.booking_date)
+                Text(LocalizedText.booking_date.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -242,7 +242,7 @@ struct PlaceOrderSortbyView: View {
     var bySupplierName: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.supplier_name)
+                Text(LocalizedText.supplier_name.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)
@@ -280,7 +280,7 @@ struct PlaceOrderSortbyView: View {
     var byAmount: some View {
         VStack(spacing:10) {
             HStack {
-                Text(LocalizedText.amount)
+                Text(LocalizedText.amount.localized())
                     .font(MeiFontMontserrat.semiBold(size: 14.0))
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal,20)

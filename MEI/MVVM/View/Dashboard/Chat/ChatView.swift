@@ -113,7 +113,7 @@ struct ChatView: View {
     var chatBottomView: some View {
         VStack {
             HStack {
-                TextField(LocalizedText.type_your_message_here___, text: $textMessage, onEditingChanged: { (editingChanged) in
+                TextField(LocalizedText.type_your_message_here___.localized(), text: $textMessage, onEditingChanged: { (editingChanged) in
                 })
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
