@@ -257,6 +257,7 @@
 		2A85034F2C4FB0BC00427F8B /* SupplierSlotsScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierSlotsScheduleView.swift; sourceTree = "<group>"; };
 		2A8503512C4FCC7100427F8B /* SupplierScheduleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierScheduleModel.swift; sourceTree = "<group>"; };
 		2A8503532C4FCDEC00427F8B /* SupplierSlotScheduleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierSlotScheduleViewModel.swift; sourceTree = "<group>"; };
+		2A88BFEE2C9C62AB006DC82A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2A9372492C64CAD8003A9EEA /* TextFieldDropDownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldDropDownView.swift; sourceTree = "<group>"; };
 		2A93724C2C64E8BA003A9EEA /* DavSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DavSlider.swift; sourceTree = "<group>"; };
 		2A9489D22C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSupplierFilterViewModel.swift; sourceTree = "<group>"; };
@@ -851,6 +852,7 @@
 		2AC55AD42C365A4F0066EB0C /* MEITests */ = {
 			isa = PBXGroup;
 			children = (
+				2A88BFEE2C9C62AB006DC82A /* Info.plist */,
 				2AC55AD52C365A4F0066EB0C /* MEITests.swift */,
 			);
 			path = MEITests;
@@ -896,6 +898,9 @@
 		2AC55AF02C365A780066EB0C /* View */ = {
 			isa = PBXGroup;
 			children = (
+				2AC22A822C37B0C600F8C929 /* Splash */,
+				2AE86FFE2C4E1BDA00E436AC /* Authorization */,
+				2A3982582C3FFAEF009B98DD /* Dashboard */,
 				2AA65F262C61EE69000C2D81 /* DisputeConversation */,
 				2AA65F232C61E475000C2D81 /* Dispute */,
 				2A31098C2C609BA0009B2BBA /* RaiseDispute */,
@@ -911,9 +916,6 @@
 				2A85034E2C4FB02A00427F8B /* SupplierSlotsSchedule */,
 				2A8503472C4F7CBA00427F8B /* Payment */,
 				2AE86FFF2C4E1E1400E436AC /* SupplierPortfolio */,
-				2AC22A822C37B0C600F8C929 /* Splash */,
-				2AE86FFE2C4E1BDA00E436AC /* Authorization */,
-				2A3982582C3FFAEF009B98DD /* Dashboard */,
 				2AB964262C4A2E9300102DB4 /* SupplierAddBusinessInformationView */,
 				2AB9641F2C4A2AE500102DB4 /* SupplierAddInformation */,
 				2AE8590B2C49421B009767A5 /* Reviews */,
@@ -1470,7 +1472,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -1527,7 +1529,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -1613,7 +1615,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				INFOPLIST_FILE = MEITests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.MEITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1632,7 +1635,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				INFOPLIST_FILE = MEITests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.MEITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";

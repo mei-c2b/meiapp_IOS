@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SelectAppLanguage: View {
     @EnvironmentObject private var appRootManager: AppRootManager
-    @EnvironmentObject var localizationManager: LocalizationManager
+//    @EnvironmentObject var localizationManager: LocalizationManager
 //    @AppStorage("selectedLanguage") private var language = LocalizationManager.shared.language
 //    @EnvironmentObject var languageManager: LanguageManager
     @Environment(\.dismiss) var dismiss
@@ -20,16 +20,28 @@ struct SelectAppLanguage: View {
     @State var isComingFrom: ViewIdentifier?
     
     var body: some View {
-        NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
-            EmptyView()
-        }
-//        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
-//            EmptyView()
-//        }
-        NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
-            EmptyView()
-        }
         VStack(spacing: 0) {
+            if #available(iOS 16.0, *) {
+                VStack {
+                    
+                }
+                .navigationDestination(isPresented: $isActiveOnboardingView) {
+                    OnboardingView()
+                }
+                .navigationDestination(isPresented: $isActiveDashboardView) {
+                    DashboardView(selectedTab: DashboardScreens.account.rawValue)
+                }
+            } else {
+                NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
+                    EmptyView()
+                }
+                //        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
+                //            EmptyView()
+                //        }
+                NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
+                    EmptyView()
+                }
+            }
             if isComingFrom == .SettingsView {
                 changeLanguageHeader
             } else {
@@ -168,34 +180,34 @@ struct SelectAppLanguage: View {
         switch "\(index)" {
         case "0": //english
             Prefs.shared.isSelectedAppLanguage = "en"
-            localizationManager.language = .english
+//            localizationManager.language = .english
 //            LocalizationManager.shared.language = .english
 //            languageManager.currentLanguage = "en"
         case "1": //french
             Prefs.shared.isSelectedAppLanguage = "fr"
-            localizationManager.language = .french
+//            localizationManager.language = .french
 //            LocalizationManager.shared.language = .french
 //            languageManager.currentLanguage = "fr"
          
         case "2": //portuguese
             Prefs.shared.isSelectedAppLanguage = "pt"
-            localizationManager.language = .portuguese
+//            localizationManager.language = .portuguese
 //            LocalizationManager.shared.language = .portuguese
 //            languageManager.currentLanguage = "pt"
         case "3": //spanish
             Prefs.shared.isSelectedAppLanguage = "es"
-            localizationManager.language = .spanish
+//            localizationManager.language = .spanish
 //            LocalizationManager.shared.language = .spanish
 //            languageManager.currentLanguage = "es"
            
         case "4": //italian
             Prefs.shared.isSelectedAppLanguage = "it"
-            localizationManager.language = .italian
+//            localizationManager.language = .italian
 //            LocalizationManager.shared.language = .italian
 //            languageManager.currentLanguage = "it"
         case "5": //german
             Prefs.shared.isSelectedAppLanguage = "de"
-            localizationManager.language = .german
+//            localizationManager.language = .german
 //            LocalizationManager.shared.language = .german
 //            languageManager.currentLanguage = "de"
         default:
@@ -229,4 +241,5 @@ struct SelectAppLanguage: View {
 #Preview {
     SelectAppLanguage()
 }
+
 

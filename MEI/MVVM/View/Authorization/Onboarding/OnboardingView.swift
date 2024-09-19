@@ -24,11 +24,21 @@ struct OnboardingView: View {
     
     //MARK: View
     var body: some View {
-        NavigationLink(destination: LoginView(), isActive: $isActiveLoginView){
-            EmptyView()
-        }
+        
         //ContentView
         VStack(spacing: 0, content: {
+            if #available(iOS 16.0, *) {
+                VStack{
+                    
+                }.navigationDestination(isPresented: $isActiveLoginView) {
+                    LoginView()
+                }
+            } else {
+                NavigationLink(destination: LoginView(), isActive: $isActiveLoginView){
+                    EmptyView()
+                }
+            }
+            
             //TopView : skip button view
             HStack(content: {
                 Spacer()

@@ -13,7 +13,7 @@ struct LoginView: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = LoginViewModel()
     @State private var isSecurePasswordEntry = true
-    @State private var isActiveSignupView: Bool = false
+    @State var isActiveSignupView: Bool = false
     @State private var isActiveForgotPasswordView: Bool = false
     @State private var isActiveDashboardView: Bool = false
     @FocusState private var focusedField: Field?
@@ -27,17 +27,31 @@ struct LoginView: View {
     
     //MARK: View
     var body: some View {
-        NavigationLink(destination: SignupView(isComingFrom: .LoginView), isActive: $isActiveSignupView){
-            EmptyView()
-        }
-        NavigationLink(destination: ForgotPasswordView(), isActive: $isActiveForgotPasswordView){
-            EmptyView()
-        }
-        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
-            EmptyView()
-        }
         //ContentView
+        
         ZStack {
+            if #available(iOS 16.0, *) {
+                VStack{
+                    
+                }.navigationDestination(isPresented: $isActiveSignupView) {
+                    SignupView(isComingFrom: .LoginView)
+                }.navigationDestination(isPresented: $isActiveForgotPasswordView) {
+                    ForgotPasswordView()
+                }.navigationDestination(isPresented: $isActiveDashboardView) {
+                    DashboardView()
+                }
+            } else {
+                NavigationLink(destination: SignupView(isComingFrom: .LoginView), isActive: $isActiveSignupView){
+                    EmptyView()
+                }
+                NavigationLink(destination: ForgotPasswordView(), isActive: $isActiveForgotPasswordView){
+                    EmptyView()
+                }
+                NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
+                    EmptyView()
+                }
+            }
+          
             GeometryReader{ gr_main in
                 ScrollView {
                     VStack(spacing: 0, content: {
@@ -124,7 +138,9 @@ struct LoginView: View {
                             HStack(spacing: 0) {
                                 Text(self.viewModel.signupAttributtedString)
                                     .onTapGesture {
-                                        actionSignup()
+                                        isActiveSignupView = true
+//                                        actionSignup()
+//                                        self.isActiveSignupView = true
                                     }
                             }
                             Button {
@@ -180,7 +196,7 @@ struct LoginView: View {
     //this function called when skip button onTapGesture call
     func actionSkip() {
         //navigate to Main screen
-        debugPrint("action skip")
+//        debugPrint("action skip")
 //        if (isComingFrom == .HomeView || isComingFrom == .ChatListView) {
 //            self.dismiss()
 //        } else {
@@ -188,23 +204,27 @@ struct LoginView: View {
 //        }
     }
     //this function called when signup button onTapGesture call
-    func actionSignup() {
-        //navigate to Signup screen
-        debugPrint("action Signup")
-        self.isActiveSignupView = true
-    }
+//    func actionSignup() {
+//        //navigate to Signup screen
+////        debugPrint("action Signup")
+//        isActiveSignupView = true
+//    }
     //this function called when login button on tapped.
     func actionLoginButton() {
         //navigate to Main screen
-        debugPrint("action login button")
+//        debugPrint("action login button")
         if (validate() == true) {
             viewModel.callLoginApi { status in
                 if status == true {
-                    self.isActiveDashboardView = true
+                    DispatchQueue.main.async {
+                        
+                        isActiveDashboardView = true
+                    }
                 }
             }
-        } else {
-            self.showingAlert = true
+        } 
+        else {
+            showingAlert = true
         }
     }
     //this function called when forgot password button on tapped.

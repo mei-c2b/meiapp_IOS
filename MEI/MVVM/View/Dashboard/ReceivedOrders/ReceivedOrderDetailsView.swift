@@ -90,7 +90,7 @@ struct ReceivedOrderDetailsView: View {
                                 HStack {
                                     Spacer()
                                     VStack{
-                                        Text("Delivery  is not required for this order ")
+                                        Text(LocalizedText.delivery_is_not_required_for_this_order.localized())
                                             .font(MeiFontMontserrat.medium(size: 8))
                                             .foregroundColor(MeiColor.gray)
                                     }
@@ -239,6 +239,7 @@ struct ReceivedOrderDetailsView: View {
                     Text("\("mail@dummymail.com")")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
+                        .allowsHitTesting(false)
                 }
                 VStack(alignment: .leading,spacing:10) {
                     Text(LocalizedText.booking_address_colon.localized())
@@ -302,7 +303,7 @@ struct ReceivedOrderDetailsView: View {
                     }
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.order_date.localized()+":")
+                    Text(LocalizedText.order_date_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
@@ -382,25 +383,27 @@ struct ReceivedOrderDetailsView: View {
             Button(action: { 
                 self.toolTipDeliveryInfo.toggle()
             }) {
-                Image(.iconDeliveryInfo)
+                Image(.iconInfo2)
                     .renderingMode(.template)
                     .foregroundColor(MeiColor.black)
                     .aspectRatio(contentMode: .fit)
-                    .frame(width: 9, height: 9)
+                    .frame(width: 11, height: 11)
                     .overlay(AbsolutePositionReader("deliveryInfo"))
-                    .tooltip(self.toolTipDeliveryInfo, config: tooltipConfig) {
+                    .offset(x:5)
+            }
+            .tooltip(self.toolTipDeliveryInfo, config: tooltipConfig) {
 //                            VStack{
-                                Text("Delivery  is not required for this order ")
-                                    .font(MeiFontMontserrat.medium(size: 8))
-                                    .foregroundColor(MeiColor.gray)
+                        Text(LocalizedText.delivery_is_not_required_for_this_order.localized())
+                            .font(MeiFontMontserrat.medium(size: 8))
+                            .foregroundColor(MeiColor.gray)
 //                            }
 //                            .padding(.all,6)
-                            .frame(width: 80)
+                    .frame(width: 80)
 //                            .background(MeiColor.lightPink)
 //                            .cornerRadius(7)
-                        
-                        }
-            }
+                
+                }
+            .offset(x:-5)
             Text(LocalizedText.no.localized())
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)

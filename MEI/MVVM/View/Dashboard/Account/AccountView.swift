@@ -20,7 +20,7 @@ struct AccountView: View {
     @State private var isActiveSettingsView: Bool = false
     @State private var isActiveLoginView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
-    
+    @State var colorScheme: ColorScheme = .light
     
     let htmlText = """
         08:00 <span>&#8594;</span> 10:00 <br>
@@ -86,6 +86,14 @@ struct AccountView: View {
                     }
                 }
             }
+        }
+        .background(.white)
+        .preferredColorScheme(colorScheme)
+        .onAppear{
+            colorScheme = .dark
+        }
+        .onDisappear{
+            colorScheme = .light
         }
     }
     
@@ -442,7 +450,7 @@ struct AccountView: View {
     var qualificationList: some View {
         VStack {
             HStack {
-                Text(LocalizedText.my_qualification.localized())
+                Text(LocalizedText.my_portfolio.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                 Spacer()

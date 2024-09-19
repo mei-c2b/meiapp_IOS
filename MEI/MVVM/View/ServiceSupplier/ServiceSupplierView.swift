@@ -15,12 +15,12 @@ struct ServiceSupplierView: View {
     @State var isActiveServiceSupplierFilterView: Bool = false
     @State var isActiveSupplierDetailsView: Bool = false
     @State var selectedRange: Double = 0.0
-    @State var minRange: Double = 0.0
+    @State var minRange: Double = 1.0
     @State var maxRange: Double = 10.0
     
     @State var headerSize: CGSize = CGSizeZero
     @State var safeAreaInsets: EdgeInsets = EdgeInsets()
-
+    @State var colorScheme: ColorScheme = .light
     
     init() {
         let thumbImage = UIImage(named: "icon_slider_thumb")
@@ -51,6 +51,14 @@ struct ServiceSupplierView: View {
                 ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
                     .presentationDragIndicator(.visible)
             }
+        }
+        .background(.white)
+        .preferredColorScheme(colorScheme)
+        .onAppear{
+            colorScheme = .dark
+        }
+        .onDisappear{
+            colorScheme = .light
         }
     }
     
@@ -94,7 +102,7 @@ struct ServiceSupplierView: View {
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20, height: 20)
-                
+                .offset(x:-6)
                 Text("Avenida das Flores, 730 - Bom Jardim sector 47 dk")
                     .font(MeiFontMontserrat.semiBold(size: 13.0))
                     .foregroundColor(MeiColor.white)

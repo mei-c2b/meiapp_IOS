@@ -40,7 +40,7 @@ struct MyQualificationView: View {
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Text(LocalizedText.my_qualification.localized())
+                Text(LocalizedText.my_portfolio.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)

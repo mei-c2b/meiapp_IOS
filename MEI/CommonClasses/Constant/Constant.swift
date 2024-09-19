@@ -13,6 +13,9 @@ struct LocalizedText {
     static let gender = "Gender"
     static let quantity = "Quantity"
     static let enter_quantity___ = "Enter Quantity..."
+    static let select_date___ = "Select Date..."
+    static let order_number___ = "Order Number..."
+    static let my_portfolio = "My Portfolio"
     
     //new added
     static let cancel = "Cancel"
@@ -101,7 +104,7 @@ struct LocalizedText {
     static let You_don_t_have_any_messages_yet_ = "You don't have any messages yet."
     static let accept = "Accept"
     static let decline = "Decline"
-    static let booking_date_ = "Booking Date:"
+    static let booking_date_colon = "Booking Date:"
     static let total_hours = "Total hours"
     static let status = "Status"
     static let complete_this_job = "Complete this job"
@@ -313,7 +316,7 @@ struct LocalizedText {
     static let collect_services_and_products_at_the_following_address = "Collect Services and Products at the Following Address."
     static let book_for = "Book for"
     static let congratulations_ = "Congratulations!"
-    static let your_order_id_has_been_placed__ = "Your order #%@ has been placed.!"
+    static let your_order_id_has_been_placed__ = "Your order #%@ has been placed."
     static let give_your_rating = "Give your Rating"
     static let post_review_as_anonymous = "Post Review as Anonymous"
     static let post_review = "Post Review"
@@ -323,7 +326,7 @@ struct LocalizedText {
     static let email_address = "Email Address"
     static let booking_address = "Booking Address"
     static let order_date = "Order Date"
-    static let order_date_ = "Order Date:"
+    static let order_date_colon = "Order Date:"
     static let service_time = "Service Time"
     static let order_summary = "Order Summary"
     static let order_summary_ = "Order Summary:"
@@ -526,4 +529,13 @@ extension OrderStatus {
             return MeiColor.green
         }
     }
+}
+
+public enum SelectedLanguage: String {
+    case english = "en"
+    case french = "fr"
+    case portuguese = "pt"
+    case spanish = "es"
+    case italian = "it"
+    case german = "de"
 }

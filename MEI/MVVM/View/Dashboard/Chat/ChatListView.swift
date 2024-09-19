@@ -12,6 +12,7 @@ struct ChatListView: View {
     @ObservedObject var viewModel = ChatListViewModel()
     @State private var isActiveLoginView: Bool = false
     @State private var isActiveChatView: Bool = false
+    @State var colorScheme: ColorScheme = .light
     
     //MARK: View
     var body: some View {
@@ -28,6 +29,14 @@ struct ChatListView: View {
                 chatHeaderView
                 chatsList
             }
+        }
+        .background(.white)
+        .preferredColorScheme(colorScheme)
+        .onAppear{
+            colorScheme = .dark
+        }
+        .onDisappear{
+            colorScheme = .light
         }
     }
     
@@ -94,6 +103,7 @@ struct ChatListView: View {
                                 .onSubmit {
                                     actionSearchButton()
                                 }
+                                .accentColor(.white)
                             Button {
                                 actionSearchButton()
                             } label: {

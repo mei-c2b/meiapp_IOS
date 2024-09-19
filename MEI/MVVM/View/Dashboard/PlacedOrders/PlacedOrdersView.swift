@@ -14,6 +14,7 @@ struct PlacedOrdersView: View {
     @State private var isActiveLoginView: Bool = false
     @State private var isActivePlacedOrderDetailsView: Bool = false
     @State private var isActiveFilterView: Bool = false
+    @State var colorScheme: ColorScheme = .light
     
     //MARK: View
     var body: some View {
@@ -36,6 +37,14 @@ struct PlacedOrdersView: View {
                 placedOrderFilterView
             }
         }
+        .background(.white)
+        .preferredColorScheme(colorScheme)
+        .onAppear{
+            colorScheme = .dark
+        }
+        .onDisappear{
+            colorScheme = .light
+        }
     }
     
     var placedOrderFilterView: some View {
@@ -55,12 +64,12 @@ struct PlacedOrdersView: View {
                 .cornerRadius(7.0)
                 .sheet(isPresented: $isActiveFilterView) {
                     if #available(iOS 16.4, *) {
-                        OrderFilterView()                         .presentationDetents([.height(300), .large])
+                        OrderFilterView()                         .presentationDetents([.height(500), .large])
                             .presentationDragIndicator(.visible)
                             .presentationCornerRadius(40)
                     } else {
                         // Fallback on earlier versions
-                        OrderFilterView()                         .presentationDetents([.height(300), .large])
+                        OrderFilterView()                         .presentationDetents([.height(500), .large])
                             .presentationDragIndicator(.visible)
                     }
                 }
@@ -132,6 +141,7 @@ struct PlacedOrdersView: View {
                                 .onSubmit {
                                     actionSearchButton()
                                 }
+                                .accentColor(.white)
                             Button {
                                 actionSearchButton()
                             } label: {
@@ -215,17 +225,19 @@ struct PlacedOrdersView: View {
                         .clipShape(Circle())
                         .shadow(color: MeiColor.black.opacity(0.25), radius: 4, x: 0, y: 1)
                     VStack(spacing:1) {
+                        HStack {
+                            Spacer()
+                            Rectangle()
+                                .fill(order.order_status.color)
+                                .frame(width: 7, height: 7)
+                            Text(order.order_status.text)
+                                .font(MeiFontMontserrat.medium(size: 11))
+                                .foregroundStyle(MeiColor.gray)
+                        }
                         HStack{
                             Text(order.order_id).font(MeiFontMontserrat.semiBold(size: 15))
                             Spacer()
-                            HStack {
-                                Rectangle()
-                                    .fill(order.order_status.color)
-                                    .frame(width: 7, height: 7)
-                                Text(order.order_status.text)
-                                    .font(MeiFontMontserrat.medium(size: 11))
-                                    .foregroundStyle(MeiColor.gray)
-                            }
+                         
                         }
                         HStack {
                             Text(order.user_name)
@@ -233,7 +245,7 @@ struct PlacedOrdersView: View {
                             Spacer()
                         }
                         HStack(spacing:2) {
-                            Text(LocalizedText.order_date_.localized())
+                            Text(LocalizedText.order_date_colon.localized())
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                 .frame(alignment: .top)
                             Text(order.booking_date)
@@ -243,7 +255,7 @@ struct PlacedOrdersView: View {
                         }
 
                         HStack(alignment:.top,spacing:2) {
-                                Text(LocalizedText.booking_date_.localized())
+                                Text(LocalizedText.booking_date_colon.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 13))
                             Text(order.schedule_date)
                                     .font(MeiFontMontserrat.medium(size: 13))

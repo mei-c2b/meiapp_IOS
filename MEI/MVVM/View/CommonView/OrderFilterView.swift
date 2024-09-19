@@ -18,6 +18,13 @@ struct OrderFilterView: View {
         LocalizedText.cancelled.localized()
     ]
     @State var categoryHeight: CGFloat = 60
+    @State private var orderNumber: String = ""
+    @State private var orderDate: String = ""
+    @State private var bookingDate: String = ""
+    
+    @FocusState var isOrderNumber:Bool
+    @FocusState var isOrderDate:Bool
+    @FocusState var isBookingDate:Bool
     
     var body: some View {
         GeometryReader { proxy in
@@ -29,9 +36,10 @@ struct OrderFilterView: View {
                 Spacer().frame(height: 15)
                 Divider()
                 ScrollView {
-                    VStack {
+                    VStack(spacing: 20.0) {
                         Spacer().frame(height: 26)
                         filterByOrderStatus
+                        filterByOrderNumberAndDate
                         Spacer()
                     }
                 }
@@ -54,8 +62,10 @@ struct OrderFilterView: View {
                         Text(element)
                             .font(MeiFontMontserrat.medium(size: 13.0))
                             .foregroundColor(MeiColor.gray)
-                            .padding(.horizontal, 9)
-                            .padding(.vertical, 5)
+//                            .padding(.horizontal, 9)
+                            .padding(.horizontal, 20)
+//                            .padding(.vertical, 5)
+                            .padding(.vertical, 12)
                             .overlay {
                                 RoundedRectangle(cornerRadius: 4.0)
                                     .stroke(isSelectedID == element.hashValue ? MeiColor.red : MeiColor.lightGray,lineWidth: 1.0)
@@ -72,7 +82,45 @@ struct OrderFilterView: View {
                 }
             }
             .frame(height: categoryHeight)
-            Spacer().frame(height: 20)
+        }
+        .padding(.horizontal,20)
+    }
+    
+    var filterByOrderNumberAndDate: some View {
+        VStack(spacing: 20.0) {
+            TextFieldWithIconButtons(
+                titleFont: MeiFontMontserrat.semiBold(size: 14.0),
+                title: LocalizedText.order_number.localized(),
+                text: $orderNumber,
+                placeholder: LocalizedText.order_number___.localized(),
+                onRightButtonTap: {
+                    print("Show password toggle button")
+                }, focusedField: isOrderNumber
+            )
+            HStack(spacing: 20.0) {
+                TextFieldWithIconButtons(
+                    titleFont: MeiFontMontserrat.semiBold(size: 14.0),
+                    title: LocalizedText.order_date.localized(),
+                    text: $orderDate,
+                    placeholder: LocalizedText.select_date___.localized(),
+                    rightButtonIcon: Image(.iconCalenderCircircle),
+                    frameRightButtonIcon: CGSize(width: 28, height:28),
+                    onRightButtonTap: {
+                        print("Show password toggle button")
+                    }, focusedField: isOrderDate
+                )
+                TextFieldWithIconButtons(
+                    titleFont: MeiFontMontserrat.semiBold(size: 14.0),
+                    title: LocalizedText.booking_date.localized(),
+                    text: $bookingDate,
+                    placeholder: LocalizedText.enter_password___.localized(),
+                    rightButtonIcon: Image(.iconCalenderCircircle),
+                    frameRightButtonIcon: CGSize(width: 28, height:28),
+                    onRightButtonTap: {
+                        print("Show password toggle button")
+                    }, focusedField: isBookingDate
+                )
+            }
         }
         .padding(.horizontal,20)
     }

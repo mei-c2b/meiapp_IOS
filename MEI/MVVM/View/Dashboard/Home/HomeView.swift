@@ -12,6 +12,8 @@ struct HomeView: View {
     @State private var isActiveLoginView: Bool = false
     @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? LocalizedText.hey.localized() : "\(LocalizedText.hey.localized()), John Doe"
     @State var isActiveServiceSupplierView: Bool = false
+    
+    @State var colorScheme: ColorScheme = .light
         
     //MARK: View
     var body: some View {
@@ -69,6 +71,7 @@ struct HomeView: View {
                                             
                                             actionSearchButton()
                                         }
+                                        .accentColor(.white)
                                     Button {
                                         actionSearchButton()
                                     } label: {
@@ -107,8 +110,17 @@ struct HomeView: View {
                 .onAppear() {
                     viewModel.fetchCategories()
                 }
+                
             }
         }
+        .background(.white)
+//        .preferredColorScheme(colorScheme)
+//        .onAppear{
+//            colorScheme = .dark
+//        }
+//        .onDisappear{
+//            colorScheme = .light
+//        }
     }
     
     //MARK: Views
@@ -124,7 +136,7 @@ struct HomeView: View {
                                     RoundedRectangle(cornerRadius: 10)
                                         .fill(.white)
                                         .overlay(
-                                            RoundedRectangle(cornerRadius: 10)
+                                            RoundedRectangle(cornerRadius: 15.0)
 //                                                .stroke(MeiColor.lightGray, lineWidth: 1)
                                                 .stroke(((viewModel.isSelected("\(index)")) ? MeiColor.red : MeiColor.lightGray), lineWidth: (viewModel.isSelected("\(index)")) ? 2 : 1)
                                         )

@@ -101,7 +101,10 @@ struct SupplierDetailsView: View {
                                 .frame(width: 6, height: 11)
                         }
                         .frame(width: 20, height: 20)
-                        .padding(20)
+//                        .padding(20)
+                        .padding(.vertical,20)
+                        .padding(.trailing,20)
+                        .padding(.leading,14)
                         Spacer()
                         Button {
                          //navigate to chat
@@ -359,19 +362,27 @@ struct SupplierDetailsView: View {
                         Image(.iconDown)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .frame(width: 9,height: 4)
+//                            .frame(width: 9,height: 4)
+                            .frame(width: 13,height: 8)
                             .rotationEffect(.degrees(180))
-                            .padding(.top,7)
-                            .padding(.horizontal,10)
-                            .padding(.bottom,10)
+//                            .padding(.top,7)
+//                            .padding(.horizontal,10)
+//                            .padding(.bottom,10)
+                            .padding(.top,5)
+                            .padding(.horizontal,8)
+                            .padding(.bottom,8)
                     } else {
                         Image(.iconDown)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .frame(width: 9,height: 4)
-                            .padding(.top,7)
-                            .padding(.horizontal,10)
-                            .padding(.bottom,10)
+//                            .frame(width: 9,height: 4)
+//                            .padding(.top,7)
+//                            .padding(.horizontal,10)
+//                            .padding(.bottom,10)
+                            .frame(width: 13,height: 8)
+                            .padding(.top,5)
+                        .padding(.horizontal,8)
+                        .padding(.bottom,8)
                     }
                 }
             }
@@ -404,7 +415,7 @@ struct SupplierDetailsView: View {
     var qualificationList: some View {
         VStack {
             HStack {
-                Text(LocalizedText.my_qualification.localized())
+                Text(LocalizedText.my_portfolio.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                     .foregroundColor(MeiColor.black)
                 Spacer()

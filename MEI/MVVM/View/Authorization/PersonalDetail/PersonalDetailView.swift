@@ -32,11 +32,20 @@ struct PersonalDetailView: View {
 
     //MARK: View
     var body: some View {
-        NavigationLink(destination: HomeView(), isActive: $isActiveDashboardView) {
-            EmptyView()
-        }
+        
         //ContentView
         VStack {
+            if #available(iOS 16.0, *) {
+                VStack{
+                    
+                }.navigationDestination(isPresented: $isActiveDashboardView) {
+                    DashboardView()
+                }
+            } else {
+                NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView) {
+                    EmptyView()
+                }
+            }
             VStack{
                 //TopView : back button view
                 HStack {

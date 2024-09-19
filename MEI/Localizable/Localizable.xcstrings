@@ -3836,9 +3836,6 @@
         }
       }
     },
-    "Delivery  is not required for this order " : {
-
-    },
     "Delivery at your address" : {
       "extractionState" : "manual",
       "localizations" : {

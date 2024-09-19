@@ -8,8 +8,6 @@
 import Foundation
 import UIKit
 
-
-
 extension String {
     
     func localizedStr(language:String) -> String {
@@ -23,7 +21,6 @@ extension String {
         print(language)
         let path = Bundle.main.path(forResource: language, ofType: "lproj")
         let bundleName = Bundle(path: path!)
-        UserDefaults.standard.synchronize()
         return NSLocalizedString(self, tableName: nil, bundle: bundleName!, value: "", comment: "")
     }
   

@@ -57,11 +57,15 @@ struct SettingsView: View {
                 }
                 .frame(width: 20, height: 20)
                 Spacer()
-                Text(LocalizedText.settings.localized())
-                    .font(MeiFontMontserrat.bold(size: 15))
-                    .foregroundColor(MeiColor.black)
-                    .padding(.horizontal, 20)
-                    .lineLimit(1)
+                Group {
+                    Text(LocalizedText.settings.localized())
+                        .font(MeiFontMontserrat.bold(size: 15))
+                        .foregroundColor(MeiColor.black)
+                        .padding(.horizontal, 20)
+                        .disabled(true)
+                        .lineLimit(1)
+                }
+                    .allowsHitTesting(false)
                 Spacer()
                Spacer()
                     .frame(width: 20)
@@ -93,6 +97,7 @@ struct SettingsView: View {
                            .foregroundColor(MeiColor.gray)
                            .tint(MeiColor.gray)
                            .lineLimit(1)
+                           .allowsHitTesting(false)
                 }
                 Spacer()
             }

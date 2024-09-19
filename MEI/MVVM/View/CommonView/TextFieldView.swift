@@ -55,7 +55,8 @@ struct TextFieldWithButtons: View {
 }
 
 struct TextFieldWithIconButtons: View {
-    var titleIcon: Image
+    var titleIcon: Image?
+    var titleFont: Font?
     var frameTitleIcon: CGSize?
     var title: String
     @Binding var text: String
@@ -82,17 +83,19 @@ struct TextFieldWithIconButtons: View {
     var body: some View {
         VStack(spacing: 6.0) {
             HStack {
-                titleIcon
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: titleIconSize.width, height: titleIconSize.height)
-                    .onAppear {
-                        if let newSize = frameTitleIcon {
-                            titleIconSize = newSize
+                if titleIcon !=  nil {
+                    titleIcon!
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: titleIconSize.width, height: titleIconSize.height)
+                        .onAppear {
+                            if let newSize = frameTitleIcon {
+                                titleIconSize = newSize
+                            }
                         }
-                    }
+                }
                 Text(title)
-                    .font(MeiFontMontserrat.bold(size: 14.0))
+                    .font(titleFont != nil ? titleFont! : MeiFontMontserrat.bold(size: 14.0))
                 Spacer()
             }
             HStack(spacing: 14.0) {

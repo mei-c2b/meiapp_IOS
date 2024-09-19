@@ -28,14 +28,24 @@ struct SignupView: View {
     
     //MARK: View
     var body: some View {
-        NavigationLink(destination: PersonalDetailView(), isActive: $isActivePersonalDetailView){
-            EmptyView()
-        }
-        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
-            EmptyView()
-        }
         //ContentView
         ZStack {
+            if #available(iOS 16.0, *) {
+                VStack{
+                    
+                }.navigationDestination(isPresented: $isActivePersonalDetailView) {
+                    PersonalDetailView()
+                }.navigationDestination(isPresented: $isActiveDashboardView) {
+                    DashboardView()
+                }
+            } else {
+                NavigationLink(destination: PersonalDetailView(), isActive: $isActivePersonalDetailView){
+                    EmptyView()
+                }
+                NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
+                    EmptyView()
+                }
+            }
             GeometryReader{ gr_main in
                 ScrollView {
                     VStack(spacing: 0, content: {
@@ -169,10 +179,10 @@ struct SignupView: View {
     func actionLogin() {
         //navigate to login screen
         debugPrint("action login")
-        if (self.isComingFrom == .LoginView) {
+        if (isComingFrom == .LoginView) {
             self.dismiss()
         } else {
-            self.isActiveLoginView = true
+            isActiveLoginView = true
         }
     }
     //this function called when signup button on tapped.

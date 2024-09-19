@@ -15,6 +15,7 @@ struct ReceivedOrdersView: View {
     @State var isActiveFilterView: Bool = false
     @State private var isActiveLoginView: Bool = false
     @State private var isActiveReceivedOrderDetailsView: Bool = false
+    @State var colorScheme: ColorScheme = .light
     
     //MARK: View
     var body: some View {
@@ -37,6 +38,14 @@ struct ReceivedOrdersView: View {
                 receivedOrderFilterView
             }
         }
+//        .background(.white)
+//        .preferredColorScheme(colorScheme)
+//        .onAppear{
+//            colorScheme = .dark
+//        }
+//        .onDisappear{
+//            colorScheme = .light
+//        }
         
     }
     
@@ -57,12 +66,12 @@ struct ReceivedOrdersView: View {
                 .cornerRadius(7.0)
                 .sheet(isPresented: $isActiveFilterView) {
                     if #available(iOS 16.4, *) {
-                        OrderFilterView()                         .presentationDetents([.height(300)])
+                        OrderFilterView()                         .presentationDetents([.height(500)])
                             .presentationDragIndicator(.visible)
                             .presentationCornerRadius(40)
                     } else {
                         // Fallback on earlier versions
-                        OrderFilterView()                         .presentationDetents([.height(300)])
+                        OrderFilterView()                         .presentationDetents([.height(500)])
                             .presentationDragIndicator(.visible)
                     }
                 }
@@ -135,6 +144,7 @@ struct ReceivedOrdersView: View {
                                     
                                     //                                actionSearchButton()
                                 }
+                                .accentColor(.white)
                             Button {
                                 //                            actionSearchButton()
                             } label: {
@@ -220,17 +230,19 @@ struct ReceivedOrdersView: View {
                         .clipShape(Circle())
                         .shadow(color: MeiColor.black.opacity(0.25), radius: 4, x: 0, y: 1)
                     VStack(spacing:1) {
+                        HStack {
+                            Spacer()
+                            Rectangle()
+                                .fill(viewModel.orders[index].color)
+                                .frame(width: 7, height: 7)
+                            Text(viewModel.orders[index].text)
+                                .font(MeiFontMontserrat.medium(size: 11))
+                                .foregroundStyle(MeiColor.gray)
+                        }
                         HStack{
                             Text("#307-002-123").font(MeiFontMontserrat.semiBold(size: 15))
                             Spacer()
-                            HStack {
-                                Rectangle()
-                                    .fill(viewModel.orders[index].color)
-                                    .frame(width: 7, height: 7)
-                                Text(viewModel.orders[index].text)
-                                    .font(MeiFontMontserrat.medium(size: 11))
-                                    .foregroundStyle(MeiColor.gray)
-                            }
+                           
                         }
                         HStack {
                             Text("John Doe")
@@ -238,7 +250,7 @@ struct ReceivedOrdersView: View {
                             Spacer()
                         }
                         HStack(spacing:2) {
-                            Text(LocalizedText.order_date.localized())
+                            Text(LocalizedText.order_date_colon.localized())
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                 .frame(alignment: .top)
                             Text("10 Jun 24")
@@ -248,7 +260,7 @@ struct ReceivedOrdersView: View {
                         }
 
                         HStack(alignment:.top,spacing:2) {
-                            Text(LocalizedText.booking_date_.localized())
+                            Text(LocalizedText.booking_date_colon.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 13))
                                 Text("15 Jun 24  |  10:00")
                                     .font(MeiFontMontserrat.medium(size: 13))

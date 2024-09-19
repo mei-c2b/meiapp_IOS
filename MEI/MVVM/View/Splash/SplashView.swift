@@ -13,13 +13,31 @@ struct SplashView: View {
     @State private var showContentView = true
     
     var body: some View {
-        NavigationStack {
-            NavigationLink(destination: SelectAppLanguage(), isActive: $isActiveSelectAppLanguage){
-                EmptyView()
+        if #available(iOS 16.0, *) {
+            NavigationStack {
+                mainView
+                    .navigationDestination(isPresented: $isActiveSelectAppLanguage) {
+                        SelectAppLanguage()
+                    }
+                    .navigationDestination(isPresented: $isActiveHomeView) {
+                        DashboardView()
+                    }
             }
-            NavigationLink(destination: DashboardView(), isActive: $isActiveHomeView){
-                EmptyView()
+        } else {
+            NavigationView {
+                NavigationLink(destination: SelectAppLanguage(), isActive: $isActiveSelectAppLanguage){
+                    EmptyView()
+                }
+                NavigationLink(destination: DashboardView(), isActive: $isActiveHomeView){
+                    EmptyView()
+                }
+                mainView
             }
+        }
+    }
+    
+    var mainView: some View {
+        VStack {
             ZStack {
                 Image(.splashBg)
                     .resizable()
@@ -44,6 +62,7 @@ struct SplashView: View {
             }
         }
     }
+    
     
 //    var body: some View {
 //        if showContentView {

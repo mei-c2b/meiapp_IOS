@@ -17,7 +17,7 @@ struct AdditionalDeliveryFeePopUpView: View {
             ZStack {
                 VStack {
                     VStack {
-                        VStack(spacing: 20) {
+                        VStack(spacing: 30) {
                             Text(message)
                                 .font(MeiFontMontserrat.medium(size: 15))
                                 .foregroundColor(MeiColor.black)
@@ -55,7 +55,8 @@ struct AdditionalDeliveryFeePopUpView: View {
                                 .cornerRadius(7)
                             }
                         }
-                        .padding(.all, 20)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 30)
                     }
                     .background(MeiColor.white)
                     .cornerRadius(20)
