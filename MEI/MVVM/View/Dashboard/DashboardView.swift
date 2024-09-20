@@ -13,6 +13,7 @@ struct DashboardView: View {
 //    @State var networkMonitor = NetworkMonitor()
     
     var body: some View {
+        
         NavigationStack {
         ZStack {
             GeometryReader { geometryReader in
