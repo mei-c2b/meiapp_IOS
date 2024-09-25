@@ -10,25 +10,25 @@ import AVFoundation
 
 class Utility {
     
-    func flagImageResource() -> ImageResource
-    {
-        switch Prefs.shared.isSelectedAppLanguage {
-        case "en": //english
-            return .languageEnglish
-        case "fr": //french
-            return .languageFrench
-        case "pt": //portuguese
-            return .languagePortuhuese
-        case "es": //spanish
-            return .languageSpanish
-        case "it": //italian
-            return .languageItalian
-        case "de": //german
-            return .languageGerman
-        default:
-            return .languageEnglish
-        }
-    }
+//    func flagImageResource() -> ImageResource
+//    {
+//        switch Prefs.shared.isSelectedAppLanguage {
+//        case "en": //english
+//            return .en
+//        case "fr": //french
+//            return .fr
+//        case "pt": //portuguese
+//            return .pt
+//        case "es": //spanish
+//            return .es
+//        case "it": //italian
+//            return .it
+//        case "de": //german
+//            return .de
+//        default:
+//            return .en
+//        }
+//    }
 
     
     func orderStatus(status intValue: Int) -> OrderStatus {

@@ -15,7 +15,8 @@ struct ReceivedOrdersView: View {
     @State var isActiveFilterView: Bool = false
     @State private var isActiveLoginView: Bool = false
     @State private var isActiveReceivedOrderDetailsView: Bool = false
-    @State var colorScheme: ColorScheme = .light
+//    @State var colorScheme: ColorScheme = .light
+    @Environment(\.colorScheme) var colorScheme
     
     //MARK: View
     var body: some View {
@@ -33,12 +34,13 @@ struct ReceivedOrdersView: View {
                 ordersList
             }
         }
+       // .environment(\.colorScheme, .dark)
         .overlay {
             if Prefs.shared.isDeviceToken.isEmpty == false {
                 receivedOrderFilterView
             }
         }
-//        .background(.white)
+        .background(.white)
 //        .preferredColorScheme(colorScheme)
 //        .onAppear{
 //            colorScheme = .dark

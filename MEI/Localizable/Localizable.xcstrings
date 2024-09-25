@@ -12,37 +12,37 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "--auswählen--"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "--select--"
+            "value" : "-- Select --"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "--seleccionar--"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "--sélectionner--"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "--seleziona--"
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "--selecione--"
           }
         }
@@ -4967,19 +4967,19 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Vornamen eingeben…"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter first name…"
+            "value" : "Enter First Name..."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Introduzca el nombre…"
           }
         },
@@ -4991,7 +4991,7 @@
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Inserire il nome…"
           }
         },
@@ -5015,7 +5015,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter last name…"
+            "value" : "Enter Last Name..."
           }
         },
         "es" : {

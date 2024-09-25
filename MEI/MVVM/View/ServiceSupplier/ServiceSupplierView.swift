@@ -20,7 +20,8 @@ struct ServiceSupplierView: View {
     
     @State var headerSize: CGSize = CGSizeZero
     @State var safeAreaInsets: EdgeInsets = EdgeInsets()
-    @State var colorScheme: ColorScheme = .light
+//    @State var colorScheme: ColorScheme = .light
+    @Environment(\.colorScheme) var colorScheme
     
     init() {
         let thumbImage = UIImage(named: "icon_slider_thumb")
@@ -40,6 +41,7 @@ struct ServiceSupplierView: View {
             serviceSupplierHeaderWithBackgroundOnTopSaveArea
             serviceSupplierList
         }
+       // .environment(\.colorScheme, .dark)
         .navigationBarHidden(true)
         .sheet(isPresented: $isActiveSortbyView) {
             if #available(iOS 16.4, *) {
@@ -52,14 +54,14 @@ struct ServiceSupplierView: View {
                     .presentationDragIndicator(.visible)
             }
         }
-        .background(.white)
-        .preferredColorScheme(colorScheme)
-        .onAppear{
-            colorScheme = .dark
-        }
-        .onDisappear{
-            colorScheme = .light
-        }
+//        .background(.white)
+//        .preferredColorScheme(colorScheme)
+//        .onAppear{
+//            colorScheme = .dark
+//        }
+//        .onDisappear{
+//            colorScheme = .light
+//        }
     }
     
     var serviceSupplierHeaderWithBackgroundOnTopSaveArea: some View {

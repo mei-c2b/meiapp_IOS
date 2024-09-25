@@ -10,6 +10,8 @@ import Foundation
 class LoginViewModel: ObservableObject {
     @Published var email: String = ""
     @Published var password: String = ""
+    @Published var isLoading: Bool = false
+    @Published var errorMessage: String?
     
     private var dontHaveAccountAttributedString: AttributedString {
         let string = LocalizedText.dontHaveAccount.localized()
@@ -46,8 +48,53 @@ class LoginViewModel: ObservableObject {
         return (attributedString2 + attributedString + attributedString3)
     }
     
+   
+    
     func callLoginApi(compilation: @escaping (_ status: Bool) -> Void) {
-        Prefs.shared.isDeviceToken = "1234567890"
-        compilation(true)
+        Task {
+            isLoading = true
+            let requestDict = loginParams(request: CreateLoginRequest(username: email, password: password, time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token: "testv", device_type: "iOS", language_id: 1, ip_address: "0.0.0.0"))
+            
+            APIServices.shared.callCreateLogin(parameters: requestDict) { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    if response?.statusCode == 200 {
+                        Prefs.shared.isAccessToken = response?.data.access_token ?? ""
+                        Prefs.shared.isAccessTokenType = response?.data.token_type ?? ""
+                    }
+                    self.errorMessage = response?.message
+                }
+                compilation(response?.statusCode == 200)
+            } failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = error
+                }
+                compilation(false)
+            }
+        }
+    }
+    
+    //Request
+    private func loginParams(request: CreateLoginRequest) -> [String:Any] {
+        var param: [String:Any] = [:]
+        param["username"] = request.username
+        param["password"] = request.password
+        param["time_zone"] = request.time_zone?.lowercased()
+        param["fcm_token"] = request.fcm_token
+        param["device_type"] = request.device_type
+        param["language_id"] = 1
+        param["ip_address"] = request.ip_address
+        
+//        param["username"] = "david@yopmail.com"
+//        param["password"] = "Test@123"
+//        param["company_name"] = ""
+//        param["time_zone"] = "asia/kolkata"
+//        param["fcm_token"] = ""
+//        param["device_type"] = "iOS"
+//        param["language_id"] = "1"
+//        param["ip_address"] = "0.0.0.0"
+
+        return param
     }
 }

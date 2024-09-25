@@ -173,7 +173,7 @@ struct SupplierDetailsView: View {
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal, 20)
                             .frame(width: proxy.size.width-100)
-                        Image(.languageEnglish)
+                        Image(.en)
                             .resizable()
                             .frame(width: 25,height: 25)
                             .clipShape(Circle())

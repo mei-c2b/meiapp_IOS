@@ -1,0 +1,6 @@
+framework module Pods_MEITests {
+  umbrella header "Pods-MEITests-umbrella.h"
+
+  export *
+  module * { export * }
+}

@@ -14,7 +14,8 @@ struct PlacedOrdersView: View {
     @State private var isActiveLoginView: Bool = false
     @State private var isActivePlacedOrderDetailsView: Bool = false
     @State private var isActiveFilterView: Bool = false
-    @State var colorScheme: ColorScheme = .light
+//    @State var colorScheme: ColorScheme = .light
+    @Environment(\.colorScheme) var colorScheme
     
     //MARK: View
     var body: some View {
@@ -32,19 +33,20 @@ struct PlacedOrdersView: View {
                 ordersList
             }
         }
+       // .environment(\.colorScheme, .dark)
         .overlay {
             if Prefs.shared.isDeviceToken.isEmpty == false {
                 placedOrderFilterView
             }
         }
         .background(.white)
-        .preferredColorScheme(colorScheme)
-        .onAppear{
-            colorScheme = .dark
-        }
-        .onDisappear{
-            colorScheme = .light
-        }
+//        .preferredColorScheme(colorScheme)
+//        .onAppear{
+//            colorScheme = .dark
+//        }
+//        .onDisappear{
+//            colorScheme = .light
+//        }
     }
     
     var placedOrderFilterView: some View {

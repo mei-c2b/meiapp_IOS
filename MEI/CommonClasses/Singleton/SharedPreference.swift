@@ -16,8 +16,11 @@ class Prefs
     private let openFirstTime = "openFirstTime"
     private let selectedAppLanguage = "selectedAppLanguage"
     private let deviceToken = "deviceToken"
+    private let accessTokenType = "accessTokenType"
+    private let accessToken = "access_token"
+    private let languageScreen = "languageScreen"
+    private let onboardingScreen = "onboardingScreen"
         
-    
     var isOpenFirstTime: Bool {
         set {
             defaults.setValue(newValue, forKey: openFirstTime)
@@ -37,6 +40,26 @@ class Prefs
         }
     }
     
+    var isLanguageScreen: Bool {
+        set {
+            defaults.setValue(newValue, forKey: languageScreen)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.bool(forKey: languageScreen)
+        }
+    }
+    
+    var isOnboardingScreen: Bool {
+        set {
+            defaults.setValue(newValue, forKey: onboardingScreen)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.bool(forKey: onboardingScreen)
+        }
+    }
+    
     var isDeviceToken: String {
         set {
             defaults.setValue(newValue, forKey: deviceToken)
@@ -44,6 +67,26 @@ class Prefs
         }
         get {
             return defaults.string(forKey: deviceToken) ?? ""
+        }
+    }
+    
+    var isAccessTokenType: String {
+        set {
+            defaults.setValue(newValue, forKey: accessTokenType)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: accessTokenType) ?? ""
+        }
+    }
+    
+    var isAccessToken: String {
+        set {
+            defaults.setValue(newValue, forKey: accessToken)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: accessToken) ?? ""
         }
     }
   

@@ -20,7 +20,8 @@ struct AccountView: View {
     @State private var isActiveSettingsView: Bool = false
     @State private var isActiveLoginView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
-    @State var colorScheme: ColorScheme = .light
+//    @State var colorScheme: ColorScheme = .light
+    @Environment(\.colorScheme) var colorScheme
     
     let htmlText = """
         08:00 <span>&#8594;</span> 10:00 <br>
@@ -87,14 +88,15 @@ struct AccountView: View {
                 }
             }
         }
+       // .environment(\.colorScheme, .dark)
         .background(.white)
-        .preferredColorScheme(colorScheme)
-        .onAppear{
-            colorScheme = .dark
-        }
-        .onDisappear{
-            colorScheme = .light
-        }
+//        .preferredColorScheme(colorScheme)
+//        .onAppear{
+//            colorScheme = .dark
+//        }
+//        .onDisappear{
+//            colorScheme = .light
+//        }
     }
     
     var guestUserAccountView: some View {

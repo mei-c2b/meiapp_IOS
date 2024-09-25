@@ -139,8 +139,7 @@ struct LoginView: View {
                                 Text(self.viewModel.signupAttributtedString)
                                     .onTapGesture {
                                         isActiveSignupView = true
-//                                        actionSignup()
-//                                        self.isActiveSignupView = true
+                                        actionSignup()
                                     }
                             }
                             Button {
@@ -166,6 +165,9 @@ struct LoginView: View {
                     .frame(minHeight: gr_main.size.height)
                 }
             }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
         
     }
@@ -182,9 +184,9 @@ struct LoginView: View {
         } else if viewModel.password.isEmpty {
             focusedField = .passwordField
             alertMessage = LocalizedAlertText.please_enter_your_password.localized()
-        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
-            focusedField = .passwordField
-            alertMessage = LocalizedAlertText.password_validation.localized()
+//        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
+//            focusedField = .passwordField
+//            alertMessage = LocalizedAlertText.password_validation.localized()
         } else {
             isValid = true
         }
@@ -204,22 +206,22 @@ struct LoginView: View {
 //        }
     }
     //this function called when signup button onTapGesture call
-//    func actionSignup() {
-//        //navigate to Signup screen
-////        debugPrint("action Signup")
-//        isActiveSignupView = true
-//    }
+    func actionSignup() {
+        //navigate to Signup screen
+        debugPrint("action Signup")
+        isActiveSignupView = true
+    }
     //this function called when login button on tapped.
     func actionLoginButton() {
         //navigate to Main screen
-//        debugPrint("action login button")
+        debugPrint("action login button")
         if (validate() == true) {
             viewModel.callLoginApi { status in
                 if status == true {
-                    DispatchQueue.main.async {
-                        
-                        isActiveDashboardView = true
-                    }
+                    isActiveDashboardView = true
+                } else {
+                    alertMessage = viewModel.errorMessage ?? ""
+                    showingAlert = true
                 }
             }
         } 

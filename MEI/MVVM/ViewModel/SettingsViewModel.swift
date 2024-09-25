@@ -9,6 +9,8 @@ import SwiftUI
 
 class SettingsViewModel: ObservableObject {
     
+    @Published var isLoading = false
+     @Published var errorMessage: String?
     @Published var settings : [Setting] = []
     
     func fetchSettings() {
@@ -34,6 +36,44 @@ class SettingsViewModel: ObservableObject {
     func callDeleteAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
         Prefs.shared.isDeviceToken = ""
         compilation(true)
+    }
+    
+    func callLogoutApi(compilation: @escaping (_ status: Bool,_ message: String) -> Void) {
+        isLoading = true
+        Task {
+            let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: 1, ip_address: "0.0.0.0"))
+            APIServices.shared.callCreateSignup(parameters: requestDict) { response in
+                DispatchQueue.main.async {
+                    self.errorMessage = response?.message
+                    self.isLoading = false
+                }
+                
+                if let response = response {
+                    print(response)
+                    if response.statusCode == 200 {
+                        Prefs.shared.isAccessToken = ""
+                        Prefs.shared.isAccessTokenType = ""
+                    }
+                    compilation(response.statusCode == 200 ? true : false, response.message)
+                }
+            }
+        failure: { error in
+            print(error)
+            self.errorMessage = error
+            compilation(false, error)
+        }
+        }
+    }
+    
+    //Request
+    private func logoutParams(request: CreateLogoutRequest) -> [String:Any] {
+        var param: [String:Any] = [:]
+        param["time_zone"] = request.time_zone
+        param["fcm_token"] = request.fcm_token
+        param["device_type"] = request.device_type
+        param["language_id"] = request.language_id
+        param["ip_address"] = request.ip_address
+        return param
     }
     
 }

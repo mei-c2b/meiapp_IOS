@@ -12,7 +12,8 @@ struct ChatListView: View {
     @ObservedObject var viewModel = ChatListViewModel()
     @State private var isActiveLoginView: Bool = false
     @State private var isActiveChatView: Bool = false
-    @State var colorScheme: ColorScheme = .light
+//    @State var colorScheme: ColorScheme = .light
+    @Environment(\.colorScheme) var colorScheme
     
     //MARK: View
     var body: some View {
@@ -30,14 +31,15 @@ struct ChatListView: View {
                 chatsList
             }
         }
+       // .environment(\.colorScheme, .dark)
         .background(.white)
-        .preferredColorScheme(colorScheme)
-        .onAppear{
-            colorScheme = .dark
-        }
-        .onDisappear{
-            colorScheme = .light
-        }
+//        .preferredColorScheme(colorScheme)
+//        .onAppear{
+//            colorScheme = .dark
+//        }
+//        .onDisappear{
+//            colorScheme = .light
+//        }
     }
     
     var guestUserChatView: some View {

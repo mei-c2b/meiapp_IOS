@@ -55,4 +55,30 @@ class PersonalDetailViewModel: ObservableObject {
         Prefs.shared.isDeviceToken = "1234567890"
         compilation(true)
     }
+    
+    //Response
+    struct CreatePersonalDetailResponse: Codable {
+        var token: String
+        var company_name : String
+        var first_name : String
+        var last_name : String
+        var email : String
+        var password : String
+        var gender : String
+        var time_zone : String
+    }
+    
+    //    private func signupPersonalDetailParams(request: CreateSignupRequest) -> [String:String] {
+    //        var param: [String:String] = [:]
+    //        param["company_name"] = request.company_name
+    //        param["first_name"] = request.company_name
+    //        param["last_name"] = request.company_name
+    //        param["email"] = request.company_name
+    //        param["password"] = request.company_name
+    //        param["gender"] = request.company_name
+    //        param["time_zone"] = request.company_name
+    //        return param
+    //    }
+  
+    
 }

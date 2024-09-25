@@ -18,7 +18,7 @@ extension String {
     
     func localized() -> String {
         let language = Prefs.shared.isSelectedAppLanguage
-        print(language)
+//        print(language)
         let path = Bundle.main.path(forResource: language, ofType: "lproj")
         let bundleName = Bundle(path: path!)
         return NSLocalizedString(self, tableName: nil, bundle: bundleName!, value: "", comment: "")
@@ -64,6 +64,6 @@ extension String {
         
         return CGSize(width: width, height: height)
     }
-    
+
 }
 

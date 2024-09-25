@@ -13,7 +13,8 @@ struct HomeView: View {
     @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? LocalizedText.hey.localized() : "\(LocalizedText.hey.localized()), John Doe"
     @State var isActiveServiceSupplierView: Bool = false
     
-    @State var colorScheme: ColorScheme = .light
+//    @State var colorScheme: ColorScheme = .light
+    @Environment(\.colorScheme) var colorScheme
         
     //MARK: View
     var body: some View {
@@ -113,6 +114,7 @@ struct HomeView: View {
                 
             }
         }
+       // .environment(\.colorScheme, .dark)
         .background(.white)
 //        .preferredColorScheme(colorScheme)
 //        .onAppear{

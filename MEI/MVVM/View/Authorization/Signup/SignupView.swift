@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+
 struct SignupView: View {
     
     //MARK: Property
@@ -134,7 +135,11 @@ struct SignupView: View {
                             .background(LinearGradient.buttonGradient)
                             .clipShape(RoundedRectangle(cornerRadius: 7.0))
                             .alert(isPresented: $showingAlert) {
-                                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                                    if Prefs.shared.isAccessToken.isEmpty == false {
+                                        isActivePersonalDetailView = true
+                                    }
+                                })
                                     }
                         }
                         .padding(20.0)
@@ -142,6 +147,9 @@ struct SignupView: View {
                     .navigationBarHidden(true)
                     .frame(minHeight: gr_main.size.height)
                 }
+            }
+            if viewModel.isLoading {
+                SpinnerView()
             }
         }
         
@@ -151,16 +159,17 @@ struct SignupView: View {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
             focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
+            alertMessage = LocalizedAlertText.please_enter_your_email_address
         } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
             focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
+            alertMessage = LocalizedAlertText.please_check_your_email_address
         } else if viewModel.password.isEmpty {
             focusedField = .passwordField
-            alertMessage = LocalizedAlertText.please_enter_your_password.localized()
-        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
-            focusedField = .passwordField
-            alertMessage = LocalizedAlertText.password_validation.localized()
+            alertMessage = LocalizedAlertText.please_enter_your_password
+//        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
+//        } else if (viewModel.password.count < 8) {
+//            focusedField = .passwordField
+//            alertMessage = LocalizedAlertText.password_validation
         } else {
             isValid = true
         }
@@ -190,9 +199,13 @@ struct SignupView: View {
         //navigate to Home screen
         debugPrint("action signup button")
         if (validate() == true) {
-            viewModel.callSignupApi { status in
+            viewModel.callSignupApi { status, msg  in
                 if status == true {
-                    self.isActivePersonalDetailView = true
+                    alertMessage = msg
+                    self.showingAlert = true
+                } else {
+                    alertMessage = msg
+                    self.showingAlert = true
                 }
             }
         } else {
