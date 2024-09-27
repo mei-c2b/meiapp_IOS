@@ -105,7 +105,7 @@ class SignupViewModel: ObservableObject {
             let ip_address = getIFAddresses()
             print("ip_address: \(ip_address)")
             
-            let requestDict = signupParams(request: CreateSignupRequest(email: email, password: password, time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: 1, ip_address: "0.0.0.0"))
+            let requestDict = signupParams(request: CreateSignupRequest(email: email, password: password, time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             APIServices.shared.callCreateSignup(parameters: requestDict) { response in
                 DispatchQueue.main.async {
 //                    self.errorMessage = response?.message
@@ -116,7 +116,7 @@ class SignupViewModel: ObservableObject {
                     
                     
                     //                Prefs.shared.isDeviceToken = "1234567890"
-                    compilation(response.statusCode == 200 ? true : false, response.message)
+                    compilation(response.statusCode == 200 ? true : false, response.message ?? "")
                 }
             }
         failure: { error in

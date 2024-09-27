@@ -79,7 +79,7 @@ extension NSAttributedString {
         guard let attributedString = try? NSMutableAttributedString(data: data, options: options, documentAttributes: nil) else {
             return nil
         }
-        print(attributedString)
+//        print(attributedString)
 //        attributedString.font = MeiFontMontserrat.medium(size: 13.0)
         
         let newAttributedString = attributedString

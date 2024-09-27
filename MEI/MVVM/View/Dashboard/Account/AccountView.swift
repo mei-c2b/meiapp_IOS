@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct AccountView: View {
-    
+//    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @ObservedObject var viewModel = AccountViewModel()
     @State private var selectedTimeSlotIndex: Int?
     @State private var isActiveQualificationView: Bool = false
@@ -18,7 +19,7 @@ struct AccountView: View {
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
     @State private var isCustomerAccount: Bool = true
     @State private var isActiveSettingsView: Bool = false
-    @State private var isActiveLoginView: Bool = false
+//    @State private var isActiveLoginView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
@@ -32,10 +33,10 @@ struct AccountView: View {
     //MyQualificationView
     var body: some View {
         ZStack {
-            if (Prefs.shared.isDeviceToken.isEmpty == true) {
-                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
-                    EmptyView()
-                }
+            if (Prefs.shared.isAccessToken.isEmpty == true) {
+//                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+//                    EmptyView()
+//                }
                 guestUserAccountView
             } else {
                 NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
@@ -105,6 +106,7 @@ struct AccountView: View {
                 Text(LocalizedText.account.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
+                    .padding(.top,20)
                 VStack {
                     Spacer()
                     Image(.placeholderAccount)
@@ -166,7 +168,7 @@ struct AccountView: View {
                 .ignoresSafeArea(edges: .top)
             }
         }
-        .frame(height: 103)
+        .frame(height: 123)
     }
     
     var accountProfileView: some View {
@@ -672,7 +674,14 @@ struct AccountView: View {
     func actionLoginButton() {
         //navigate to Login screen
         debugPrint("action Login")
-        self.isActiveLoginView = true
+//        viewModel.callLoginApi { status in
+//            self.isActiveLoginView = status
+//        }
+        Prefs.shared.isAccessToken = ""
+        Prefs.shared.isAccessTokenType = ""
+//        self.isActiveLoginView = true
+        appRootManager.currentRoot = .authentication
+//        dismiss()
     }
     
     func actionMoreButton(_ index: Int,_ supplierService: Qualification) {

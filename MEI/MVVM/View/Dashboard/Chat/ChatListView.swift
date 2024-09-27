@@ -8,9 +8,10 @@
 import SwiftUI
 
 struct ChatListView: View {
-    
+//    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @ObservedObject var viewModel = ChatListViewModel()
-    @State private var isActiveLoginView: Bool = false
+//    @State private var isActiveLoginView: Bool = false
     @State private var isActiveChatView: Bool = false
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
@@ -18,10 +19,10 @@ struct ChatListView: View {
     //MARK: View
     var body: some View {
         VStack(spacing: 0) {
-            if (Prefs.shared.isDeviceToken.isEmpty == true) {
-                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
-                    EmptyView()
-                }
+            if (Prefs.shared.isAccessToken.isEmpty == true) {
+//                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+//                    EmptyView()
+//                }
                 guestUserChatView
             } else {
                 NavigationLink(destination: ChatView(), isActive: $isActiveChatView){
@@ -48,6 +49,7 @@ struct ChatListView: View {
                 Text(LocalizedText.chats.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
+                    .padding(.top,20)
                 VStack {
                     Spacer()
                     Image(.iconChats)
@@ -95,7 +97,7 @@ struct ChatListView: View {
                             .font(MeiFontMontserrat.bold(size: 16.0))
                             .foregroundColor(MeiColor.white)
                             .frame(height: 20)
-                            .padding(.bottom, 20)
+                            .padding(.vertical, 20)
                     }
                     HStack {
                         HStack{
@@ -128,7 +130,7 @@ struct ChatListView: View {
                 .ignoresSafeArea(edges: .top)
                 
             }
-        }.frame(height: 103)
+        }.frame(height: 123)
     }
     
     var chatsList: some View {
@@ -205,7 +207,9 @@ struct ChatListView: View {
     func actionLoginButton() {
         //navigate to Login screen
         debugPrint("action Login")
-        self.isActiveLoginView = true
+//        self.isActiveLoginView = true
+        appRootManager.currentRoot = .authentication
+//        dismiss()
     }
     
 }

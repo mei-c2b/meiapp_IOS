@@ -5,15 +5,19 @@
 //  Created by Visions  IOS on 09/08/24.
 //
 
-import Foundation
+import SwiftUI
+import Combine
 
-final class AppRootManager: ObservableObject {
+class AppRootManager: ObservableObject {
     
-    @Published var currentRoot: eAppRoots = .splash
+    static let shared = AppRootManager()
     
-    enum eAppRoots {
+    @Published var currentRoot: RootView = .splash
+    
+    enum RootView {
         case splash
+        case firstTimeFlow
         case authentication
-        case home
+        case dashboard
     }
 }

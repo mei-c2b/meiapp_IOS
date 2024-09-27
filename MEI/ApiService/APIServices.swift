@@ -35,6 +35,9 @@ struct APIServices {
     func callCreateSignup(parameters: Parameters? = nil, success: @escaping (_ result: CreateSignupResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
+        print("Parameters---- \(parameters)")
+        print("API Name---- \(ServerURL.signup)")
+        
         APIManager.shared.callPostAPI(serverURL: ServerURL.signup, headers: headers, parameters: parameters, success: { response in
             var message = "msg"
             do {
@@ -76,7 +79,7 @@ struct APIServices {
             var message = "msg"
             do {
                 if let data = response.data {
-                    debugPrint("Language Api Response is \(response)")
+//                    debugPrint("Language Api Response is \(response)")
 //                    let jsonData = try JSONSerialization.data(withJSONObject: data, options: [])
 //                    
 //                    // Convert JSON data to a string for printing or further use
@@ -103,7 +106,7 @@ struct APIServices {
             var message = "msg"
             do {
                 if let data = response.data {
-                    debugPrint("CreateChangeLanguageResponse")
+//                    debugPrint("CreateChangeLanguageResponse")
                     let createChangeLanguageResponse = try JSONDecoder().decode(CreateChangeLanguageResponse.self, from: data)
                     
                     success(createChangeLanguageResponse)
@@ -117,5 +120,90 @@ struct APIServices {
     }
     
     
+    //Forgot Password Api
+    func callCreateForgotPassword(parameters: Parameters? = nil, success: @escaping (_ result: CreateForgotPasswordResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        print("Parameters---- \(parameters)")
+        print("API Name---- \(ServerURL.forgotPassword)")
+
+        APIManager.shared.callPostAPI(serverURL: ServerURL.forgotPassword, headers: headers, parameters: parameters, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createForgotPasswordResponse = try JSONDecoder().decode(CreateForgotPasswordResponse.self, from: data)
+                    success(createForgotPasswordResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Logout
+    func callCreateLogout(parameters: Parameters? = nil, success: @escaping (_ result: CreateLogoutResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        print("Parameters---- \(parameters)")
+        print("API Name---- \(ServerURL.login)")
+
+        APIManager.shared.callPostAPI(serverURL: ServerURL.logout, headers: headers, parameters: parameters, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createLogoutResponse = try JSONDecoder().decode(CreateLogoutResponse.self, from: data)
+                    success(createLogoutResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    // update user
+    func callUpdateUser(parameters: Parameters? = nil, success: @escaping (_ result: CreateUpdateUserResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+
+        APIManager.shared.callPutAPI(serverURL: ServerURL.updateUser, headers: headers, parameters: parameters, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createUpdateUserResponse = try JSONDecoder().decode(CreateUpdateUserResponse.self, from: data)
+                    success(createUpdateUserResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    // update user with Profile
+    func callUpdateUserWithProfile(parameters: Parameters? = nil, success: @escaping (_ result: CreateUpdateUserResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+
+        APIManager.shared.callMultipartFormDataAPI(serverURL: ServerURL.updateUser, headers: headers, parameters: parameters, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createUpdateUserResponse = try JSONDecoder().decode(CreateUpdateUserResponse.self, from: data)
+                    success(createUpdateUserResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
     
 }

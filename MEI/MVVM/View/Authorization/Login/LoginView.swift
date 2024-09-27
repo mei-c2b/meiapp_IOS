@@ -11,11 +11,12 @@ struct LoginView: View {
     
     //MARK: Property
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = LoginViewModel()
+    @EnvironmentObject var appRootManager: AppRootManager
+    @StateObject var viewModel = LoginViewModel()
     @State private var isSecurePasswordEntry = true
     @State var isActiveSignupView: Bool = false
     @State private var isActiveForgotPasswordView: Bool = false
-    @State private var isActiveDashboardView: Bool = false
+//    @State private var isActiveDashboardView: Bool = false
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @State private var showingAlert = false
@@ -28,37 +29,45 @@ struct LoginView: View {
     //MARK: View
     var body: some View {
         //ContentView
-        
-        ZStack {
-            if #available(iOS 16.0, *) {
-                VStack{
-                    
-                }.navigationDestination(isPresented: $isActiveSignupView) {
-                    SignupView(isComingFrom: .LoginView)
-                }.navigationDestination(isPresented: $isActiveForgotPasswordView) {
-                    ForgotPasswordView()
-                }.navigationDestination(isPresented: $isActiveDashboardView) {
-                    DashboardView()
-                }
-            } else {
+        if #available(iOS 16.0, *) {
+//            NavigationStack {
+            mainView
+                    .navigationDestination(isPresented: $isActiveSignupView) {
+                        SignupView(isComingFrom: .LoginView)
+                    }.navigationDestination(isPresented: $isActiveForgotPasswordView) {
+                        ForgotPasswordView()
+                    }
+//                    .navigationDestination(isPresented: $isActiveDashboardView) {
+//                        DashboardView()
+//                    }
+//            }
+        } else {
+//            NavigationView {
                 NavigationLink(destination: SignupView(isComingFrom: .LoginView), isActive: $isActiveSignupView){
                     EmptyView()
                 }
                 NavigationLink(destination: ForgotPasswordView(), isActive: $isActiveForgotPasswordView){
                     EmptyView()
                 }
-                NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
-                    EmptyView()
-                }
-            }
-          
+//                NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
+//                    EmptyView()
+//                }
+            mainView
+//            }
+        }
+
+    }
+    
+    var mainView: some View {
+        ZStack{
             GeometryReader{ gr_main in
                 ScrollView {
                     VStack(spacing: 0, content: {
                         //TopView : skip button view
                         HStack(content: {
                             Spacer()
-                            Text(LocalizedText.skip.localized())
+//                            Text(LocalizedText.skip.localized())
+                            Text("Skip".localized())
                                 .font(MeiFontMontserrat.medium(size: 16.0))
                             Image(.iconSkip)
                                 .resizable()
@@ -72,14 +81,16 @@ struct LoginView: View {
                         Spacer()
                             .frame(height: 66.0)
                         //LoginView : title and subtitle
-                        Text(LocalizedText.login.localized())
+//                        Text(LocalizedText.login.localized())
+                        Text("Login".localized())
                             .font(MeiFontMontserrat.extraBold(size: 22))
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 30.0)
                         Spacer().frame(height: 6.0)
                         TitleUnderlineView()
                         Spacer().frame(height: 15.0)
-                        Text(LocalizedText.loginExistingAccount.localized())
+//                        Text(LocalizedText.loginExistingAccount.localized())
+                        Text("Login to your existing account".localized())
                             .font(MeiFontMontserrat.medium(size: 15.0))
                             .foregroundColor(MeiColor.gray)
                             .multilineTextAlignment(.center)
@@ -90,28 +101,88 @@ struct LoginView: View {
                             Spacer()
                                 .frame(height: 120.0)
                             VStack(spacing: 29.0) {
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconEmail),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.email.localized().uppercased(),
-                                    text: $viewModel.email,
-                                    placeholder: LocalizedText.enterEmailAddress___.localized(), focusedField: isEmailFocused
-                                )
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconPassword),
-                                    frameTitleIcon: CGSize(width: 13, height: 14),
-                                    title: LocalizedText.password.localized().uppercased(),
-                                    text: $viewModel.password,
-                                    placeholder: LocalizedText.enter_password___.localized(),
-                                    rightButtonIcon: Image(self.isSecurePasswordEntry ? .iconShowpassword : .iconHidepassword),
-                                    frameRightButtonIcon: CGSize(width: 19, height:19),
-                                    isSecureTextEntry: isSecurePasswordEntry,
-                                    onRightButtonTap: {
-                                        print("Show password toggle button")
-                                        self.isSecurePasswordEntry.toggle()
-                                    }, focusedField: isPasswordFocused
-                                )
-//                                .accessibilityFocused()
+                                //Email Textfield
+                                    VStack(spacing: 6.0) {
+                                        HStack {
+                                            Image(.iconEmail)
+                                                    .resizable()
+                                                    .aspectRatio(contentMode: .fit)
+                                                    .frame(width: 14.3, height: 11)
+                                            Text(LocalizedText.email.localized().uppercased())
+                                                .font(MeiFontMontserrat.bold(size: 14.0))
+                                            Spacer()
+                                        }
+                                        HStack(spacing: 14.0) {
+                                         
+                                          
+                                                    TextField(LocalizedText.enterEmailAddress___.localized(), text: $viewModel.email, onEditingChanged: { (editingChanged) in
+                                                       
+                                                    })
+                                                    .font(MeiFontMontserrat.medium(size: 13.0))
+                                                    .keyboardType(.emailAddress)
+                                        }
+                                        .padding(.horizontal, 14.0)
+                                        .frame(height: 48.0)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 8)
+                                                .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                                                .padding(.all, 1)
+                                        )
+                                        .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                                    }
+                                    .padding(0)
+                                
+                                
+                                //Password Textfield
+                                VStack(spacing: 6.0) {
+                                    HStack {
+                                        Image(.iconPassword)
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                                .frame(width: 13, height: 14)
+                                        Text(LocalizedText.password.localized().uppercased())
+                                            .font(MeiFontMontserrat.bold(size: 14.0))
+                                        Spacer()
+                                    }
+                                    HStack(spacing: 14.0) {
+                                        if (isSecurePasswordEntry == true) {
+                                            SecureField(LocalizedText.enter_password___.localized(), text: $viewModel.password, onCommit: {
+                                               
+                                            })
+                                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                                .keyboardType(.asciiCapable)
+                                        } else {
+                                            TextField(LocalizedText.enter_password___.localized(), text: $viewModel.password, onEditingChanged: { (editingChanged) in
+                                               
+                                            })
+                                            .font(MeiFontMontserrat.medium(size: 13.0))
+                                            .keyboardType(.asciiCapable)
+                                        }
+                                      
+                                            Button(action: {
+                                                print("Show password toggle button")
+                                                self.isSecurePasswordEntry.toggle()
+                                            }) {
+                                                
+                                                Image(self.isSecurePasswordEntry ? .iconShowpassword : .iconHidepassword)
+//                                                        .renderingMode(.template)
+                                                        .resizable()
+                                                        .aspectRatio(contentMode: .fit)
+//                                                        .foregroundColor(color)
+                                                        .frame(width: 19.0, height: 19.0)
+                                                
+                                            }
+                                    }
+                                    .padding(.horizontal, 14.0)
+                                    .frame(height: 48.0)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 8)
+                                            .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                                            .padding(.all, 1)
+                                    )
+                                    .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                                }
+                                .padding(0)
                             }
                             .padding(.horizontal,20.0)
                             Spacer()
@@ -122,7 +193,8 @@ struct LoginView: View {
                                 Button {
                                     actionForgotPasswordButton()
                                 } label: {
-                                    Text(LocalizedText.forgotPassword_.localized())
+//                                    Text(LocalizedText.forgotPassword_.localized())
+                                    Text("Forgot Password?".localized())
                                         .font(MeiFontMontserrat.medium(size: 13.0))
                                         .foregroundColor(MeiColor.red)
                                 }
@@ -145,7 +217,8 @@ struct LoginView: View {
                             Button {
                                 actionLoginButton()
                             } label: {
-                                Text(LocalizedText.login.localized().uppercased())
+//                                Text(LocalizedText.login.localized().uppercased())
+                                Text("Login".localized().uppercased())
                                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                                     .foregroundColor(MeiColor.white)
                                     .frame(maxWidth: .infinity)
@@ -156,7 +229,13 @@ struct LoginView: View {
                             .background(LinearGradient.buttonGradient)
                             .clipShape(RoundedRectangle(cornerRadius: 7.0))
                             .alert(isPresented: $showingAlert) {
-                                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                                Alert(title:
+//                                        Text(LocalizedText.alert.localized().capitalized),
+                                        Text("alert".localized().capitalized),
+                                      message: Text(alertMessage ?? ""),
+                                      dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                                    
+                                })
                                     }
                         }
                         .padding(20.0)
@@ -169,7 +248,6 @@ struct LoginView: View {
                 SpinnerView()
             }
         }
-        
     }
     
     //MARK: Function
@@ -177,16 +255,20 @@ struct LoginView: View {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
             focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
+//            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
+            alertMessage = "Please enter your email address".localized()
         } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
             focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
+//            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
+            alertMessage = "Please check your email address".localized()
         } else if viewModel.password.isEmpty {
             focusedField = .passwordField
-            alertMessage = LocalizedAlertText.please_enter_your_password.localized()
+//            alertMessage = LocalizedAlertText.please_enter_your_password.localized()
+            alertMessage = "Please enter your password".localized()
 //        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
-//            focusedField = .passwordField
-//            alertMessage = LocalizedAlertText.password_validation.localized()
+        } else if (viewModel.password.count <= 7) {
+            focusedField = .passwordField
+            alertMessage = LocalizedAlertText.password_validation.localized()
         } else {
             isValid = true
         }
@@ -202,8 +284,9 @@ struct LoginView: View {
 //        if (isComingFrom == .HomeView || isComingFrom == .ChatListView) {
 //            self.dismiss()
 //        } else {
-            self.isActiveDashboardView = true
+//            self.isActiveDashboardView = true
 //        }
+        appRootManager.currentRoot = .dashboard
     }
     //this function called when signup button onTapGesture call
     func actionSignup() {
@@ -217,14 +300,15 @@ struct LoginView: View {
         debugPrint("action login button")
         if (validate() == true) {
             viewModel.callLoginApi { status in
-                if status == true {
-                    isActiveDashboardView = true
+                if status {
+//                    isActiveDashboardView = true
+                    appRootManager.currentRoot = .dashboard
                 } else {
                     alertMessage = viewModel.errorMessage ?? ""
                     showingAlert = true
                 }
             }
-        } 
+        }
         else {
             showingAlert = true
         }
@@ -232,6 +316,7 @@ struct LoginView: View {
     //this function called when forgot password button on tapped.
     func actionForgotPasswordButton() {
         //navigate to Forgot password screen
+        print("actionForgotPasswordButton")
         self.isActiveForgotPasswordView = true
     }
     

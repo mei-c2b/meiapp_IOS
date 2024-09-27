@@ -9,15 +9,17 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @StateObject private var viewModel = SettingsViewModel()
     @State private var isActiveEditAccountView: Bool = false
     @State private var isActiveChangeLanguageView: Bool = false
     @State private var isActiveBankDetailsView: Bool = false
-    @State private var isActiveLoginView: Bool = false
+//    @State private var isActiveLoginView: Bool = false
     @State private var isActiveDisputeView: Bool = false
     @State private var pushnotification: Bool = false
     @State private var showDeleteAccountAlert: Bool = false
     @State private var showLogoutAlert: Bool = false
+    @State var email = Prefs.shared.isEmail.isEmpty ? "john@dummymail.com" : Prefs.shared.isEmail
     
     var body: some View {
         VStack {
@@ -30,9 +32,9 @@ struct SettingsView: View {
             NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
                 EmptyView()
             }
-            NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
-                EmptyView()
-            }
+//            NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
+//                EmptyView()
+//            }
             NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
                 EmptyView()
             }
@@ -92,7 +94,7 @@ struct SettingsView: View {
                            .font(MeiFontMontserrat.bold(size: 15.0))
                            .foregroundColor(MeiColor.black)
                            .lineLimit(1)
-                    Text("john@dummymail.com")
+                    Text(email)
                            .font(MeiFontMontserrat.medium(size: 13.0))
                            .foregroundColor(MeiColor.gray)
                            .tint(MeiColor.gray)
@@ -241,7 +243,11 @@ struct SettingsView: View {
         debugPrint("action delete button")
         viewModel.callDeleteAccountApi { status in
             if status {
-                self.isActiveLoginView = true
+                Prefs.shared.isAccessToken = ""
+                Prefs.shared.isAccessTokenType = ""
+//                self.isActiveLoginView = true
+                appRootManager.currentRoot = .authentication
+                
             }
         }
     }
@@ -250,11 +256,15 @@ struct SettingsView: View {
     func actionLoginButton() {
         //navigate to login screen
         debugPrint("action logout button")
-        viewModel.callLogoutAccountApi { status in
-            if status {
-                self.isActiveLoginView = true
-            }
-        }
+//        viewModel.callLogoutAccountApi { status in
+//            if status {
+                Prefs.shared.isAccessToken = ""
+                Prefs.shared.isAccessTokenType = ""
+//                self.isActiveLoginView = true
+                appRootManager.currentRoot = .authentication
+//            }
+//        }
+        
     }
     
 }

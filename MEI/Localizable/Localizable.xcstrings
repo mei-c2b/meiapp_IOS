@@ -5345,6 +5345,9 @@
         }
       }
     },
+    "Female" : {
+      "extractionState" : "manual"
+    },
     "Fill your personal details" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6614,9 +6617,6 @@
     "John Doe" : {
 
     },
-    "john@dummymail.com" : {
-
-    },
     "Johny Mira" : {
 
     },
@@ -6624,9 +6624,6 @@
       "extractionState" : "manual"
     },
     "Key 1" : {
-      "extractionState" : "manual"
-    },
-    "Key 2" : {
       "extractionState" : "manual"
     },
     "Km" : {
@@ -7006,6 +7003,9 @@
           }
         }
       }
+    },
+    "Male" : {
+      "extractionState" : "manual"
     },
     "MEI App" : {
 

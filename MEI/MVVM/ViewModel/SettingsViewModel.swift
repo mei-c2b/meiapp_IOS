@@ -41,7 +41,7 @@ class SettingsViewModel: ObservableObject {
     func callLogoutApi(compilation: @escaping (_ status: Bool,_ message: String) -> Void) {
         isLoading = true
         Task {
-            let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: 1, ip_address: "0.0.0.0"))
+            let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             APIServices.shared.callCreateSignup(parameters: requestDict) { response in
                 DispatchQueue.main.async {
                     self.errorMessage = response?.message
@@ -54,7 +54,7 @@ class SettingsViewModel: ObservableObject {
                         Prefs.shared.isAccessToken = ""
                         Prefs.shared.isAccessTokenType = ""
                     }
-                    compilation(response.statusCode == 200 ? true : false, response.message)
+                    compilation(response.statusCode == 200 ? true : false, response.message ?? "")
                 }
             }
         failure: { error in

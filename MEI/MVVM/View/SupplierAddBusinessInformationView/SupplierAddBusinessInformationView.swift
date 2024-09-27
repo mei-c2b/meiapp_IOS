@@ -99,10 +99,10 @@ struct SupplierAddBusinessInformationView: View {
                         .id(Field.informationField)
                         .frame(height: 108)
                         //nationality
-                        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.localized().uppercased(),selectionOption: viewModel.selectionNationality, selectedOption: $viewModel.nationality)
+                        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.localized().uppercased(),selectionOption: viewModel.selectionNationality, selectedOption: $viewModel.nationality, tag: $viewModel.nationalityIndex)
                         .id(Field.nationalityField)
                         //document_type
-                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.localized().uppercased(),selectionOption: viewModel.selectionDocumentType, selectedOption: $viewModel.documentType)
+                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.localized().uppercased(),selectionOption: viewModel.selectionDocumentType, selectedOption: $viewModel.documentType, tag: $viewModel.documentTypeIndex)
                         .id(Field.documentTypeField)
                         //document_number
                         TextFieldWithIconButtons(
@@ -123,7 +123,7 @@ struct SupplierAddBusinessInformationView: View {
                         )
                         .id(Field.documentField)
                         //organization
-                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: viewModel.selectionOrganization, selectedOption: $viewModel.organization)
+                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: viewModel.selectionOrganization, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
                         .id(Field.organizationField)
                         //organization Doc Number
                         TextFieldWithIconButtons(

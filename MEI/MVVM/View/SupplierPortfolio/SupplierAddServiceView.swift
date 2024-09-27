@@ -21,6 +21,7 @@ struct SupplierAddServiceView: View {
     @State var categoryHeight: CGFloat = 60
     
     @State private var selectedCategory: String?
+    @State private var selectedCategoryIndex: Int?
     var selectionCategories = [
            "Driver",
            "Art",
@@ -29,6 +30,7 @@ struct SupplierAddServiceView: View {
        ]
  
     @State private var selectedSubCategory: String?
+    @State private var selectedSubCategoryIndex: Int?
     var selectionSubCategories = [
            "sub cat type one",
            "sub cat type two",
@@ -37,6 +39,7 @@ struct SupplierAddServiceView: View {
        ]
     
     @State private var selectedUnityMeasure: String?
+    @State private var selectedUnityMeasureIndex: Int?
     var selectionUnityMeasure = [
            "hours",
            "quantity",
@@ -44,6 +47,7 @@ struct SupplierAddServiceView: View {
        ]
     
     @State private var selectedQuantity: String?
+    @State private var selectedQuantityIndex: Int?
     var selectionQuantity = [
            "2",
            "4",
@@ -161,12 +165,12 @@ struct SupplierAddServiceView: View {
                                 }
                                 
                                 //category
-                                TextFieldDropDownView(titleIcon: Image(.iconCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.category.localized().uppercased(),selectionOption: selectionCategories, selectedOption: $selectedCategory)
+                                TextFieldDropDownView(titleIcon: Image(.iconCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.category.localized().uppercased(),selectionOption: selectionCategories, selectedOption: $selectedCategory, tag: $selectedCategoryIndex)
                                     .id(Field.categoryField)
                                 Spacer().frame(height: 20)
                                 
                                 //sub category
-                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.localized().uppercased(),selectionOption: selectionSubCategories, selectedOption: $selectedSubCategory)
+                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.localized().uppercased(),selectionOption: selectionSubCategories, selectedOption: $selectedSubCategory, tag: $selectedSubCategoryIndex)
                                     .id(Field.subCategoryField)
                                 Spacer().frame(height: 14)
                                 
@@ -191,11 +195,11 @@ struct SupplierAddServiceView: View {
                         .cornerRadius(5.0)
                         
                         //unity_measure
-                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.localized().uppercased(),selectionOption: selectionUnityMeasure, selectedOption: $selectedUnityMeasure)
+                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.localized().uppercased(),selectionOption: selectionUnityMeasure, selectedOption: $selectedUnityMeasure, tag: $selectedUnityMeasureIndex)
                             .id(Field.unityMeasureField)
                         
                         //quantity
-                        TextFieldDropDownView(titleIcon: Image(.iconQuantity),frameTitleIcon: CGSize(width: 16, height: 18),title: LocalizedText.quantity.localized().uppercased(),selectionOption: selectionQuantity, selectedOption: $selectedQuantity,placeholderText: LocalizedText.enter_quantity___.localized())
+                        TextFieldDropDownView(titleIcon: Image(.iconQuantity),frameTitleIcon: CGSize(width: 16, height: 18),title: LocalizedText.quantity.localized().uppercased(),selectionOption: selectionQuantity, selectedOption: $selectedQuantity, tag: $selectedQuantityIndex,placeholderText: LocalizedText.enter_quantity___.localized())
                             .id(Field.unityMeasureField)
                         
                         //price

@@ -8,12 +8,13 @@
 import SwiftUI
 
 struct ReceivedOrdersView: View {
-    
+//    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @ObservedObject var viewModel = ReceivedOrdersViewModel()
     @State var searchText: String = ""
     @State var isActiveSortbyView: Bool = false
     @State var isActiveFilterView: Bool = false
-    @State private var isActiveLoginView: Bool = false
+//    @State private var isActiveLoginView: Bool = false
     @State private var isActiveReceivedOrderDetailsView: Bool = false
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
@@ -21,10 +22,10 @@ struct ReceivedOrdersView: View {
     //MARK: View
     var body: some View {
         VStack(spacing: 0) {
-            if (Prefs.shared.isDeviceToken.isEmpty == true) {
-                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
-                    EmptyView()
-                }
+            if (Prefs.shared.isAccessToken.isEmpty == true) {
+//                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+//                    EmptyView()
+//                }
                 guestUserReceivedOrdersView
             } else {
                 NavigationLink(destination: ReceivedOrderDetailsView(), isActive: $isActiveReceivedOrderDetailsView){
@@ -36,7 +37,7 @@ struct ReceivedOrdersView: View {
         }
        // .environment(\.colorScheme, .dark)
         .overlay {
-            if Prefs.shared.isDeviceToken.isEmpty == false {
+            if Prefs.shared.isAccessToken.isEmpty == false {
                 receivedOrderFilterView
             }
         }
@@ -88,6 +89,7 @@ struct ReceivedOrdersView: View {
                 Text(LocalizedText.received_orders.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
+                    .padding(.top,20)
                 VStack {
                     Spacer()
                     Image(.placeholderOrders)
@@ -117,6 +119,7 @@ struct ReceivedOrdersView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 7.0))
                     }
                     
+                    
                 }
                 Spacer()
             }
@@ -135,7 +138,7 @@ struct ReceivedOrdersView: View {
                             .font(MeiFontMontserrat.bold(size: 16.0))
                             .foregroundColor(MeiColor.white)
                             .frame(height: 20)
-                            .padding(.bottom, 20)
+                            .padding(.vertical, 20)
                     }
                     HStack {
                         HStack{
@@ -193,7 +196,7 @@ struct ReceivedOrdersView: View {
                 .ignoresSafeArea(edges: .top)
                 
             }
-        }.frame(height: 103)
+        }.frame(height: 123)
     }
     
     var ordersList: some View {
@@ -302,7 +305,9 @@ struct ReceivedOrdersView: View {
     func actionLoginButton() {
         //navigate to Login screen
         debugPrint("action Login")
-        self.isActiveLoginView = true
+//        self.isActiveLoginView = true
+        appRootManager.currentRoot = .authentication
+//        dismiss()
     }
     
     func actionFilterButton() {

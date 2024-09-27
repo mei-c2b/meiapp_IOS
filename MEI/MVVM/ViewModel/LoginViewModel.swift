@@ -53,24 +53,27 @@ class LoginViewModel: ObservableObject {
     func callLoginApi(compilation: @escaping (_ status: Bool) -> Void) {
         Task {
             isLoading = true
-            let requestDict = loginParams(request: CreateLoginRequest(username: email, password: password, time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token: "testv", device_type: "iOS", language_id: 1, ip_address: "0.0.0.0"))
+            let requestDict = loginParams(request: CreateLoginRequest(username: email.lowercased(), password: password, time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token: "testv", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             
             APIServices.shared.callCreateLogin(parameters: requestDict) { response in
                 DispatchQueue.main.async {
                     self.isLoading = false
-                    if response?.statusCode == 200 {
-                        Prefs.shared.isAccessToken = response?.data.access_token ?? ""
-                        Prefs.shared.isAccessTokenType = response?.data.token_type ?? ""
-                    }
                     self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        Prefs.shared.isEmail = self.email.lowercased()
+                        Prefs.shared.isFirstName = response?.data?.first_name ?? ""
+                        Prefs.shared.isLastName = response?.data?.last_name ?? ""
+                        Prefs.shared.isAccessToken = response?.data?.access_token ?? ""
+                        Prefs.shared.isAccessTokenType = response?.data?.token_type ?? ""
+                    }
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
+                    compilation(false)
                 }
-                compilation(false)
             }
         }
     }
@@ -83,17 +86,8 @@ class LoginViewModel: ObservableObject {
         param["time_zone"] = request.time_zone?.lowercased()
         param["fcm_token"] = request.fcm_token
         param["device_type"] = request.device_type
-        param["language_id"] = 1
+        param["language_id"] = request.language_id
         param["ip_address"] = request.ip_address
-        
-//        param["username"] = "david@yopmail.com"
-//        param["password"] = "Test@123"
-//        param["company_name"] = ""
-//        param["time_zone"] = "asia/kolkata"
-//        param["fcm_token"] = ""
-//        param["device_type"] = "iOS"
-//        param["language_id"] = "1"
-//        param["ip_address"] = "0.0.0.0"
 
         return param
     }

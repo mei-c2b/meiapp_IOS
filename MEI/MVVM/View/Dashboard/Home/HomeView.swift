@@ -8,9 +8,11 @@
 import SwiftUI
 
 struct HomeView: View {
-    @ObservedObject var viewModel = HomeViewModel()
-    @State private var isActiveLoginView: Bool = false
-    @State private var headerTitle = Prefs.shared.isDeviceToken.isEmpty ? LocalizedText.hey.localized() : "\(LocalizedText.hey.localized()), John Doe"
+//    @Environment(\.dismiss) var dismiss
+    @StateObject var viewModel = HomeViewModel()
+    @EnvironmentObject var appRootManager: AppRootManager
+//    @State private var isActiveLoginView: Bool = false
+    @State private var headerTitle = Prefs.shared.isAccessToken.isEmpty ? LocalizedText.hey.localized() : "\(LocalizedText.hey.localized()), John Doe"
     @State var isActiveServiceSupplierView: Bool = false
     
 //    @State var colorScheme: ColorScheme = .light
@@ -20,9 +22,9 @@ struct HomeView: View {
     var body: some View {
 
         VStack(spacing: 0.0) {
-            NavigationLink(destination: LoginView(isComingFrom: .HomeView), isActive: $isActiveLoginView) {
-                EmptyView()
-            }
+//            NavigationLink(destination: LoginView(isComingFrom: .HomeView), isActive: $isActiveLoginView) {
+//                EmptyView()
+//            }
             NavigationLink(destination: ServiceSupplierView(), isActive: $isActiveServiceSupplierView) {
                 EmptyView()
             }
@@ -39,7 +41,7 @@ struct HomeView: View {
                                                 .font(MeiFontMontserrat.bold(size: 22.0))
                                                 .foregroundColor(MeiColor.white)
                                             Spacer()
-                                            if (Prefs.shared.isDeviceToken.isEmpty == true) {
+                                            if (Prefs.shared.isAccessToken.isEmpty == true) {
                                                 HStack(content: {
                                                     Image(.iconUser)
                                                         .resizable()
@@ -212,7 +214,9 @@ struct HomeView: View {
     // this function called when login button onTapGesture call
     func actionLogin() {
         //navigate to login screen
-        self.isActiveLoginView = true
+//        self.isActiveLoginView = true
+        appRootManager.currentRoot = .authentication
+//    dismiss()
     }
     // this function called when next arrow right icon tapped
     func actionNextButton() {

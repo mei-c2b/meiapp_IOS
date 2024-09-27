@@ -16,6 +16,22 @@ extension View {
     func cornerRadius(_ radius: CGFloat, corners: UIRectCorner) -> some View {
            clipShape(RoundedCorner(radius: radius, corners: corners))
        }
+    
+    
+    func createEncodedURL(from string: String) -> URL? {
+        // Define allowed character set (e.g., URLQueryAllowedCharacterSet)
+        let allowedCharacterSet = CharacterSet.urlQueryAllowed
+        
+        // Add percent encoding to the string
+        guard let encodedString = string.addingPercentEncoding(withAllowedCharacters: allowedCharacterSet) else {
+            print("Error: Could not encode the URL string.")
+            return nil
+        }
+        
+        // Create and return the URL
+        return URL(string: encodedString)
+    }
+    
 }
 #endif
 

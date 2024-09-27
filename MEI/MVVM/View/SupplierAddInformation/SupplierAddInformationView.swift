@@ -19,10 +19,11 @@ struct SupplierAddInformationView: View {
     @FocusState var isLastNameFocused:Bool
     @FocusState var isGenderFocused:Bool
     @State private var gender: String?
+    @State private var genderIndex: Int?
     var genderOption = [
-           "Male",
-           "Female",
-           "Other"
+        "Male".localized(),
+        "Female".localized(),
+        "Other".localized()
        ]
     @FocusState var isCompanyNameFocused:Bool
     @FocusState var isAddressFocused:Bool
@@ -132,7 +133,7 @@ struct SupplierAddInformationView: View {
                         )
                         .id(Field.lastNameField)
                         //gender
-                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $gender)
+                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $gender, tag: $genderIndex)
                             .id(Field.genderField)
                         //company_name
                         TextFieldWithIconButtons(

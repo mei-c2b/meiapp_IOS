@@ -11,10 +11,13 @@ import SwiftUI
 class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var information: String = ""
     @Published var nationality: String?
+    @Published var nationalityIndex: Int?
     @Published var documentType: String?
+    @Published var documentTypeIndex: Int?
     @Published var documentNumber: String = ""
     @Published var document: String = ""
     @Published var organization: String?
+    @Published var organizationIndex: Int?
     @Published var organizationDocNumber: String = ""
     @Published var organizationDocument: String = ""
     

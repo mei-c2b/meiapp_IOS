@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+// not in use
 struct TextFieldWithButtons: View {
     @Binding var text: String
     var placeholder: String
@@ -73,7 +74,6 @@ struct TextFieldWithIconButtons: View {
     var focusedField: Bool
 //    var equalsField: Field?
     
-  
     
     @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
     @State private var leftIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
@@ -120,6 +120,7 @@ struct TextFieldWithIconButtons: View {
                             isEditing = true
                         }
                         .font(MeiFontMontserrat.medium(size: 13.0))
+                        .keyboardType(.emailAddress)
                 } else {
                     if #available(iOS 17.0, *) {
                         TextField(placeholder, text: $text, onEditingChanged: { (editingChanged) in

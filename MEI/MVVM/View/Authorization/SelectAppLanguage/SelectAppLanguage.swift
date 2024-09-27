@@ -8,13 +8,12 @@
 import SwiftUI
 
 struct SelectAppLanguage: View {
-    @EnvironmentObject private var appRootManager: AppRootManager
 //    @EnvironmentObject var localizationManager: LocalizationManager
 //    @AppStorage("selectedLanguage") private var language = LocalizationManager.shared.language
 //    @EnvironmentObject var languageManager: LanguageManager
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = SelectAppLanguageViewModel()
-//    @State private var selectedLanguageIndex: Int?
+    @State private var selectedLanguageIndex: Int?
     @State private var isActiveOnboardingView: Bool = false
     @State private var isActiveDashboardView: Bool = false
     @State var isComingFrom: ViewIdentifier?
@@ -60,24 +59,52 @@ struct SelectAppLanguage: View {
                                             .fill(.white)
                                             .overlay(
                                                 RoundedRectangle(cornerRadius: 10)
-//                                                    .stroke(((selectedLanguageIndex == index) ? MeiColor.red : MeiColor.lightGray), lineWidth: (selectedLanguageIndex == index) ? 1 : 1)
-                                                    .stroke((language.default_language ? MeiColor.red : MeiColor.lightGray), lineWidth: language.default_language ? 1 : 1)
+                                                    .stroke(((selectedLanguageIndex == index) ? MeiColor.red : MeiColor.lightGray), lineWidth: (selectedLanguageIndex == index) ? 1 : 1)
+                                                //                                                    .stroke((language.default_language ? MeiColor.red : MeiColor.lightGray), lineWidth: language.default_language ? 1 : 1)
                                             )
+                                            .onAppear{
+//                                                print("links are: " + ServerURL.imageUrl + language.icon)
+                                            }
                                         VStack(spacing:20){
-                                            Image(language.code)
-                                                .resizable()
-                                                .aspectRatio(contentMode: .fill)
+                                            /*
+                                            AsyncImage(url: URL(string: "https://images.pexels.com/photos/19808114/pexels-photo-19808114/free-photo-of-an-orange-cat-wrapped-in-a-white-duvet.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")) { image in
+                                                image.resizable()
+                                            } placeholder: {
+                                                Color.red
+                                            }
+                                            .clipShape(Circle())
+                                            .padding(0)
+                                            .frame(width: 64, height: 64)
+                                             */
+                                            /*
+                                            AsyncImageView(url: URL(string: "https://images.pexels.com/photos/19808114/pexels-photo-19808114/free-photo-of-an-orange-cat-wrapped-in-a-white-duvet.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1")!)
                                                 .clipShape(Circle())
                                                 .padding(0)
                                                 .frame(width: 64, height: 64)
-                                            
+                                            */
+                                            AsyncImage(url: URL(string: ServerURL.imageUrl+language.icon)) { phase in
+                                                switch phase {
+                                                case .failure:
+                                                    Image("placeholder_image")
+                                                        .resizable()
+                                                        .aspectRatio(contentMode: .fit)
+                                                case .success(let image):
+                                                    image
+                                                        .resizable()
+                                                        .aspectRatio(contentMode: .fill)
+                                                default:
+                                                    ProgressView()
+                                                }
+                                            }
+                                            .frame(width: 64, height: 64)
+                                            .clipShape(Circle())
                                             Text(language.name)
                                                 .font(MeiFontMontserrat.semiBold(size:18))
                                                 .multilineTextAlignment(.center)
                                         }
                                     }
                                     .onTapGesture(perform: {
-//                                        self.selectedLanguageIndex = index
+                                        self.selectedLanguageIndex = index
                                     })
                                     .frame(width: (scrollContainerGeometryReader.size.width-24)/2, height: 153)
                                     .padding(.vertical, 1.0)
@@ -92,59 +119,36 @@ struct SelectAppLanguage: View {
                     }
                 }
                 //            Spacer().frame(height: 20)
-                Button {
-                    print("action select button")
-//                    if self.selectedLanguageIndex != nil {
-//                        handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!)
-//                    }
-                } label: {
-                    Text(isComingFrom == .SettingsView ? LocalizedText.update.localized() : LocalizedText.select.localized().uppercased())
-                        .font(MeiFontMontserrat.extraBold(size: 16.0))
-                        .foregroundColor(MeiColor.white)
-                        .frame(maxWidth: .infinity)
-                        .contentShape(Rectangle())
+                if viewModel.languages.count > 0 {
+                    Button {
+                        isComingFrom == .SettingsView ? actionUpdateLanguage() : actionSelectLanguage()
+                    } label: {
+                        Text(isComingFrom == .SettingsView ? LocalizedText.update.localized() : LocalizedText.select.localized().uppercased())
+                            .font(MeiFontMontserrat.extraBold(size: 16.0))
+                            .foregroundColor(MeiColor.white)
+                            .frame(maxWidth: .infinity)
+                            .contentShape(Rectangle())
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 50)
+                    .background(LinearGradient.buttonGradient)
+                    .clipShape(RoundedRectangle(cornerRadius: 7.0))
                 }
-                .frame(maxWidth: .infinity)
-                .frame(height: 50)
-                .background(LinearGradient.buttonGradient)
-                .clipShape(RoundedRectangle(cornerRadius: 7.0))
                 Spacer().frame(height: 20)
                 
-            }
-            .onAppear {
-//                let lang = Prefs.shared.isSelectedAppLanguage
-//                switch lang {
-//                case SelectedLanguage.english.rawValue:
-//                    selectedLanguageIndex = 0
-//                case SelectedLanguage.french.rawValue:
-//                    selectedLanguageIndex = 1
-//                case SelectedLanguage.portuguese.rawValue:
-//                    selectedLanguageIndex = 2
-//                case SelectedLanguage.spanish.rawValue:
-//                    selectedLanguageIndex = 3
-//                case SelectedLanguage.italian.rawValue:
-//                    selectedLanguageIndex = 4
-//                case SelectedLanguage.german.rawValue:
-//                    selectedLanguageIndex = 5
-//                default:
-//                    print("language not matched")
-//                }
             }
             .padding(.horizontal, 20)
             .task {
                 viewModel.callLanguageApi { status in
                     showAlert = !status
+                    viewModel.languages
+                    findSelectedLanguageIndex()
                 }
             }
             .alert(isPresented: $showAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
             }
-            //        .navigationBarBackButtonHidden()
             .navigationBarHidden(true)
-            //        .onAppear {
-            //                    Bundle.setLanguage(languageManager.currentLanguage)
-            //                }
-
             if viewModel.isLoading {
                 SpinnerView()
             }
@@ -193,55 +197,27 @@ struct SelectAppLanguage: View {
         .frame(height: 60)
     }
     
-    func handleAppLanguage(selectedlanguage index: Int) {
-        switch "\(index)" {
-        case "0": //english
-            Prefs.shared.isSelectedAppLanguage = "en"
-//            localizationManager.language = .english
-//            LocalizationManager.shared.language = .english
-//            languageManager.currentLanguage = "en"
-        case "1": //french
-            Prefs.shared.isSelectedAppLanguage = "fr"
-//            localizationManager.language = .french
-//            LocalizationManager.shared.language = .french
-//            languageManager.currentLanguage = "fr"
-         
-        case "2": //portuguese
-            Prefs.shared.isSelectedAppLanguage = "pt"
-//            localizationManager.language = .portuguese
-//            LocalizationManager.shared.language = .portuguese
-//            languageManager.currentLanguage = "pt"
-        case "3": //spanish
-            Prefs.shared.isSelectedAppLanguage = "es"
-//            localizationManager.language = .spanish
-//            LocalizationManager.shared.language = .spanish
-//            languageManager.currentLanguage = "es"
-           
-        case "4": //italian
-            Prefs.shared.isSelectedAppLanguage = "it"
-//            localizationManager.language = .italian
-//            LocalizationManager.shared.language = .italian
-//            languageManager.currentLanguage = "it"
-        case "5": //german
-            Prefs.shared.isSelectedAppLanguage = "de"
-//            localizationManager.language = .german
-//            LocalizationManager.shared.language = .german
-//            languageManager.currentLanguage = "de"
-        default:
-            print("something's went wrong!")
-        }
-//        self.selectedLanguageIndex = nil
-//        self.viewModel.reloadLanguages()
-        
-        
+    private func handleAppLanguage(selectedlanguage index: Int) {
+        Prefs.shared.isSelectedAppLanguage = viewModel.languages[index]
+        self.selectedLanguageIndex = nil
+    
         if isComingFrom == .SettingsView {
             //back to previous view
 //             dismiss()
-            
             self.isActiveDashboardView = true
         } else {
             //navigate to onboarding screen	
             self.isActiveOnboardingView = true
+        }
+    }
+    
+    private func findSelectedLanguageIndex() {
+        let lang = Prefs.shared.isSelectedAppLanguage
+        if let index = viewModel.languages.firstIndex(where: { $0.code == lang.code }) {
+//            print("The index of the first match is \(index).")
+            selectedLanguageIndex = index
+        } else {
+//            print("No language match found.")
         }
     }
     
@@ -252,6 +228,16 @@ struct SelectAppLanguage: View {
         //navigate to previous open screen
         debugPrint("action back button")
         self.dismiss()
+    }
+    
+    func actionSelectLanguage() {
+        print("select app language: action select button")
+        self.selectedLanguageIndex != nil ? handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!) : print("selected language Index not found!")
+    }
+    
+    func actionUpdateLanguage() {
+        print("select app language: action update button")
+        self.selectedLanguageIndex != nil ? handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!) : print("change languageIndex not found!")
     }
 
 }

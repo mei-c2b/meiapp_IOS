@@ -15,8 +15,10 @@ struct TextFieldDropDownView: View {
     
     var selectionOption : [String]
     @Binding var selectedOption : String?
+    @Binding var tag: Int?
     @State private var showingDropDown: Bool = false
     var placeholderText: String = LocalizedText.__Select__.localized()
+    
     
     @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
     
@@ -40,9 +42,10 @@ struct TextFieldDropDownView: View {
                 }
             }
             Menu {
-                ForEach(selectionOption, id: \.self){ client in
-                    Button(client) {
-                        self.selectedOption = client
+                ForEach(Array(selectionOption.enumerated()), id: \.offset){ index, item in
+                    Button(item) {
+                        self.tag = index
+                        self.selectedOption = item
                         self.showingDropDown = false
                     }
                 }

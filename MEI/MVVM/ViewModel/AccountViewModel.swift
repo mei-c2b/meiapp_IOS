@@ -12,8 +12,10 @@ class AccountViewModel: ObservableObject {
     @Published var reviews: [Review] = []
     @Published var actualQualifications: [Qualification] = []
     @Published var qualifications: [Qualification] = []
-    
     @Published var availability: [Availability] = []
+    
+    @Published var isLoading: Bool = false
+    @Published var errorMessage: String?
     
     private let slottime: String = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. <b>Quisque</b> <i>phasellus</i> <u>finibus</u> <strong>elementum</strong> <em>sollicitudin</em>."
     
@@ -113,5 +115,42 @@ class AccountViewModel: ObservableObject {
             Availability.init(id: "csaxdc", day: LocalizedText.friday.localized(), status: true, slots: slots5),
             Availability.init(id: "csdcdvc", day: LocalizedText.saturday.localized(), status: true, slots: slots6)
         ]
+    }
+    
+    func callLogoutApi(compilation: @escaping (_ status: Bool) -> Void) {
+        Task {
+            isLoading = true
+            let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token: "testv", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
+            
+            APIServices.shared.callCreateLogin(parameters: requestDict) { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        Prefs.shared.isAccessToken = ""
+                        Prefs.shared.isAccessTokenType = ""
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = error
+                    compilation(false)
+                }
+            }
+        }
+    }
+    
+    //Request
+    private func logoutParams(request: CreateLogoutRequest) -> [String:Any] {
+        var param: [String:Any] = [:]
+        param["time_zone"] = request.time_zone?.lowercased()
+        param["fcm_token"] = request.fcm_token
+        param["device_type"] = request.device_type
+        param["language_id"] = request.language_id
+        param["ip_address"] = request.ip_address
+
+        return param
     }
 }

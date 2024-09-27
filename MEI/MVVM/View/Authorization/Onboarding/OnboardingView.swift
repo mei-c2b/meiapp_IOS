@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct OnboardingView: View {
-    
     //MARK: Property
+    @EnvironmentObject var appRootManager: AppRootManager
     @State private var isActiveLoginView: Bool = false
     @State private var selectedSlideIndex: Int = 0
     @State private var slides: [(String,String, ImageResource)] = [
@@ -132,6 +132,10 @@ struct OnboardingView: View {
                         }
                 )
             }
+            .onAppear{
+                Prefs.shared.isLanguageScreen = true
+                Prefs.shared.isOnboardingScreen = true
+            }
             //BottomView : back button and next arrow right icon view
             HStack(content: {
                 //back button
@@ -174,7 +178,8 @@ struct OnboardingView: View {
             self.selectedSlideIndex += 1
         } else {
             //navigate to login screen
-            self.isActiveLoginView = true
+//            self.isActiveLoginView = true
+            appRootManager.currentRoot = .authentication
         }
     }
     
@@ -197,7 +202,8 @@ struct OnboardingView: View {
     //this function called when skip button onTapGesture call
     func actionSkip() {
         //navigate to onboarding screen
-        self.isActiveLoginView = true
+//        self.isActiveLoginView = true
+        appRootManager.currentRoot = .authentication
     }
 }
 

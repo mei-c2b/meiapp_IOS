@@ -10,6 +10,8 @@ import SwiftUI
 struct LocalizedText {
     
     
+    static let male = "Male"
+    static let female = "Female"
     static let gender = "Gender"
     static let quantity = "Quantity"
     static let enter_quantity___ = "Enter Quantity..."
@@ -386,6 +388,9 @@ struct LocalizedText {
 }
 
 struct LocalizedAlertText {
+    
+    static let please_select_your_gender = "Please select your gender"
+    
     static let please_enter_your_email_address = "Please enter your email address"
     static let please_enter_your_password = "Please enter your password"
     static let please_check_your_email_address = "Please check your email address"
@@ -481,6 +486,27 @@ enum Regex: String {
     case password = "^[a-zA-Z0-9]{8}"//"^[a-zA-Z][a-zA-Z0-9]{7,11}$"
     
 }
+
+enum Gender: String { //gender: 'Male', 'Female', 'Non identified'
+    case male = "Male" // tag: 0
+    case female = "Female" // tag: 1
+    case nonIdentified = "Non identified" // tag: 2
+}
+
+func getGenderByTag(_ tag: Int?) -> String {
+    switch tag {
+    case 0:
+        return Gender.male.rawValue
+    case 1:
+        return Gender.female.rawValue
+    case 2:
+        return Gender.nonIdentified.rawValue
+    default:
+        return ""
+    }
+}
+
+
 
 enum OrderStatus: Int {
     case pending = 1

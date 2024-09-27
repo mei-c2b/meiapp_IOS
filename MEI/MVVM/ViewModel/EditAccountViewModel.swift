@@ -9,8 +9,11 @@ import Foundation
 import SwiftUI
 
 class EditAccountViewModel: ObservableObject {
+    @Published var image = UIImage(named: "placeholder_profile")!
     @Published var firstName: String = ""
     @Published var lastName: String = ""
+    @Published var gender: String?
+    @Published var genderIndex: Int?
     @Published var companyName: String = ""
     @Published var address: String = ""
     @Published var apartmentzone: String = ""
@@ -21,37 +24,79 @@ class EditAccountViewModel: ObservableObject {
     @FocusState private var focusedView: FocusedView?
     @Published var alertMessage: String?
     
+    @Published var isLoading: Bool = false
+    @Published var errorMessage: String?
+    
     
     func validate() -> Bool {
         var isValid: Bool = false
         if firstName.isEmpty {
             focusedField = .firstNameField
-            alertMessage = LocalizedAlertText.please_enter_your_first_name
+            alertMessage = LocalizedAlertText.please_enter_your_first_name.localized()
         } else if lastName.isEmpty {
             focusedField = .lastNameField
-            alertMessage = LocalizedAlertText.please_enter_your_last_name
+            alertMessage = LocalizedAlertText.please_enter_your_last_name.localized()
         } else if companyName.isEmpty {
             focusedField = .companyNameField
-            alertMessage = LocalizedAlertText.please_enter_your_company_name
+            alertMessage = LocalizedAlertText.please_enter_your_company_name.localized()
+        } else if (gender?.isEmpty == true) || (genderIndex == nil) {
+//            focusedField = .genderField
+            alertMessage = LocalizedAlertText.please_select_your_gender.localized()
         } else if address.isEmpty {
             focusedField = .addressField
-            alertMessage = LocalizedAlertText.please_select_your_address
+            alertMessage = LocalizedAlertText.please_select_your_address.localized()
         } else if apartmentzone.isEmpty {
             focusedField = .apartmentzoneField
-            alertMessage = LocalizedAlertText.please_enter_your_apartmentzone_name
+            alertMessage = LocalizedAlertText.please_enter_your_apartmentzone_name.localized()
         } else if additionalDirection.isEmpty {
             focusedField = .additionalDirectionField
-            alertMessage = LocalizedAlertText.please_enter_your_additional_direction
+            alertMessage = LocalizedAlertText.please_enter_your_additional_direction.localized()
         } else if city.isEmpty {
             focusedField = .lastNameField
-            alertMessage = LocalizedAlertText.please_enter_your_city_name
+            alertMessage = LocalizedAlertText.please_enter_your_city_name.localized()
         } else {
             isValid = true
         }
         return isValid
     }
     
+//    func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
+//        compilation(true)
+//    }
+    
     func callEditAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
-        compilation(true)
+        isLoading = true
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: getGenderByTag(genderIndex), company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
+        let reqestDict = updateUserParams(request: params)
+        
+        APIServices().callUpdateUser(parameters: reqestDict) { response in
+            DispatchQueue.main.async { [self] in
+                isLoading = false
+                errorMessage = response?.message ?? ""
+                alertMessage = response?.message ?? ""
+                compilation(response?.statusCode == 200)
+            }
+        } failure: { error in
+            DispatchQueue.main.async { [self] in
+                isLoading = false
+                errorMessage = error
+                alertMessage = error
+                compilation(false)
+            }
+        }
     }
+    
+   //Request
+        private func updateUserParams(request: CreateUpdateUserRequest) -> [String:String] {
+            var param: [String:String] = [:]
+            param["first_name"] = request.first_name
+            param["last_name"] = request.last_name
+            param["gender"] = request.gender
+            param["company_name"] = request.company_name
+            param["address"] = request.address
+            param["apartment_zone"] = request.apartment_zone
+            param["additional_direction"] = request.additional_direction
+            param["city"] = request.city
+            return param
+        }
 }

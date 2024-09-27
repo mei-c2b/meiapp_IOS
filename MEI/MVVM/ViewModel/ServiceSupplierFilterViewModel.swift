@@ -28,6 +28,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
     @Published var minRange: Double = 20
     @Published var maxRange: Double = 80
     @Published var selectedOrganization: String?
+    @Published var selectedOrganizationIndex: Int?
     @State var selectedOption: String?
     @Published var rating: Double = 0.0
     

@@ -15,11 +15,14 @@ class PersonalDetailViewModel: ObservableObject {
     @Published var address: String = ""
     @Published var apartmentzone: String = ""
     @Published var additionalDirection: String = ""
+    @Published var gender: String?
+    @Published var genderIndex: Int?
     @Published var city: String = ""
-    
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @Published var alertMessage: String?
+    @Published var isLoading: Bool = false
+    @Published var errorMessage: String?
     
     
     func validate() -> Bool {
@@ -51,34 +54,40 @@ class PersonalDetailViewModel: ObservableObject {
         return isValid
     }
     
-    func callPersonalDetailApi(compilation: @escaping (_ status: Bool) -> Void) {
-        Prefs.shared.isDeviceToken = "1234567890"
-        compilation(true)
+    func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
+        let reqestDict = updateUserParams(request: params)
+        
+        APIServices().callUpdateUser(parameters: reqestDict) { response in
+            DispatchQueue.main.async { [self] in
+                isLoading = false
+                errorMessage = response?.message ?? ""
+                alertMessage = response?.message ?? ""
+                compilation(response?.statusCode == 200)
+            }
+        } failure: { error in
+            DispatchQueue.main.async { [self] in
+                isLoading = false
+                errorMessage = error
+                alertMessage = error
+                compilation(false)
+            }
+        }
     }
     
-    //Response
-    struct CreatePersonalDetailResponse: Codable {
-        var token: String
-        var company_name : String
-        var first_name : String
-        var last_name : String
-        var email : String
-        var password : String
-        var gender : String
-        var time_zone : String
-    }
-    
-    //    private func signupPersonalDetailParams(request: CreateSignupRequest) -> [String:String] {
-    //        var param: [String:String] = [:]
-    //        param["company_name"] = request.company_name
-    //        param["first_name"] = request.company_name
-    //        param["last_name"] = request.company_name
-    //        param["email"] = request.company_name
-    //        param["password"] = request.company_name
-    //        param["gender"] = request.company_name
-    //        param["time_zone"] = request.company_name
-    //        return param
-    //    }
+   //Request
+        private func updateUserParams(request: CreateUpdateUserRequest) -> [String:String] {
+            var param: [String:String] = [:]
+            param["first_name"] = request.first_name
+            param["last_name"] = request.last_name
+            param["company_name"] = request.company_name
+            param["address"] = request.address
+            param["apartment_zone"] = request.apartment_zone
+            param["additional_direction"] = request.additional_direction
+            param["city"] = request.city
+            return param
+        }
   
     
 }

@@ -75,14 +75,14 @@ class SelectAppLanguageViewModel: ObservableObject {
                     self.isLoading = false
                 }
                 if let response = response {
-                    print(response)
+//                    print(response)
 //                    compilation(response.statusCode == 200 ? true : false, response.message)
                     self.languages = response.data ?? []
                     compilation(true)
                 }
             }
         failure: { error in
-            print(error)
+//            print(error)
             DispatchQueue.main.async {
                 self.errorMessage = error
                 self.isLoading = false

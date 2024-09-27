@@ -11,10 +11,11 @@ struct ForgotPasswordView: View {
     
     //MARK: Property
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = SignupViewModel()
+    @StateObject var viewModel = ForgotPasswordViewModel()
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @State private var showingAlert = false
+    @State private var isSuccess = false
     @State private var alertMessage: String?
     
     @FocusState var isEmailFocused:Bool
@@ -60,13 +61,36 @@ struct ForgotPasswordView: View {
                             Spacer()
                                 .frame(height: 120.0)
                             VStack(spacing: 29.0) {
-                                TextFieldWithIconButtons(
-                                    titleIcon: Image(.iconEmail),
-                                    frameTitleIcon: CGSize(width: 14.3, height: 11),
-                                    title: LocalizedText.email.localized().uppercased(),
-                                    text: $viewModel.email,
-                                    placeholder: LocalizedText.enterEmailAddress___.localized(), focusedField: isEmailFocused
-                                )
+                                //Email Textfield
+                                    VStack(spacing: 6.0) {
+                                        HStack {
+                                            Image(.iconEmail)
+                                                    .resizable()
+                                                    .aspectRatio(contentMode: .fit)
+                                                    .frame(width: 14.3, height: 11)
+                                            Text(LocalizedText.email.localized().uppercased())
+                                                .font(MeiFontMontserrat.bold(size: 14.0))
+                                            Spacer()
+                                        }
+                                        HStack(spacing: 14.0) {
+                                         
+                                          
+                                                    TextField(LocalizedText.enterEmailAddress___.localized(), text: $viewModel.email, onEditingChanged: { (editingChanged) in
+                                                       
+                                                    })
+                                                    .font(MeiFontMontserrat.medium(size: 13.0))
+                                                    .keyboardType(.emailAddress)
+                                        }
+                                        .padding(.horizontal, 14.0)
+                                        .frame(height: 48.0)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 8)
+                                                .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                                                .padding(.all, 1)
+                                        )
+                                        .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                                    }
+                                    .padding(0)
                             }
                             .padding(.horizontal,20.0)
                             Spacer()
@@ -90,7 +114,12 @@ struct ForgotPasswordView: View {
                             .background(LinearGradient.buttonGradient)
                             .clipShape(RoundedRectangle(cornerRadius: 7.0))
                             .alert(isPresented: $showingAlert) {
-                                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                                    if isSuccess {
+                                        dismiss()
+                                        isSuccess = false
+                                    }
+                                })
                                     }
                         }
                         .padding(20.0)
@@ -98,6 +127,9 @@ struct ForgotPasswordView: View {
                     .navigationBarHidden(true)
                     .frame(minHeight: gr_main.size.height)
                 }
+            }
+            if viewModel.isLoading {
+                SpinnerView()
             }
         }
         
@@ -132,6 +164,11 @@ struct ForgotPasswordView: View {
         debugPrint("action forgot password button")
         if (validate() == true) {
            //call forgot password api
+            viewModel.callForgotPasswordApi { status, message in
+                isSuccess = status
+                alertMessage = message
+                showingAlert = true
+            }
         } else {
             self.showingAlert = true
         }

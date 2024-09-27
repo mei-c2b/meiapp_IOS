@@ -13,8 +13,7 @@ struct DashboardView: View {
 //    @State var networkMonitor = NetworkMonitor()
     
     var body: some View {
-        
-        NavigationStack {
+//        NavigationStack {
         ZStack {
             GeometryReader { geometryReader in
                 TabView(selection: $selectedTab) {
@@ -98,7 +97,8 @@ struct DashboardView: View {
                     UITabBar.appearance().scrollEdgeAppearance = appearance
                 }
             }
-        }.navigationBarHidden(true)
+            .navigationBarHidden(true)
+//        }
     }
        
     }

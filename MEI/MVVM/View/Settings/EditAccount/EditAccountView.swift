@@ -14,29 +14,29 @@ struct EditAccountView: View {
     @StateObject private var viewModel = EditAccountViewModel()
     @State private var showingAlert = false
  
-    
     @FocusState var isFirstNameFocused:Bool
     @FocusState var isLastNameFocused:Bool
     @FocusState var isGenderFocused:Bool
-    @State private var gender: String?
-    var genderOption = [
-           "Male",
-           "Female",
-           "Other"
-       ]
     @FocusState var isCompanyNameFocused:Bool
     @FocusState var isAddressFocused:Bool
     @FocusState var isApartmentzoneFocused:Bool
     @FocusState var isAdditionalDirectionFocused:Bool
     @FocusState var isCityFocused:Bool
     
+    var genderOption = [
+        "Male".localized(),
+        "Female".localized(),
+        "Other".localized()
+       ]
     @ObservedObject var keyboard: KeyboardObserver = KeyboardObserver()
     
     //photo picker property
-    @State private var image = UIImage(named: "placeholder_profile")!
+   
     @State private var showPhotoPickerOption = false
     @State private var showPhotoLibrary = false
     @State private var showCamera = false
+    @State private var scrollViewProxy: ScrollViewProxy?
+    
 
     //MARK: View
     var body: some View {
@@ -92,11 +92,11 @@ struct EditAccountView: View {
     
     var editAccountTextFields: some View {
         ZStack {
-            ScrollViewReader { reader in
+            ScrollViewReader { scrollViewProxy in
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 29, content: {
                         HStack(content: {
-                            Image(uiImage: self.image)
+                            Image(uiImage: viewModel.image)
                                 .resizable()
                                 .frame(width: 103, height: 103)
                                 .background(MeiColor.white)
@@ -125,10 +125,10 @@ struct EditAccountView: View {
                                 }
                                 .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                                 .sheet(isPresented: $showPhotoLibrary) {
-                                        ImagePicker(sourceType: .photoLibrary, selectedImage: self.$image)
+                                    ImagePicker(sourceType: .photoLibrary, selectedImage: self.$viewModel.image)
                                 }
                                 .sheet(isPresented: $showCamera) {
-                                        ImagePicker(sourceType: .camera, selectedImage: self.$image)
+                                    ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.image)
                                 }
                                 .alert("MEI App", isPresented: $showPhotoPickerOption) {
                                     Button("Photo Library", role: .destructive) {
@@ -151,85 +151,22 @@ struct EditAccountView: View {
                             
                         })
                         //first_name
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconUser),
-                            frameTitleIcon: CGSize(width: 14, height: 14),
-                            title: LocalizedText.first_name.localized().uppercased(),
-                            text: $viewModel.firstName,
-                            placeholder: LocalizedText.enter_first_name.localized(), onEditingChanged: { (editingChanged) in
-                                if editingChanged {
-                                    print("first_name TextField focused")
-                                } else {
-                                    print("first_name TextField focus removed")
-                                    isLastNameFocused = true
-                                    //                                                    reader.scrollTo(Field.lastNameField)
-                                }
-                            }, focusedField: isFirstNameFocused)
-                        .id(Field.firstNameField)
+                        firstNameTextField
                         //last_name
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconUser),
-                            frameTitleIcon: CGSize(width: 14, height: 14),
-                            title: LocalizedText.last_name.localized().uppercased(),
-                            text: $viewModel.lastName,
-                            placeholder: LocalizedText.enter_last_name.localized(), focusedField: isLastNameFocused
-                        )
-                        .id(Field.lastNameField)
+                        lastNameTextField
                         //gender
-                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $gender)
+                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
                             .id(Field.genderField)
                         //company_name
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconCompany),
-                            frameTitleIcon: CGSize(width: 17, height: 17),
-                            title: LocalizedText.company_name.localized().uppercased(),
-                            text: $viewModel.companyName,
-                            placeholder: LocalizedText.enter_company_name.localized(), focusedField: isCompanyNameFocused
-                        )
-                        .id(Field.companyNameField)
+                        companyNameTextField
                         //address
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconAddress),
-                            frameTitleIcon: CGSize(width: 13, height: 16),
-                            title: LocalizedText.address.localized().uppercased(),
-                            text: $viewModel.address,
-                            placeholder: LocalizedText.select_address.localized(), focusedField: isCompanyNameFocused
-                        )
-                        .id(Field.addressField)
-                        //                                        TextEditorField(titleIcon: Image(.iconAddress),
-                        //                                                        frameTitleIcon: CGSize(width: 13, height: 16),
-                        //                                                        title: LocalizedText.address.localized().uppercased(),
-                        //                                                        text: $viewModel.address,
-                        //                                                        placeholder: LocalizedText.select_address.localized()
-                        //                                        )
-                        //                                        .id(Field.addressField)
+                        addressTextField
                         //apartment
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconApartmentzone),
-                            frameTitleIcon: CGSize(width: 16.67, height: 16.67),
-                            title: LocalizedText.apartmentzone_Number.localized().uppercased(),
-                            text: $viewModel.apartmentzone,
-                            placeholder: LocalizedText.enter_apartment_zone.localized(), focusedField: isApartmentzoneFocused
-                        )
-                        .id(Field.apartmentzoneField)
+                        apartmentzoneTextField
                         //additional_direction
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconInfo),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.additional_direction.localized().uppercased(),
-                            text: $viewModel.additionalDirection,
-                            placeholder: LocalizedText.enter_directions.localized(), focusedField: isAdditionalDirectionFocused
-                        )
-                        .id(Field.additionalDirectionField)
+                        additionalDirectionTextField
                         //city
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconCity),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.city.localized().uppercased(),
-                            text: $viewModel.city,
-                            placeholder: LocalizedText.enter_city.localized(), focusedField: isCityFocused
-                        )
-                        .id(Field.cityField)
+                        cityTextField
                     })
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
@@ -241,9 +178,256 @@ struct EditAccountView: View {
 //                    }
 //                    .padding(.bottom, keyboard.height > 0 ? (keyboard.height - 90) : keyboard.height)
                 }
+                .onAppear{
+                    self.scrollViewProxy = scrollViewProxy
+                }
             }
         }
         
+    }
+    
+    private var firstNameTextField: some View {   //FirstName Textfield
+            VStack(spacing: 6.0) {
+                HStack {
+                    Image(.iconUser)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 14.0, height: 14.0)
+                    Text(LocalizedText.first_name.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Spacer()
+                }
+                HStack(spacing: 14.0) {
+                 
+                  
+                            TextField(LocalizedText.enter_first_name.localized(), text: $viewModel.firstName, onEditingChanged: { (editingChanged) in
+                               
+                            })
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .keyboardType(.alphabet)
+                            .focused($isFirstNameFocused)
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            }
+            .padding(0)
+            .id(Field.firstNameField)
+    }
+    private var lastNameTextField: some View {   //LastName Textfield
+            VStack(spacing: 6.0) {
+                HStack {
+                    Image(.iconUser)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 14.0, height: 14.0)
+                    Text(LocalizedText.last_name.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Spacer()
+                }
+                HStack(spacing: 14.0) {
+                 
+                  
+                            TextField(LocalizedText.enter_last_name.localized(), text: $viewModel.lastName, onEditingChanged: { (editingChanged) in
+                               
+                            })
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .keyboardType(.alphabet)
+                            .focused($isLastNameFocused)
+                            .onTapGesture {
+                                scrollViewProxy?.scrollTo(Field.lastNameField)
+                            }
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            }
+            .padding(0)
+            .id(Field.lastNameField)
+    }
+    private var companyNameTextField: some View {   //CompanyName Textfield
+            VStack(spacing: 6.0) {
+                HStack {
+                    Image(.iconCompany)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 14.0, height: 14.0)
+                    Text(LocalizedText.company_name.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Spacer()
+                }
+                HStack(spacing: 14.0) {
+                 
+                  
+                            TextField(LocalizedText.enter_company_name___.localized(), text: $viewModel.companyName, onEditingChanged: { (editingChanged) in
+                               
+                            })
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .keyboardType(.alphabet)
+                            .focused($isCompanyNameFocused)
+                            .onTapGesture {
+                                scrollViewProxy?.scrollTo(Field.companyNameField)
+                            }
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            }
+            .padding(0)
+            .id(Field.companyNameField)
+    }
+    private var addressTextField: some View {   //Address Textfield
+            VStack(spacing: 6.0) {
+                HStack {
+                    Image(.iconAddress)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 13.0, height: 16.0)
+                    Text(LocalizedText.address.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Spacer()
+                }
+                HStack(spacing: 14.0) {
+                 
+                  
+                            TextField(LocalizedText.select_address.localized(), text: $viewModel.address, onEditingChanged: { (editingChanged) in
+                               
+                            })
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .keyboardType(.asciiCapable)
+                            .focused($isAddressFocused)
+                            .onTapGesture {
+                                scrollViewProxy?.scrollTo(Field.addressField)
+                            }
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            }
+            .padding(0)
+            .id(Field.addressField)
+    }
+    private var apartmentzoneTextField: some View {   //Apartmentzone Textfield
+            VStack(spacing: 6.0) {
+                HStack {
+                    Image(.iconApartmentzone)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 16.67, height: 16.67)
+                    Text(LocalizedText.apartmentzone_Number.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Spacer()
+                }
+                HStack(spacing: 14.0) {
+                 
+                  
+                            TextField(LocalizedText.enter_apartment_zone.localized(), text: $viewModel.apartmentzone, onEditingChanged: { (editingChanged) in
+                               
+                            })
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .keyboardType(.asciiCapable)
+                            .focused($isApartmentzoneFocused)
+                            .onTapGesture {
+                                scrollViewProxy?.scrollTo(Field.apartmentzoneField)
+                            }
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            }
+            .padding(0)
+            .id(Field.apartmentzoneField)
+    }
+    private var additionalDirectionTextField: some View {   //AdditionalDirection Textfield
+            VStack(spacing: 6.0) {
+                HStack {
+                    Image(.iconInfo)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 16.0, height: 16.0)
+                    Text(LocalizedText.additional_direction.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Spacer()
+                }
+                HStack(spacing: 14.0) {
+                 
+                  
+                            TextField(LocalizedText.enter_directions.localized(), text: $viewModel.additionalDirection, onEditingChanged: { (editingChanged) in
+                               
+                            })
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .keyboardType(.asciiCapable)
+                            .focused($isAdditionalDirectionFocused)
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            }
+            .padding(0)
+            .id(Field.additionalDirectionField)
+    }
+    private var cityTextField: some View {   //City Textfield
+            VStack(spacing: 6.0) {
+                HStack {
+                    Image(.iconCity)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 16.0, height: 16.0)
+                    Text(LocalizedText.city.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Spacer()
+                }
+                HStack(spacing: 14.0) {
+                 
+                  
+                            TextField(LocalizedText.enter_city.localized(), text: $viewModel.city, onEditingChanged: { (editingChanged) in
+                               
+                            })
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .keyboardType(.alphabet)
+                            .focused($isCityFocused)
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            }
+            .padding(0)
+            .id(Field.cityField)
     }
     
     var editAccountNextBottomButton: some View {
@@ -285,10 +469,12 @@ struct EditAccountView: View {
     func actionSaveButton() {
         debugPrint("action save button")
         hideKeyboard()
-        viewModel.callEditAccountApi { status in
-            if status {
-               
+        if viewModel.validate() {
+            viewModel.callEditAccountApi { status in
+                showingAlert = true
             }
+        } else {
+            showingAlert = true
         }
     }
     

@@ -20,6 +20,9 @@ class Prefs
     private let accessToken = "access_token"
     private let languageScreen = "languageScreen"
     private let onboardingScreen = "onboardingScreen"
+    private let email = "email"
+    private let firstName = "first_name"
+    private let lastName = "last_name"
         
     var isOpenFirstTime: Bool {
         set {
@@ -30,13 +33,33 @@ class Prefs
         }
     }
     
-    var isSelectedAppLanguage: String {
+    var isSelectedAppLanguage: LanguageModel {
         set {
-            defaults.setValue(newValue, forKey: selectedAppLanguage)
+            
+            let encoder = JSONEncoder()
+            if let encoded = try? encoder.encode(newValue) {
+                let defaults = UserDefaults.standard
+                defaults.set(encoded, forKey: selectedAppLanguage)
+            }
+            
+//            defaults.setValue(newValue, forKey: selectedAppLanguage)
             defaults.synchronize()
         }
         get {
-            return defaults.string(forKey: selectedAppLanguage) ?? "en"
+            
+            if let savedLanguage = defaults.object(forKey: selectedAppLanguage) as? Data {
+                let decoder = JSONDecoder()
+                if let loadedLanguage = try? decoder.decode(LanguageModel.self, from: savedLanguage) {
+//                    print(loadedLanguage.name)
+                    return loadedLanguage
+                } else {
+                    return LanguageModel(id: 1, name: "English", code: "en", icon: "static/icons/languages/en.svg", default_language: true)
+                }
+            } else {
+                return LanguageModel(id: 1, name: "English", code: "en", icon: "static/icons/languages/en.svg", default_language: true)
+            }
+            
+//            return defaults.string(forKey: selectedAppLanguage) ?? "en"
         }
     }
     
@@ -87,6 +110,36 @@ class Prefs
         }
         get {
             return defaults.string(forKey: accessToken) ?? ""
+        }
+    }
+    
+    var isEmail: String {
+        set {
+            defaults.setValue(newValue, forKey: email)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: email) ?? ""
+        }
+    }
+    
+    var isFirstName: String {
+        set {
+            defaults.setValue(newValue, forKey: firstName)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: firstName) ?? ""
+        }
+    }
+    
+    var isLastName: String {
+        set {
+            defaults.setValue(newValue, forKey: lastName)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: lastName) ?? ""
         }
     }
   

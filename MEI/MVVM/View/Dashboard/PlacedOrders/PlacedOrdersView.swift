@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct PlacedOrdersView: View {
-    
+    @EnvironmentObject var appRootManager: AppRootManager
+//    @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = PlacedOrdersViewModel()
     @State var isActiveSortbyView: Bool = false
-    @State private var isActiveLoginView: Bool = false
+//    @State private var isActiveLoginView: Bool = false
     @State private var isActivePlacedOrderDetailsView: Bool = false
     @State private var isActiveFilterView: Bool = false
 //    @State var colorScheme: ColorScheme = .light
@@ -20,10 +21,10 @@ struct PlacedOrdersView: View {
     //MARK: View
     var body: some View {
         VStack(spacing: 0) {
-            if (Prefs.shared.isDeviceToken.isEmpty == true) {
-                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
-                    EmptyView()
-                }
+            if (Prefs.shared.isAccessToken.isEmpty == true) {
+//                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+//                    EmptyView()
+//                }
                 guestUserPlacedOrdersView
             } else {
                 NavigationLink(destination: PlacedOrderDetailsView(), isActive: $isActivePlacedOrderDetailsView){
@@ -35,7 +36,7 @@ struct PlacedOrdersView: View {
         }
        // .environment(\.colorScheme, .dark)
         .overlay {
-            if Prefs.shared.isDeviceToken.isEmpty == false {
+            if Prefs.shared.isAccessToken.isEmpty == false {
                 placedOrderFilterView
             }
         }
@@ -86,6 +87,7 @@ struct PlacedOrdersView: View {
                 Text(LocalizedText.placed_orders.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
+                    .padding(.top,20)
                 VStack {
                     Spacer()
                     Image(.placeholderOrders)
@@ -133,7 +135,7 @@ struct PlacedOrdersView: View {
                             .font(MeiFontMontserrat.bold(size: 16.0))
                             .foregroundColor(MeiColor.white)
                             .frame(height: 20)
-                            .padding(.bottom, 20)
+                            .padding(.vertical, 20)
                     }
                     HStack {
                         HStack{
@@ -188,7 +190,7 @@ struct PlacedOrdersView: View {
                 .ignoresSafeArea(edges: .top)
                 
             }
-        }.frame(height: 103)
+        }.frame(height: 123)
     }
     
     var ordersList: some View {
@@ -297,7 +299,9 @@ struct PlacedOrdersView: View {
     func actionLoginButton() {
         //navigate to Login screen
         debugPrint("action Login")
-        self.isActiveLoginView = true
+//        self.isActiveLoginView = true
+        appRootManager.currentRoot = .authentication
+//        dismiss()
     }
     
     func actionFilterButton() {

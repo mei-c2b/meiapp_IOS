@@ -8,12 +8,15 @@
 import SwiftUI
 
 struct ServerURL {
+    static let imageUrl = "https://meiapp-api.visionsdemo.com/"
     static let baseUrl = "https://meiapp-api.visionsdemo.com/api/"
     static let languages = baseUrl+"languages"
     static let login = baseUrl+"auth/login"
+    static let forgotPassword = baseUrl+"auth/forgot_password"
     static let signup = baseUrl+"auth/signup"
     static let profile = baseUrl+"auth/profile"
     static let logout = baseUrl+"auth/logout"
+    static let updateUser = baseUrl+"auth/update-user"
 }
 
 //MARK: Request
@@ -75,16 +78,40 @@ struct CreateLogoutRequest: Codable {
     var ip_address : String?
 }
 
+struct CreateForgotPasswordRequest: Codable {
+    var email : String?
+}
+
+struct CreateUpdateUserRequest: Codable {
+    var first_name : String
+    var last_name : String
+//    var email : String
+//    var password : String
+    var gender : String
+    var company_name : String
+    var address : String
+    var apartment_zone : String
+    var additional_direction : String
+    var city : String
+//    var time_zone : String
+}
+
 
 //MARK: Response
 struct CreateSignupResponse: Codable {
-    let status: Bool
-    let statusCode: Int
-    let message: String
+    let status: Bool?
+    let statusCode: Int?
+    let message: String?
 }
 
 struct CreateLoginResponse: Codable {
-  var data: LoginModel
+  var data: LoginModel?
+  var status: Bool?
+  var statusCode: Int?
+  var message: String?
+}
+
+struct CreateForgotPasswordResponse: Codable {
   var status: Bool
   var statusCode: Int
   var message: String
@@ -115,6 +142,12 @@ struct CreateLogoutResponse: Codable {
 
 struct CreateVerifyEmailResponse: Codable {
     var message : String?
-    var status : Bool
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateUpdateUserResponse: Codable {
+    var message : String?
+    var status : Bool?
     var statusCode : Int?
 }
