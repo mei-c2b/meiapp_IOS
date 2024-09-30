@@ -90,7 +90,7 @@ struct SettingsView: View {
                             .stroke(MeiColor.red, lineWidth: 4)
                     }
                 VStack(alignment: .leading, spacing:2) {
-                    Text("John Doe")
+                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "John Doe" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
                            .font(MeiFontMontserrat.bold(size: 15.0))
                            .foregroundColor(MeiColor.black)
                            .lineLimit(1)

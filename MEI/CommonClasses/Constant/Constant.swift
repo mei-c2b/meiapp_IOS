@@ -68,8 +68,7 @@ struct LocalizedText {
     static let check_your_mail_address_again = "Check your mail address again"
     static let enter_company_name___ = "Enter Company Name…"
     static let upload_national_id = "Upload National ID"
-    static let please_select_your_nationality = "Please select your nationality"
-    static let please_upload_your_national_id = "Please upload your National ID"
+
     static let select_your_nationality = "Select your Nationality"
     static let hey = "Hey"
     static let search_location = "Search Location"
@@ -388,7 +387,18 @@ struct LocalizedText {
 }
 
 struct LocalizedAlertText {
+//    self
+    static let please_select_your_document_type = "Please select your document type"
+    static let please_enter_your_document_number = "Please enter your document number"
+    static let please_upload_your_document = "Please upload your document"
+    static let please_enter_your_organization_doc_number = "Please enter your organization doc number"
+    static let please_upload_your_organization_document = "Please upload your organization document"
+    static let please_select_your_organization = "Please select your organization"
+    static let add_something_about_you_and_your_experience = "Add something about you and your experience"
     
+    //----
+    static let please_select_your_nationality = "Please select your nationality"
+    static let please_upload_your_national_id = "Please upload your National ID"
     static let please_select_your_gender = "Please select your gender"
     
     static let please_enter_your_email_address = "Please enter your email address"
@@ -503,6 +513,19 @@ func getGenderByTag(_ tag: Int?) -> String {
         return Gender.nonIdentified.rawValue
     default:
         return ""
+    }
+}
+
+func getTagByGender(_ tag: String?) -> Int {
+    switch tag {
+    case Gender.male.rawValue:
+        return 0
+    case Gender.female.rawValue:
+        return 1
+    case Gender.nonIdentified.rawValue:
+        return 2
+    default:
+        return -1
     }
 }
 

@@ -11,19 +11,17 @@ struct SupplierAddInformationView: View {
     
     //MARK: Property
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = SupplierAddInformationViewModel()
+    @StateObject var viewModel = SupplierAddInformationViewModel()
     @State private var showingAlert = false
     @State private var isActiveSupplierAddBusinessInformationView = false
     
     @FocusState var isFirstNameFocused:Bool
     @FocusState var isLastNameFocused:Bool
     @FocusState var isGenderFocused:Bool
-    @State private var gender: String?
-    @State private var genderIndex: Int?
     var genderOption = [
         "Male".localized(),
         "Female".localized(),
-        "Other".localized()
+        "Non identified".localized()
        ]
     @FocusState var isCompanyNameFocused:Bool
     @FocusState var isAddressFocused:Bool
@@ -32,30 +30,41 @@ struct SupplierAddInformationView: View {
     @FocusState var isCityFocused:Bool
     
     @ObservedObject var keyboard: KeyboardObserver = KeyboardObserver()
+    @State private var scrollViewProxy: ScrollViewProxy?
 
     //MARK: View
     var body: some View {
         //ContentView
-//        NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView) {
-//            EmptyView()
-//        }
-        VStack {
-//            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierAddBusinessInformationView) {
-//                EmptyView()
-//            }
-            NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
-                EmptyView()
+        ZStack {
+            //        NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView) {
+            //            EmptyView()
+            //        }
+            VStack {
+                //            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierAddBusinessInformationView) {
+                //                EmptyView()
+                //            }
+                NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
+                    EmptyView()
+                }
+                supplierAddInfoView
+                supplierAddInfoTextFields
+                if keyboard.height <= 0 {
+                    supplierNextBottomButton
+                }
             }
-            supplierAddInfoView
-            supplierAddInfoTextFields
-            if keyboard.height <= 0 {
-                supplierNextBottomButton
+            .task {
+                viewModel.callProfileApi { status in
+                    showingAlert = !status
+                }
             }
-        }
-//        .ignoresSafeArea(.keyboard)
-        .onTapGesture {
-            //hide keyboard outside on view tapped
-//            hideKeyboard()
+            //        .ignoresSafeArea(.keyboard)
+            .onTapGesture {
+                //hide keyboard outside on view tapped
+                //            hideKeyboard()
+            }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
     }
     
@@ -107,86 +116,24 @@ struct SupplierAddInformationView: View {
                                 .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                                 .frame(width: 103, height: 103)
                         })
+                        
                         //first_name
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconUser),
-                            frameTitleIcon: CGSize(width: 14, height: 14),
-                            title: LocalizedText.first_name.localized().uppercased(),
-                            text: $viewModel.firstName,
-                            placeholder: LocalizedText.enter_first_name.localized(), onEditingChanged: { (editingChanged) in
-                                if editingChanged {
-                                    print("first_name TextField focused")
-                                } else {
-                                    print("first_name TextField focus removed")
-                                    isLastNameFocused = true
-                                    //                                                    reader.scrollTo(Field.lastNameField)
-                                }
-                            }, focusedField: isFirstNameFocused)
-                        .id(Field.firstNameField)
+                        firstNameTextField
                         //last_name
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconUser),
-                            frameTitleIcon: CGSize(width: 14, height: 14),
-                            title: LocalizedText.last_name.localized().uppercased(),
-                            text: $viewModel.lastName,
-                            placeholder: LocalizedText.enter_last_name.localized(), focusedField: isLastNameFocused
-                        )
-                        .id(Field.lastNameField)
+                        lastNameTextField
                         //gender
-                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $gender, tag: $genderIndex)
+                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
                             .id(Field.genderField)
                         //company_name
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconCompany),
-                            frameTitleIcon: CGSize(width: 17, height: 17),
-                            title: LocalizedText.company_name.localized().uppercased(),
-                            text: $viewModel.companyName,
-                            placeholder: LocalizedText.enter_company_name.localized(), focusedField: isCompanyNameFocused
-                        )
-                        .id(Field.companyNameField)
+                        companyNameTextField
                         //address
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconAddress),
-                            frameTitleIcon: CGSize(width: 13, height: 16),
-                            title: LocalizedText.address.localized().uppercased(),
-                            text: $viewModel.address,
-                            placeholder: LocalizedText.select_address.localized(), focusedField: isCompanyNameFocused
-                        )
-                        .id(Field.addressField)
-                        //                                        TextEditorField(titleIcon: Image(.iconAddress),
-                        //                                                        frameTitleIcon: CGSize(width: 13, height: 16),
-                        //                                                        title: LocalizedText.address.localized().uppercased(),
-                        //                                                        text: $viewModel.address,
-                        //                                                        placeholder: LocalizedText.select_address.localized()
-                        //                                        )
-                        //                                        .id(Field.addressField)
+                        addressTextField
                         //apartment
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconApartmentzone),
-                            frameTitleIcon: CGSize(width: 16.67, height: 16.67),
-                            title: LocalizedText.apartmentzone_Number.localized().uppercased(),
-                            text: $viewModel.apartmentzone,
-                            placeholder: LocalizedText.enter_apartment_zone.localized(), focusedField: isApartmentzoneFocused
-                        )
-                        .id(Field.apartmentzoneField)
+                        apartmentzoneTextField
                         //additional_direction
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconInfo),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.additional_directions.localized().uppercased(),
-                            text: $viewModel.additionalDirection,
-                            placeholder: LocalizedText.enter_directions.localized(), focusedField: isAdditionalDirectionFocused
-                        )
-                        .id(Field.additionalDirectionField)
+                        additionalDirectionTextField
                         //city
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconCity),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.city.localized().uppercased(),
-                            text: $viewModel.city,
-                            placeholder: LocalizedText.enter_city.localized(), focusedField: isCityFocused
-                        )
-                        .id(Field.cityField)
+                        cityTextField
                     })
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
@@ -198,31 +145,262 @@ struct SupplierAddInformationView: View {
 //                    }
 //                    .padding(.bottom, keyboard.height > 0 ? (keyboard.height - 90) : keyboard.height)
                 }
+                .onAppear{
+                    scrollViewProxy = reader
+                }
             }
         }
         
     }
     
+    private var firstNameTextField: some View {   //FirstName Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconUser)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 14.0, height: 14.0)
+                Text(LocalizedText.first_name.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                TextField(LocalizedText.enter_first_name.localized(), text: $viewModel.firstName, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.alphabet)
+                .focused($isFirstNameFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.firstNameField)
+        .onTapGesture { isFirstNameFocused = true; scrollViewProxy?.scrollTo(Field.firstNameField) }
+    }
+    private var lastNameTextField: some View {   //LastName Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconUser)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 14.0, height: 14.0)
+                Text(LocalizedText.last_name.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                TextField(LocalizedText.enter_last_name.localized(), text: $viewModel.lastName, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.alphabet)
+                .focused($isLastNameFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.lastNameField)
+        .onTapGesture { isLastNameFocused = true; scrollViewProxy?.scrollTo(Field.lastNameField) }
+    }
+    private var companyNameTextField: some View {   //CompanyName Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconCompany)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 14.0, height: 14.0)
+                Text(LocalizedText.company_name.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                TextField(LocalizedText.enter_company_name___.localized(), text: $viewModel.companyName, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.alphabet)
+                .focused($isCompanyNameFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.companyNameField)
+        .onTapGesture { isCompanyNameFocused = true; scrollViewProxy?.scrollTo(Field.companyNameField) }
+    }
+    private var addressTextField: some View {   //Address Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconAddress)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 13.0, height: 16.0)
+                Text(LocalizedText.address.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                TextField(LocalizedText.select_address.localized(), text: $viewModel.address, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.asciiCapable)
+                .focused($isAddressFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.addressField)
+        .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField) }
+    }
+    private var apartmentzoneTextField: some View {   //Apartmentzone Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconApartmentzone)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16.67, height: 16.67)
+                Text(LocalizedText.apartmentzone_Number.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                TextField(LocalizedText.enter_apartment_zone.localized(), text: $viewModel.apartmentzone, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.asciiCapable)
+                .focused($isApartmentzoneFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.apartmentzoneField)
+        .onTapGesture { isApartmentzoneFocused = true; scrollViewProxy?.scrollTo(Field.apartmentzoneField) }
+    }
+    private var additionalDirectionTextField: some View {   //AdditionalDirection Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconInfo)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16.0, height: 16.0)
+                Text(LocalizedText.additional_direction.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                
+                
+                TextField(LocalizedText.enter_directions.localized(), text: $viewModel.additionalDirection, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.asciiCapable)
+                .focused($isAdditionalDirectionFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.additionalDirectionField)
+        .onTapGesture { isAdditionalDirectionFocused = true; scrollViewProxy?.scrollTo(Field.additionalDirectionField) }
+    }
+    private var cityTextField: some View {   //City Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconCity)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16.0, height: 16.0)
+                Text(LocalizedText.city.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                
+                
+                TextField(LocalizedText.enter_city.localized(), text: $viewModel.city, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.alphabet)
+                .focused($isCityFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.cityField)
+        .onTapGesture { isCityFocused = true; scrollViewProxy?.scrollTo(Field.cityField) }
+    }
+    
     var supplierNextBottomButton: some View {
-       
-            Button {
-                actionNextButton()
-            } label: {
-                Text(LocalizedText.next.localized().uppercased())
-                    .font(MeiFontMontserrat.extraBold(size: 16.0))
-                    .foregroundColor(MeiColor.white)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .contentShape(Rectangle())
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 50)
-            .background(LinearGradient.buttonGradient)
-            .clipShape(RoundedRectangle(cornerRadius: 7.0))
-            .alert(isPresented: $showingAlert) {
-                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
-            }
-            .padding(20.0)
-            
+        
+        Button {
+            actionNextButton()
+        } label: {
+            Text(LocalizedText.next.localized().uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.white)
+                .frame(maxWidth: .infinity, alignment: .center)
+                .contentShape(Rectangle())
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .background(LinearGradient.buttonGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+        .alert(isPresented: $showingAlert) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+        }
+        .padding(20.0)
     }
 
     //MARK: Action
@@ -230,14 +408,18 @@ struct SupplierAddInformationView: View {
     //this function called when back button on tapped
     func actionBackButton() {
         //back to previous view
-        debugPrint("action back")
+        debugPrint("supplier add information: action back")
         self.dismiss()
     }
     //this function called when next button on tapped.
     func actionNextButton() {
-        debugPrint("action next button")
+        debugPrint("supplier add information: action next button")
         hideKeyboard()
-        self.isActiveSupplierAddBusinessInformationView = true
+        if viewModel.validate() {
+            self.isActiveSupplierAddBusinessInformationView = true
+        } else {
+            showingAlert = true
+        }
     }
     
 }

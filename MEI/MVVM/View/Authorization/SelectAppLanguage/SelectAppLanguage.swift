@@ -51,7 +51,7 @@ struct SelectAppLanguage: View {
                 VStack(spacing: 0){
                     Text("").frame(height: isComingFrom == .SettingsView ? 10 : 0)
                     GeometryReader { scrollContainerGeometryReader in
-                        ScrollView {
+                        ScrollView(showsIndicators: false) {
                             LazyVGrid(columns: Array(repeating: GridItem(.fixed((scrollContainerGeometryReader.size.width-20)/2), spacing: 20), count: 2), spacing: 20) {
                                 ForEach(Array(viewModel.languages.enumerated()), id: \.offset) { index, language in
                                     ZStack {

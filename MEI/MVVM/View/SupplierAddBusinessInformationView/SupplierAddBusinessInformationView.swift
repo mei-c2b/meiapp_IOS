@@ -194,14 +194,22 @@ struct SupplierAddBusinessInformationView: View {
     //this function called when back button on tapped
     func actionBackButton() {
         //back to previous view
-        debugPrint("action back")
+        debugPrint("supplier add business information: action back")
         self.dismiss()
     }
     //this function called when next button on tapped.
     func actionNextButton() {
-        debugPrint("action next button")
+        debugPrint("supplier add business information: action next button")
         hideKeyboard()
-        self.isActiveSupplierPortfolioView = true
+        if viewModel.validate() {
+            viewModel.callSupplierAddInformationApi { status in
+                showingAlert = !status
+                self.isActiveSupplierPortfolioView = status
+            }
+        } else {
+            showingAlert = true
+        }
+       
     }
     
 }

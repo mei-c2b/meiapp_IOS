@@ -23,6 +23,7 @@ class Prefs
     private let email = "email"
     private let firstName = "first_name"
     private let lastName = "last_name"
+    private let profileImage = "profile_img"
         
     var isOpenFirstTime: Bool {
         set {
@@ -140,6 +141,16 @@ class Prefs
         }
         get {
             return defaults.string(forKey: lastName) ?? ""
+        }
+    }
+    
+    var isProfileImage: String {
+        set {
+            defaults.setValue(newValue, forKey: profileImage)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: profileImage) ?? ""
         }
     }
   

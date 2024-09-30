@@ -24,6 +24,10 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @Published var alertMessage: String?
+
+    @Published var isLoading: Bool = false
+    @Published var errorMessage: String?
+
     
     
     var selectionNationality = [
@@ -48,34 +52,37 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
        ]
     
     
-//    func validate() -> Bool {
-//        var isValid: Bool = false
-//        if firstName.isEmpty {
-//            focusedField = .firstNameField
-//            alertMessage = LocalizedAlertText.please_enter_your_first_name
-//        } else if lastName.isEmpty {
-//            focusedField = .lastNameField
-//            alertMessage = LocalizedAlertText.please_enter_your_last_name
-//        } else if companyName.isEmpty {
-//            focusedField = .companyNameField
-//            alertMessage = LocalizedAlertText.please_enter_your_company_name
-//        } else if address.isEmpty {
-//            focusedField = .addressField
-//            alertMessage = LocalizedAlertText.please_select_your_address
-//        } else if apartmentzone.isEmpty {
-//            focusedField = .apartmentzoneField
-//            alertMessage = LocalizedAlertText.please_enter_your_apartmentzone_name
-//        } else if additionalDirection.isEmpty {
-//            focusedField = .additionalDirectionField
-//            alertMessage = LocalizedAlertText.please_enter_your_additional_direction
-//        } else if city.isEmpty {
-//            focusedField = .lastNameField
-//            alertMessage = LocalizedAlertText.please_enter_your_city_name
-//        } else {
-//            isValid = true
-//        }
-//        return isValid
-//    }
+    func validate() -> Bool {
+        var isValid: Bool = false
+        if information.isEmpty {
+            focusedField = .informationField
+            alertMessage = LocalizedAlertText.add_something_about_you_and_your_experience
+        } else if (nationality ?? "").isEmpty {
+            focusedField = .nationalityField
+            alertMessage = LocalizedAlertText.please_select_your_nationality
+        } else if (documentType ?? "").isEmpty {
+            focusedField = .documentTypeField
+            alertMessage = LocalizedAlertText.please_select_your_document_type
+        } else if documentNumber.isEmpty {
+            focusedField = .documentNumberField
+            alertMessage = LocalizedAlertText.please_enter_your_document_number
+        } else if document.isEmpty {
+            focusedField = .documentField
+            alertMessage = LocalizedAlertText.please_upload_your_document
+        } else if (organization ?? "").isEmpty {
+            focusedField = .organizationField
+            alertMessage = LocalizedAlertText.please_select_your_organization
+        } else if organizationDocNumber.isEmpty {
+            focusedField = .organizationDocNumberField
+            alertMessage = LocalizedAlertText.please_enter_your_organization_doc_number
+        } else if organizationDocument.isEmpty {
+            focusedField = .organizationDocumentField
+            alertMessage = LocalizedAlertText.please_upload_your_organization_document
+        } else {
+            isValid = true
+        }
+        return isValid
+    }
     
     func callSupplierAddInformationApi(compilation: @escaping (_ status: Bool) -> Void) {
         compilation(true)

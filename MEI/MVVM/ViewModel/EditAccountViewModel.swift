@@ -30,41 +30,43 @@ class EditAccountViewModel: ObservableObject {
     
     func validate() -> Bool {
         var isValid: Bool = false
-        if firstName.isEmpty {
+        if firstName.removeWhitespaces().isEmpty {
             focusedField = .firstNameField
             alertMessage = LocalizedAlertText.please_enter_your_first_name.localized()
-        } else if lastName.isEmpty {
-            focusedField = .lastNameField
-            alertMessage = LocalizedAlertText.please_enter_your_last_name.localized()
-        } else if companyName.isEmpty {
-            focusedField = .companyNameField
-            alertMessage = LocalizedAlertText.please_enter_your_company_name.localized()
+//        } else if lastName.removeWhitespaces().isEmpty {
+//            focusedField = .lastNameField
+//            alertMessage = LocalizedAlertText.please_enter_your_last_name.localized()
+//        } else if companyName.isEmpty {
+//            focusedField = .companyNameField
+//            alertMessage = LocalizedAlertText.please_enter_your_company_name.localized()
         } else if (gender?.isEmpty == true) || (genderIndex == nil) {
 //            focusedField = .genderField
             alertMessage = LocalizedAlertText.please_select_your_gender.localized()
-        } else if address.isEmpty {
+        } else if address.removeWhitespaces().isEmpty {
             focusedField = .addressField
             alertMessage = LocalizedAlertText.please_select_your_address.localized()
-        } else if apartmentzone.isEmpty {
-            focusedField = .apartmentzoneField
-            alertMessage = LocalizedAlertText.please_enter_your_apartmentzone_name.localized()
-        } else if additionalDirection.isEmpty {
-            focusedField = .additionalDirectionField
-            alertMessage = LocalizedAlertText.please_enter_your_additional_direction.localized()
-        } else if city.isEmpty {
-            focusedField = .lastNameField
-            alertMessage = LocalizedAlertText.please_enter_your_city_name.localized()
+//        } else if apartmentzone.isEmpty {
+//            focusedField = .apartmentzoneField
+//            alertMessage = LocalizedAlertText.please_enter_your_apartmentzone_name.localized()
+//        } else if additionalDirection.isEmpty {
+//            focusedField = .additionalDirectionField
+//            alertMessage = LocalizedAlertText.please_enter_your_additional_direction.localized()
+//        } else if city.isEmpty {
+//            focusedField = .lastNameField
+//            alertMessage = LocalizedAlertText.please_enter_your_city_name.localized()
         } else {
             isValid = true
         }
         return isValid
     }
     
-//    func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
-//        compilation(true)
-//    }
-    
     func callEditAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
+        callUpdateUserApi { status in
+            compilation(status)
+        }
+    }
+
+    private func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: getGenderByTag(genderIndex), company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
         let reqestDict = updateUserParams(request: params)
@@ -84,19 +86,48 @@ class EditAccountViewModel: ObservableObject {
                 compilation(false)
             }
         }
+    } 
+    
+    //Request
+     private func updateUserParams(request: CreateUpdateUserRequest) -> [String:String] {
+         var param: [String:String] = [:]
+         param["first_name"] = request.first_name
+         param["last_name"] = request.last_name
+         param["gender"] = request.gender
+         param["company_name"] = request.company_name
+         param["address"] = request.address
+         param["apartment_zone"] = request.apartment_zone
+         param["additional_direction"] = request.additional_direction
+         param["city"] = request.city
+         return param
+     }
+    
+    func callProfileApi(compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
+        APIServices().callProfile() { response in
+            DispatchQueue.main.async { [self] in
+                isLoading = false
+                errorMessage = response?.message ?? ""
+                alertMessage = response?.message ?? ""
+                firstName = response?.data?.first_name ?? Prefs.shared.isFirstName
+                lastName = response?.data?.last_name ?? Prefs.shared.isLastName
+                genderIndex = getTagByGender(response?.data?.gender)
+                gender = getGenderByTag(genderIndex)
+                companyName = response?.data?.company_name ?? ""
+                address = response?.data?.address ?? ""
+                apartmentzone = response?.data?.apartment_zone ?? ""
+                additionalDirection = response?.data?.additional_direction ?? ""
+                city = response?.data?.city ?? ""
+                compilation(response?.statusCode == 200)
+            }
+        } failure: { error in
+            DispatchQueue.main.async { [self] in
+                isLoading = false
+                errorMessage = error
+                alertMessage = error
+                compilation(false)
+            }
+        }
     }
     
-   //Request
-        private func updateUserParams(request: CreateUpdateUserRequest) -> [String:String] {
-            var param: [String:String] = [:]
-            param["first_name"] = request.first_name
-            param["last_name"] = request.last_name
-            param["gender"] = request.gender
-            param["company_name"] = request.company_name
-            param["address"] = request.address
-            param["apartment_zone"] = request.apartment_zone
-            param["additional_direction"] = request.additional_direction
-            param["city"] = request.city
-            return param
-        }
 }

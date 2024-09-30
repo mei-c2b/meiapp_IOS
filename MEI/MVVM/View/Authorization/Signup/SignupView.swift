@@ -24,9 +24,10 @@ struct SignupView: View {
     @State private var showingAlert = false
     @State private var isSuccess = false
     @State private var alertMessage: String?
+    @State private var scrollViewProxy: ScrollViewProxy?
     
-    @FocusState var isEmailFocused:Bool
-    @FocusState var isPasswordFocused:Bool
+//    @FocusState var isEmailFocused:Bool
+//    @FocusState var isPasswordFocused:Bool
     
     
     //MARK: View
@@ -52,62 +53,62 @@ struct SignupView: View {
 //                }
 //            }
             GeometryReader{ gr_main in
-                ScrollView {
-                    VStack(spacing: 0, content: {
-                        //TopView : skip button view
-                        HStack(content: {
+                ScrollViewReader { reader in
+                    ScrollView {
+                        VStack(spacing: 0, content: {
+                            //TopView : skip button view
+                            HStack(content: {
+                                Spacer()
+                                Text(LocalizedText.skip.localized())
+                                    .font(MeiFontMontserrat.medium(size: 16.0))
+                                Image(.iconSkip)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 21, height: 21)
+                            })
+                            .onTapGesture {
+                                actionSkip()
+                            }
+                            .padding(20)
                             Spacer()
-                            Text(LocalizedText.skip.localized())
-                                .font(MeiFontMontserrat.medium(size: 16.0))
-                            Image(.iconSkip)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 21, height: 21)
-                        })
-                        .onTapGesture {
-                            actionSkip()
-                        }
-                        .padding(20)
-                        Spacer()
-                            .frame(height: 66.0)
-                        //SignupView : title and subtitle
-                        Text(LocalizedText.sign_up.localized())
-                            .font(MeiFontMontserrat.extraBold(size: 22))
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 30.0)
-                        Spacer().frame(height: 6.0)
-                        TitleUnderlineView()
-                        Spacer().frame(height: 15.0)
-                        Text(LocalizedText.create_a_new_account.localized())
-                            .font(MeiFontMontserrat.medium(size: 15.0))
-                            .foregroundColor(MeiColor.gray)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal, 30.0)
-                        //input fields : email and password
-                        //                GeometryReader(content: { centerProxy in
-                        VStack {
-                            Spacer()
-                                .frame(height: 120.0)
-                            VStack(spacing: 29.0) {
-                                //Email Textfield
+                                .frame(height: 66.0)
+                            //SignupView : title and subtitle
+                            Text(LocalizedText.sign_up.localized())
+                                .font(MeiFontMontserrat.extraBold(size: 22))
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal, 30.0)
+                            Spacer().frame(height: 6.0)
+                            TitleUnderlineView()
+                            Spacer().frame(height: 15.0)
+                            Text(LocalizedText.create_a_new_account.localized())
+                                .font(MeiFontMontserrat.medium(size: 15.0))
+                                .foregroundColor(MeiColor.gray)
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal, 30.0)
+                            //input fields : email and password
+                            //                GeometryReader(content: { centerProxy in
+                            VStack {
+                                Spacer()
+                                    .frame(height: 120.0)
+                                VStack(spacing: 29.0) {
+                                    //Email Textfield
                                     VStack(spacing: 6.0) {
                                         HStack {
                                             Image(.iconEmail)
-                                                    .resizable()
-                                                    .aspectRatio(contentMode: .fit)
-                                                    .frame(width: 14.3, height: 11)
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                                .frame(width: 14.3, height: 11)
                                             Text(LocalizedText.email.localized().uppercased())
                                                 .font(MeiFontMontserrat.bold(size: 14.0))
                                             Spacer()
                                         }
                                         HStack(spacing: 14.0) {
-                                         
-                                          
-                                                    TextField(LocalizedText.enterEmailAddress___.localized(), text: $viewModel.email, onEditingChanged: { (editingChanged) in
-                                                       
-                                                    })
-                                                    .font(MeiFontMontserrat.medium(size: 13.0))
-                                                    .keyboardType(.emailAddress)
+                                            TextField(LocalizedText.enterEmailAddress___.localized(), text: $viewModel.email, onEditingChanged: { (editingChanged) in
+                                                
+                                            })
+                                            .font(MeiFontMontserrat.medium(size: 13.0))
+                                            .keyboardType(.emailAddress)
+                                            .focused($focusedField, equals: .emailField)
                                         }
                                         .padding(.horizontal, 14.0)
                                         .frame(height: 48.0)
@@ -119,99 +120,108 @@ struct SignupView: View {
                                         .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
                                     }
                                     .padding(0)
-                                
-                                
-                                //Password Textfield
-                                VStack(spacing: 6.0) {
-                                    HStack {
-                                        Image(.iconPassword)
+                                    .id(Field.emailField)
+                                    .onTapGesture { focusedField = .emailField; scrollViewProxy?.scrollTo(Field.emailField)}
+                                    
+                                    //Password Textfield
+                                    VStack(spacing: 6.0) {
+                                        HStack {
+                                            Image(.iconPassword)
                                                 .resizable()
                                                 .aspectRatio(contentMode: .fit)
                                                 .frame(width: 13, height: 14)
-                                        Text(LocalizedText.password.localized().uppercased())
-                                            .font(MeiFontMontserrat.bold(size: 14.0))
-                                        Spacer()
-                                    }
-                                    HStack(spacing: 14.0) {
-                                        if (isSecurePasswordEntry == true) {
-                                            SecureField(LocalizedText.enter_password___.localized(), text: $viewModel.password, onCommit: {
-                                               
-                                            })
+                                            Text(LocalizedText.password.localized().uppercased())
+                                                .font(MeiFontMontserrat.bold(size: 14.0))
+                                            Spacer()
+                                        }
+                                        HStack(spacing: 14.0) {
+                                            if (isSecurePasswordEntry == true) {
+                                                SecureField(LocalizedText.enter_password___.localized(), text: $viewModel.password, onCommit: {
+                                                    
+                                                })
                                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                                 .keyboardType(.asciiCapable)
-                                        } else {
-                                            TextField(LocalizedText.enter_password___.localized(), text: $viewModel.password, onEditingChanged: { (editingChanged) in
-                                               
-                                            })
-                                            .font(MeiFontMontserrat.medium(size: 13.0))
-                                            .keyboardType(.asciiCapable)
-                                        }
-                                      
+                                                .focused($focusedField, equals: .passwordField)
+                                            } else {
+                                                TextField(LocalizedText.enter_password___.localized(), text: $viewModel.password, onEditingChanged: { (editingChanged) in
+                                                    
+                                                })
+                                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                                .keyboardType(.asciiCapable)
+                                                .focused($focusedField, equals: .passwordField)
+                                            }
+                                            
                                             Button(action: {
                                                 print("Show password toggle button")
                                                 self.isSecurePasswordEntry.toggle()
                                             }) {
                                                 
                                                 Image(self.isSecurePasswordEntry ? .iconShowpassword : .iconHidepassword)
-//                                                        .renderingMode(.template)
-                                                        .resizable()
-                                                        .aspectRatio(contentMode: .fit)
-//                                                        .foregroundColor(color)
-                                                        .frame(width: 19.0, height: 19.0)
+                                                //                                                        .renderingMode(.template)
+                                                    .resizable()
+                                                    .aspectRatio(contentMode: .fit)
+                                                //                                                        .foregroundColor(color)
+                                                    .frame(width: 19.0, height: 19.0)
                                                 
                                             }
+                                        }
+                                        .padding(.horizontal, 14.0)
+                                        .frame(height: 48.0)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 8)
+                                                .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                                                .padding(.all, 1)
+                                        )
+                                        .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
                                     }
-                                    .padding(.horizontal, 14.0)
-                                    .frame(height: 48.0)
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 8)
-                                            .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
-                                            .padding(.all, 1)
-                                    )
-                                    .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                                    .padding(0)
+                                    .id(Field.passwordField)
+                                    .onTapGesture { focusedField = .passwordField; scrollViewProxy?.scrollTo(Field.passwordField)}
                                 }
-                                .padding(0)
+                                .padding(.horizontal,20.0)
+                                Spacer()
+                                    .frame(minHeight: 100.0)
                             }
-                            .padding(.horizontal,20.0)
-                            Spacer()
-                                .frame(minHeight: 100.0)
-                        }
-                        //                    .frame(height: centerProxy.size.height)
-                        //
-                        //                })
-                        VStack(spacing: 18.0) {
-                            HStack(spacing: 5.0) {                                Text(self.viewModel.signupAttributtedString)
-                                    .onTapGesture {
-                                        actionLogin()
-                                    }
+                            //                    .frame(height: centerProxy.size.height)
+                            //
+                            //                })
+                            VStack(spacing: 18.0) {
+                                HStack(spacing: 5.0) {                                Text(self.viewModel.signupAttributtedString)
+                                        .onTapGesture {
+                                            actionLogin()
+                                        }
+                                }
+                                Button {
+                                    actionSignupButton()
+                                } label: {
+                                    Text(LocalizedText.sign_up.localized().uppercased())
+                                        .font(MeiFontMontserrat.extraBold(size: 16.0))
+                                        .foregroundColor(MeiColor.white)
+                                        .frame(maxWidth: .infinity)
+                                        .contentShape(Rectangle())
+                                }
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(LinearGradient.buttonGradient)
+                                .clipShape(RoundedRectangle(cornerRadius: 7.0))
+                                .alert(isPresented: $showingAlert) {
+                                    Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                                        if isSuccess {
+                                            //                                        isActivePersonalDetailView = true
+                                            self.dismiss()
+                                            isSuccess = false
+                                        }
+                                    })
+                                }
                             }
-                            Button {
-                                actionSignupButton()
-                            } label: {
-                                Text(LocalizedText.sign_up.localized().uppercased())
-                                    .font(MeiFontMontserrat.extraBold(size: 16.0))
-                                    .foregroundColor(MeiColor.white)
-                                    .frame(maxWidth: .infinity)
-                                    .contentShape(Rectangle())
-                            }
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50)
-                            .background(LinearGradient.buttonGradient)
-                            .clipShape(RoundedRectangle(cornerRadius: 7.0))
-                            .alert(isPresented: $showingAlert) {
-                                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
-                                    if isSuccess {
-//                                        isActivePersonalDetailView = true
-                                        self.dismiss()
-                                        isSuccess = false
-                                    }
-                                })
-                                    }
-                        }
-                        .padding(20.0)
-                    })
-                    .navigationBarHidden(true)
-                    .frame(minHeight: gr_main.size.height)
+                            .padding(20.0)
+                        })
+                        .navigationBarHidden(true)
+                        .frame(minHeight: gr_main.size.height)
+                    }
+                    .onAppear{
+                        scrollViewProxy = reader
+                    }
                 }
             }
             if viewModel.isLoading {

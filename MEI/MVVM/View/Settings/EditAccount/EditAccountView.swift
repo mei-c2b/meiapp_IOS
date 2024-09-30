@@ -26,7 +26,7 @@ struct EditAccountView: View {
     var genderOption = [
         "Male".localized(),
         "Female".localized(),
-        "Other".localized()
+        "Non identified".localized()
        ]
     @ObservedObject var keyboard: KeyboardObserver = KeyboardObserver()
     
@@ -41,23 +41,33 @@ struct EditAccountView: View {
     //MARK: View
     var body: some View {
         //ContentView
-//        NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView) {
-//            EmptyView()
-//        }
-        VStack {
-            editAccountHeader
-            editAccountTextFields
-            if keyboard.height <= 0 {
-                editAccountNextBottomButton
+        ZStack {
+            //        NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView) {
+            //            EmptyView()
+            //        }
+            VStack {
+                editAccountHeader
+                editAccountTextFields
+                if keyboard.height <= 0 {
+                    editAccountNextBottomButton
+                }
             }
-        }
-//        .ignoresSafeArea(.keyboard)
-        .onTapGesture {
-            //hide keyboard outside on view tapped
-//            hideKeyboard()
-        }
-        .alert(isPresented: $showingAlert) {
-            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            .task {
+                viewModel.callProfileApi { status in
+                    showingAlert = !status
+                }
+            }
+            //        .ignoresSafeArea(.keyboard)
+            .onTapGesture {
+                //hide keyboard outside on view tapped
+                //            hideKeyboard()
+            }
+            .alert(isPresented: $showingAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
     }
     
@@ -198,8 +208,6 @@ struct EditAccountView: View {
                     Spacer()
                 }
                 HStack(spacing: 14.0) {
-                 
-                  
                             TextField(LocalizedText.enter_first_name.localized(), text: $viewModel.firstName, onEditingChanged: { (editingChanged) in
                                
                             })
@@ -218,6 +226,7 @@ struct EditAccountView: View {
             }
             .padding(0)
             .id(Field.firstNameField)
+            .onTapGesture { isFirstNameFocused = true; scrollViewProxy?.scrollTo(Field.firstNameField) }
     }
     private var lastNameTextField: some View {   //LastName Textfield
             VStack(spacing: 6.0) {
@@ -231,17 +240,12 @@ struct EditAccountView: View {
                     Spacer()
                 }
                 HStack(spacing: 14.0) {
-                 
-                  
                             TextField(LocalizedText.enter_last_name.localized(), text: $viewModel.lastName, onEditingChanged: { (editingChanged) in
                                
                             })
                             .font(MeiFontMontserrat.medium(size: 13.0))
                             .keyboardType(.alphabet)
                             .focused($isLastNameFocused)
-                            .onTapGesture {
-                                scrollViewProxy?.scrollTo(Field.lastNameField)
-                            }
                 }
                 .padding(.horizontal, 14.0)
                 .frame(height: 48.0)
@@ -254,6 +258,7 @@ struct EditAccountView: View {
             }
             .padding(0)
             .id(Field.lastNameField)
+            .onTapGesture { isLastNameFocused = true; scrollViewProxy?.scrollTo(Field.lastNameField) }
     }
     private var companyNameTextField: some View {   //CompanyName Textfield
             VStack(spacing: 6.0) {
@@ -267,17 +272,12 @@ struct EditAccountView: View {
                     Spacer()
                 }
                 HStack(spacing: 14.0) {
-                 
-                  
                             TextField(LocalizedText.enter_company_name___.localized(), text: $viewModel.companyName, onEditingChanged: { (editingChanged) in
                                
                             })
                             .font(MeiFontMontserrat.medium(size: 13.0))
                             .keyboardType(.alphabet)
                             .focused($isCompanyNameFocused)
-                            .onTapGesture {
-                                scrollViewProxy?.scrollTo(Field.companyNameField)
-                            }
                 }
                 .padding(.horizontal, 14.0)
                 .frame(height: 48.0)
@@ -290,6 +290,7 @@ struct EditAccountView: View {
             }
             .padding(0)
             .id(Field.companyNameField)
+            .onTapGesture { isCompanyNameFocused = true; scrollViewProxy?.scrollTo(Field.companyNameField) }
     }
     private var addressTextField: some View {   //Address Textfield
             VStack(spacing: 6.0) {
@@ -303,17 +304,12 @@ struct EditAccountView: View {
                     Spacer()
                 }
                 HStack(spacing: 14.0) {
-                 
-                  
                             TextField(LocalizedText.select_address.localized(), text: $viewModel.address, onEditingChanged: { (editingChanged) in
                                
                             })
                             .font(MeiFontMontserrat.medium(size: 13.0))
                             .keyboardType(.asciiCapable)
                             .focused($isAddressFocused)
-                            .onTapGesture {
-                                scrollViewProxy?.scrollTo(Field.addressField)
-                            }
                 }
                 .padding(.horizontal, 14.0)
                 .frame(height: 48.0)
@@ -326,6 +322,7 @@ struct EditAccountView: View {
             }
             .padding(0)
             .id(Field.addressField)
+            .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField) }
     }
     private var apartmentzoneTextField: some View {   //Apartmentzone Textfield
             VStack(spacing: 6.0) {
@@ -339,17 +336,12 @@ struct EditAccountView: View {
                     Spacer()
                 }
                 HStack(spacing: 14.0) {
-                 
-                  
                             TextField(LocalizedText.enter_apartment_zone.localized(), text: $viewModel.apartmentzone, onEditingChanged: { (editingChanged) in
                                
                             })
                             .font(MeiFontMontserrat.medium(size: 13.0))
                             .keyboardType(.asciiCapable)
                             .focused($isApartmentzoneFocused)
-                            .onTapGesture {
-                                scrollViewProxy?.scrollTo(Field.apartmentzoneField)
-                            }
                 }
                 .padding(.horizontal, 14.0)
                 .frame(height: 48.0)
@@ -362,6 +354,7 @@ struct EditAccountView: View {
             }
             .padding(0)
             .id(Field.apartmentzoneField)
+            .onTapGesture { isApartmentzoneFocused = true; scrollViewProxy?.scrollTo(Field.apartmentzoneField) }
     }
     private var additionalDirectionTextField: some View {   //AdditionalDirection Textfield
             VStack(spacing: 6.0) {
@@ -375,8 +368,6 @@ struct EditAccountView: View {
                     Spacer()
                 }
                 HStack(spacing: 14.0) {
-                 
-                  
                             TextField(LocalizedText.enter_directions.localized(), text: $viewModel.additionalDirection, onEditingChanged: { (editingChanged) in
                                
                             })
@@ -395,6 +386,7 @@ struct EditAccountView: View {
             }
             .padding(0)
             .id(Field.additionalDirectionField)
+            .onTapGesture { isAdditionalDirectionFocused = true; scrollViewProxy?.scrollTo(Field.additionalDirectionField) }
     }
     private var cityTextField: some View {   //City Textfield
             VStack(spacing: 6.0) {
@@ -408,8 +400,6 @@ struct EditAccountView: View {
                     Spacer()
                 }
                 HStack(spacing: 14.0) {
-                 
-                  
                             TextField(LocalizedText.enter_city.localized(), text: $viewModel.city, onEditingChanged: { (editingChanged) in
                                
                             })
@@ -428,6 +418,7 @@ struct EditAccountView: View {
             }
             .padding(0)
             .id(Field.cityField)
+            .onTapGesture { isCityFocused = true; scrollViewProxy?.scrollTo(Field.cityField) }
     }
     
     var editAccountNextBottomButton: some View {

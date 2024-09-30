@@ -17,6 +17,7 @@ struct ServerURL {
     static let profile = baseUrl+"auth/profile"
     static let logout = baseUrl+"auth/logout"
     static let updateUser = baseUrl+"auth/update-user"
+    static let categories = baseUrl+"categories"
 }
 
 //MARK: Request
@@ -147,7 +148,23 @@ struct CreateVerifyEmailResponse: Codable {
 }
 
 struct CreateUpdateUserResponse: Codable {
+    var data: User?
     var message : String?
     var status : Bool?
     var statusCode : Int?
+}
+
+struct CreateProfileResponse: Codable {
+    var data: User?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateCategoryResponse: Codable {
+    var id : Int?
+    var parent_id : String?
+    var name : String?
+    var icon_path : String?
+    var sub_categories : [SubCategory]?
 }

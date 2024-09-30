@@ -27,3 +27,16 @@ class UsersViewModel: ObservableObject {
         }).store(in: &cancellables)
     }
 }
+
+//struct UserListView: View {
+//    @StateObject var viewModel = UsersViewModel(userService: UserService())
+//    
+//    var body: some View {
+//        List(viewModel.users) { user in
+//            Text(user.name)
+//        }
+//        .onAppear {
+//            viewModel.fetchUsers()
+//        }
+//    }
+//}

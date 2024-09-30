@@ -49,6 +49,10 @@ struct TextFieldDropDownView: View {
                         self.showingDropDown = false
                     }
                 }
+                .onAppear{
+                        print("textField drop down: hide keyboard")
+                        hideKeyboard()
+                }
             } label: {
                 HStack(spacing: 14.0) {
                     Text("\(selectedOption ?? placeholderText)")
@@ -78,6 +82,5 @@ struct TextFieldDropDownView: View {
                 self.showingDropDown = true
             })
         }
-        
     }
 }

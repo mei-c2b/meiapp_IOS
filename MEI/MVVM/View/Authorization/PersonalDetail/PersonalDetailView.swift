@@ -22,7 +22,7 @@ struct PersonalDetailView: View {
     var genderOption = [
         "Male".localized(),
         "Female".localized(),
-        "Other".localized()
+        "Non identified".localized()
        ]
     @FocusState var isCompanyNameFocused:Bool
     @FocusState var isAddressFocused:Bool

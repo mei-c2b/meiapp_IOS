@@ -7,8 +7,15 @@
 
 import Foundation
 
-struct User: Codable, Identifiable {
-    let id: Int
-    let name: String
+struct User: Codable {
+//    let id: Int?
+    let first_name: String?
+    let last_name: String?
+    let address: String?
+    let gender: String?
+    let company_name: String?
+    let city: String?
+    let apartment_zone: String?
+    let additional_direction: String?
+    let profile_img: String?
 }
-

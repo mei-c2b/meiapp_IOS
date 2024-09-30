@@ -12,7 +12,6 @@ struct HomeView: View {
     @StateObject var viewModel = HomeViewModel()
     @EnvironmentObject var appRootManager: AppRootManager
 //    @State private var isActiveLoginView: Bool = false
-    @State private var headerTitle = Prefs.shared.isAccessToken.isEmpty ? LocalizedText.hey.localized() : "\(LocalizedText.hey.localized()), John Doe"
     @State var isActiveServiceSupplierView: Bool = false
     
 //    @State var colorScheme: ColorScheme = .light
@@ -37,7 +36,12 @@ struct HomeView: View {
                                 HStack {
                                     VStack(spacing: 7.0) {
                                         HStack {
-                                            Text(headerTitle)
+                                            Text(Prefs.shared.isAccessToken.isEmpty
+                                                 ?
+                                                 LocalizedText.hey.localized()
+                                                 :
+                                                    LocalizedText.hey.localized() + ", " + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "John Doe" : Prefs.shared.isFirstName + " " + Prefs.shared.isLastName)
+                                            )
                                                 .font(MeiFontMontserrat.bold(size: 22.0))
                                                 .foregroundColor(MeiColor.white)
                                             Spacer()

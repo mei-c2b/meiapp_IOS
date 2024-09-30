@@ -128,7 +128,6 @@
 		2AC55AD62C365A4F0066EB0C /* MEITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55AD52C365A4F0066EB0C /* MEITests.swift */; };
 		2AC55AE02C365A4F0066EB0C /* MEIUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55ADF2C365A4F0066EB0C /* MEIUITests.swift */; };
 		2AC55AE22C365A4F0066EB0C /* MEIUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55AE12C365A4F0066EB0C /* MEIUITestsLaunchTests.swift */; };
-		2AC55AF62C3669D70066EB0C /* UserListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55AF52C3669D70066EB0C /* UserListView.swift */; };
 		2AC55AF82C366A050066EB0C /* UsersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55AF72C366A050066EB0C /* UsersViewModel.swift */; };
 		2AC55B022C366D630066EB0C /* UserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55B012C366D630066EB0C /* UserModel.swift */; };
 		2AD4C2482C50CFBD00E91ED7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD4C2472C50CFBD00E91ED7 /* SettingsView.swift */; };
@@ -171,6 +170,7 @@
 		2AFD19D62C52356D0056DE09 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AFD19D52C52356D0056DE09 /* ImagePicker.swift */; };
 		2AFD19D92C5253AB0056DE09 /* ServiceSupplierView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AFD19D82C5253AB0056DE09 /* ServiceSupplierView.swift */; };
 		2AFD19DB2C5255090056DE09 /* ServiceSupplierViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AFD19DA2C5255090056DE09 /* ServiceSupplierViewModel.swift */; };
+		2AFDA0ED2CAA79AB00A15166 /* HomeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AFDA0EC2CAA79AB00A15166 /* HomeModel.swift */; };
 		55392930707845B5038C8A13 /* Pods_MEI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D95A58A6F6EB4BB94F7C21F3 /* Pods_MEI.framework */; };
 		E8D54F4172EED81F9DAC5644 /* Pods_MEI_MEIUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AD2A834EAD4E469D01D88B1D /* Pods_MEI_MEIUITests.framework */; };
 /* End PBXBuildFile section */
@@ -317,7 +317,6 @@
 		2AC55ADB2C365A4F0066EB0C /* MEIUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MEIUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2AC55ADF2C365A4F0066EB0C /* MEIUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MEIUITests.swift; sourceTree = "<group>"; };
 		2AC55AE12C365A4F0066EB0C /* MEIUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MEIUITestsLaunchTests.swift; sourceTree = "<group>"; };
-		2AC55AF52C3669D70066EB0C /* UserListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserListView.swift; sourceTree = "<group>"; };
 		2AC55AF72C366A050066EB0C /* UsersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsersViewModel.swift; sourceTree = "<group>"; };
 		2AC55B012C366D630066EB0C /* UserModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserModel.swift; sourceTree = "<group>"; };
 		2AD4C2472C50CFBD00E91ED7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -360,6 +359,7 @@
 		2AFD19D52C52356D0056DE09 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		2AFD19D82C5253AB0056DE09 /* ServiceSupplierView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSupplierView.swift; sourceTree = "<group>"; };
 		2AFD19DA2C5255090056DE09 /* ServiceSupplierViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSupplierViewModel.swift; sourceTree = "<group>"; };
+		2AFDA0EC2CAA79AB00A15166 /* HomeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeModel.swift; sourceTree = "<group>"; };
 		3176F202389FD53360470CA3 /* Pods-MEITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MEITests.release.xcconfig"; path = "Target Support Files/Pods-MEITests/Pods-MEITests.release.xcconfig"; sourceTree = "<group>"; };
 		35EB6B2D5585C97BE5A688D6 /* Pods_MEITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MEITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5AE6C0B80A430756E9B75C35 /* Pods-MEITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MEITests.debug.xcconfig"; path = "Target Support Files/Pods-MEITests/Pods-MEITests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -952,6 +952,7 @@
 				2A399D7C2C9D764B008013AF /* ApiResponse.swift */,
 				2A01C8F52CA130E500CD0DCF /* LanguageModel.swift */,
 				2A6E72702CA176CB0024CDBE /* LoginModel.swift */,
+				2AFDA0EC2CAA79AB00A15166 /* HomeModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -983,7 +984,6 @@
 				2AE859042C492A67009767A5 /* MyQualification */,
 				2AC22A8A2C37C4B900F8C929 /* CommonView */,
 				2AC55AC62C365A4E0066EB0C /* ContentView.swift */,
-				2AC55AF52C3669D70066EB0C /* UserListView.swift */,
 				2AE859022C48F431009767A5 /* PaddingLabelHtmlStringView.swift */,
 			);
 			path = View;
@@ -1532,7 +1532,6 @@
 				2AE870092C4E44C300E436AC /* SupplierAddServiceViewModel.swift in Sources */,
 				2AF9AD652C3BF74E003A3F5E /* LoginViewModel.swift in Sources */,
 				2A084BF82C59069D0037D12B /* CongratulationsView.swift in Sources */,
-				2AC55AF62C3669D70066EB0C /* UserListView.swift in Sources */,
 				2AC22A962C38052900F8C929 /* Extension_string.swift in Sources */,
 				2ADDEC5D2C578E06009495C2 /* AdditionalDeliveryFeePopUpView.swift in Sources */,
 				2AD4C2482C50CFBD00E91ED7 /* SettingsView.swift in Sources */,
@@ -1588,6 +1587,7 @@
 				2AB964302C4A746E00102DB4 /* SupplierAddBusinessInformationViewModel.swift in Sources */,
 				2AC22A8F2C37CF2C00F8C929 /* Shape.swift in Sources */,
 				2A4F4E2C2C5CB0F1001BF261 /* UIViewExtensions.swift in Sources */,
+				2AFDA0ED2CAA79AB00A15166 /* HomeModel.swift in Sources */,
 				2AE7ED522C9D3C56004ADE72 /* APIManager.swift in Sources */,
 				2A9489D32C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift in Sources */,
 				2A6289892C3E844500717869 /* ForgotPasswordView.swift in Sources */,

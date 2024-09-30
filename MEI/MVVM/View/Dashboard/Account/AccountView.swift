@@ -31,6 +31,7 @@ struct AccountView: View {
         08:00 <span>&#8594;</span> 10:00
         """
     //MyQualificationView
+    
     var body: some View {
         ZStack {
             if (Prefs.shared.isAccessToken.isEmpty == true) {
@@ -208,7 +209,7 @@ struct AccountView: View {
                         .background(ignoresSafeAreaEdges: .top)
                     }
                     .frame(height: 44)
-                    Text("John Doe")
+                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "John Doe" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
                         .font(MeiFontMontserrat.bold(size: 20.0))
                         .foregroundColor(MeiColor.black)
                         .padding(.horizontal, 20)

@@ -22,6 +22,7 @@ struct APIServices {
             do {
                 if let data = response.data {
                     let createLoginResponse = try JSONDecoder().decode(CreateLoginResponse.self, from: data)
+                    usersPrefsData(firstName: createLoginResponse.data?.first_name, lastName: createLoginResponse.data?.last_name, profileImage: nil, email: nil)
                     success(createLoginResponse)
                 }
             } catch {
@@ -175,7 +176,32 @@ struct APIServices {
             do {
                 if let data = response.data {
                     let createUpdateUserResponse = try JSONDecoder().decode(CreateUpdateUserResponse.self, from: data)
+                    usersPrefsData(firstName: createUpdateUserResponse.data?.first_name, lastName: createUpdateUserResponse.data?.last_name, profileImage: createUpdateUserResponse.data?.profile_img, email: nil)
                     success(createUpdateUserResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+
+    // profile
+    func callProfile(parameters: Parameters? = nil, success: @escaping (_ result: CreateProfileResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+
+        APIManager.shared.callGetAPI(serverURL: ServerURL.profile, headers: headers, parameters: parameters, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createProfileResponse = try JSONDecoder().decode(CreateProfileResponse.self, from: data)
+                    
+                    usersPrefsData(firstName: createProfileResponse.data?.first_name, lastName: createProfileResponse.data?.last_name, profileImage: createProfileResponse.data?.profile_img, email: nil)
+                    
+                    success(createProfileResponse)
                 }
             } catch {
                 failure(FailureMessage(error.localizedDescription))
@@ -204,6 +230,17 @@ struct APIServices {
         }, failure: { error in
             failure(FailureMessage(error))
         })
+    }
+    
+}
+
+extension APIServices {
+    
+    private func usersPrefsData(firstName: String?, lastName: String?, profileImage: String?, email: String?) {
+        if let firstName = firstName { Prefs.shared.isFirstName = firstName }
+        if let lastName = lastName { Prefs.shared.isLastName = lastName }
+        if let profileImage = profileImage { Prefs.shared.isProfileImage = profileImage }
+        if let email = email { Prefs.shared.isEmail = email }
     }
     
 }

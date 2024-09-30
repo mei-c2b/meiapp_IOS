@@ -8,11 +8,11 @@
 import SwiftUI
 
 struct PaymentView: View {
-    
+    @EnvironmentObject var appRootManager: AppRootManager
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = PaymentViewModel()
     @State var selectedSubscriptionIndex: Int?
-    @State var isActiveDashboardView: Bool = false
+//    @State var isActiveDashboardView: Bool = false
     
     @State var subscriptions = [
         MeiSubscription(id: "1", price: 500.00, name: LocalizedText.monthly_subscription.localized(), currency_code: "US", currency_symbol: "$", creation_date: "23 july 2023", isActive: true),
@@ -21,9 +21,9 @@ struct PaymentView: View {
     
     var body: some View {
         VStack {
-            NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
-                EmptyView()
-            }
+//            NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
+//                EmptyView()
+//            }
             paymentHeaderView
             ScrollView() {
                 aboutPayment
@@ -175,7 +175,8 @@ struct PaymentView: View {
     func actionProceedButton() {
         debugPrint("action proceed button")
         if selectedSubscriptionIndex != nil {
-            self.isActiveDashboardView = true
+//            self.isActiveDashboardView = true
+            appRootManager.currentRoot = .dashboard
         }
     }
 
