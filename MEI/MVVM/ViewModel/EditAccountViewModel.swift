@@ -71,7 +71,8 @@ class EditAccountViewModel: ObservableObject {
         let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: getGenderByTag(genderIndex), company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
         let reqestDict = updateUserParams(request: params)
         
-        APIServices().callUpdateUser(parameters: reqestDict) { response in
+        APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: image) { response in
+//        APIServices().callUpdateUser(parameters: reqestDict) { response in
             DispatchQueue.main.async { [self] in
                 isLoading = false
                 errorMessage = response?.message ?? ""
@@ -89,8 +90,8 @@ class EditAccountViewModel: ObservableObject {
     } 
     
     //Request
-     private func updateUserParams(request: CreateUpdateUserRequest) -> [String:String] {
-         var param: [String:String] = [:]
+     private func updateUserParams(request: CreateUpdateUserRequest) -> [String:Any] {
+         var param: [String:Any] = [:]
          param["first_name"] = request.first_name
          param["last_name"] = request.last_name
          param["gender"] = request.gender

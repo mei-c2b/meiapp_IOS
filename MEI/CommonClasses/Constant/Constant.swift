@@ -588,3 +588,6 @@ public enum SelectedLanguage: String {
     case italian = "it"
     case german = "de"
 }
+
+//let provideAPIKey = "AIzaSyBFvxU1iHzA1HWiE22TP91oLvPn0ULGzfo"
+let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"

@@ -13,11 +13,13 @@ struct TextFieldDropDownView: View {
     var frameTitleIcon: CGSize?
     var title: String?
     
-    var selectionOption : [String]
+    @Binding var selectionOption : [String]
     @Binding var selectedOption : String?
     @Binding var tag: Int?
     @State private var showingDropDown: Bool = false
     var placeholderText: String = LocalizedText.__Select__.localized()
+    
+    var callbackSelectionOptionEmpty: (() -> Void)? = nil
     
     
     @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
@@ -41,17 +43,29 @@ struct TextFieldDropDownView: View {
                     Spacer()
                 }
             }
+            
             Menu {
-                ForEach(Array(selectionOption.enumerated()), id: \.offset){ index, item in
-                    Button(item) {
-                        self.tag = index
-                        self.selectedOption = item
-                        self.showingDropDown = false
+                if selectionOption.count == 0 {
+                    HStack {
+                        
+                    }.frame(height: 48.0)
+                        .onAppear{
+                            print("ontap")
+                            callbackSelectionOptionEmpty?()
+                            hideKeyboard()
+                        }
+                } else {
+                    ForEach(Array($selectionOption.enumerated()), id: \.offset){ index, $item in
+                        Button(item) {
+                            self.tag = index
+                            self.selectedOption = item
+                            self.showingDropDown = false
+                        }
                     }
-                }
-                .onAppear{
+                    .onAppear{
                         print("textField drop down: hide keyboard")
                         hideKeyboard()
+                    }
                 }
             } label: {
                 HStack(spacing: 14.0) {
@@ -79,8 +93,13 @@ struct TextFieldDropDownView: View {
             .background(MeiColor.white)
             .cornerRadius(8)
             .onTapGesture(perform: {
-                self.showingDropDown = true
+                //                self.showingDropDown = true
             })
+            .onDisappear{
+                print("textField drop down: onDisappear")
+                showingDropDown = false
+            }
+            
         }
     }
 }

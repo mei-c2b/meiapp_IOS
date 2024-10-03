@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import GooglePlaces
 
 struct SupplierAddInformationView: View {
     
@@ -14,11 +15,13 @@ struct SupplierAddInformationView: View {
     @StateObject var viewModel = SupplierAddInformationViewModel()
     @State private var showingAlert = false
     @State private var isActiveSupplierAddBusinessInformationView = false
+    @State private var selectedPlace: GMSPlace? = nil
+    @State private var showingPlacePicker = false
     
     @FocusState var isFirstNameFocused:Bool
     @FocusState var isLastNameFocused:Bool
     @FocusState var isGenderFocused:Bool
-    var genderOption = [
+    @State var genderOption = [
         "Male".localized(),
         "Female".localized(),
         "Non identified".localized()
@@ -122,7 +125,7 @@ struct SupplierAddInformationView: View {
                         //last_name
                         lastNameTextField
                         //gender
-                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
+                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: $genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
                             .id(Field.genderField)
                         //company_name
                         companyNameTextField
@@ -261,12 +264,34 @@ struct SupplierAddInformationView: View {
                 Spacer()
             }
             HStack(spacing: 14.0) {
-                TextField(LocalizedText.select_address.localized(), text: $viewModel.address, onEditingChanged: { (editingChanged) in
-                    
-                })
-                .font(MeiFontMontserrat.medium(size: 13.0))
-                .keyboardType(.asciiCapable)
-                .focused($isAddressFocused)
+//                TextField(LocalizedText.select_address.localized(), text: $viewModel.address, onEditingChanged: { (editingChanged) in
+//                    
+//                })
+//                .font(MeiFontMontserrat.medium(size: 13.0))
+//                .keyboardType(.asciiCapable)
+//                .focused($isAddressFocused)
+                if let place = selectedPlace {
+                    Text(place.formattedAddress ?? "Unkown")
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .onAppear{
+                            viewModel.city = place.name ?? ""
+                        }
+                        .onChange(of: selectedPlace) { newValue in
+                            if let place = newValue {
+                                viewModel.address = place.formattedAddress ?? ""
+                                viewModel.city = place.name ?? ""
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else if viewModel.address.isEmpty == false {
+                    Text(viewModel.address)
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(LocalizedText.select_address.localized())
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
             .padding(.horizontal, 14.0)
             .frame(height: 48.0)
@@ -279,7 +304,10 @@ struct SupplierAddInformationView: View {
         }
         .padding(0)
         .id(Field.addressField)
-        .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField) }
+        .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField); showingPlacePicker.toggle() }
+        .sheet(isPresented: $showingPlacePicker) {
+            PlacePickerView(selectedPlace: $selectedPlace)
+        }
     }
     private var apartmentzoneTextField: some View {   //Apartmentzone Textfield
         VStack(spacing: 6.0) {
@@ -347,6 +375,7 @@ struct SupplierAddInformationView: View {
         .id(Field.additionalDirectionField)
         .onTapGesture { isAdditionalDirectionFocused = true; scrollViewProxy?.scrollTo(Field.additionalDirectionField) }
     }
+    
     private var cityTextField: some View {   //City Textfield
         VStack(spacing: 6.0) {
             HStack {

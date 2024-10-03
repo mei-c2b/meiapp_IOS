@@ -10,6 +10,42 @@ public typealias FailureMessage = String
 
 public class APIManager {
   public static let shared = APIManager()
+    
+    
+//    func formDataApiHit() {
+//        
+//        AF.upload.
+//        (multipartFormData: { 
+//            
+//        }, with: <#T##any URLRequestConvertible#>
+//        
+//        Alamofire.upload(
+//              .POST,
+//              URLString: fullUrl, // http://httpbin.org/post
+//              multipartFormData: { multipartFormData in
+//                  multipartFormData.appendBodyPart(fileURL: imagePathUrl!, name: "photo")
+//                  multipartFormData.appendBodyPart(fileURL: videoPathUrl!, name: "video")
+//                  multipartFormData.appendBodyPart(data: Constants.AuthKey.dataUsingEncoding(NSUTF8StringEncoding, allowLossyConversion: false)!, name :"authKey")
+//                  multipartFormData.appendBodyPart(data: "\(16)".dataUsingEncoding(NSUTF8StringEncoding, allowLossyConversion: false)!, name :"idUserChallenge")
+//                  multipartFormData.appendBodyPart(data: "comment".dataUsingEncoding(NSUTF8StringEncoding, allowLossyConversion: false)!, name :"comment")
+//                  multipartFormData.appendBodyPart(data:"\(0.00)".dataUsingEncoding(NSUTF8StringEncoding, allowLossyConversion: false)!, name :"latitude")
+//                  multipartFormData.appendBodyPart(data:"\(0.00)".dataUsingEncoding(NSUTF8StringEncoding, allowLossyConversion: false)!, name :"longitude")
+//                  multipartFormData.appendBodyPart(data:"India".dataUsingEncoding(NSUTF8StringEncoding, allowLossyConversion: false)!, name :"location")
+//              },
+//              encodingCompletion: { encodingResult in
+//                  switch encodingResult {
+//                  case .Success(let upload, _, _):
+//                      upload.responseJSON { request, response, JSON, error in
+//
+//
+//                      }
+//                  case .Failure(let encodingError):
+//
+//                  }
+//              }
+//          )
+//
+//    }
   
   func callPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
     
@@ -31,7 +67,9 @@ public class APIManager {
       
       print("parameters are \(parameters!)")
     // Network request
-      AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.prettyPrinted, headers: headers)
+      
+      
+      AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
       .responseJSON { response in
           print("callPostAPI is \(response)")
         switch response.result {
@@ -106,8 +144,7 @@ public class APIManager {
     }
     
     
-    
-    func callMultipartFormDataAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, files: [String:Any]? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callMultipartFormDataPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, files: [String:Any]? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
         
         guard var endUrl = URLComponents(string: "\(serverURL)") else {
             failure("Invalid URL")
@@ -144,7 +181,11 @@ public class APIManager {
                  
                     if let image = value as? UIImage {
                         if let imageData = image.jpegData(compressionQuality: 0.5) {
-                            multipartFormData.append(imageData, withName: "file", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+                            if key == "profile_img" {
+                                multipartFormData.append(imageData, withName: "profile_img", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+                            } else {
+                                multipartFormData.append(imageData, withName: "file", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+                            }
                         }
                     }
                     
@@ -152,28 +193,82 @@ public class APIManager {
             }
             }, to: endUrl, method: .post , headers: headers)
                 .responseJSON(completionHandler: { (response) in
-                    
-                    print(response)
-                    
                     if let err = response.error{
                         print(err)
 //                        onError?(err)
+                        print("err is \(err.localizedDescription)")
                         failure(err.localizedDescription)
                         return
                     }
                     print("Succesfully uploaded")
-                    
-                    let json = response.self
-               
-                    if (json != nil)
-                    {
-//                        let jsonObject = JSON(json!)
-//                        print(jsonObject)
-                    }
+                    print("response is \(response)")
+                    success(response)
                 })
           
     }
     
-  
+    func callMultipartFormDataPutAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, files: [String:Any]? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+        
+        guard var endUrl = URLComponents(string: "\(serverURL)") else {
+            failure("Invalid URL")
+            return
+        }
+        
+//        multipartFormData.append(image!.jpegData(compressionQuality: 0.5)!, withName: "upload_data" , fileName: "file.jpeg", mimeType: "image/jpeg")
+        
+        
+        AF.upload(multipartFormData: { multipartFormData in
+                
+            for (key, value) in (parameters ?? [:]) {
+                    if let temp = value as? String {
+                        multipartFormData.append(temp.data(using: .utf8)!, withName: key)
+                    }
+                    if let temp = value as? Int {
+                        multipartFormData.append("\(temp)".data(using: .utf8)!, withName: key)
+                    }
+                    if let temp = value as? NSArray {
+                        temp.forEach({ element in
+                            let keyObj = key + "[]"
+                            if let string = element as? String {
+                                multipartFormData.append(string.data(using: .utf8)!, withName: keyObj)
+                            } else
+                                if let num = element as? Int {
+                                    let value = "\(num)"
+                                    multipartFormData.append(value.data(using: .utf8)!, withName: keyObj)
+                            }
+                        })
+                    }
+                }
+            if let files = files {
+                for (key, value) in files {
+                 
+                    if let image = value as? UIImage {
+                        if let imageData = image.jpegData(compressionQuality: 0.5) {
+                            if key == "profile_img" {
+                                multipartFormData.append(imageData, withName: "profile_img", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+                            } else {
+                                multipartFormData.append(imageData, withName: "file", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+                            }
+                        }
+                    }
+                    
+                }
+            }
+            }, to: endUrl, method: .put , headers: headers)
+                .responseJSON(completionHandler: { (response) in
+                    if let err = response.error{
+                        print(err)
+//                        onError?(err)
+                        print("err is \(err.localizedDescription)")
+                        failure(err.localizedDescription)
+                        return
+                    }
+                    print("Succesfully uploaded")
+                    print("response is \(response)")
+                    success(response)
+                })
+          
+    }
+
 
 }

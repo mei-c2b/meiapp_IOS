@@ -55,6 +55,8 @@ class LoginViewModel: ObservableObject {
             isLoading = true
             let requestDict = loginParams(request: CreateLoginRequest(username: email.lowercased(), password: password, time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token: "testv", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             
+//            ["fcm_token": "testv", "username": "h@g.com", "password": "Testgshs", "time_zone": "asia/kolkata", "language_id": "1", "ip_address": "0.0.0.0", "device_type": "iOS"]
+            
             APIServices.shared.callCreateLogin(parameters: requestDict) { response in
                 DispatchQueue.main.async {
                     self.isLoading = false
@@ -79,16 +81,30 @@ class LoginViewModel: ObservableObject {
     }
     
     //Request
-    private func loginParams(request: CreateLoginRequest) -> [String:Any] {
-        var param: [String:Any] = [:]
-        param["username"] = request.username
-        param["password"] = request.password
-        param["time_zone"] = request.time_zone?.lowercased()
-        param["fcm_token"] = request.fcm_token
-        param["device_type"] = request.device_type
-        param["language_id"] = request.language_id
-        param["ip_address"] = request.ip_address
+//    private func loginParams(request: CreateLoginRequest) -> [String:Any] {
+//        var param: [String:Any] = [:]
+//        param["username"] = request.username
+//        param["password"] = request.password
+//        param["time_zone"] = request.time_zone?.lowercased()
+//        param["fcm_token"] = request.fcm_token
+//        param["device_type"] = request.device_type
+//        param["language_id"] = request.language_id
+//        param["ip_address"] = request.ip_address
+//
+//        return param
+//    }
+    
+    private func loginParams(request: CreateLoginRequest) -> [String:String] {
+        var param: [String:String] = [:]
+        param["username"] = request.username ?? ""
+        param["password"] = request.password ?? ""
+        param["time_zone"] = request.time_zone ?? ""
+        param["fcm_token"] = request.fcm_token ?? ""
+        param["device_type"] = request.device_type ?? ""
+        param["language_id"] = "\(request.language_id ?? 0)"
+        param["ip_address"] = request.ip_address ?? ""
 
         return param
     }
 }
+

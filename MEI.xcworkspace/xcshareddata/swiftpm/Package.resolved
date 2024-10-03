@@ -1,5 +1,5 @@
 {
-  "originHash" : "d9987105155bbf5849db612778cbfec7791dd2e824cc740fd3be3ff2a9040103",
+  "originHash" : "d2c0cd00730c934c838ea903f7f5f13eb8fae2f7818975450ce69b4b0d3de654",
   "pins" : [
     {
       "identity" : "swiftui-tooltip",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "3bef9a21e2bcf1d0f078ddf6731c3c8996f32c3e",
         "version" : "1.4.0"
+      }
+    },
+    {
+      "identity" : "swiftycrop",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/benedom/SwiftyCrop",
+      "state" : {
+        "branch" : "master",
+        "revision" : "6ee0b98647d8068066b8c77876acb868ad2294a5"
       }
     }
   ],

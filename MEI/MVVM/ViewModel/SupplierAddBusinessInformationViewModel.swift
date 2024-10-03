@@ -16,10 +16,12 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var documentTypeIndex: Int?
     @Published var documentNumber: String = ""
     @Published var document: String = ""
+    @Published var selectedDocument: UIImage? = nil
     @Published var organization: String?
     @Published var organizationIndex: Int?
     @Published var organizationDocNumber: String = ""
     @Published var organizationDocument: String = ""
+    @Published var selectedOrganizationDocument: UIImage? = nil
     
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
@@ -27,30 +29,18 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
 
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
+    
+    
+    @Published var selectionNationalityString: [String] = []
+    @Published var selectionNationality: [Country] = []
+    
+    @Published var selectionOrganizationString: [String] = []
+    @Published var selectionOrganization: [Organization] = []
+    
+    @Published var selectionDocumentTypeString: [String] = []
+    @Published var selectionDocumentType: [DocumentTypeNew] = []
 
-    
-    
-    var selectionNationality = [
-           "United State",
-           "Germany",
-           "Spain",
-           "India",
-       ]
-    
-    var selectionDocumentType = [
-           "Passport",
-           "Id Card",
-           "Pan Card",
-           "Birth Certificate",
-           "Driving Licence"
-       ]
-  
-    var selectionOrganization = [
-           "Private",
-           "Goverment",
-           "Private Limited",
-       ]
-    
+ 
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -86,5 +76,77 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     
     func callSupplierAddInformationApi(compilation: @escaping (_ status: Bool) -> Void) {
         compilation(true)
+    }
+    
+    func callCountriesApi(compilation: @escaping (_ status: Bool) -> Void) {
+        self.isLoading = true
+        Task {
+            APIServices.shared.callCountriesApi(parameters: nil) { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self.selectionNationality = response?.data ?? []
+                        self.selectionNationalityString = self.selectionNationality.map({ $0.country_name ?? ""})
+                        print("selectionNationalityString: \(self.selectionNationalityString)")
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = error
+                    compilation(false)
+                }
+            }
+        }
+    }
+    
+    func callOrganizationsApi(compilation: @escaping (_ status: Bool)  -> Void) {
+        self.isLoading = true
+        Task {
+            APIServices.shared.callOrganizationsApi(country_id: (nationalityIndex != nil) ? (selectionNationality[nationalityIndex!].id ?? -1) : -1, parameters: nil) { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self.selectionOrganization = response?.data ?? []
+                        self.selectionOrganizationString = self.selectionOrganization.map({ $0.org_name ?? ""})
+                        print("selectionOrganizationString: \(self.selectionOrganizationString)")
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = error
+                    compilation(false)
+                }
+            }
+        }
+    }
+    
+    func callDocumentTypeApi(compilation: @escaping (_ status: Bool) -> Void) {
+        self.isLoading = true
+        Task {
+            APIServices.shared.callDocumentTypesApi(parameters: nil) { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self.selectionDocumentType = response?.data ?? []
+                        self.selectionDocumentTypeString = self.selectionDocumentType.map({ $0.title ?? ""})
+                        print("selectionDocumentTypeString: \(self.selectionDocumentTypeString)")
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = error
+                    compilation(false)
+                }
+            }
+        }
     }
 }

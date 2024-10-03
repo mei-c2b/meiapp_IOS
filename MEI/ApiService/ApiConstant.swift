@@ -16,8 +16,12 @@ struct ServerURL {
     static let signup = baseUrl+"auth/signup"
     static let profile = baseUrl+"auth/profile"
     static let logout = baseUrl+"auth/logout"
-    static let updateUser = baseUrl+"auth/update-user"
+//    static let updateUser = baseUrl+"auth/update-user" //old url
+    static let updateUser = baseUrl+"user/update-user"
     static let categories = baseUrl+"categories"
+    static let countries = baseUrl+"countries"
+    static let documentTypes = baseUrl+"user/document_types"
+    static let organizations = baseUrl+"user/organizations"
 }
 
 //MARK: Request
@@ -167,4 +171,26 @@ struct CreateCategoryResponse: Codable {
     var name : String?
     var icon_path : String?
     var sub_categories : [SubCategory]?
+}
+
+
+struct CreateCountriesResponse: Codable {
+    var data: [Country]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateOrganizationsResponse: Codable {
+    var data: [Organization]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateDocumentTypeResponse: Codable {
+    var data: [DocumentTypeNew]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
 }

@@ -17,7 +17,11 @@ struct APIServices {
         print("Parameters---- \(parameters)")
         print("API Name---- \(ServerURL.login)")
 
-        APIManager.shared.callPostAPI(serverURL: ServerURL.login, headers: headers, parameters: parameters, success: { response in
+        
+        
+        
+//        APIManager.shared.callPostAPI(serverURL: ServerURL.login, headers: headers, parameters: parameters, success: { response in
+        APIManager.shared.callMultipartFormDataPostAPI(serverURL: ServerURL.login, headers: headers, parameters: parameters, success: { response in
             print("response---- \(response)")
             do {
                 if let data = response.data {
@@ -212,17 +216,74 @@ struct APIServices {
     }
     
     // update user with Profile
-    func callUpdateUserWithProfile(parameters: Parameters? = nil, success: @escaping (_ result: CreateUpdateUserResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callUpdateUserWithProfile(parameters: Parameters? = nil, profileImage: UIImage?, success: @escaping (_ result: CreateUpdateUserResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
 
-        APIManager.shared.callMultipartFormDataAPI(serverURL: ServerURL.updateUser, headers: headers, parameters: parameters, success: { response in
+        APIManager.shared.callMultipartFormDataPutAPI(serverURL: ServerURL.updateUser, headers: headers, parameters: parameters, files: ["profile_img": profileImage!], success: { response in
             print("response---- \(response)")
             do {
                 if let data = response.data {
                     let createUpdateUserResponse = try JSONDecoder().decode(CreateUpdateUserResponse.self, from: data)
                     success(createUpdateUserResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Countries Api
+    func callCountriesApi(parameters: Parameters? = nil, success: @escaping (_ result: CreateCountriesResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.countries, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createCountriesResponse = try JSONDecoder().decode(CreateCountriesResponse.self, from: data)
+                    success(createCountriesResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    } 
+    
+    //Organizations Api
+    func callOrganizationsApi(country_id: Int, parameters: Parameters? = nil, success: @escaping (_ result: CreateOrganizationsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.organizations + "?country_id=\(country_id)", headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createOrganizationsResponse = try JSONDecoder().decode(CreateOrganizationsResponse.self, from: data)
+                    success(createOrganizationsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //DocumentTypes Api
+    func callDocumentTypesApi(parameters: Parameters? = nil, success: @escaping (_ result: CreateDocumentTypeResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.documentTypes, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createDocumentTypeResponse = try JSONDecoder().decode(CreateDocumentTypeResponse.self, from: data)
+                    success(createDocumentTypeResponse)
                 }
             } catch {
                 failure(FailureMessage(error.localizedDescription))

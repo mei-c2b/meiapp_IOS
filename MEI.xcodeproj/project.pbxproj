@@ -92,6 +92,9 @@
 		2A8503502C4FB0BC00427F8B /* SupplierSlotsScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A85034F2C4FB0BC00427F8B /* SupplierSlotsScheduleView.swift */; };
 		2A8503522C4FCC7100427F8B /* SupplierScheduleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8503512C4FCC7100427F8B /* SupplierScheduleModel.swift */; };
 		2A8503542C4FCDEC00427F8B /* SupplierSlotScheduleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8503532C4FCDEC00427F8B /* SupplierSlotScheduleViewModel.swift */; };
+		2A86FB6B2CABDA390062DED6 /* ImageCropPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A86FB6A2CABDA390062DED6 /* ImageCropPicker.swift */; };
+		2A86FB6D2CABDF7C0062DED6 /* FixedSizeCropViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A86FB6C2CABDF7C0062DED6 /* FixedSizeCropViewController.swift */; };
+		2A86FB702CAC25D00062DED6 /* SwiftyCrop in Frameworks */ = {isa = PBXBuildFile; productRef = 2A86FB6F2CAC25D00062DED6 /* SwiftyCrop */; };
 		2A93724A2C64CAD8003A9EEA /* TextFieldDropDownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9372492C64CAD8003A9EEA /* TextFieldDropDownView.swift */; };
 		2A93724D2C64E8BA003A9EEA /* DavSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A93724C2C64E8BA003A9EEA /* DavSlider.swift */; };
 		2A9489D32C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9489D22C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift */; };
@@ -106,6 +109,7 @@
 		2AA65F2A2C6205B4000C2D81 /* DavRangeSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA65F292C6205B4000C2D81 /* DavRangeSlider.swift */; };
 		2AA65F2C2C622B3A000C2D81 /* AdditionalInformationPopUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA65F2B2C622B3A000C2D81 /* AdditionalInformationPopUpView.swift */; };
 		2AA65F2E2C6234FB000C2D81 /* OrderFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA65F2D2C6234FB000C2D81 /* OrderFilterView.swift */; };
+		2AB45C132CAE58940021D83F /* SupplierAddBusinessInformationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB45C122CAE58940021D83F /* SupplierAddBusinessInformationModel.swift */; };
 		2AB964232C4A2B3E00102DB4 /* SupplierAddInformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964222C4A2B3E00102DB4 /* SupplierAddInformationView.swift */; };
 		2AB964252C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964242C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift */; };
 		2AB964282C4A2E9E00102DB4 /* SupplierAddBusinessInformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964272C4A2E9E00102DB4 /* SupplierAddBusinessInformationView.swift */; };
@@ -159,6 +163,9 @@
 		2AE870102C4E66E400E436AC /* FlexibleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE8700C2C4E66E400E436AC /* FlexibleView.swift */; };
 		2AE870112C4E66E400E436AC /* SelectableModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE8700D2C4E66E400E436AC /* SelectableModel.swift */; };
 		2AE870122C4E66E400E436AC /* FontWeight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE8700E2C4E66E400E436AC /* FontWeight.swift */; };
+		2AF859522CABB92400A298E2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF859512CABB92400A298E2 /* AppDelegate.swift */; };
+		2AF859552CABB98000A298E2 /* PlacePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF859542CABB98000A298E2 /* PlacePickerView.swift */; };
+		2AF859592CABBF1000A298E2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF859582CABBF1000A298E2 /* SceneDelegate.swift */; };
 		2AF9AD632C3BC625003A3F5E /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF9AD622C3BC625003A3F5E /* OnboardingView.swift */; };
 		2AF9AD652C3BF74E003A3F5E /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF9AD642C3BF74E003A3F5E /* LoginViewModel.swift */; };
 		2AF9AD682C3BF766003A3F5E /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF9AD672C3BF766003A3F5E /* LoginView.swift */; };
@@ -277,6 +284,8 @@
 		2A85034F2C4FB0BC00427F8B /* SupplierSlotsScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierSlotsScheduleView.swift; sourceTree = "<group>"; };
 		2A8503512C4FCC7100427F8B /* SupplierScheduleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierScheduleModel.swift; sourceTree = "<group>"; };
 		2A8503532C4FCDEC00427F8B /* SupplierSlotScheduleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierSlotScheduleViewModel.swift; sourceTree = "<group>"; };
+		2A86FB6A2CABDA390062DED6 /* ImageCropPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCropPicker.swift; sourceTree = "<group>"; };
+		2A86FB6C2CABDF7C0062DED6 /* FixedSizeCropViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixedSizeCropViewController.swift; sourceTree = "<group>"; };
 		2A88BFEE2C9C62AB006DC82A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2A9372492C64CAD8003A9EEA /* TextFieldDropDownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldDropDownView.swift; sourceTree = "<group>"; };
 		2A93724C2C64E8BA003A9EEA /* DavSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DavSlider.swift; sourceTree = "<group>"; };
@@ -292,6 +301,7 @@
 		2AA65F292C6205B4000C2D81 /* DavRangeSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DavRangeSlider.swift; sourceTree = "<group>"; };
 		2AA65F2B2C622B3A000C2D81 /* AdditionalInformationPopUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdditionalInformationPopUpView.swift; sourceTree = "<group>"; };
 		2AA65F2D2C6234FB000C2D81 /* OrderFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderFilterView.swift; sourceTree = "<group>"; };
+		2AB45C122CAE58940021D83F /* SupplierAddBusinessInformationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddBusinessInformationModel.swift; sourceTree = "<group>"; };
 		2AB964222C4A2B3E00102DB4 /* SupplierAddInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddInformationView.swift; sourceTree = "<group>"; };
 		2AB964242C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddInformationViewModel.swift; sourceTree = "<group>"; };
 		2AB964272C4A2E9E00102DB4 /* SupplierAddBusinessInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddBusinessInformationView.swift; sourceTree = "<group>"; };
@@ -348,6 +358,9 @@
 		2AE8700C2C4E66E400E436AC /* FlexibleView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FlexibleView.swift; sourceTree = "<group>"; };
 		2AE8700D2C4E66E400E436AC /* SelectableModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SelectableModel.swift; sourceTree = "<group>"; };
 		2AE8700E2C4E66E400E436AC /* FontWeight.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FontWeight.swift; sourceTree = "<group>"; };
+		2AF859512CABB92400A298E2 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		2AF859542CABB98000A298E2 /* PlacePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacePickerView.swift; sourceTree = "<group>"; };
+		2AF859582CABBF1000A298E2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		2AF9AD622C3BC625003A3F5E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		2AF9AD642C3BF74E003A3F5E /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
 		2AF9AD672C3BF766003A3F5E /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
@@ -378,6 +391,7 @@
 			files = (
 				2A4F4E222C5CA69C001BF261 /* SwiftUITooltip in Frameworks */,
 				55392930707845B5038C8A13 /* Pods_MEI.framework in Frameworks */,
+				2A86FB702CAC25D00062DED6 /* SwiftyCrop in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -595,6 +609,8 @@
 		2A4462962C463C1300AAB719 /* Utility */ = {
 			isa = PBXGroup;
 			children = (
+				2A86FB692CABDA310062DED6 /* ImageCropPicker */,
+				2AF859532CABB97600A298E2 /* PlacePickerView */,
 				2A4D65912CA41251006CB18A /* AsyncImageView */,
 				2A6E726D2CA14CA30024CDBE /* Loader */,
 				2A71455E2C664A31004E0692 /* AppRootManager */,
@@ -776,6 +792,15 @@
 			path = SupplierSlotsSchedule;
 			sourceTree = "<group>";
 		};
+		2A86FB692CABDA310062DED6 /* ImageCropPicker */ = {
+			isa = PBXGroup;
+			children = (
+				2A86FB6A2CABDA390062DED6 /* ImageCropPicker.swift */,
+				2A86FB6C2CABDF7C0062DED6 /* FixedSizeCropViewController.swift */,
+			);
+			path = ImageCropPicker;
+			sourceTree = "<group>";
+		};
 		2A9372482C64CA9C003A9EEA /* TextField */ = {
 			isa = PBXGroup;
 			children = (
@@ -890,6 +915,8 @@
 				2AE7ED502C9D3C56004ADE72 /* ApiService */,
 				2A27DF082C36B6FC00BF3006 /* Info.plist */,
 				2AC55AC42C365A4E0066EB0C /* MEIApp.swift */,
+				2AF859582CABBF1000A298E2 /* SceneDelegate.swift */,
+				2AF859512CABB92400A298E2 /* AppDelegate.swift */,
 				2A27DEE22C3679CF00BF3006 /* Localizable */,
 				2A27DED52C36787A00BF3006 /* CommonClasses */,
 				2AC55AEE2C365A660066EB0C /* MVVM */,
@@ -953,6 +980,7 @@
 				2A01C8F52CA130E500CD0DCF /* LanguageModel.swift */,
 				2A6E72702CA176CB0024CDBE /* LoginModel.swift */,
 				2AFDA0EC2CAA79AB00A15166 /* HomeModel.swift */,
+				2AB45C122CAE58940021D83F /* SupplierAddBusinessInformationModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1118,6 +1146,14 @@
 			path = verticalList;
 			sourceTree = "<group>";
 		};
+		2AF859532CABB97600A298E2 /* PlacePickerView */ = {
+			isa = PBXGroup;
+			children = (
+				2AF859542CABB98000A298E2 /* PlacePickerView.swift */,
+			);
+			path = PlacePickerView;
+			sourceTree = "<group>";
+		};
 		2AF9AD5F2C3BA7D3003A3F5E /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
@@ -1202,6 +1238,7 @@
 				2AC55ABE2C365A4E0066EB0C /* Frameworks */,
 				2AC55ABF2C365A4E0066EB0C /* Resources */,
 				3315FE7C380C951A50A61C4F /* [CP] Embed Pods Frameworks */,
+				17D47254F42C383F80E1FF7A /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1210,6 +1247,7 @@
 			name = MEI;
 			packageProductDependencies = (
 				2A4F4E212C5CA69C001BF261 /* SwiftUITooltip */,
+				2A86FB6F2CAC25D00062DED6 /* SwiftyCrop */,
 			);
 			productName = MEI;
 			productReference = 2AC55AC12C365A4E0066EB0C /* MEI.app */;
@@ -1243,6 +1281,7 @@
 				2AC55AD82C365A4F0066EB0C /* Frameworks */,
 				2AC55AD92C365A4F0066EB0C /* Resources */,
 				0D994F3ECB8F1B24D229E359 /* [CP] Embed Pods Frameworks */,
+				5CB1BD4C394AEACD4024E88E /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1293,6 +1332,7 @@
 			mainGroup = 2AC55AB82C365A4E0066EB0C;
 			packageReferences = (
 				2A4F4E202C5CA69C001BF261 /* XCRemoteSwiftPackageReference "SwiftUI-Tooltip" */,
+				2A86FB6E2CAC25CF0062DED6 /* XCRemoteSwiftPackageReference "SwiftyCrop" */,
 			);
 			productRefGroup = 2AC55AC22C365A4E0066EB0C /* Products */;
 			projectDirPath = "";
@@ -1358,6 +1398,23 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		17D47254F42C383F80E1FF7A /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MEI/Pods-MEI-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MEI/Pods-MEI-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MEI/Pods-MEI-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		3315FE7C380C951A50A61C4F /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1395,6 +1452,23 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		5CB1BD4C394AEACD4024E88E /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		B394D7433FCC366AA85D65FB /* [CP] Check Pods Manifest.lock */ = {
@@ -1485,6 +1559,7 @@
 				2A44629F2C4650C500AAB719 /* ChatModel.swift in Sources */,
 				2AE870122C4E66E400E436AC /* FontWeight.swift in Sources */,
 				2A4F4E2B2C5CB0F1001BF261 /* TooltipView.swift in Sources */,
+				2AF859552CABB98000A298E2 /* PlacePickerView.swift in Sources */,
 				2A399D7D2C9D764B008013AF /* ApiResponse.swift in Sources */,
 				2A27DEDE2C36789E00BF3006 /* APIEndpoint.swift in Sources */,
 				2A27DEDC2C36789E00BF3006 /* APIClient.swift in Sources */,
@@ -1537,8 +1612,10 @@
 				2AD4C2482C50CFBD00E91ED7 /* SettingsView.swift in Sources */,
 				2A27DEDD2C36789E00BF3006 /* UserEndpoint.swift in Sources */,
 				2A4F4E1E2C5CA549001BF261 /* ToolTip.swift in Sources */,
+				2AF859522CABB92400A298E2 /* AppDelegate.swift in Sources */,
 				2A85034B2C4F815A00427F8B /* PaymentViewModel.swift in Sources */,
 				2AE714C32C44E3F2000F9898 /* ReceivedOrdersView.swift in Sources */,
+				2A86FB6B2CABDA390062DED6 /* ImageCropPicker.swift in Sources */,
 				2AB9642C2C4A687700102DB4 /* KeyboardObserver.swift in Sources */,
 				2AA65F252C61E48B000C2D81 /* DisputeView.swift in Sources */,
 				2AE7ED532C9D3C56004ADE72 /* APIServices.swift in Sources */,
@@ -1555,7 +1632,9 @@
 				2AA65F2C2C622B3A000C2D81 /* AdditionalInformationPopUpView.swift in Sources */,
 				2A27DEE72C367DEA00BF3006 /* Constant.swift in Sources */,
 				2A4F4E2F2C5CB0F1001BF261 /* TriangleView.swift in Sources */,
+				2AB45C132CAE58940021D83F /* SupplierAddBusinessInformationModel.swift in Sources */,
 				2A7616C02CA596F200DFD6F7 /* ViewControllerView.swift in Sources */,
+				2AF859592CABBF1000A298E2 /* SceneDelegate.swift in Sources */,
 				2AE870112C4E66E400E436AC /* SelectableModel.swift in Sources */,
 				2AF9AD632C3BC625003A3F5E /* OnboardingView.swift in Sources */,
 				2AE8700F2C4E66E400E436AC /* String+Extensions.swift in Sources */,
@@ -1564,6 +1643,7 @@
 				2AE859082C49383F009767A5 /* MyQualificationViewModel.swift in Sources */,
 				2A62898B2C3E88B500717869 /* ForgotPasswordViewModel.swift in Sources */,
 				2AE7ED512C9D3C56004ADE72 /* ApiConstant.swift in Sources */,
+				2A86FB6D2CABDF7C0062DED6 /* FixedSizeCropViewController.swift in Sources */,
 				2A4F4E302C5CB0F1001BF261 /* SnapshotView.swift in Sources */,
 				2AE870032C4E1EEF00E436AC /* SupplierPortfolioViewModel.swift in Sources */,
 				2A4F4E3A2C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift in Sources */,
@@ -1951,6 +2031,14 @@
 				minimumVersion = 1.0.2;
 			};
 		};
+		2A86FB6E2CAC25CF0062DED6 /* XCRemoteSwiftPackageReference "SwiftyCrop" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/benedom/SwiftyCrop";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1958,6 +2046,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2A4F4E202C5CA69C001BF261 /* XCRemoteSwiftPackageReference "SwiftUI-Tooltip" */;
 			productName = SwiftUITooltip;
+		};
+		2A86FB6F2CAC25D00062DED6 /* SwiftyCrop */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A86FB6E2CAC25CF0062DED6 /* XCRemoteSwiftPackageReference "SwiftyCrop" */;
+			productName = SwiftyCrop;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

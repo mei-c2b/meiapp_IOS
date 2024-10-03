@@ -70,7 +70,8 @@ class SupplierAddInformationViewModel: ObservableObject {
         let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: getGenderByTag(genderIndex), company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
         let reqestDict = updateUserParams(request: params)
         
-        APIServices().callUpdateUser(parameters: reqestDict) { response in
+//        APIServices().callUpdateUser(parameters: reqestDict) { response in
+        APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: nil) { response in
             DispatchQueue.main.async { [self] in
                 isLoading = false
                 errorMessage = response?.message ?? ""

@@ -6,14 +6,18 @@
 //
 
 import SwiftUI
+import Photos
+import UIKit
 
 struct SupplierAddBusinessInformationView: View {
     
     //MARK: Property
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = SupplierAddBusinessInformationViewModel()
+    @StateObject var viewModel = SupplierAddBusinessInformationViewModel()
     @State private var showingAlert = false
     @State private var isActiveSupplierPortfolioView = false
+//    @State private var selectedImage: UIImage? = nil
+    @State private var showImagePicker = false
 
     @FocusState var isInformationFocused:Bool
     @FocusState var isNationalityFocused:Bool
@@ -24,21 +28,36 @@ struct SupplierAddBusinessInformationView: View {
     @FocusState var isOrganizationDocNumberFocused:Bool
     @FocusState var isOrganizationDocumentFocused:Bool
     
+    @State private var scrollViewProxy:ScrollViewProxy?
+    
     //MARK: View
     var body: some View {
         //ContentView
-        NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
-            EmptyView()
-        }
-        VStack {
-            supplierAddInfoView
-            supplierAddInfoTextFields
-            supplierDocumentStatus
-            supplierNextBottomButton
-        }
-        .onTapGesture {
-            //hide keyboard outside on view tapped
-//            hideKeyboard()
+        ZStack {
+            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
+                EmptyView()
+            }
+            VStack {
+                supplierAddInfoView
+                supplierAddInfoTextFields
+                supplierDocumentStatus
+                supplierNextBottomButton
+            }
+            .task {
+                viewModel.callCountriesApi { status in
+                    showingAlert = !status
+                }
+                viewModel.callDocumentTypeApi { status in
+                    showingAlert = !status
+                }
+            }
+            .onTapGesture {
+                //hide keyboard outside on view tapped
+                //            hideKeyboard()
+            }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
     }
     
@@ -94,63 +113,217 @@ struct SupplierAddBusinessInformationView: View {
                                         frameTitleIcon: CGSize(width: 16, height: 16),
                                         title: LocalizedText.information.localized().uppercased(),
                                         text: $viewModel.information,
-                                        placeholder: LocalizedText.add_something_about_you_and_your_experience.localized()
+                                        placeholder: LocalizedText.add_something_about_you_and_your_experience.localized(),
+                                        isInputActive: _isInformationFocused
                         )
                         .id(Field.informationField)
                         .frame(height: 108)
+                        .onTapGesture { isInformationFocused = true; scrollViewProxy?.scrollTo(Field.informationField) }
                         //nationality
-                        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.localized().uppercased(),selectionOption: viewModel.selectionNationality, selectedOption: $viewModel.nationality, tag: $viewModel.nationalityIndex)
+                        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.localized().uppercased(),selectionOption: $viewModel.selectionNationalityString, selectedOption: $viewModel.nationality, tag: $viewModel.nationalityIndex)
                         .id(Field.nationalityField)
+                        .onChange(of: viewModel.nationality) { newValue in
+                            viewModel.callOrganizationsApi { status in
+                                showingAlert = !status
+                            }
+                        }
                         //document_type
-                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.localized().uppercased(),selectionOption: viewModel.selectionDocumentType, selectedOption: $viewModel.documentType, tag: $viewModel.documentTypeIndex)
+                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.localized().uppercased(),selectionOption: $viewModel.selectionDocumentTypeString, selectedOption: $viewModel.documentType, tag: $viewModel.documentTypeIndex)
                         .id(Field.documentTypeField)
                         //document_number
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconDocument),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.document_number.localized().uppercased(),
-                            text: $viewModel.documentNumber,
-                            placeholder: LocalizedText.enter_doc_number___.localized(), focusedField: isDocumentNumberFocused
-                        )
-                        .id(Field.documentNumberField)
+                        documentNumberTextField
                         //document
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconDocument),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.document.localized().uppercased(),
-                            text: $viewModel.document,
-                            placeholder: LocalizedText.upload_photo___.localized(), focusedField: isDocumentFocused
-                        )
-                        .id(Field.documentField)
+                        documentTextField
+                        
+                        
                         //organization
-                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: viewModel.selectionOrganization, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
-                        .id(Field.organizationField)
+                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
+                        
+//                        //organization
+//                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex, callbackSelectionOptionEmpty: {
+//                            viewModel.callOrganizationsApi(compilation: { status, model in
+////                                showingAlert = !status
+//                                if (model as! [String]).count > 0 {
+//                                    viewModel.selectionOrganizationString = model as! [String]
+//                                }
+//                            })
+//                           
+//                        })
+//                        .id(Field.organizationField)
+////                        Text("NOT SELECTEDBLE UI MADE")
+//                        .onTapGesture {
+//                            print("test")
+////                            viewModel.selectionOrganizationString.append("testcase")
+//                        }
                         //organization Doc Number
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconOrganization),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.organization_doc_number.localized().uppercased(),
-                            text: $viewModel.organizationDocNumber,
-                            placeholder: LocalizedText.enter_org__doc_number___.localized(), focusedField: isOrganizationDocNumberFocused
-                        )
-                        .id(Field.organizationDocNumberField)
+                        organizationDocNumberTextField
                         //organization document
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconOrganization),
-                            frameTitleIcon: CGSize(width: 16, height: 16),
-                            title: LocalizedText.organization_document.localized().uppercased(),
-                            text: $viewModel.organizationDocument,
-                            placeholder: LocalizedText.upload_photo___.localized(), focusedField: isOrganizationDocumentFocused
-                        )
-                        .id(Field.organizationDocumentField)
+                        organizationDocumentTextField
                     })
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
                     .navigationBarHidden(true)
                 }
+                .onAppear{
+                    self.scrollViewProxy = reader
+                }
             }
         }
         
+    }
+    private var documentTextField: some View {   //Document Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconDocument)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16.0, height: 16.0)
+                Text(LocalizedText.document.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                if let image = viewModel.selectedDocument {
+                    Text(viewModel.organizationDocument)
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(LocalizedText.upload_photo___.localized())
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundStyle(Color(uiColor: .placeholderText))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            .onTapGesture { isDocumentFocused = true; scrollViewProxy?.scrollTo(Field.documentField); showImagePicker.toggle(); hideKeyboard() }
+            .sheet(isPresented: $showImagePicker) {
+                FixImageCropPicker(image: $viewModel.selectedDocument, cropSize: CGSize(width: 300, height: 300)) { croppedImage in
+                    if let croppedImage = croppedImage {
+                        self.viewModel.selectedDocument = croppedImage
+                        self.viewModel.document = croppedImage.description
+                    }
+                }
+            }
+        }
+        .padding(0)
+        .id(Field.documentField)
+    }
+    private var documentNumberTextField: some View {   //DocumentNumber Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconDocument)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16.0, height: 16.0)
+                Text(LocalizedText.document_number.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                TextField(LocalizedText.enter_doc_number___.localized(), text: $viewModel.documentNumber, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.alphabet)
+                .focused($isDocumentNumberFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            .onTapGesture { isDocumentNumberFocused = true; scrollViewProxy?.scrollTo(Field.documentNumberField) }
+        }
+        .padding(0)
+        .id(Field.documentNumberField)
+    }
+    private var organizationDocNumberTextField: some View {   //OrganizationDocNumber Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconOrganization)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16.0, height: 16.0)
+                Text(LocalizedText.organization_doc_number.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                TextField(LocalizedText.enter_org__doc_number___.localized(), text: $viewModel.organizationDocNumber, onEditingChanged: { (editingChanged) in
+                    
+                })
+                .font(MeiFontMontserrat.medium(size: 13.0))
+                .keyboardType(.alphabet)
+                .focused($isOrganizationDocNumberFocused)
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            .onTapGesture { isOrganizationDocNumberFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocNumberField) }
+        }
+        .padding(0)
+        .id(Field.organizationDocNumberField)
+    }
+    private var organizationDocumentTextField: some View {   //OrganizationDocument Textfield
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconOrganization)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16.0, height: 16.0)
+                Text(LocalizedText.organization_document.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                if let image = viewModel.selectedOrganizationDocument {
+                    Text(viewModel.organizationDocument)
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(LocalizedText.upload_photo___.localized())
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundStyle(Color(uiColor: .placeholderText))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            .onTapGesture { isOrganizationDocumentFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocumentField); showImagePicker.toggle(); hideKeyboard() }
+            .sheet(isPresented: $showImagePicker) {
+//                CustomCropPickerView(selectedImage: $viewModel.selectedOrganizationDocument)
+                
+//                FixImageCropPicker(image: $viewModel.selectedOrganizationDocument, cropSize: CGSize(width: 300, height: 300)) { croppedImage in
+//                    if let croppedImage = croppedImage {
+//                        self.viewModel.selectedOrganizationDocument = croppedImage
+//                        self.viewModel.organizationDocument = croppedImage.description
+//                    }
+//                }
+            }
+        }
+        .padding(0)
+        .id(Field.organizationDocumentField)
     }
     
     var supplierDocumentStatus: some View {
@@ -209,7 +382,6 @@ struct SupplierAddBusinessInformationView: View {
         } else {
             showingAlert = true
         }
-       
     }
     
 }

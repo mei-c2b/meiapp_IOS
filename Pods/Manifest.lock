@@ -1,16 +1,24 @@
 PODS:
   - Alamofire (5.9.1)
+  - GooglePlaces (9.0.0)
+  - TOCropViewController (2.7.4)
 
 DEPENDENCIES:
   - Alamofire
+  - GooglePlaces
+  - TOCropViewController
 
 SPEC REPOS:
   trunk:
     - Alamofire
+    - GooglePlaces
+    - TOCropViewController
 
 SPEC CHECKSUMS:
   Alamofire: f36a35757af4587d8e4f4bfa223ad10be2422b8c
+  GooglePlaces: cf1f5b61297da7ac64bcb147cfa7b435d74ed6d9
+  TOCropViewController: 80b8985ad794298fb69d3341de183f33d1853654
 
-PODFILE CHECKSUM: dec613b3d7972f78cfdeeaf733661b40d1354c67
+PODFILE CHECKSUM: fa8cdcbdad9786fc260e75c8dd1934691a8d0ffa
 
 COCOAPODS: 1.15.2

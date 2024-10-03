@@ -13,7 +13,7 @@ struct RaiseDisputeView: View {
     
     @State private var selectedReason: String?
     @State private var selectedReasonIndex: Int?
-    var selectionReason = [
+    @State var selectionReason = [
            "order not received",
            "order not matched with order product",
            "some parts missing",
@@ -78,7 +78,7 @@ struct RaiseDisputeView: View {
 //            DropDownPicker(selection: $selectedReason, options: selectionReason, maxWidth: .infinity, maxHeight: 48)
 //            .frame(maxWidth: .infinity)
 //        }
-        TextFieldDropDownView(title: LocalizedText.reason.localized(),selectionOption: selectionReason, selectedOption: $selectedReason, tag: $selectedReasonIndex)
+        TextFieldDropDownView(title: LocalizedText.reason.localized(),selectionOption: $selectionReason, selectedOption: $selectedReason, tag: $selectedReasonIndex)
         .id(Field.reasonField)
         .padding(.horizontal, 20)
         .padding(.top, 20)

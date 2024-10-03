@@ -144,7 +144,7 @@ struct ServiceSupplierFilterView: View {
     }
     
     var filterOrganization: some View {
-        TextFieldDropDownView(title: LocalizedText.organization.localized(),selectionOption: self.viewModel.selectionOrganization, selectedOption: $viewModel.selectedOrganization, tag: $viewModel.selectedOrganizationIndex)
+        TextFieldDropDownView(title: LocalizedText.organization.localized(),selectionOption: $viewModel.selectionOrganization, selectedOption: $viewModel.selectedOrganization, tag: $viewModel.selectedOrganizationIndex)
             .id(Field.categoryField)
             .padding(.horizontal, 20)
             .padding(.top, 20)

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import GooglePlaces
 
 @main
 struct MEIApp: App {
@@ -13,6 +14,11 @@ struct MEIApp: App {
     //    @StateObject var networkMonitor = NetworkMonitor()
     //    @StateObject private var localizationManager = LocalizationManager()
     //    @StateObject private var languageManager = LanguageManager()
+    
+    init() {
+        //actual Google Places API key.
+        GMSPlacesClient.provideAPIKey(provideAPIKey)
+    }
     
     var body: some Scene {
         WindowGroup {

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import GooglePlaces
 
 struct EditAccountView: View {
     
@@ -13,6 +14,8 @@ struct EditAccountView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = EditAccountViewModel()
     @State private var showingAlert = false
+    @State private var selectedPlace: GMSPlace? = nil
+    @State private var showingPlacePicker = false
  
     @FocusState var isFirstNameFocused:Bool
     @FocusState var isLastNameFocused:Bool
@@ -23,7 +26,8 @@ struct EditAccountView: View {
     @FocusState var isAdditionalDirectionFocused:Bool
     @FocusState var isCityFocused:Bool
     
-    var genderOption = [
+    
+    @State var genderOption = [
         "Male".localized(),
         "Female".localized(),
         "Non identified".localized()
@@ -165,7 +169,7 @@ struct EditAccountView: View {
                         //last_name
                         lastNameTextField
                         //gender
-                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
+                        TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: $genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
                             .id(Field.genderField)
                         //company_name
                         companyNameTextField
@@ -293,36 +297,62 @@ struct EditAccountView: View {
             .onTapGesture { isCompanyNameFocused = true; scrollViewProxy?.scrollTo(Field.companyNameField) }
     }
     private var addressTextField: some View {   //Address Textfield
-            VStack(spacing: 6.0) {
-                HStack {
-                    Image(.iconAddress)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 13.0, height: 16.0)
-                    Text(LocalizedText.address.localized().uppercased())
-                        .font(MeiFontMontserrat.bold(size: 14.0))
-                    Spacer()
-                }
-                HStack(spacing: 14.0) {
-                            TextField(LocalizedText.select_address.localized(), text: $viewModel.address, onEditingChanged: { (editingChanged) in
-                               
-                            })
-                            .font(MeiFontMontserrat.medium(size: 13.0))
-                            .keyboardType(.asciiCapable)
-                            .focused($isAddressFocused)
-                }
-                .padding(.horizontal, 14.0)
-                .frame(height: 48.0)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
-                        .padding(.all, 1)
-                )
-                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconAddress)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 13.0, height: 16.0)
+                Text(LocalizedText.address.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
             }
-            .padding(0)
-            .id(Field.addressField)
-            .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField) }
+            HStack(spacing: 14.0) {
+                //                            TextField(LocalizedText.select_address.localized(), text: $viewModel.address, onEditingChanged: { (editingChanged) in
+                //
+                //                            })
+                //                            .font(MeiFontMontserrat.medium(size: 13.0))
+                //                            .keyboardType(.asciiCapable)
+                //                            .focused($isAddressFocused)
+                if let place = selectedPlace {
+                    Text(place.formattedAddress ?? "Unkown")
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .onAppear{
+                            viewModel.city = place.name ?? ""
+                        }
+                        .onChange(of: selectedPlace) { newValue in
+                            if let place = newValue {
+                                viewModel.address = place.formattedAddress ?? ""
+                                viewModel.city = place.name ?? ""
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else if viewModel.address.isEmpty == false {
+                    Text(viewModel.address)
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Text(LocalizedText.select_address.localized())
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.addressField)
+        .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField); showingPlacePicker.toggle() }
+        .sheet(isPresented: $showingPlacePicker) {
+            PlacePickerView(selectedPlace: $selectedPlace)
+        }
+        
     }
     private var apartmentzoneTextField: some View {   //Apartmentzone Textfield
             VStack(spacing: 6.0) {

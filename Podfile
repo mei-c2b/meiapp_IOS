@@ -7,6 +7,8 @@ target 'MEI' do
 
   # Pods for MEI
   pod 'Alamofire'
+  pod 'GooglePlaces'
+  pod 'TOCropViewController'
 
   target 'MEITests' do
     inherit! :search_paths

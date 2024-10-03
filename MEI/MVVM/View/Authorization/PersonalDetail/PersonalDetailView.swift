@@ -19,7 +19,7 @@ struct PersonalDetailView: View {
     @FocusState var isFirstNameFocused:Bool
     @FocusState var isLastNameFocused:Bool
     @FocusState var isGenderFocused:Bool
-    var genderOption = [
+    @State var genderOption = [
         "Male".localized(),
         "Female".localized(),
         "Non identified".localized()
@@ -113,7 +113,7 @@ struct PersonalDetailView: View {
                                             )
                                             .id(Field.lastNameField)
                                             //gender
-                                            TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
+                                            TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: $genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
                                                 .id(Field.genderField)
                                             //company_name
                                             TextFieldWithIconButtons(

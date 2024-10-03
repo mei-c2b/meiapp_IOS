@@ -11,6 +11,10 @@
 		<string>Montserrat-Regular.ttf</string>
 		<string>Montserrat-ExtraBold.ttf</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>MEI App need your location to find nearby places.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>MEI App need your location to find nearby places.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>MEI App need access camera to take Photo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

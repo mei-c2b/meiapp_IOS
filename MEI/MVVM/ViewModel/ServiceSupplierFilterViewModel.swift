@@ -73,7 +73,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
     }
     
     
-    var selectionOrganization = [
+    @State var selectionOrganization = [
            "Private",
            "Goverment",
            "Private Limited"
