@@ -107,9 +107,20 @@ struct SupplierAddInformationView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 29, content: {
                         HStack(content: {
-                            Image(.placeholderProfile)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
+                            AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
+                                switch phase {
+                                case .failure:
+                                    Image(.placeholderProfile)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fill)
+                                default:
+                                    ProgressView()
+                                }
+                            }
                                 .background(MeiColor.white)
                                 .clipShape(Circle())
                                 .overlay {

@@ -18,6 +18,7 @@ struct SupplierAddBusinessInformationView: View {
     @State private var isActiveSupplierPortfolioView = false
 //    @State private var selectedImage: UIImage? = nil
     @State private var showImagePicker = false
+    @State private var showOrgannizationImagePicker = false
 
     @FocusState var isInformationFocused:Bool
     @FocusState var isNationalityFocused:Bool
@@ -46,9 +47,15 @@ struct SupplierAddBusinessInformationView: View {
             .task {
                 viewModel.callCountriesApi { status in
                     showingAlert = !status
-                }
-                viewModel.callDocumentTypeApi { status in
-                    showingAlert = !status
+                    viewModel.callDocumentTypeApi { status in
+                        showingAlert = !status
+                        viewModel.callPersonalizeUserInfoApi { status in
+                            showingAlert = !status
+                            viewModel.callOrganizationsApi(previousSelectedID: viewModel.organizationId) { status in
+                                showingAlert = !status
+                            }
+                        }
+                    }
                 }
             }
             .onTapGesture {
@@ -123,6 +130,7 @@ struct SupplierAddBusinessInformationView: View {
                         TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.localized().uppercased(),selectionOption: $viewModel.selectionNationalityString, selectedOption: $viewModel.nationality, tag: $viewModel.nationalityIndex)
                         .id(Field.nationalityField)
                         .onChange(of: viewModel.nationality) { newValue in
+                            viewModel.clearOrganization()
                             viewModel.callOrganizationsApi { status in
                                 showingAlert = !status
                             }
@@ -183,8 +191,8 @@ struct SupplierAddBusinessInformationView: View {
                 Spacer()
             }
             HStack(spacing: 14.0) {
-                if let image = viewModel.selectedDocument {
-                    Text(viewModel.organizationDocument)
+                if viewModel.selectedDocument != nil || viewModel.selectedDocumentUrl != nil {
+                    Text(viewModel.document)
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
@@ -209,7 +217,7 @@ struct SupplierAddBusinessInformationView: View {
                         self.viewModel.selectedDocument = croppedImage
                         self.viewModel.document = croppedImage.description
                     }
-                }
+                }.id(viewModel.selectedDocument)
             }
         }
         .padding(0)
@@ -291,7 +299,7 @@ struct SupplierAddBusinessInformationView: View {
                 Spacer()
             }
             HStack(spacing: 14.0) {
-                if let image = viewModel.selectedOrganizationDocument {
+                if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
                     Text(viewModel.organizationDocument)
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -310,16 +318,22 @@ struct SupplierAddBusinessInformationView: View {
                     .padding(.all, 1)
             )
             .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
-            .onTapGesture { isOrganizationDocumentFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocumentField); showImagePicker.toggle(); hideKeyboard() }
-            .sheet(isPresented: $showImagePicker) {
+            .onTapGesture { isOrganizationDocumentFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocumentField); showOrgannizationImagePicker.toggle(); hideKeyboard() }
+            .sheet(isPresented: $showOrgannizationImagePicker) {
 //                CustomCropPickerView(selectedImage: $viewModel.selectedOrganizationDocument)
                 
-//                FixImageCropPicker(image: $viewModel.selectedOrganizationDocument, cropSize: CGSize(width: 300, height: 300)) { croppedImage in
-//                    if let croppedImage = croppedImage {
-//                        self.viewModel.selectedOrganizationDocument = croppedImage
-//                        self.viewModel.organizationDocument = croppedImage.description
-//                    }
-//                }
+                FixImageCropPicker(image: $viewModel.selectedOrganizationDocument, cropSize: CGSize(width: 300, height: 300)) { croppedImage in
+                    if let croppedImage = croppedImage {
+                        self.viewModel.selectedOrganizationDocument = croppedImage
+                        self.viewModel.organizationDocument = croppedImage.description
+                    }
+                }.id(viewModel.selectedOrganizationDocument)
+                
+             
+                
+                
+                
+                
             }
         }
         .padding(0)

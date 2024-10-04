@@ -67,12 +67,14 @@ struct FixImageCropPicker: UIViewControllerRepresentable {
 
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
             if let originalImage = info[.originalImage] as? UIImage {
-                let cropViewController = FixedSizeCropViewController(image: originalImage)
-                cropViewController.cropSize = parent.cropSize
-                cropViewController.resetAspectRatioEnabled = false
-                cropViewController.delegate = self
-                picker.pushViewController(cropViewController, animated: true)
+                parent.onComplete(originalImage)
+//                let cropViewController = FixedSizeCropViewController(image: originalImage)
+//                cropViewController.cropSize = parent.cropSize
+//                cropViewController.resetAspectRatioEnabled = false
+//                cropViewController.delegate = self
+//                picker.pushViewController(cropViewController, animated: true)
             }
+            picker.dismiss(animated: true)
         }
 
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {

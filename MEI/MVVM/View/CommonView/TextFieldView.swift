@@ -270,7 +270,7 @@ struct TextEditorField: View {
           
                 TextEditor(text: $text)
                     .font(MeiFontMontserrat.medium(size: 13.0))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.black)
                     .padding(.vertical, 8)
                     .lineLimit(2)
                     .focused($isInputActive)

@@ -293,6 +293,63 @@ struct APIServices {
         })
     }
     
+    //PersonalizeInfo Api
+    func callPersonalizeInfoApi(files : [String: Any]? = nil, parameters: Parameters? = nil, success: @escaping (_ result: CreatePersonalizeInfoResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callMultipartFormDataPutAPI(serverURL: ServerURL.personalizeInfo, headers: headers, parameters: parameters, files: files, success: { response in
+            do {
+                if let data = response.data {
+                    let createPersonalizeInfoResponse = try JSONDecoder().decode(CreatePersonalizeInfoResponse.self, from: data)
+                    success(createPersonalizeInfoResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    } 
+    
+    //PersonalizeUserInfo Api
+    func callPersonalizeUserInfoApi(parameters: Parameters? = nil, success: @escaping (_ result: CreatePersonalizeInfoResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.personalizeUserInfo, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createPersonalizeInfoResponse = try JSONDecoder().decode(CreatePersonalizeInfoResponse.self, from: data)
+                    success(createPersonalizeInfoResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Category Api
+    func getCategoryApi(parameters: Parameters? = nil, success: @escaping (_ result: CreateCategoryResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.categories, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createCategoryResponse = try JSONDecoder().decode(CreateCategoryResponse.self, from: data)
+                    success(createCategoryResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
 }
 
 extension APIServices {

@@ -247,7 +247,7 @@ public class APIManager {
                             if key == "profile_img" {
                                 multipartFormData.append(imageData, withName: "profile_img", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
                             } else {
-                                multipartFormData.append(imageData, withName: "file", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+                                multipartFormData.append(imageData, withName: "\(key)", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
                             }
                         }
                     }

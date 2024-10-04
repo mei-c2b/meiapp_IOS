@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 
 class SupplierAddBusinessInformationViewModel: ObservableObject {
+    
     @Published var information: String = ""
     @Published var nationality: String?
     @Published var nationalityIndex: Int?
@@ -17,11 +18,14 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var documentNumber: String = ""
     @Published var document: String = ""
     @Published var selectedDocument: UIImage? = nil
+    @Published var selectedDocumentUrl: URL? = nil
     @Published var organization: String?
     @Published var organizationIndex: Int?
+    @Published var organizationId: Int?
     @Published var organizationDocNumber: String = ""
     @Published var organizationDocument: String = ""
     @Published var selectedOrganizationDocument: UIImage? = nil
+    @Published var selectedOrganizationDocumentURL: URL? = nil
     
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
@@ -40,7 +44,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var selectionDocumentTypeString: [String] = []
     @Published var selectionDocumentType: [DocumentTypeNew] = []
 
- 
+    @Published var documentStatus: Bool = false
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -75,7 +79,9 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     }
     
     func callSupplierAddInformationApi(compilation: @escaping (_ status: Bool) -> Void) {
-        compilation(true)
+        callPersonalizeInfoApi { status in
+            compilation(status)
+        }
     }
     
     func callCountriesApi(compilation: @escaping (_ status: Bool) -> Void) {
@@ -85,6 +91,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = response?.message
+                    self.alertMessage = response?.message
                     if response?.statusCode == 200 {
                         self.selectionNationality = response?.data ?? []
                         self.selectionNationalityString = self.selectionNationality.map({ $0.country_name ?? ""})
@@ -96,30 +103,41 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
+                    self.alertMessage = error
                     compilation(false)
                 }
             }
         }
     }
     
-    func callOrganizationsApi(compilation: @escaping (_ status: Bool)  -> Void) {
+    func callOrganizationsApi(previousSelectedID: Int? = nil, compilation: @escaping (_ status: Bool)  -> Void) {
         self.isLoading = true
         Task {
             APIServices.shared.callOrganizationsApi(country_id: (nationalityIndex != nil) ? (selectionNationality[nationalityIndex!].id ?? -1) : -1, parameters: nil) { response in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = response?.message
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
+                    self?.alertMessage = response?.message
                     if response?.statusCode == 200 {
-                        self.selectionOrganization = response?.data ?? []
-                        self.selectionOrganizationString = self.selectionOrganization.map({ $0.org_name ?? ""})
-                        print("selectionOrganizationString: \(self.selectionOrganizationString)")
+                        self?.selectionOrganization = response?.data ?? []
+                        self?.selectionOrganizationString = (self?.selectionOrganization ?? []).map({ $0.org_name ?? ""})
+                        if let index = self?.nationalityIndex {
+//                            if (self?.selectionOrganization ?? []).count > index {
+//                                self?.updateOrganization(id: (self?.selectionOrganization ?? [])[index].id ?? -1)
+//                            }
+                            if let id = previousSelectedID {
+                                self?.updateOrganization(id: id)
+                            }
+                        }
+                        print("selectionOrganizationString: \(self?.selectionOrganizationString)")
                     }
                     compilation(response?.statusCode == 200)
                 }
             } failure: { error in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = error
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                    self?.alertMessage = error
                     compilation(false)
                 }
             }
@@ -133,6 +151,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = response?.message
+                    self.alertMessage = response?.message
                     if response?.statusCode == 200 {
                         self.selectionDocumentType = response?.data ?? []
                         self.selectionDocumentTypeString = self.selectionDocumentType.map({ $0.title ?? ""})
@@ -144,9 +163,169 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
+                    self.alertMessage = error
                     compilation(false)
                 }
             }
         }
     }
+    
+    private func callPersonalizeInfoApi(compilation: @escaping (_ status: Bool) -> Void) {
+        self.isLoading = true
+        var nationalityID = 0
+        var documentTypeID = 0
+        var organizationID = 0
+        if let index = nationalityIndex {
+            nationalityID = selectionNationality[index].id ?? 0
+        }
+        if let index = documentTypeIndex {
+            documentTypeID = selectionDocumentType[index].id ?? 0
+        }
+        if let index = organizationIndex {
+            organizationID = selectionOrganization[index].id ?? 0
+        }
+//        let requestDict = personalizeInfoParams(request: CreatePersonalizeInfoRequest(information: self.information, country_id: nationalityID, document_type_id: documentTypeID, document_number: documentNumber, organization_id: organizationID, organization_document_number: organizationDocNumber))
+        
+        let requestDict = personalizeInfoParams(request: CreatePersonalizeInfoRequest(information: "Near Alchemists", country_id: 1, document_type_id: 1, document_number: "1234", organization_id: 2, organization_document_number: "121"))
+        
+        
+        
+        let files: [String: Any] = [
+            "organization_document_img" : UIImage(named: "placeholder_image"),
+            "document_img": UIImage(named: "placeholder_image")
+        ]
+        
+        Task {
+            APIServices.shared.callPersonalizeInfoApi(parameters: nil) { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.alertMessage = response?.message
+                    self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+//                        self.selectionDocumentType = response?.data ?? []
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.alertMessage = error
+                    self.errorMessage = error
+                    compilation(false)
+                }
+            }
+        }
+    }
+    
+    private func personalizeInfoParams(request: CreatePersonalizeInfoRequest) -> [String:Any] {
+        var param: [String:Any] = [:]
+        param["information"] = request.information
+        param["country_id"] = request.country_id
+        param["document_type_id"] = request.document_type_id
+        param["document_number"] = request.document_number
+        param["organization_id"] = "\(request.organization_id)"
+        param["organization_document_number"] = request.organization_document_number
+        return param
+    }
+    
+    
+    func callPersonalizeUserInfoApi(compilation: @escaping (_ status: Bool) -> Void) {
+        self.isLoading = true
+        Task {
+            APIServices.shared.callPersonalizeUserInfoApi { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
+                    self?.alertMessage = response?.message
+                    if response?.statusCode == 200 {
+                        if let responseData = response?.data {
+                            self?.information = responseData.information ?? ""
+                            self?.updateNationality(id: responseData.countryID)
+                            self?.updateDocument(id: responseData.documentTypeID)
+                            self?.documentNumber = responseData.documentNumber
+                            self?.updateDocument(endUrl: responseData.documentImg)
+                            self?.updateOrganization(id: responseData.organizationID)
+                            self?.organizationDocNumber = responseData.organizationDocumentNumber
+                            self?.updateOrganizationDocument(endUrl: responseData.organizationDocumentImg)
+                            self?.documentStatus = !(responseData.status == "Incomplete")
+                        }
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                    self?.alertMessage = error
+                    compilation(false)
+                }
+            }
+        }
+    }
+    
+    func clearOrganization() {
+        self.selectionOrganization = []
+        self.selectionOrganizationString = []
+        self.organization = ""
+        self.organizationIndex = nil
+    }
+    
+    private func updateDocument(endUrl: String? = nil) {
+        
+        if let endUrl = endUrl {
+            selectedDocumentUrl = URL(string: ServerURL.imageUrl + endUrl)
+        }
+        
+        if let image = selectedDocument {
+            document = "DOC001"
+        } else if let url = selectedDocumentUrl {
+            document = String(url.absoluteString.split(separator: "/").last ?? "")
+        } else {
+            document = ""
+        }
+    }
+    
+    private func updateOrganizationDocument(endUrl: String? = nil) {
+        
+        if let endUrl = endUrl {
+            selectedOrganizationDocumentURL = URL(string: ServerURL.imageUrl + endUrl)
+        }
+        
+        if let image = selectedOrganizationDocument {
+            organizationDocument = "ORGDOC001"
+        } else if let url = selectedOrganizationDocumentURL {
+            organizationDocument = String(url.absoluteString.split(separator: "/").last ?? "")
+        } else {
+            organizationDocument = ""
+        }
+    }
+    
+    private func updateNationality(id: Int) {
+        if (nationality ?? "").isEmpty && selectionNationality.count > 0 {
+            if let index: Int = selectionNationality.firstIndex(where: ({ $0.id == id })) {
+                nationality = selectionNationality[index].country_name
+                nationalityIndex = index
+            }
+        }
+    }
+    
+    private func updateDocument(id: Int) {
+        if (documentType ?? "").isEmpty && selectionDocumentType.count > 0 {
+            if let index: Int = selectionDocumentType.firstIndex(where: ({ $0.id == id })) {
+                documentType = selectionDocumentType[index].title
+                documentTypeIndex = index
+            }
+        }
+    }
+    
+    private func updateOrganization(id: Int) {
+        organizationId = id
+        if (organization ?? "").isEmpty && selectionOrganization.count > 0 {
+            if let index: Int = selectionOrganization.firstIndex(where: ({ $0.id == id })) {
+                organization = selectionOrganization[index].org_name
+                organizationIndex = index
+            }
+        }
+    }
+    
 }

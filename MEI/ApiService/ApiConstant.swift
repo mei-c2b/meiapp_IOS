@@ -22,6 +22,8 @@ struct ServerURL {
     static let countries = baseUrl+"countries"
     static let documentTypes = baseUrl+"user/document_types"
     static let organizations = baseUrl+"user/organizations"
+    static let personalizeInfo = baseUrl+"user/personalize-Info"
+    static let personalizeUserInfo = baseUrl+"user/personalize_user_info"
 }
 
 //MARK: Request
@@ -100,6 +102,14 @@ struct CreateUpdateUserRequest: Codable {
     var city : String
 //    var time_zone : String
 }
+struct CreatePersonalizeInfoRequest: Codable {
+    var information : String
+    var country_id : Int
+    var document_type_id : Int
+    var document_number : String
+    var organization_id : Int
+    var organization_document_number : String
+}
 
 
 //MARK: Response
@@ -166,13 +176,11 @@ struct CreateProfileResponse: Codable {
 }
 
 struct CreateCategoryResponse: Codable {
-    var id : Int?
-    var parent_id : String?
-    var name : String?
-    var icon_path : String?
-    var sub_categories : [SubCategory]?
+    var data: [Category]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
 }
-
 
 struct CreateCountriesResponse: Codable {
     var data: [Country]?
@@ -190,6 +198,13 @@ struct CreateOrganizationsResponse: Codable {
 
 struct CreateDocumentTypeResponse: Codable {
     var data: [DocumentTypeNew]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreatePersonalizeInfoResponse: Codable {
+    var data: PersonalizeInfo?
     var message : String?
     var status : Bool?
     var statusCode : Int?

@@ -24,11 +24,25 @@ struct DocumentTypeNew: Codable {
     let is_active: Bool?
 }
 
- 
-//let address: String?
-//let gender: String?
-//let company_name: String?
-//let city: String?
-//let apartment_zone: String?
-//let additional_direction: String?
-//let profile_img: String?
+struct PersonalizeInfo: Codable {
+    let information: String?
+    let countryID, documentTypeID: Int
+    let documentNumber: String
+    let documentImg: String?
+    let organizationID: Int
+    let organizationDocumentNumber: String
+    let organizationDocumentImg: String?
+    let status: String
+
+    enum CodingKeys: String, CodingKey {
+        case information
+        case countryID = "country_id"
+        case documentTypeID = "document_type_id"
+        case documentNumber = "document_number"
+        case documentImg = "document_img"
+        case organizationID = "organization_id"
+        case organizationDocumentNumber = "organization_document_number"
+        case organizationDocumentImg = "organization_document_img"
+        case status
+    }
+}
