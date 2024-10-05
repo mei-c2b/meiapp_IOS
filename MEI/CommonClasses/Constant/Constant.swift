@@ -589,5 +589,10 @@ public enum SelectedLanguage: String {
     case german = "de"
 }
 
+enum UnityMeasure: Int {
+    case quantity = 0
+    case hourly = 1
+}
+
 //let provideAPIKey = "AIzaSyBFvxU1iHzA1HWiE22TP91oLvPn0ULGzfo"
 let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"

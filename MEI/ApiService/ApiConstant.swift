@@ -113,16 +113,15 @@ struct CreatePersonalizeInfoRequest: Codable {
 }
 
 struct CreateItemsRequest: Codable {
-    let currency_id : String?
-    let supplier_id : String?
+    let currency_id : Int?
+    let supplier_id : Int?
     let item_name : String?
     let item_unit : String?
-    let item_quantity : String?
-    let item_price : String?
-    let category_sub_category : String?
+    let item_quantity : Int?
+    let item_price : Int?
+    let status : String?
+    let category_sub_category : [SupplierCategorySubCategory]?
 }
-
-
 
 //MARK: Response
 struct CreateSignupResponse: Codable {
@@ -223,7 +222,7 @@ struct CreatePersonalizeInfoResponse: Codable {
 }
 
 struct CreateItemsResponse: Codable {
-//    var data: PersonalizeInfo?
+    var data: [SupplierService]?
     var message : String?
     var status : Bool?
     var statusCode : Int?

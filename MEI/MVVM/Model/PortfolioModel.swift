@@ -7,46 +7,45 @@
 
 import Foundation
 
-struct SupplierService {
-    let id: String
-    let service_image: String
-    let service_name: String
-    let estimate_time: String
-    let creation_date: String
-    let service_categories: [SupplierCategorySubCategory]
+struct SupplierService: Codable {
+    let id: Int?
+    let currency_id: Int?
+    let supplier_id: Int?
+    let item_name: String?
+//    let item_unit: Int?
+    let item_quantity: Int?
+    let item_price: Int?
+//    let status: Bool?
+    let categories: [SupplierCategorySubCategory]?
+}
+
+struct SupplierCategorySubCategory: Codable {
+    let category_id: Int?
+    let category_name: String?
+    let sub_category_id: Int?
+    let sub_category_name: String?
+}
+
+
+
+struct ServiceCategory: Codable {
+    let id: Int?
+    let category_name: String?
+    let sub_categories: [ServiceSubCategory]?
     
-    init(id: String, service_image: String, service_name: String, estimate_time: String, creation_date: String, service_categories: [SupplierCategorySubCategory]) {
-        self.id = id
-        self.service_image = service_image
-        self.service_name = service_name
-        self.estimate_time = estimate_time
-        self.creation_date = creation_date
-        self.service_categories = service_categories
-    }
+//    init(id: String, category_name: String, sub_categories: [ServiceSubCategory]) {
+//        self.id = id
+//        self.category_name = category_name
+//        self.sub_categories = sub_categories
+//    }
 }
 
-struct SupplierCategorySubCategory {
-    let category_id: String
-    let category_name: String
-    let sub_category_id: String
-    let sub_category_name: String
+struct ServiceSubCategory: Codable  {
+    let id: Int?
+    let sub_category_name: String?
 }
 
-struct ServiceCategory {
-    let id: String
-    let category_name: String
-    let sub_categories: [ServiceSubCategory]
-    
-    init(id: String, category_name: String, sub_categories: [ServiceSubCategory]) {
-        self.id = id
-        self.category_name = category_name
-        self.sub_categories = sub_categories
-    }
-}
 
-struct ServiceSubCategory {
-    let id: String
-    let sub_category_name: String
-}
+
 
 
