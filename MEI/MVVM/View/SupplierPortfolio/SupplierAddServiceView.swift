@@ -11,6 +11,7 @@ struct SupplierAddServiceView: View {
     
     @Environment(\.dismiss) var dismiss
     @StateObject var viewModel = SupplierAddServiceViewModel()
+    @State var showingAlert:Bool = false
     @FocusState var isServiceFocused:Bool
     @FocusState var isCategoryFocused:Bool
     @FocusState var isSubCategoryFocused:Bool
@@ -20,23 +21,7 @@ struct SupplierAddServiceView: View {
 //    @State var data: [String] = ["Afds","Art","Art","Afds","Art","Art", "d","njdksncjdks","cdscdsjk"]
     @State var categoryHeight: CGFloat = 60
     
-    @State private var selectedCategory: String?
-    @State private var selectedCategoryIndex: Int?
-    @State var selectionCategories = [
-           "Driver",
-           "Art",
-           "Games",
-           "Mobile"
-       ]
- 
-    @State private var selectedSubCategory: String?
-    @State private var selectedSubCategoryIndex: Int?
-    @State var selectionSubCategories = [
-           "sub cat type one",
-           "sub cat type two",
-           "sub cat type three",
-           "sub cat type four"
-       ]
+  
     
     @State private var selectedUnityMeasure: String?
     @State private var selectedUnityMeasureIndex: Int?
@@ -69,12 +54,25 @@ struct SupplierAddServiceView: View {
     @State private var shouldShowMenu = true
     
     var body: some View {
-        VStack{
-            addServiceHeaderView
-            addSupplierServiceTextFields
-            portfolioAddItemBottomButton
+        ZStack {
+            VStack{
+                addServiceHeaderView
+                addSupplierServiceTextFields
+                portfolioAddItemBottomButton
+            }
+            .alert(isPresented: $showingAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
+            .navigationBarHidden(true)
+            .task {
+                viewModel.callCategoriesApi { status in
+                    showingAlert = !status
+                }
+            }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var addServiceHeaderView: some View {
@@ -165,12 +163,44 @@ struct SupplierAddServiceView: View {
                                 }
                                 
                                 //category
-                                TextFieldDropDownView(titleIcon: Image(.iconCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.category.localized().uppercased(),selectionOption: $selectionCategories, selectedOption: $selectedCategory, tag: $selectedCategoryIndex)
+                                TextFieldDropDownView(titleIcon: Image(.iconCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.category.localized().uppercased(),selectionOption: $viewModel.selectionCategoriesString, selectedOption: $viewModel.selectedCategory, tag: $viewModel.selectedCategoryIndex)
                                     .id(Field.categoryField)
+                                    .onChange(of: viewModel.selectedCategory) { newValue in
+                                        if let index = viewModel.selectedCategoryIndex {
+                                            
+//                                            viewModel.clearSubCategories()
+                                            viewModel.selectedCategoryID = viewModel.selectionCategories[index].id
+                                            
+                                            viewModel.selectionSubCategories.append(contentsOf: viewModel.selectionCategories[index].sub_categories ?? [])
+                                            
+//                                            viewModel.subCategory
+                                            viewModel.selectionSubCategoriesString = viewModel.selectionSubCategories.map({ $0.name ?? ""})
+
+//                                            var id : Int?
+//                                            var parent_id : Int?
+//                                            var name : String?
+//                                            var icon_path : String?
+//                                            var sub_categories : [CategorySubCategory]?
+//                                            
+//                                            let tempSubcat
+//
+//                                            viewModel.selectionSubCategories.insert(SubCategory.init()
+//                                                                                    , at: 0)
+//                                            selectedOption
+//                                            viewModel.updateSubCategories()
+                                        } else {
+//                                            viewModel.clearSubCategories()
+                                        }
+                                    }
                                 Spacer().frame(height: 20)
                                 
+                                
                                 //sub category
-                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.localized().uppercased(),selectionOption: $selectionSubCategories, selectedOption: $selectedSubCategory, tag: $selectedSubCategoryIndex)
+                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.localized().uppercased(),selectionOption: $viewModel.selectionSubCategoriesString, selectedOption: $viewModel.selectedSubCategory, tag: $viewModel.selectedSubCategoryIndex
+//                                                      callbackSelectionOptionEmpty: {
+//                                    print("subcategory no data")
+//                                }
+                                )
                                     .id(Field.subCategoryField)
                                 Spacer().frame(height: 14)
                                 

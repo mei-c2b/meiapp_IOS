@@ -24,6 +24,7 @@ struct ServerURL {
     static let organizations = baseUrl+"user/organizations"
     static let personalizeInfo = baseUrl+"user/personalize-Info"
     static let personalizeUserInfo = baseUrl+"user/personalize_user_info"
+    static let items = baseUrl+"items"
 }
 
 //MARK: Request
@@ -110,6 +111,17 @@ struct CreatePersonalizeInfoRequest: Codable {
     var organization_id : Int
     var organization_document_number : String
 }
+
+struct CreateItemsRequest: Codable {
+    let currency_id : String?
+    let supplier_id : String?
+    let item_name : String?
+    let item_unit : String?
+    let item_quantity : String?
+    let item_price : String?
+    let category_sub_category : String?
+}
+
 
 
 //MARK: Response
@@ -205,6 +217,13 @@ struct CreateDocumentTypeResponse: Codable {
 
 struct CreatePersonalizeInfoResponse: Codable {
     var data: PersonalizeInfo?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateItemsResponse: Codable {
+//    var data: PersonalizeInfo?
     var message : String?
     var status : Bool?
     var statusCode : Int?

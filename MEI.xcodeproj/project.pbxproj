@@ -109,7 +109,6 @@
 		2AA65F2A2C6205B4000C2D81 /* DavRangeSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA65F292C6205B4000C2D81 /* DavRangeSlider.swift */; };
 		2AA65F2C2C622B3A000C2D81 /* AdditionalInformationPopUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA65F2B2C622B3A000C2D81 /* AdditionalInformationPopUpView.swift */; };
 		2AA65F2E2C6234FB000C2D81 /* OrderFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA65F2D2C6234FB000C2D81 /* OrderFilterView.swift */; };
-		2AAE950B2CAFCEA200616978 /* CategoryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AAE950A2CAFCEA200616978 /* CategoryModel.swift */; };
 		2AB45C132CAE58940021D83F /* SupplierAddBusinessInformationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB45C122CAE58940021D83F /* SupplierAddBusinessInformationModel.swift */; };
 		2AB964232C4A2B3E00102DB4 /* SupplierAddInformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964222C4A2B3E00102DB4 /* SupplierAddInformationView.swift */; };
 		2AB964252C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964242C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift */; };
@@ -302,7 +301,6 @@
 		2AA65F292C6205B4000C2D81 /* DavRangeSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DavRangeSlider.swift; sourceTree = "<group>"; };
 		2AA65F2B2C622B3A000C2D81 /* AdditionalInformationPopUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdditionalInformationPopUpView.swift; sourceTree = "<group>"; };
 		2AA65F2D2C6234FB000C2D81 /* OrderFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderFilterView.swift; sourceTree = "<group>"; };
-		2AAE950A2CAFCEA200616978 /* CategoryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryModel.swift; sourceTree = "<group>"; };
 		2AB45C122CAE58940021D83F /* SupplierAddBusinessInformationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddBusinessInformationModel.swift; sourceTree = "<group>"; };
 		2AB964222C4A2B3E00102DB4 /* SupplierAddInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddInformationView.swift; sourceTree = "<group>"; };
 		2AB964242C4A2B7800102DB4 /* SupplierAddInformationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddInformationViewModel.swift; sourceTree = "<group>"; };
@@ -983,7 +981,6 @@
 				2A6E72702CA176CB0024CDBE /* LoginModel.swift */,
 				2AFDA0EC2CAA79AB00A15166 /* HomeModel.swift */,
 				2AB45C122CAE58940021D83F /* SupplierAddBusinessInformationModel.swift */,
-				2AAE950A2CAFCEA200616978 /* CategoryModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1618,7 +1615,6 @@
 				2AF859522CABB92400A298E2 /* AppDelegate.swift in Sources */,
 				2A85034B2C4F815A00427F8B /* PaymentViewModel.swift in Sources */,
 				2AE714C32C44E3F2000F9898 /* ReceivedOrdersView.swift in Sources */,
-				2AAE950B2CAFCEA200616978 /* CategoryModel.swift in Sources */,
 				2A86FB6B2CABDA390062DED6 /* ImageCropPicker.swift in Sources */,
 				2AB9642C2C4A687700102DB4 /* KeyboardObserver.swift in Sources */,
 				2AA65F252C61E48B000C2D81 /* DisputeView.swift in Sources */,

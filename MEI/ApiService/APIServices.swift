@@ -350,6 +350,44 @@ struct APIServices {
         })
     }
     
+    //Items Api
+    func getItemsApi(parameters: Parameters? = nil, success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.items, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createItemsResponse = try JSONDecoder().decode(CreateItemsResponse.self, from: data)
+                    success(createItemsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Items Api
+    func postItemsApi(parameters: Parameters? = nil, success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callPostAPI(serverURL: ServerURL.items, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createItemsResponse = try JSONDecoder().decode(CreateItemsResponse.self, from: data)
+                    success(createItemsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
 }
 
 extension APIServices {

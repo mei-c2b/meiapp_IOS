@@ -388,14 +388,15 @@ struct SupplierAddBusinessInformationView: View {
     func actionNextButton() {
         debugPrint("supplier add business information: action next button")
         hideKeyboard()
-        if viewModel.validate() {
-            viewModel.callSupplierAddInformationApi { status in
-                showingAlert = !status
-                self.isActiveSupplierPortfolioView = status
-            }
-        } else {
-            showingAlert = true
-        }
+//        if viewModel.validate() {
+//            viewModel.callSupplierAddInformationApi { status in
+//                showingAlert = !status
+//                self.isActiveSupplierPortfolioView = status
+                self.isActiveSupplierPortfolioView = true
+//            }
+//        } else {
+//            showingAlert = true
+//        }
     }
     
 }
