@@ -68,7 +68,7 @@ class EditAccountViewModel: ObservableObject {
 
     private func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: getGenderByTag(genderIndex), company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
         let reqestDict = updateUserParams(request: params)
         
         APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: image) { response in
@@ -112,7 +112,7 @@ class EditAccountViewModel: ObservableObject {
                 alertMessage = response?.message ?? ""
                 firstName = response?.data?.first_name ?? Prefs.shared.isFirstName
                 lastName = response?.data?.last_name ?? Prefs.shared.isLastName
-                genderIndex = getTagByGender(response?.data?.gender)
+                genderIndex = response?.data?.gender as? Int//getTagByGender(response?.data?.gender)
                 gender = getGenderByTag(genderIndex)
                 companyName = response?.data?.company_name ?? ""
                 address = response?.data?.address ?? ""

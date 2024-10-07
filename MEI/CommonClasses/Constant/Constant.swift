@@ -395,6 +395,14 @@ struct LocalizedAlertText {
     static let please_upload_your_organization_document = "Please upload your organization document"
     static let please_select_your_organization = "Please select your organization"
     static let add_something_about_you_and_your_experience = "Add something about you and your experience"
+    static let please_enter_the_quantity = "Please enter the quantity"
+    static let please_select_category = "Please Select Category"
+    static let please_select_subcategory = "Please Select SubCategory"
+    static let please_add_category_plus_icon_on_tapped = "Pease add category plus icon on tapped"
+    static let subCategory_have_no_items_select_other_category = "SubCategory have no items select other category"
+    static let please_enter_select_the_unit_of_measure = "Please select the unit of measure"
+    static let please_enter_the_item_name = "Please enter the item name"
+    static let please_enter_the_price = "Please enter the price"
     
     //----
     static let please_select_your_nationality = "Please select your nationality"

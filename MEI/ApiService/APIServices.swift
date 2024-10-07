@@ -350,7 +350,7 @@ struct APIServices {
         })
     }
     
-    //Items Api
+    //Items Api : portfolio service list
     func getItemsApi(success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
@@ -369,12 +369,53 @@ struct APIServices {
         })
     }
     
-    //Items Api
+    //Items Api : portfolio service by id
+    func getItemsApi(itemID: Int, success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.items + "?item_id=\(itemID)", headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createItemsResponse = try JSONDecoder().decode(CreateItemsResponse.self, from: data)
+                    success(createItemsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Items Api : portfolio add service
     func postItemsApi(parameters: Parameters? = nil, success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        print("headers: ",headers)
+        print("params: ",parameters ?? [:])
+        print("api url: ",ServerURL.items)
         APIManager.shared.callPostAPI(serverURL: ServerURL.items, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createItemsResponse = try JSONDecoder().decode(CreateItemsResponse.self, from: data)
+                    success(createItemsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Items Api : portfolio delete service
+    func deleteItemsApi(itemID: Int, success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callDeleteAPI(serverURL: ServerURL.items + "?item_id=\(itemID)", headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
                     let createItemsResponse = try JSONDecoder().decode(CreateItemsResponse.self, from: data)

@@ -123,6 +123,27 @@ public class APIManager {
         }
     }
     
+    func callDeleteAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+      
+      guard var url = URLComponents(string: "\(serverURL)") else {
+        failure("Invalid URL")
+        return
+      }
+        
+      // Network request
+        AF.request(url, method: .delete, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
+        .responseJSON { response in
+            print("callGetAPI is \(response)")
+
+          switch response.result {
+          case .success:
+            success(response)
+          case let .failure(error):
+            failure(error.localizedDescription)
+          }
+        }
+    }
+    
     func callAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
       guard var url = URLComponents(string: "\(serverURL)") else {

@@ -53,6 +53,9 @@ struct SupplierAddServiceView: View {
                     showingAlert = !status
                 }
             }
+            .onTapGesture {
+                hideKeyboard()
+            }
             if viewModel.isLoading {
                 SpinnerView()
             }
@@ -118,7 +121,8 @@ struct SupplierAddServiceView: View {
                                                     .font(MeiFontMontserrat.medium(size: 12.0))
                                                     .padding(.horizontal, 12)
                                                 Button {
-                                                    viewModel.data.removeLast()
+//                                                    viewModel.data.removeLast()
+                                                    viewModel.removeSelectedCategory(item: element)
                                                 } label: {
                                                     Image(.iconClose)
                                                         .renderingMode(.template)
@@ -162,10 +166,15 @@ struct SupplierAddServiceView: View {
                                 Spacer().frame(height: 20)
                                 
                                 //sub category
-                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.localized().uppercased(),selectionOption: $viewModel.selectionSubCategoriesString, selectedOption: $viewModel.selectedSubCategory, tag: $viewModel.selectedSubCategoryIndex
-//                                                      callbackSelectionOptionEmpty: {
-//                                    print("subcategory no data")
-//                                }
+                                TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.localized().uppercased(),selectionOption: $viewModel.selectionSubCategoriesString, selectedOption: $viewModel.selectedSubCategory, tag: $viewModel.selectedSubCategoryIndex, callbackSelectionOptionEmpty: {
+                                    print("subcategory list empty")
+                                    if (viewModel.selectedCategory ?? "").isEmpty {
+                                        viewModel.alertMessage = LocalizedAlertText.please_select_category
+                                    } else {
+                                        viewModel.alertMessage = LocalizedAlertText.subCategory_have_no_items_select_other_category
+                                    }
+                                    showingAlert = true
+                                }
                                 )
                                     .id(Field.subCategoryField)
                                     .onChange(of: viewModel.selectedSubCategory) { newValue in
@@ -341,15 +350,25 @@ struct SupplierAddServiceView: View {
     //this function called when next button on tapped.
     func actionAddItemButton() {
         debugPrint("action add item button")
-        viewModel.callPostItemsApi { status in
-            showingAlert = !status
+        hideKeyboard()
+        if viewModel.validate() {
+            viewModel.callPostItemsApi { status in
+                showingAlert = !status
+            }
+        } else {
+            showingAlert = true
         }
     }
     
     //this function called when add icon button on tapped.
     func actionAddIconButton() {
         debugPrint("action add icon button")
-        viewModel.appendSelectedCategory()
+        hideKeyboard()
+        if viewModel.validateAddCategories() {
+            viewModel.appendSelectedCategory()
+        } else {
+            showingAlert = true
+        }
         
     }
     //this function called when cross icon button on tapped.
