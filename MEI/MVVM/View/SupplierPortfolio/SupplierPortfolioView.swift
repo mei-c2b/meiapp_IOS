@@ -19,6 +19,7 @@ struct SupplierPortfolioView: View {
     
     //MARK: View
     var body: some View {
+        ZStack{
             VStack(spacing: 0) {
                 NavigationLink(destination: SupplierAddServiceView(), isActive: $isActiveSupplierAddServiceView) {
                     EmptyView()
@@ -30,6 +31,14 @@ struct SupplierPortfolioView: View {
                 supplierServiceList
                 portfolioNextBottomButton
             }
+            .task {
+                viewModel.callPortfolioItemsApi { status in
+                    print("SupplierPortfolioView: \(status)")
+                }
+            }
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
             .navigationBarHidden(true)
             .overlay {
                 if showingCategorySubcategoryDetail == true {
@@ -38,6 +47,10 @@ struct SupplierPortfolioView: View {
                     }
                 }
             }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
+        }
         
     }
     
@@ -79,9 +92,6 @@ struct SupplierPortfolioView: View {
                     }
                     .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
                 }
-                .onAppear() {
-                    viewModel.fetchSupplierService()
-                }
             }
             .overlay {
                 VStack {
@@ -108,7 +118,7 @@ struct SupplierPortfolioView: View {
     func supplierService(_ index: Int,_ supplierService: SupplierService) -> some View {
         return VStack {
             VStack(spacing: 8.0, content: {
-                HStack(spacing: 14.0, content: {
+                HStack(spacing: 14.0) {
                     VStack(alignment: .center) {
                         Image(.iconAirplane)
                             .frame(width: 82,height: 82)
@@ -121,34 +131,37 @@ struct SupplierPortfolioView: View {
                             .stroke(MeiColor.red, lineWidth: 1.3)
                     }
                     VStack(alignment: .leading,spacing: nil, content: {
-                        Text(supplierService.service_name)
+                        Text(supplierService.item_name ?? "")
                                .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
+                               .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 1.0)
-                        Text("$"+supplierService.estimate_time+" / "+LocalizedText.hourly.localized())
+                        Text("$"+"\(supplierService.item_price ?? 0)"+" / "+LocalizedText.hourly.localized())
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
+                               .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 7.0)
-                        
-                        HStack {
-                            Text("\(supplierService.service_categories.first?.category_name ?? "")  |  \(supplierService.service_categories.first?.sub_category_name ?? "")")
-                                .font(MeiFontMontserrat.medium(size: 12.0))
-                                .foregroundColor(MeiColor.gray)
-                                .lineLimit(1)
-                            Spacer()
-                            if supplierService.service_categories.count > 1 {
-                                Text(LocalizedText.more___.localized())
-                                    .font(MeiFontMontserrat.medium(size: 13.0))
-                                    .foregroundColor(MeiColor.red)
-                                    .onTapGesture {
-                                        self.actionMoreButton(index, supplierService)
-                                    }
+                        if let firstItem: SupplierCategorySubCategory = supplierService.categories?.first {
+                            HStack {
+                                Text("\(firstItem.category_name ?? "") | \(firstItem.sub_category_name ?? "")")
+                                    .font(MeiFontMontserrat.medium(size: 12.0))
+                                    .foregroundColor(MeiColor.gray)
+                                    .lineLimit(1)
+                                Spacer()
+                                if (supplierService.categories?.count ?? 0) > 1 {
+                                    Text(LocalizedText.more___.localized())
+                                        .font(MeiFontMontserrat.medium(size: 13.0))
+                                        .foregroundColor(MeiColor.red)
+                                        .onTapGesture {
+                                            self.actionMoreButton(index, supplierService)
+                                        }
+                                }
                             }
                         }
                     })
-                })
+                }
                 
             })
             .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))

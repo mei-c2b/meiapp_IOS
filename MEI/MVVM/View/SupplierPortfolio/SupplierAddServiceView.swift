@@ -23,22 +23,6 @@ struct SupplierAddServiceView: View {
     
   
     
-    @State private var selectedUnityMeasure: String?
-    @State private var selectedUnityMeasureIndex: Int?
-    @State var selectionUnityMeasure = [
-           "hours",
-           "quantity",
-           "kg"
-       ]
-    
-    @State private var selectedQuantity: String?
-    @State private var selectedQuantityIndex: Int?
-    @State var selectionQuantity = [
-           "2",
-           "4",
-           "6"
-       ]
-    
     private let menuItems = ContextMenu {
         Button {
             // Add this item to a list of favorites.
@@ -167,33 +151,15 @@ struct SupplierAddServiceView: View {
                                     .id(Field.categoryField)
                                     .onChange(of: viewModel.selectedCategory) { newValue in
                                         if let index = viewModel.selectedCategoryIndex {
-                                            
-//                                            viewModel.clearSubCategories()
+                                            viewModel.clearSubCategories()
                                             viewModel.selectedCategoryID = viewModel.selectionCategories[index].id
-                                            
                                             viewModel.selectionSubCategories.append(contentsOf: viewModel.selectionCategories[index].sub_categories ?? [])
-                                            
-//                                            viewModel.subCategory
                                             viewModel.selectionSubCategoriesString = viewModel.selectionSubCategories.map({ $0.name ?? ""})
-
-//                                            var id : Int?
-//                                            var parent_id : Int?
-//                                            var name : String?
-//                                            var icon_path : String?
-//                                            var sub_categories : [CategorySubCategory]?
-//                                            
-//                                            let tempSubcat
-//
-//                                            viewModel.selectionSubCategories.insert(SubCategory.init()
-//                                                                                    , at: 0)
-//                                            selectedOption
-//                                            viewModel.updateSubCategories()
                                         } else {
-//                                            viewModel.clearSubCategories()
+                                            viewModel.clearSubCategories()
                                         }
                                     }
                                 Spacer().frame(height: 20)
-                                
                                 
                                 //sub category
                                 TextFieldDropDownView(titleIcon: Image(.iconSubCategory),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.sub_category.localized().uppercased(),selectionOption: $viewModel.selectionSubCategoriesString, selectedOption: $viewModel.selectedSubCategory, tag: $viewModel.selectedSubCategoryIndex
@@ -202,6 +168,11 @@ struct SupplierAddServiceView: View {
 //                                }
                                 )
                                     .id(Field.subCategoryField)
+                                    .onChange(of: viewModel.selectedSubCategory) { newValue in
+                                        if let index = viewModel.selectedSubCategoryIndex {
+                                            viewModel.selectedSubCategoryID  = viewModel.selectionSubCategories[index].id
+                                        }
+                                    }
                                 Spacer().frame(height: 14)
                                 
                                 HStack {
@@ -225,21 +196,99 @@ struct SupplierAddServiceView: View {
                         .cornerRadius(5.0)
                         
                         //unity_measure
-                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.localized().uppercased(),selectionOption: $selectionUnityMeasure, selectedOption: $selectedUnityMeasure, tag: $selectedUnityMeasureIndex)
+                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.localized().uppercased(),selectionOption: $viewModel.selectionUnityMeasure, selectedOption: $viewModel.selectedUnityMeasure, tag: $viewModel.selectedUnityMeasureIndex)
                             .id(Field.unityMeasureField)
+                            .onChange(of: viewModel.selectedUnityMeasureIndex) { newValue in
+                                viewModel.unityMeasureID =  viewModel.selectedUnityMeasureIndex
+                            }
                         
-                        //quantity
-                        TextFieldDropDownView(titleIcon: Image(.iconQuantity),frameTitleIcon: CGSize(width: 16, height: 18),title: LocalizedText.quantity.localized().uppercased(),selectionOption: $selectionQuantity, selectedOption: $selectedQuantity, tag: $selectedQuantityIndex,placeholderText: LocalizedText.enter_quantity___.localized())
-                            .id(Field.unityMeasureField)
+                        //quantity Textfield
+                        VStack(spacing: 6.0) {
+                            HStack {
+                                Image(.iconQuantity)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 16.0, height: 18.0)
+                                Text(LocalizedText.quantity.localized().uppercased())
+                                    .font(MeiFontMontserrat.bold(size: 14.0))
+                                Spacer()
+                            }
+                            HStack(spacing: 14.0) {
+                                TextField(LocalizedText.enter_quantity___.localized(), text: $viewModel.quantity, onEditingChanged: { (editingChanged) in
+                                    
+                                })
+                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                .keyboardType(.numberPad)
+                                .focused($isUnityMeasureFocused)
+                                .toolbar {
+                                    if isUnityMeasureFocused {
+                                        ToolbarItemGroup(placement: .keyboard) {
+                                            HStack{
+                                                Spacer()
+                                                Button("Done") {
+                                                    isUnityMeasureFocused = false
+                                                }
+                                            }
+                                            .padding()
+                                        }
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, 14.0)
+                            .frame(height: 48.0)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                                    .padding(.all, 1)
+                            )
+                            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                        }
+                        .padding(0)
+                        .id(Field.unityMeasureField)
                         
                         //price
-                        TextFieldWithIconButtons(
-                            titleIcon: Image(.iconPriceTag),
-                            frameTitleIcon: CGSize(width: 17, height: 17),
-                            title: LocalizedText.price.localized().uppercased(),
-                            text: $viewModel.price,
-                            placeholder: LocalizedText.enter_price___.localized(), focusedField: isPriceFocused
-                        ).id(Field.priceField)
+                        VStack(spacing: 6.0) {
+                            HStack {
+                                Image(.iconPriceTag)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 17.0, height: 17.0)
+                                Text(LocalizedText.price.localized().uppercased())
+                                    .font(MeiFontMontserrat.bold(size: 14.0))
+                                Spacer()
+                            }
+                            HStack(spacing: 14.0) {
+                                TextField(LocalizedText.enter_price___.localized(), text: $viewModel.price, onEditingChanged: { (editingChanged) in
+                                    
+                                })
+                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                .keyboardType(.numberPad)
+                                .focused($isPriceFocused)
+                                .toolbar {
+                                   if isPriceFocused {
+                                        ToolbarItemGroup(placement: .keyboard) {
+                                            HStack{
+                                                Spacer()
+                                                Button("Done") {
+                                                    isPriceFocused = false
+                                                }
+                                            }
+                                            .padding()
+                                        }
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, 14.0)
+                            .frame(height: 48.0)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                                    .padding(.all, 1)
+                            )
+                            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                        }
+                        .padding(0)
+                        .id(Field.priceField)
                     })
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
@@ -292,13 +341,15 @@ struct SupplierAddServiceView: View {
     //this function called when next button on tapped.
     func actionAddItemButton() {
         debugPrint("action add item button")
-        self.dismiss()
+        viewModel.callPostItemsApi { status in
+            showingAlert = !status
+        }
     }
     
     //this function called when add icon button on tapped.
     func actionAddIconButton() {
         debugPrint("action add icon button")
-        viewModel.appendCategory()
+        viewModel.appendSelectedCategory()
         
     }
     //this function called when cross icon button on tapped.
