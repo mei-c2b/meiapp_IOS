@@ -25,6 +25,7 @@ struct ServerURL {
     static let personalizeInfo = baseUrl+"user/personalize-Info"
     static let personalizeUserInfo = baseUrl+"user/personalize_user_info"
     static let items = baseUrl+"items"
+    static let getScheduleApi = baseUrl+"schedules"
 }
 
 //MARK: Request
@@ -223,8 +224,8 @@ struct CreatePersonalizeInfoResponse: Codable {
 }
 
 struct CreateItemsResponse: Codable {
-//    var data: PersonalizeInfo?
     var message : String?
     var status : Bool?
     var statusCode : Int?
 }
+
