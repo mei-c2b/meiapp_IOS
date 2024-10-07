@@ -49,7 +49,6 @@ struct SupplierSlotsScheduleView: View {
 //    @State private var newSelectedDate1 = Date()
 //    @State private var newSelectedDate2 = Date()
     
-    
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
@@ -66,6 +65,9 @@ struct SupplierSlotsScheduleView: View {
                 supplierSlotScheduleNextBottomButton
             }.task {
                 viewModel.getSchedulesApiHit()
+            }
+            .alert(isPresented: $viewModel.showingAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
             }
             .navigationBarHidden(true)
             .padding(0)
@@ -182,6 +184,14 @@ struct SupplierSlotsScheduleView: View {
                                                 .onChange(of:  item.start_date) { newDate in
 //                                                    print("selectedDate: \(selectedDate1)")
                                                     print("newDate: \(newDate)")
+                                                    let dateFormatter = DateFormatter()
+                                                     dateFormatter.dateFormat = "HH:mm"
+                                                    item.start_time = dateFormatter.string(from: newDate)
+                                                }
+                                                .onAppear {
+                                                    let dateFormatter = DateFormatter()
+                                                     dateFormatter.dateFormat = "HH:mm"
+                                                    item.start_time = dateFormatter.string(from: item.start_date)
                                                 }
                                             }.background(.clear)
                                             
@@ -212,12 +222,22 @@ struct SupplierSlotsScheduleView: View {
                                             .labelsHidden()
                                             .padding(.horizontal,0)
                                             .id(item.end_date)
-                                            .onChange(of: item.end_date) { newDate in
+//                                            .onChange(of: item.end_date) { newDate in
+////                                                    print("selectedDate: \(selectedDate1)")
+//                                                print("newDate: \(newDate)")
+//                                            }
+                                            .onChange(of:  item.end_date) { newDate in
 //                                                    print("selectedDate: \(selectedDate1)")
                                                 print("newDate: \(newDate)")
+                                                let dateFormatter = DateFormatter()
+                                                 dateFormatter.dateFormat = "HH:mm"
+                                                item.end_time = dateFormatter.string(from: newDate)
                                             }
-
-                                            
+                                            .onAppear{
+                                                let dateFormatter = DateFormatter()
+                                                 dateFormatter.dateFormat = "HH:mm"
+                                                item.end_time = dateFormatter.string(from: item.end_date)
+                                            }
 //                                            Text(item.end_time ?? "08:00")
 //                                                .font(MeiFontMontserrat.medium(size: 13))
 //                                                .foregroundColor(MeiColor.gray)
@@ -241,7 +261,7 @@ struct SupplierSlotsScheduleView: View {
 //                                                    print("SHOW ALERT HERE START DATE CAN NOT BE LESS THAN END DATE")
 //                                                }
 //                                                else {
-                                                    viewModel.addInsideScheduleIn(mainIndex: index)
+                                                    viewModel.checkAndAddInsideSchedule(mainIndex: index)
 //                                                }
                                             }
                                             
@@ -258,7 +278,7 @@ struct SupplierSlotsScheduleView: View {
                                     }
                                     Spacer()
                                     
-                                    if indexInside != 0 {
+                                    if indexInside != 0 || viewModel.schedulesDaysArr[index].schedules.count > 1 {
                                         ZStack{
                                             RoundedRectangle(cornerRadius: 5)
                                                 .shadow(color: MeiColor.black.opacity(0.25),radius: 5)

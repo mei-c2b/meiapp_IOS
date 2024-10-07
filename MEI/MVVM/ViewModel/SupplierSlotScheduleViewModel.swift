@@ -17,8 +17,10 @@ class SupplierSlotScheduleViewModel: ObservableObject {
     
     private let slottime: String = ""
     
+    @Published var showingAlert : Bool = false
     @Published var isLoading : Bool = false
     @Published var errorMessage : String?
+    @Published var alertMessage : String?
     
     
     func getSchedulesApiHit(){
@@ -46,42 +48,24 @@ class SupplierSlotScheduleViewModel: ObservableObject {
             }
     }
     
-    
-    func addInsideScheduleIn(mainIndex:Int) {
+    // initial add day on enable day and after add
+    func checkAndAddInsideSchedule(mainIndex:Int) {
         var scheduleInsideArrayObject = self.schedulesDaysArr[mainIndex]
-        
         print(scheduleInsideArrayObject.schedules.last!.end_date.compare(scheduleInsideArrayObject.schedules.last!.start_date))
-//            print("SHOW ALERT HERE START DATE CAN NOT BE LESS THAN END DATE")
-//            return
-//        }
-        
-        
         if scheduleInsideArrayObject.schedules != nil && scheduleInsideArrayObject.schedules.count != 0 {
-            if (scheduleInsideArrayObject.schedules.last!.start_date.timeIntervalSince1970) > (scheduleInsideArrayObject.schedules.last!.end_date.timeIntervalSince1970) {
-                print("compare date alert")
+            if (scheduleInsideArrayObject.schedules.last!.start_date.timeIntervalSince1970) >= (scheduleInsideArrayObject.schedules.last!.end_date.timeIntervalSince1970)   {
+                alertMessage = "start date should less than end date"
+                showingAlert = true
                 return
             }
         }
-
+        
+        if scheduleInsideArrayObject.day_on == true {
+            scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, supplier_id: 2, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
+            self.schedulesDaysArr[mainIndex] = scheduleInsideArrayObject
             
-            if scheduleInsideArrayObject.day_on == true {
-                    scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, supplier_id: 2, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
-                    self.schedulesDaysArr[mainIndex] = scheduleInsideArrayObject
-                
-            }
+        }
     }
-    
-    
-    func checkCanAdd(mainIndex:Int) {
-            var scheduleInsideArrayObject = self.schedulesDaysArr[mainIndex]
-            
-            if scheduleInsideArrayObject.day_on == true {
-                    scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, supplier_id: 2, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
-                    self.schedulesDaysArr[mainIndex] = scheduleInsideArrayObject
-                
-            }
-    }
-
     
     func removeInsideScheduleIn(mainIndex:Int, indexInside : Int) {
         self.schedulesDaysArr[mainIndex].schedules.remove(at: indexInside)
@@ -90,41 +74,22 @@ class SupplierSlotScheduleViewModel: ObservableObject {
     func postScheduleData(){
         Task {
             
-            var mutableArray = NSMutableArray()
-            mutableArray.addObjects(from: self.schedulesDaysArr)
-//            self.schedulesDaysArr
-            
-
-//            var somedict : [String : Any] = [:]
-//            somedict["data"] = mutableArray
-//            somedict.setValue(self.schedulesDaysArr, forKey: "date")
-
-            
-            var somedict : [String : Any] = [:]
-            somedict["data"] = schedulesDaysArr[0]
-
-//
-//            do {
-//                  let encoder = JSONEncoder()
-//                  encoder.outputFormatting = .prettyPrinted // Optional: for pretty printed JSON
-//                  let jsonData = try encoder.encode(schedulesDaysArr)
-//                  // Convert jsonData to String for easier reading (optional)
-//                  if var jsonString = String(data: jsonData, encoding: .utf8) {
-////                      print(jsonString as NSDictionary)
-//                      let dict = self.convertToDictionary(text: jsonString)
-//
-//                      jsonString =  jsonString.replacingOccurrences(of: "true", with: "1")
-//                      jsonString =  jsonString.replacingOccurrences(of: "false", with: "0")
-//                      
-////                      print("final param is \(dict)")
-//                      somedict["data"] = jsonString
-//                  }
-//                } catch {
-//                  print("Error encoding JSON: \(error)")
-//                }
+            var params = NSMutableDictionary()
+                do {
+                  let encoder = JSONEncoder()
+                  encoder.outputFormatting = .prettyPrinted // Optional: for pretty printed JSON
+                  let jsonData = try encoder.encode(schedulesDaysArr)
+                  params.setValue(convertDataToJSON(data: jsonData as NSData), forKey: "data")
+                                
+                } catch {
+                  print("Error encoding JSON: \(error)")
+                }
             
             
-            APIServices.shared.postScheduleApi(parameters: somedict) { result in
+            
+            print(params)
+            
+            APIServices.shared.postScheduleApi(parameters: params as! [String : Any]) { result in
                            print(result)
                        } failure: { failureMsg in
                            print()
@@ -183,16 +148,27 @@ class SupplierSlotScheduleViewModel: ObservableObject {
             
         }
     
-    func convertToDictionary(text: String) -> [String: Any]? {
-        if let data = text.data(using: .utf8) {
-            do {
-                return try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any]
-            } catch {
-                print(error.localizedDescription)
-            }
+    
+    func convertDataToJSON(data: NSData) -> AnyObject? {
+        do {
+            return try JSONSerialization.jsonObject(with: (data as Data)) as AnyObject
+        } catch let myJSONError {
+            print(myJSONError)
         }
         return nil
     }
+
+//    // Convert from JSON to nsdata
+//    func jsonToNSData(json: AnyObject) -> NSData?{
+//        do {
+//            return try NSJSONSerialization.dataWithJSONObject(json, options: NSJSONWritingOptions.PrettyPrinted)
+//        } catch let myJSONError {
+//            print(myJSONError)
+//        }
+//        return nil;
+//    }
+
+
 
     }
 
@@ -217,8 +193,8 @@ struct SchedulesInnerDataModel: Codable {
     let supplier_id: Int?
     let day_id: Int?
     var availability: Bool
-    let start_time: String?
-    let end_time: String?
+    var start_time: String?
+    var end_time: String?
     
     var start_date = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date()) ?? Date.now
     var end_date = Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date()) ?? Date.now

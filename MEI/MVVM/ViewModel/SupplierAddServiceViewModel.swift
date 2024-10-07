@@ -169,27 +169,21 @@ class SupplierAddServiceViewModel: ObservableObject {
         //        }
         //
         
-        let categorySubCatArray = NSMutableArray()
-        for i in 0..<(request.category_sub_category?.count ?? 0) {
-            let dict = NSMutableDictionary()
-            if request.category_sub_category![i].category_id != nil {
-                dict .setValue(request.category_sub_category![i].category_id, forKey: "category_id")
-            }
-            if request.category_sub_category![i].category_name != nil {
-                dict .setValue(request.category_sub_category![i].category_name, forKey: "category_name")
-            }
-            if request.category_sub_category![i].sub_category_id != nil {
-                dict .setValue(request.category_sub_category![i].sub_category_id, forKey: "sub_category_id")
-            }
-            if request.category_sub_category![i].sub_category_name != nil {
-                dict .setValue(request.category_sub_category![i].sub_category_name, forKey: "sub_category_name")
-            }
-            categorySubCatArray.add(dict)
-        }
+   
         
-        param["category_sub_category"] = categorySubCatArray
+        var categories = NSMutableDictionary()
         
-//        param["category_sub_category"] = request.category_sub_category
+            do {
+              let encoder = JSONEncoder()
+              encoder.outputFormatting = .prettyPrinted // Optional: for pretty printed JSON
+              let jsonData = try encoder.encode(request.category_sub_category)
+              categories.setValue(APIServices.shared.convertDataToJSON(data: jsonData as NSData), forKey: "category_sub_category")
+
+            } catch {
+              print("Error encoding JSON: \(error)")
+            }
+        
+        param["category_sub_category"] = categories.value(forKey: "category_sub_category")
         param["item_name"] = request.item_name ?? ""
         param["currency_id"] = request.currency_id ?? ""
         param["supplier_id"] = request.supplier_id ?? ""
