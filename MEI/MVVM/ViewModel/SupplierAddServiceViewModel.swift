@@ -175,7 +175,7 @@ class SupplierAddServiceViewModel: ObservableObject {
         //        }
         //
         
-        var categorySubCatArray = NSMutableArray()
+        let categorySubCatArray = NSMutableArray()
         for i in 0..<(request.category_sub_category?.count ?? 0) {
             let dict = NSMutableDictionary()
             if request.category_sub_category![i].category_id != nil {

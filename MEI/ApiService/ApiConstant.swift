@@ -16,7 +16,7 @@ struct ServerURL {
     static let signup = baseUrl+"auth/signup"
     static let profile = baseUrl+"auth/profile"
     static let logout = baseUrl+"auth/logout"
-//    static let updateUser = baseUrl+"auth/update-user" //old url
+    //    static let updateUser = baseUrl+"auth/update-user" //old url
     static let updateUser = baseUrl+"user/update-user"
     static let categories = baseUrl+"categories"
     static let countries = baseUrl+"countries"
@@ -26,8 +26,7 @@ struct ServerURL {
     static let personalizeUserInfo = baseUrl+"user/personalize_user_info"
     static let items = baseUrl+"items"
     static let getScheduleApi = baseUrl+"schedules"
-    static let items = baseUrl+"items" // this api use for delete, update, create and retrive portfolio item
-
+}
 //MARK: Request
 struct CreateSignupRequest: Codable {
     var email : String?
