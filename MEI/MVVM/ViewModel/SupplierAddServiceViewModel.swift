@@ -168,12 +168,6 @@ class SupplierAddServiceViewModel: ObservableObject {
         //            print("Error encoding JSON: \(error)")
         //        }
         //
-        //        var someDict: [[String:Any]] = [[:]]
-        //
-        //        ForEach (Array((request.category_sub_category ?? []).enumerated())) { index, item in
-        //
-        //        }
-        //
         
         let categorySubCatArray = NSMutableArray()
         for i in 0..<(request.category_sub_category?.count ?? 0) {
@@ -194,6 +188,7 @@ class SupplierAddServiceViewModel: ObservableObject {
         }
         
         param["category_sub_category"] = categorySubCatArray
+        
 //        param["category_sub_category"] = request.category_sub_category
         param["item_name"] = request.item_name ?? ""
         param["currency_id"] = request.currency_id ?? ""

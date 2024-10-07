@@ -19,6 +19,9 @@ class SupplierAddInformationViewModel: ObservableObject {
     @Published var additionalDirection: String = ""
     @Published var city: String = ""
     
+    @Published var latitude: Double = 0.0
+    @Published var longitude: Double = 0.0
+    
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @Published var alertMessage: String?
@@ -67,7 +70,7 @@ class SupplierAddInformationViewModel: ObservableObject {
     
     private func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: 0.0, longitude: 0.0)
         let reqestDict = updateUserParams(request: params)
         
 //        APIServices().callUpdateUser(parameters: reqestDict) { response in
@@ -99,6 +102,8 @@ class SupplierAddInformationViewModel: ObservableObject {
          param["apartment_zone"] = request.apartment_zone
          param["additional_direction"] = request.additional_direction
          param["city"] = request.city
+         param["latitude"] = "\(request.latitude)"
+         param["longitude"] = "\(request.longitude)"
          return param
      }
     
@@ -111,7 +116,7 @@ class SupplierAddInformationViewModel: ObservableObject {
                 alertMessage = response?.message ?? ""
                 firstName = response?.data?.first_name ?? Prefs.shared.isFirstName
                 lastName = response?.data?.last_name ?? Prefs.shared.isLastName
-                genderIndex = response?.data?.gender as? Int//getTagByGender(response?.data?.gender)
+                genderIndex = Int("\(response?.data?.gender ?? "")")//getTagByGender(response?.data?.gender)
                 gender = getGenderByTag(genderIndex)
                 companyName = response?.data?.company_name ?? ""
                 address = response?.data?.address ?? ""

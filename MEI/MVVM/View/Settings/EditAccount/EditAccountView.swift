@@ -27,6 +27,7 @@ struct EditAccountView: View {
     @FocusState var isCityFocused:Bool
     
     
+    
     @State var genderOption = [
         "Male".localized(),
         "Female".localized(),
@@ -319,10 +320,15 @@ struct EditAccountView: View {
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .onAppear{
                             viewModel.city = place.name ?? ""
+                            viewModel.latitude = place.coordinate.latitude
+                            viewModel.longitude = place.coordinate.longitude
+                            viewModel.address = place.formattedAddress ?? ""
                         }
                         .onChange(of: selectedPlace) { newValue in
                             if let place = newValue {
                                 viewModel.address = place.formattedAddress ?? ""
+                                viewModel.latitude = place.coordinate.latitude
+                                viewModel.longitude = place.coordinate.longitude
                                 viewModel.city = place.name ?? ""
                             }
                         }
@@ -334,6 +340,7 @@ struct EditAccountView: View {
                 } else {
                     Text(LocalizedText.select_address.localized())
                         .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundStyle(Color(uiColor: .placeholderText))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }

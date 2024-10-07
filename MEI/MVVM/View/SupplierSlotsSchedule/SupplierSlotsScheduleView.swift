@@ -10,6 +10,11 @@ import SwiftUI
 struct SupplierSlotsScheduleView: View {
     @Environment(\.dismiss) var dismiss
     
+    var dateClosedRange: ClosedRange<Date> = {
+        let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
+        let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: Date())!
+        return startDate...endDate
+    }()
 //    var dateClosedRange: ClosedRange<Date> {
 //        let min = Calendar.current.date(byAdding: .year, value: -200, to: Date())!
 //        let max = Calendar.current.date(byAdding: .year, value: -18, to: Date())!
@@ -19,16 +24,16 @@ struct SupplierSlotsScheduleView: View {
     
 //    @State private var newSelectedDate1: Date // Define a closed range for the date picker (24-hour range)
 
-let dateClosedRange: ClosedRange<Date> = {
-    let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
-    let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: Date())! 
-    return startDate...endDate
-}()
-    
-    init() { // Initialize with 00:00
-        _newSelectedDate1 = State(initialValue: Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!)
-        _newSelectedDate2 = State(initialValue: Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date())!)
-    }
+//let dateClosedRange: ClosedRange<Date> = {
+//    let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
+//    let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: Date())! 
+//    return startDate...endDate
+//}()
+//    
+//    init() { // Initialize with 00:00
+//        _newSelectedDate1_newSelectedDate1 = State(initialValue: Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!)
+//        _newSelectedDate2 = State(initialValue: Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date())!)
+//    }
     
     
 //    @State var istoggle: Bool = false
@@ -41,8 +46,8 @@ let dateClosedRange: ClosedRange<Date> = {
 //    @State private var selectedDate1 = Date()
     @State private var showDatePicker1 = false
     
-    @State private var newSelectedDate1 = Date()
-    @State private var newSelectedDate2 = Date()
+//    @State private var newSelectedDate1 = Date()
+//    @State private var newSelectedDate2 = Date()
     
     
     var body: some View {
@@ -64,7 +69,9 @@ let dateClosedRange: ClosedRange<Date> = {
             }
             .navigationBarHidden(true)
             .padding(0)
-            
+            if viewModel.isLoading {
+                SpinnerView()
+            }
             
         }
     }
@@ -166,13 +173,13 @@ let dateClosedRange: ClosedRange<Date> = {
 //                                                    displayedComponents: [.hourAndMinute]
 //                                                )
                                                 // START TIME
-                                                DatePicker( "Select Time", selection: $newSelectedDate1, in: dateClosedRange, displayedComponents: [.hourAndMinute] ) .labelsHidden() .environment(\.locale, Locale(identifier: "en_GB")) // Sets to 24-hour format
+                                                DatePicker( "Select Time", selection: $item.start_date, in: dateClosedRange, displayedComponents: [.hourAndMinute] ) .labelsHidden() .environment(\.locale, Locale(identifier: "en_GB")) // Sets to 24-hour format
                                                 .accentColor(.clear)
                                                 .background(.clear)
                                                 .labelsHidden()
                                                 .padding(.horizontal,0)
-                                                .id(newSelectedDate1)
-                                                .onChange(of: newSelectedDate1) { newDate in
+                                                .id(item.start_date)
+                                                .onChange(of:  item.start_date) { newDate in
 //                                                    print("selectedDate: \(selectedDate1)")
                                                     print("newDate: \(newDate)")
                                                 }
@@ -199,13 +206,13 @@ let dateClosedRange: ClosedRange<Date> = {
                                     } label: {
                                         HStack(spacing:4){
                                             // END TIME
-                                            DatePicker( "Select Time", selection: $newSelectedDate2, in: dateClosedRange, displayedComponents: [.hourAndMinute] ) .labelsHidden() .environment(\.locale, Locale(identifier: "en_GB")) // Sets to 24-hour format
+                                            DatePicker( "Select Time", selection: $item.end_date, in: dateClosedRange, displayedComponents: [.hourAndMinute] ) .labelsHidden() .environment(\.locale, Locale(identifier: "en_GB")) // Sets to 24-hour format
                                             .accentColor(.clear)
                                             .background(.clear)
                                             .labelsHidden()
                                             .padding(.horizontal,0)
-                                            .id(newSelectedDate2)
-                                            .onChange(of: newSelectedDate2) { newDate in
+                                            .id(item.end_date)
+                                            .onChange(of: item.end_date) { newDate in
 //                                                    print("selectedDate: \(selectedDate1)")
                                                 print("newDate: \(newDate)")
                                             }
@@ -223,7 +230,20 @@ let dateClosedRange: ClosedRange<Date> = {
                                     }
                                     if indexInside == viewModel.schedulesDaysArr[index].schedules.count - 1 {
                                         Button {
-                                            viewModel.addInsideScheduleIn(mainIndex: index)
+                                            
+                                            if viewModel.schedulesDaysArr.count > 1 {
+                                                
+//                                                var scheduleInsideArrayObject = viewModel.schedulesDaysArr[index]
+//                                                
+//                                                if Double("\(scheduleInsideArrayObject.start_date)".replacingOccurrences(of: ":", with: ".")) > Double("\(scheduleInsideArrayObject.end_date)".replacingOccurrences(of: ":", with: "."))
+//                                                {
+//                                                    // SHOW ALERT HERE
+//                                                    print("SHOW ALERT HERE START DATE CAN NOT BE LESS THAN END DATE")
+//                                                }
+//                                                else {
+                                                    viewModel.addInsideScheduleIn(mainIndex: index)
+//                                                }
+                                            }
                                             
                                             //add supplier service category and subcategory action
                                             //                                    actionAddIconButton()

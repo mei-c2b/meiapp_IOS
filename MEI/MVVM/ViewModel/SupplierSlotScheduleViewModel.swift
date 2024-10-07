@@ -17,76 +17,9 @@ class SupplierSlotScheduleViewModel: ObservableObject {
     
     private let slottime: String = ""
     
-//    func fetchAvailability() {
-//
-//        var slots: [Slot] = [
-//            Slot(id: "1", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "2", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "3", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "4", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "5", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "6", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime)
-//        ]
-//        var slots1: [Slot] = [
-//            Slot(id: "7", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "8", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "9", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "0", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "11", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "21", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime)
-//        ]
-//        var slots2: [Slot] = [
-//            Slot(id: "22", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "34", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "35", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "4", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "36", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "37", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime)
-//        ]
-//        var slots3: [Slot] = [
-//            Slot(id: "38", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime)
-//        ]
-//        var slots4: [Slot] = [
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime)
-//        ]
-//        var slots5: [Slot] = [
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime)
-//        ]
-//        var slots6: [Slot] = [
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime),
-//            Slot(id: "cdscs", start_time: "08:00", end_time: "10:00", status: true, htmlString: slottime)
-//        ]
-//        
-//        actualSlotSchedules = [
-//            Availability.init(id: "123", day: LocalizedText.sunday.localized(), status: true, slots: slots),
-//            Availability.init(id: "234", day: LocalizedText.monday.localized(), status: true, slots: slots1),
-//            Availability.init(id: "345", day: LocalizedText.tuesday.localized(), status: true, slots: slots2),
-//            Availability.init(id: "456", day: LocalizedText.wednesday.localized(), status: true, slots: slots3),
-//            Availability.init(id: "567", day: LocalizedText.thursday.localized(), status: true, slots: slots4),
-//            Availability.init(id: "678", day: LocalizedText.friday.localized(), status: true, slots: slots5),
-//            Availability.init(id: "789", day: LocalizedText.saturday.localized(), status: true, slots: slots6)
-//        ]
-//        slotSchedules = actualSlotSchedules
-//    }
+    @Published var isLoading : Bool = false
+    @Published var errorMessage : String?
+    
     
     func getSchedulesApiHit(){
         Task {
@@ -115,6 +48,31 @@ class SupplierSlotScheduleViewModel: ObservableObject {
     
     
     func addInsideScheduleIn(mainIndex:Int) {
+        var scheduleInsideArrayObject = self.schedulesDaysArr[mainIndex]
+        
+        print(scheduleInsideArrayObject.schedules.last!.end_date.compare(scheduleInsideArrayObject.schedules.last!.start_date))
+//            print("SHOW ALERT HERE START DATE CAN NOT BE LESS THAN END DATE")
+//            return
+//        }
+        
+        
+        if scheduleInsideArrayObject.schedules != nil && scheduleInsideArrayObject.schedules.count != 0 {
+            if (scheduleInsideArrayObject.schedules.last!.start_date.timeIntervalSince1970) > (scheduleInsideArrayObject.schedules.last!.end_date.timeIntervalSince1970) {
+                print("compare date alert")
+                return
+            }
+        }
+
+            
+            if scheduleInsideArrayObject.day_on == true {
+                    scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, supplier_id: 2, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
+                    self.schedulesDaysArr[mainIndex] = scheduleInsideArrayObject
+                
+            }
+    }
+    
+    
+    func checkCanAdd(mainIndex:Int) {
             var scheduleInsideArrayObject = self.schedulesDaysArr[mainIndex]
             
             if scheduleInsideArrayObject.day_on == true {
@@ -123,6 +81,8 @@ class SupplierSlotScheduleViewModel: ObservableObject {
                 
             }
     }
+
+    
     func removeInsideScheduleIn(mainIndex:Int, indexInside : Int) {
         self.schedulesDaysArr[mainIndex].schedules.remove(at: indexInside)
     }
@@ -250,6 +210,8 @@ struct SchedulesDataModel: Codable {
     var schedules: [SchedulesInnerDataModel]
 }
 
+
+
 struct SchedulesInnerDataModel: Codable {
     let id: Int?
     let supplier_id: Int?
@@ -258,7 +220,55 @@ struct SchedulesInnerDataModel: Codable {
     let start_time: String?
     let end_time: String?
     
-    var startDate : Date?
-    var endDate : Date?
+    var start_date = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date()) ?? Date.now
+    var end_date = Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date()) ?? Date.now
     
+  
+
 }
+
+struct SchedulesInnerDataModelUpdated: Codable {
+    let id: Int?
+    let supplier_id: Int?
+    let day_id: Int?
+    var availability: Bool
+    let start_time: String?
+    let end_time: String?
+    var start_date = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date()) ?? Date.now
+    var end_date = Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date()) ?? Date.now
+    
+    var dateClosedRange: ClosedRange<Date> = {
+        let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
+        let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: Date())!
+        return startDate...endDate
+    }()
+//    
+//    init(id: Int?, supplier_id: Int?, day_id: Int?, availability: Bool, start_time: String?, end_time: String?, start_date: Date = Date(), end_date: Date = Date()) {
+//        
+//    
+//            
+////            init() { // Initialize with 00:00
+////                _newSelectedDate1 = State(initialValue: Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!)
+////                _newSelectedDate2 = State(initialValue: Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date())!)
+////            }
+//            
+//        self.id = id
+//        self.supplier_id = supplier_id
+//        self.day_id = day_id
+//        self.availability = availability
+//        self.start_time = start_time
+//        self.end_time = end_time
+////        if start_date != nil {
+////            self.start_date = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date()) ?? Date.now
+////        }
+////        if end_date != nil {
+////            self.end_date = Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date()) ?? Date.now
+////        }
+////        self.start_date = State(initialValue: Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!)
+////        self.end_date = State(initialValue: Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!)
+//    }
+
+}
+
+
+

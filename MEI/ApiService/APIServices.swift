@@ -226,6 +226,7 @@ struct APIServices {
             do {
                 if let data = response.data {
                     let createUpdateUserResponse = try JSONDecoder().decode(CreateUpdateUserResponse.self, from: data)
+                    usersPrefsData(firstName: createUpdateUserResponse.data?.first_name, lastName: createUpdateUserResponse.data?.last_name, profileImage: createUpdateUserResponse.data?.profile_img, email: nil)
                     success(createUpdateUserResponse)
                 }
             } catch {

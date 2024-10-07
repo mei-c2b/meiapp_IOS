@@ -121,6 +121,7 @@ struct SupplierAddInformationView: View {
                                     ProgressView()
                                 }
                             }
+                            .frame(width: 103, height: 103)
                                 .background(MeiColor.white)
                                 .clipShape(Circle())
                                 .overlay {
@@ -128,7 +129,7 @@ struct SupplierAddInformationView: View {
                                         .stroke(MeiColor.white, lineWidth: 3.0)
                                 }
                                 .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
-                                .frame(width: 103, height: 103)
+                                
                         })
                         
                         //first_name
@@ -286,11 +287,16 @@ struct SupplierAddInformationView: View {
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .onAppear{
                             viewModel.city = place.name ?? ""
+                            viewModel.latitude = place.coordinate.latitude
+                            viewModel.longitude = place.coordinate.longitude
+                            viewModel.address = place.formattedAddress ?? ""
                         }
                         .onChange(of: selectedPlace) { newValue in
                             if let place = newValue {
                                 viewModel.address = place.formattedAddress ?? ""
                                 viewModel.city = place.name ?? ""
+                                viewModel.latitude = place.coordinate.latitude
+                                viewModel.longitude = place.coordinate.longitude
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -301,6 +307,7 @@ struct SupplierAddInformationView: View {
                 } else {
                     Text(LocalizedText.select_address.localized())
                         .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundStyle(Color(UIColor.placeholderText))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }

@@ -56,7 +56,7 @@ class PersonalDetailViewModel: ObservableObject {
     
     func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city)
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city,latitude: 0.0, longitude: 0.0)
         let reqestDict = updateUserParams(request: params)
         
 //        APIServices().callUpdateUser(parameters: reqestDict) { response in
