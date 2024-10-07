@@ -147,9 +147,6 @@
     "5.0" : {
 
     },
-    "08:00" : {
-
-    },
     "10 Jun 24" : {
 
     },
@@ -11104,6 +11101,9 @@
           }
         }
       }
+    },
+    "Select Time" : {
+
     },
     "Select what you need" : {
       "extractionState" : "manual",

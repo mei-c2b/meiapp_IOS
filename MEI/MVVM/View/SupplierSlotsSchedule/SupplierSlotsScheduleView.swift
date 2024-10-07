@@ -9,29 +9,64 @@ import SwiftUI
 
 struct SupplierSlotsScheduleView: View {
     @Environment(\.dismiss) var dismiss
-    @State var istoggle: Bool = false
+    
+//    var dateClosedRange: ClosedRange<Date> {
+//        let min = Calendar.current.date(byAdding: .year, value: -200, to: Date())!
+//        let max = Calendar.current.date(byAdding: .year, value: -18, to: Date())!
+//        return min...max
+//    }
+    
+    
+//    @State private var newSelectedDate1: Date // Define a closed range for the date picker (24-hour range)
+
+let dateClosedRange: ClosedRange<Date> = {
+    let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
+    let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: Date())! 
+    return startDate...endDate
+}()
+    
+    init() { // Initialize with 00:00
+        _newSelectedDate1 = State(initialValue: Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!)
+        _newSelectedDate2 = State(initialValue: Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date())!)
+    }
+    
+    
+//    @State var istoggle: Bool = false
     @State var data = [2,4,6,7,8,9,0]
     @State var selectedDataIndex: Int?
     @State private var isActivePaymentView: Bool = false
+    @StateObject var viewModel = SupplierSlotScheduleViewModel()
+        
     
-    @ObservedObject var viewModel = SupplierSlotScheduleViewModel()
+//    @State private var selectedDate1 = Date()
+    @State private var showDatePicker1 = false
+    
+    @State private var newSelectedDate1 = Date()
+    @State private var newSelectedDate2 = Date()
+    
     
     var body: some View {
-        VStack(spacing: 0) {
-            NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView) {
-                EmptyView()
-            }
-            supplierSlotsScheduleHeaderView
-            ScrollView {
-                VStack(spacing:20) {
-                    supplierSlotsScheduleSubHeaderView
-                    supplierSlotsScheduleList
+        ZStack {
+            VStack(spacing: 0) {
+                NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView) {
+                    EmptyView()
                 }
+                supplierSlotsScheduleHeaderView
+                ScrollView {
+                    VStack(spacing:20) {
+                        supplierSlotsScheduleSubHeaderView
+                        getDaysDataMainView
+                    }
+                }
+                supplierSlotScheduleNextBottomButton
+            }.task {
+                viewModel.getSchedulesApiHit()
             }
-            supplierSlotScheduleNextBottomButton
+            .navigationBarHidden(true)
+            .padding(0)
+            
+            
         }
-        .navigationBarHidden(true)
-        .padding(0)
     }
     
     var supplierSlotsScheduleHeaderView: some View {
@@ -73,128 +108,296 @@ struct SupplierSlotsScheduleView: View {
         .padding(.top,10)
     }
     
-    var supplierSlotsScheduleList: some View {
-        ForEach(0..<data.count, id:\.self) { index in
-            if selectedDataIndex == index {
-                supplierSlotSchedule()
-            } else {
-                supplierSlotSchedule()
-            }
-        }
-    }
-    
-    func supplierSlotSchedule() -> some View {
-        return 
-        VStack {
-            ZStack {
-                RoundedRectangle(cornerRadius: 15)
-                    .shadow(color: MeiColor.gray, radius: 4, x: 0, y: 0)
-                VStack {
-                    HStack{
-                        Text(LocalizedText.monday.localized())
-                            .font(MeiFontMontserrat.semiBold(size: 15.0))
-                            .foregroundColor(MeiColor.black)
-                        Spacer()
-                        Text(LocalizedText.day_on_off.localized())
-                            .font(MeiFontMontserrat.medium(size: 11.0))
-                            .foregroundColor(MeiColor.gray)
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 25.0)
-                                .frame(width:50, height: 30)
-                                .background(.black)
-                                .cornerRadius(25)
-                                .offset(x:5)
-                            Toggle("", isOn: $istoggle)
-                                .tint(MeiColor.green)
-                                .frame(width:50, height: 30)
+    var getDaysDataMainView: some View {
+        ForEach(0..<viewModel.schedulesDaysArr.count, id:\.self) { index in
+                ZStack {
+                    RoundedRectangle(cornerRadius: 15)
+                        .shadow(color: MeiColor.gray, radius: 4, x: 0, y: 0)
+                    VStack {
+                        HStack{
+//                            Text(LocalizedText.monday.localized())
+                            Text(viewModel.schedulesDaysArr[index].day_name ?? "")
+                                .font(MeiFontMontserrat.semiBold(size: 15.0))
+                                .foregroundColor(MeiColor.black)
+                            
+                            Spacer()
+                            Text(LocalizedText.day_on_off.localized())
+                                .font(MeiFontMontserrat.medium(size: 11.0))
+                                .foregroundColor(MeiColor.gray)
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 25.0)
+                                    .frame(width:50, height: 30)
+                                    .background(.black)
+                                    .cornerRadius(25)
+                                    .offset(x:5)
+                                
+                                Toggle("", isOn: $viewModel.schedulesDaysArr[index].day_on)
+                                    .tint(MeiColor.green)
+                                    .frame(width:50, height: 30).onChange(of: viewModel.schedulesDaysArr[index].day_on) { newValue in
+                                        // ADD TIME SLOT OR ON TIME SLOT MAIN
+                                        viewModel.toggleMainDaySchedule(mainIndex: index)
+//                                        /*viewModel.schedulesDaysArr[index].day_on = viewModel.schedulesDaysArr[index*/].day_on.toggle()
+                                    }
+                                
+                                
+                            }
                         }
-                    }
-                    if istoggle {
-                        ForEach(0..<2, id:\.self) { index in
-                            HStack(spacing:10) {
-                                Button {
-                                    
-                                } label: {
-                                    HStack(spacing:4){
-                                        Text("08:00")
-                                            .font(MeiFontMontserrat.medium(size: 13))
-                                            .foregroundColor(MeiColor.gray)
-                                        Image(.iconDown)
-                                            .renderingMode(.template)
-                                            .aspectRatio(contentMode: .fit)
-                                            .tint(MeiColor.gray)
-                                            .frame(width: 9,height:4)
-                                    }
-                                }
-                                Image(.iconRightArrow2)
-                                    .frame(width: 17, height: 9)
-                                Button {
-                                    
-                                } label: {
-                                    HStack(spacing:4){
-                                        Text("08:00")
-                                            .font(MeiFontMontserrat.medium(size: 13))
-                                            .foregroundColor(MeiColor.gray)
-                                        Image(.iconDown)
-                                            .renderingMode(.template)
-                                            .aspectRatio(contentMode: .fit)
-                                            .tint(MeiColor.gray)
-                                            .frame(width: 9,height:4)
-                                    }
-                                }
-                                if index == 1 {
+                        
+                        if viewModel.schedulesDaysArr[index].day_on {
+                            ForEach(Array($viewModel.schedulesDaysArr[index].schedules.enumerated()), id: \.offset) {
+                                indexInside, $item in
+//                            ForEach(0..<(viewModel.schedulesDaysArr[index].schedules.count) , id:\.self) { indexInside in
+                                HStack(spacing:10) {
                                     Button {
-                                        //add supplier service category and subcategory action
-                                        //                                    actionAddIconButton()
+    
                                     } label: {
-                                        Image(.iconAdd2)
-                                            .frame(width: 9.12, height: 9.12)
-                                            .aspectRatio(contentMode: .fit)
+                                        HStack(spacing:4){
+                                            
+                                            ZStack {
+                                                
+//                                                DatePicker(
+//                                                    item.start_time ?? "00:00",
+//                                                    selection: $newSelectedDate1, in: dateClosedRange,
+//                                                    displayedComponents: [.hourAndMinute]
+//                                                )
+//                                                DatePicker(
+//                                                    item.start_time ?? "00:00",
+//                                                    selection: $newSelectedDate1, in: dateClosedRange,
+//                                                    displayedComponents: [.hourAndMinute]
+//                                                )
+                                                // START TIME
+                                                DatePicker( "Select Time", selection: $newSelectedDate1, in: dateClosedRange, displayedComponents: [.hourAndMinute] ) .labelsHidden() .environment(\.locale, Locale(identifier: "en_GB")) // Sets to 24-hour format
+                                                .accentColor(.clear)
+                                                .background(.clear)
+                                                .labelsHidden()
+                                                .padding(.horizontal,0)
+                                                .id(newSelectedDate1)
+                                                .onChange(of: newSelectedDate1) { newDate in
+//                                                    print("selectedDate: \(selectedDate1)")
+                                                    print("newDate: \(newDate)")
+                                                }
+                                            }.background(.clear)
+                                            
+//                                            Text(item.start_time ?? "0:0")
+//                                                .font(MeiFontMontserrat.medium(size: 13))
+//                                                .foregroundColor(MeiColor.gray).onTapGesture
+//                                            {
+//                                                showDatePicker1 = true
+//                                                print("showDatePicker1 is \(showDatePicker1)")
+//                                            }
+                                            Image(.iconDown)
+                                                .renderingMode(.template)
+                                                .aspectRatio(contentMode: .fit)
+                                                .tint(MeiColor.gray)
+                                                .frame(width: 9,height:4)
+                                        }
                                     }
-                                    .frame(width: 19, height: 19)
-                                    .background(MeiColor.red)
-                                    .cornerRadius(5)
-                                }
-                                Spacer()
-                                ZStack{
-                                    RoundedRectangle(cornerRadius: 5)
-                                        .shadow(color: MeiColor.black.opacity(0.25),radius: 5)
+                                    Image(.iconRightArrow2)
+                                        .frame(width: 17, height: 9)
                                     Button {
-                                        //add supplier service category and subcategory action
-    //                                    actionAddIconButton()
+    
                                     } label: {
-                                        Image(.iconClose)
-                                            .frame(width: 9.12, height: 9.12)
-                                            .aspectRatio(contentMode: .fit)
+                                        HStack(spacing:4){
+                                            // END TIME
+                                            DatePicker( "Select Time", selection: $newSelectedDate2, in: dateClosedRange, displayedComponents: [.hourAndMinute] ) .labelsHidden() .environment(\.locale, Locale(identifier: "en_GB")) // Sets to 24-hour format
+                                            .accentColor(.clear)
+                                            .background(.clear)
+                                            .labelsHidden()
+                                            .padding(.horizontal,0)
+                                            .id(newSelectedDate2)
+                                            .onChange(of: newSelectedDate2) { newDate in
+//                                                    print("selectedDate: \(selectedDate1)")
+                                                print("newDate: \(newDate)")
+                                            }
+
+                                            
+//                                            Text(item.end_time ?? "08:00")
+//                                                .font(MeiFontMontserrat.medium(size: 13))
+//                                                .foregroundColor(MeiColor.gray)
+                                            Image(.iconDown)
+                                                .renderingMode(.template)
+                                                .aspectRatio(contentMode: .fit)
+                                                .tint(MeiColor.gray)
+                                                .frame(width: 9,height:4)
+                                        }
                                     }
-                                    .frame(width: 19, height: 19)
-                                    .background(MeiColor.white)
-                                    .cornerRadius(5)
-                                }
-                                .frame(width: 19, height: 19)
-                                ZStack {
-                                    RoundedRectangle(cornerRadius: 25.0)
-                                        .frame(width:50, height: 30)
-                                        .background(.black)
-                                        .cornerRadius(25)
-                                        .offset(x:5)
-                                    Toggle("", isOn: $istoggle)
-                                        .tint(MeiColor.green)
-                                        .frame(width:50, height: 30)
+                                    if indexInside == viewModel.schedulesDaysArr[index].schedules.count - 1 {
+                                        Button {
+                                            viewModel.addInsideScheduleIn(mainIndex: index)
+                                            
+                                            //add supplier service category and subcategory action
+                                            //                                    actionAddIconButton()
+                                        } label: {
+                                            Image(.iconAdd2)
+                                                .frame(width: 9.12, height: 9.12)
+                                                .aspectRatio(contentMode: .fit)
+                                        }
+                                        .frame(width: 19, height: 19)
+                                        .background(MeiColor.red)
+                                        .cornerRadius(5)
+                                    }
+                                    Spacer()
+                                    
+                                    if indexInside != 0 {
+                                        ZStack{
+                                            RoundedRectangle(cornerRadius: 5)
+                                                .shadow(color: MeiColor.black.opacity(0.25),radius: 5)
+                                            Button {
+                                                
+                                                viewModel.removeInsideScheduleIn(mainIndex: index, indexInside: indexInside)
+                                                //add supplier service category and subcategory action
+                                                //                                    actionAddIconButton()
+                                            } label: {
+                                                Image(.iconClose)
+                                                    .frame(width: 9.12, height: 9.12)
+                                                    .aspectRatio(contentMode: .fit)
+                                            }
+                                            .frame(width: 19, height: 19)
+                                            .background(MeiColor.white)
+                                            .cornerRadius(5)
+                                        }
+                                        .frame(width: 19, height: 19)
+                                    }
+                                    
+                                    ZStack {
+                                        RoundedRectangle(cornerRadius: 25.0)
+                                            .frame(width:50, height: 30)
+                                            .background(.black)
+                                            .cornerRadius(25)
+                                            .offset(x:5)
+                                        Toggle("", isOn: $item.availability)
+                                            .tint(MeiColor.green)
+                                            .frame(width:50, height: 30)
+                                    }
                                 }
                             }
                         }
                     }
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 7)
+                    .background(MeiColor.white)
+                    .cornerRadius(15.0)
+                    
+
                 }
-                .padding(.horizontal, 15)
-                .padding(.vertical, 7)
-                .background(MeiColor.white)
-                .cornerRadius(15.0)
+                .padding(.horizontal, 4)
             }
-            .padding(.horizontal, 4)
-        }
-        .padding(.horizontal,16)
+            
+            
     }
+    
+//    var supplierSlotSchedule: some View {
+//         
+//        VStack {
+//            ZStack {
+//                RoundedRectangle(cornerRadius: 15)
+//                    .shadow(color: MeiColor.gray, radius: 4, x: 0, y: 0)
+//                VStack {
+//                    HStack{
+//                        Text(LocalizedText.monday.localized())
+//                            .font(MeiFontMontserrat.semiBold(size: 15.0))
+//                            .foregroundColor(MeiColor.black)
+//                        Spacer()
+//                        Text(LocalizedText.day_on_off.localized())
+//                            .font(MeiFontMontserrat.medium(size: 11.0))
+//                            .foregroundColor(MeiColor.gray)
+//                        ZStack {
+//                            RoundedRectangle(cornerRadius: 25.0)
+//                                .frame(width:50, height: 30)
+//                                .background(.black)
+//                                .cornerRadius(25)
+//                                .offset(x:5)
+//                            Toggle("", isOn: $istoggle)
+//                                .tint(MeiColor.green)
+//                                .frame(width:50, height: 30)
+//                        }
+//                    }
+////                    if istoggle {
+////                    ForEach(0..<viewModel.schedulesDaysArr.count, id:\.self) { index in
+////                            HStack(spacing:10) {
+////                                Button {
+////                                    
+////                                } label: {
+////                                    HStack(spacing:4){
+////                                        Text("08:00")
+////                                            .font(MeiFontMontserrat.medium(size: 13))
+////                                            .foregroundColor(MeiColor.gray)
+////                                        Image(.iconDown)
+////                                            .renderingMode(.template)
+////                                            .aspectRatio(contentMode: .fit)
+////                                            .tint(MeiColor.gray)
+////                                            .frame(width: 9,height:4)
+////                                    }
+////                                }
+////                                Image(.iconRightArrow2)
+////                                    .frame(width: 17, height: 9)
+////                                Button {
+////                                    
+////                                } label: {
+////                                    HStack(spacing:4){
+////                                        Text("08:00")
+////                                            .font(MeiFontMontserrat.medium(size: 13))
+////                                            .foregroundColor(MeiColor.gray)
+////                                        Image(.iconDown)
+////                                            .renderingMode(.template)
+////                                            .aspectRatio(contentMode: .fit)
+////                                            .tint(MeiColor.gray)
+////                                            .frame(width: 9,height:4)
+////                                    }
+////                                }
+////                                if index == 1 {
+////                                    Button {
+////                                        //add supplier service category and subcategory action
+////                                        //                                    actionAddIconButton()
+////                                    } label: {
+////                                        Image(.iconAdd2)
+////                                            .frame(width: 9.12, height: 9.12)
+////                                            .aspectRatio(contentMode: .fit)
+////                                    }
+////                                    .frame(width: 19, height: 19)
+////                                    .background(MeiColor.red)
+////                                    .cornerRadius(5)
+////                                }
+////                                Spacer()
+////                                ZStack{
+////                                    RoundedRectangle(cornerRadius: 5)
+////                                        .shadow(color: MeiColor.black.opacity(0.25),radius: 5)
+////                                    Button {
+////                                        //add supplier service category and subcategory action
+////    //                                    actionAddIconButton()
+////                                    } label: {
+////                                        Image(.iconClose)
+////                                            .frame(width: 9.12, height: 9.12)
+////                                            .aspectRatio(contentMode: .fit)
+////                                    }
+////                                    .frame(width: 19, height: 19)
+////                                    .background(MeiColor.white)
+////                                    .cornerRadius(5)
+////                                }
+////                                .frame(width: 19, height: 19)
+////                                ZStack {
+////                                    RoundedRectangle(cornerRadius: 25.0)
+////                                        .frame(width:50, height: 30)
+////                                        .background(.black)
+////                                        .cornerRadius(25)
+////                                        .offset(x:5)
+////                                    Toggle("", isOn: $istoggle)
+////                                        .tint(MeiColor.green)
+////                                        .frame(width:50, height: 30)
+////                                }
+////                            }
+////                        }
+////                    }
+//                }
+//                .padding(.horizontal, 15)
+//                .padding(.vertical, 7)
+//                .background(MeiColor.white)
+//                .cornerRadius(15.0)
+//            }
+//            .padding(.horizontal, 4)
+//        }
+//        .padding(.horizontal,16)
+//    }
     
     var supplierSlotScheduleNextBottomButton: some View {
             Button {
@@ -223,7 +426,20 @@ struct SupplierSlotsScheduleView: View {
     //this function called when next button on tapped.
     func actionNextButton() {
         debugPrint("action next button")
-        self.isActivePaymentView = true
+//        self.isActivePaymentView = true
+        
+        viewModel.postScheduleData()
+//        APIServices.shared.postScheduleApi(parameters: para)
+    }
+    
+    private func formatDate(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        
+        formatter.dateFormat = "HH"
+//        let date = dateFormatter.dateFromString(dateAsString)
+        
+//        formatter.dateStyle = .medium
+        return formatter.string(from: date)
     }
     
 }
@@ -231,3 +447,6 @@ struct SupplierSlotsScheduleView: View {
 #Preview {
     SupplierSlotsScheduleView()
 }
+
+
+

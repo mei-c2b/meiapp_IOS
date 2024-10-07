@@ -419,6 +419,58 @@ struct APIServices {
             do {
                 if let data = response.data {
                     let createItemsResponse = try JSONDecoder().decode(CreateItemsResponse.self, from: data)
+    // HB CHANGES HERE
+
+    func getScheduleApi(parameters: Parameters? = nil, success: @escaping (_ result: GetScheculesResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.getScheduleApi, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createItemsResponse = try JSONDecoder().decode(GetScheculesResponse.self, from: data)
+                    success(createItemsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    func postScheduleApi(parameters: Parameters, success: @escaping (_ result: GetScheculesResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        
+        
+//        var request = URLRequest(url: URL.init(string: "https://meiapp-api.visionsdemo.com/api/schedules")!)
+//        request.httpMethod = "POST"
+//        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+////        let values = ["06786984572365", "06644857247565", "06649998782227"]
+//
+//        request.httpBody = try! JSONSerialization.data(withJSONObject: parameters)
+//        request.headers = headers
+//        AF.request(request)                               // Or `Alamofire.request(request)` in prior versions of Alamofire
+//            .responseJSON { response in
+//                switch response.result {
+//                case .failure(let error):
+//                    print(error)
+//                    
+//                    if let data = response.data, let responseString = String(data: data, encoding: .utf8) {
+//                        print(responseString)
+//                    }
+//                case .success(let responseObject):
+//                    print(responseObject)
+//                }
+//        }
+
+        APIManager.shared.callPostAPI(serverURL: ServerURL.items, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createItemsResponse = try JSONDecoder().decode(GetScheculesResponse.self, from: data)
                     success(createItemsResponse)
                 }
             } catch {
@@ -441,3 +493,4 @@ extension APIServices {
     }
     
 }
+
