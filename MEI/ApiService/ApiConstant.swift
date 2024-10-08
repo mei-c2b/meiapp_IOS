@@ -25,7 +25,7 @@ struct ServerURL {
     static let personalizeInfo = baseUrl+"user/personalize-Info"
     static let personalizeUserInfo = baseUrl+"user/personalize_user_info"
     static let items = baseUrl+"items" // this api use for delete, update, create and retrive portfolio item
-    static let getScheduleApi = baseUrl+"schedules"
+    static let schedules = baseUrl+"schedules"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -115,13 +115,10 @@ struct CreatePersonalizeInfoRequest: Codable {
 }
 
 struct CreateItemsRequest: Codable {
-    let currency_id : Int?
-    let supplier_id : Int?
     let item_name : String?
     let item_unit : String?
     let item_quantity : Int?
     let item_price : Int?
-    let status : String?
     let category_sub_category : [SupplierCategorySubCategory]?
 }
 
@@ -224,6 +221,34 @@ struct CreatePersonalizeInfoResponse: Codable {
 }
 
 struct CreateItemsResponse: Codable {
+    var data: [SupplierService]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateItemIDResponse: Codable {
+    var data: SupplierService?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateDeleteItemsResponse: Codable {
+//    var data: [SupplierService]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateAddItemsResponse: Codable {
+    var data: [SupplierService]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateUpdateItemsResponse: Codable {
     var data: [SupplierService]?
     var message : String?
     var status : Bool?

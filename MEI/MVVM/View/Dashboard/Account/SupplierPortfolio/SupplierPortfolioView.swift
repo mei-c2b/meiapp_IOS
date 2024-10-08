@@ -15,13 +15,17 @@ struct SupplierPortfolioView: View {
     @State private var isActiveSupplierAddServiceView: Bool = false
     @State private var isActiveSupplierSlotsScheduleView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
+    @State private var showDeleteItemAlert: Bool = false
+    @State private var updatePortfolio: Bool = false
+    @State private var updateItemId: Int?
+    
    
     
     //MARK: View
     var body: some View {
         ZStack{
             VStack(spacing: 0) {
-                NavigationLink(destination: SupplierAddServiceView(), isActive: $isActiveSupplierAddServiceView) {
+                NavigationLink(destination: SupplierAddServiceView(updateItemId: updateItemId), isActive: $isActiveSupplierAddServiceView) {
                     EmptyView()
                 }
                 NavigationLink(destination: SupplierSlotsScheduleView(), isActive: $isActiveSupplierSlotsScheduleView) {
@@ -34,10 +38,31 @@ struct SupplierPortfolioView: View {
             .task {
                 viewModel.callPortfolioItemsApi { status in
                     print("SupplierPortfolioView: \(status)")
+                    viewModel.showAlert = !status
                 }
             }
+            .onAppear{
+                updateItemId = nil
+            }
             .alert(isPresented: $viewModel.showAlert) {
-                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
+                    if updatePortfolio {
+                        viewModel.callPortfolioItemsApi { status in
+                            print("SupplierPortfolioView: \(status)")
+                            updatePortfolio = false
+                        }
+                    }
+                })
+            }
+            .alert(Text(LocalizedText.delete_item.localized()),isPresented: $showDeleteItemAlert) {
+                Button(role: .destructive) {
+                    // Handle the deletion.
+                    actionDeleteItemButton()
+                } label: {
+                    Text(LocalizedText.ok.localized())
+                }
+            } message: {
+                Text(LocalizedAlertText.are_you_sure_you_want_to_delete_the_item.localized())
             }
             .navigationBarHidden(true)
             .overlay {
@@ -177,6 +202,8 @@ struct SupplierPortfolioView: View {
                         Spacer()
                         Button {
                             //add edit supplier service action
+                            updateItemId = supplierService.id
+                            actionEditIconButton()
                         } label: {
                             Image(.iconEdit)
                                 .frame(width: 12, height: 12)
@@ -187,6 +214,9 @@ struct SupplierPortfolioView: View {
                         .cornerRadius(5)
                         Button {
                             //add delete supplier service action
+                            viewModel.deleteItemIndex = index
+                            viewModel.deleteItemID = supplierService.id
+                            showDeleteItemAlert = true
                         } label: {
                             Image(.iconX)
                                 .frame(width: 10.0, height: 10.0)
@@ -226,23 +256,36 @@ struct SupplierPortfolioView: View {
     //this function called when back button on tapped
     func actionBackButton() {
         //navigate to previous open screen
-        debugPrint("action back button")
+        debugPrint("supplier portfolio: action back button")
         self.dismiss()
     }
     //this function called when next button on tapped.
     func actionNextButton() {
-        debugPrint("action next button")
+        debugPrint("supplier portfolio: action next button")
         self.isActiveSupplierSlotsScheduleView = true
     }
     
     func actionMoreButton(_ index: Int,_ supplierService: SupplierService) {
+        debugPrint("supplier portfolio: action more button")
         self.showingCategorySubcategoryDetail = true
     }
     
-    //this function called when add icon button on tapped.
     func actionAddIconButton() {
-        debugPrint("action add icon button")
+        debugPrint("supplier portfolio: action add icon button")
         self.isActiveSupplierAddServiceView = true
+    }
+    
+    func actionEditIconButton() {
+        debugPrint("supplier portfolio: action edit icon button")
+        self.isActiveSupplierAddServiceView = true
+    }
+    
+    func actionDeleteItemButton() {
+        debugPrint("supplier portfolio: action delete button")
+        viewModel.callPortfolioDeleteItemsApi { status in
+            self.viewModel.showAlert = true
+            self.updatePortfolio = status
+        }
     }
 }
 

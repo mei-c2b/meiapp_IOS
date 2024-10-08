@@ -170,6 +170,25 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         }
     }
     
+    private func docfiles() -> [String: Any] {
+        var docFiles = [String: Any]()
+        if selectedDocumentUrl == nil {
+            if selectedDocument != nil {
+                if selectedDocument != nil {
+                    docFiles["document_img"] = selectedDocument!
+                }
+//                docFiles["document_img"] = UIImage(named: "placeholder_image")
+            }
+        }
+        if selectedOrganizationDocumentURL == nil {
+            if selectedOrganizationDocument != nil {
+                docFiles["document_img"] = selectedOrganizationDocument!
+            }
+//            docFiles["organization_document_img"] = UIImage(named: "placeholder_image")
+        }
+        return docFiles
+    }
+    
     private func callPersonalizeInfoApi(compilation: @escaping (_ status: Bool) -> Void) {
         self.isLoading = true
         var nationalityID = 0
@@ -184,19 +203,11 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         if let index = organizationIndex {
             organizationID = selectionOrganization[index].id ?? 0
         }
-//        let requestDict = personalizeInfoParams(request: CreatePersonalizeInfoRequest(information: self.information, country_id: nationalityID, document_type_id: documentTypeID, document_number: documentNumber, organization_id: organizationID, organization_document_number: organizationDocNumber))
-        
-        let requestDict = personalizeInfoParams(request: CreatePersonalizeInfoRequest(information: "Near Alchemists", country_id: 1, document_type_id: 1, document_number: "1234", organization_id: 2, organization_document_number: "121"))
-        
-        
-        
-        let files: [String: Any] = [
-            "organization_document_img" : UIImage(named: "placeholder_image"),
-            "document_img": UIImage(named: "placeholder_image")
-        ]
+        let requestDict = personalizeInfoParams(request: CreatePersonalizeInfoRequest(information: self.information, country_id: nationalityID, document_type_id: documentTypeID, document_number: documentNumber, organization_id: organizationID, organization_document_number: organizationDocNumber))
+        let docFiles: [String: Any] = docfiles()
         
         Task {
-            APIServices.shared.callPersonalizeInfoApi(parameters: nil) { response in
+            APIServices.shared.callPersonalizeInfoApi(files: docFiles, parameters: requestDict) { response in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.alertMessage = response?.message
@@ -260,6 +271,14 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                     compilation(false)
                 }
             }
+        }
+    }
+    
+    func getDocumentStatus() -> String {
+        if documentStatus == false {
+            LocalizedText.documents_approval_pending.localized()
+        } else {
+            LocalizedText.documents_approved.localized()
         }
     }
     

@@ -460,13 +460,16 @@ struct SupplierAddInformationView: View {
     }
     //this function called when next button on tapped.
     func actionNextButton() {
-//        debugPrint("supplier add information: action next button")
-//        hideKeyboard()
-//        if viewModel.validate() {
-            self.isActiveSupplierAddBusinessInformationView = true
-//        } else {
-//            showingAlert = true
-//        }
+        debugPrint("supplier add information: action next button")
+        hideKeyboard()
+        if viewModel.validate() {
+            viewModel.callSupplierAddInformationApi(compilation: { status in
+                isActiveSupplierAddBusinessInformationView = status
+                showingAlert = !status
+            })
+        } else {
+            showingAlert = true
+        }
     }
     
 }

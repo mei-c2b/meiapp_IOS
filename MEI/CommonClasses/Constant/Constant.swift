@@ -18,6 +18,10 @@ struct LocalizedText {
     static let select_date___ = "Select Date..."
     static let order_number___ = "Order Number..."
     static let my_portfolio = "My Portfolio"
+    static let documents_approved = "Documents Approved"
+    static let incomplete_document_approval = "Incomplete Document Approval"
+    static let please_add_portfolio_items = "Please add portfolio items"
+    static let delete_item = "Delete Item"
     
     //new added
     static let cancel = "Cancel"
@@ -403,6 +407,8 @@ struct LocalizedAlertText {
     static let please_enter_select_the_unit_of_measure = "Please select the unit of measure"
     static let please_enter_the_item_name = "Please enter the item name"
     static let please_enter_the_price = "Please enter the price"
+    static let are_you_sure_you_want_to_delete_the_item = "Are you sure you want to delete the item"
+    static let please_enter_your_information = "Please enter your information"
     
     //----
     static let please_select_your_nationality = "Please select your nationality"
@@ -469,6 +475,7 @@ enum Field: Hashable {
     case reasonField
     case additionalInformationField
     case genderField
+    case quantityField
 }
 
 enum FocusedView: Hashable {

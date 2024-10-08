@@ -347,7 +347,7 @@ struct SupplierAddBusinessInformationView: View {
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 20,height: 20)
                 .tint(MeiColor.black)
-            Text(LocalizedText.documents_approval_pending.localized())
+            Text(viewModel.getDocumentStatus())
                 .font(MeiFontMontserrat.semiBold(size: 13.0))
                 .foregroundColor(MeiColor.black)
                 .padding(.horizontal,2)
@@ -388,15 +388,13 @@ struct SupplierAddBusinessInformationView: View {
     func actionNextButton() {
         debugPrint("supplier add business information: action next button")
         hideKeyboard()
-//        if viewModel.validate() {
-//            viewModel.callSupplierAddInformationApi { status in
-//                showingAlert = !status
-//                self.isActiveSupplierPortfolioView = status
-                self.isActiveSupplierPortfolioView = true
-//            }
-//        } else {
-//            showingAlert = true
-//        }
+        if viewModel.validate() {
+            viewModel.callSupplierAddInformationApi { status in
+                showingAlert = !status
+                self.isActiveSupplierPortfolioView = status            }
+        } else {
+            showingAlert = true
+        }
     }
     
 }

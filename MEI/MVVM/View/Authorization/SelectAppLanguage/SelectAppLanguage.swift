@@ -82,7 +82,7 @@ struct SelectAppLanguage: View {
                                                 .padding(0)
                                                 .frame(width: 64, height: 64)
                                             */
-                                            AsyncImage(url: URL(string: ServerURL.imageUrl+language.icon)) { phase in
+                                            AsyncImage(url: URL(string: ServerURL.imageUrl+(language.icon ?? ""))) { phase in
                                                 switch phase {
                                                 case .failure:
                                                     Image("placeholder_image")

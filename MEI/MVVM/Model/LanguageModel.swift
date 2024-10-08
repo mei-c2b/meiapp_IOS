@@ -11,6 +11,6 @@ struct LanguageModel: Codable, Identifiable {
     let id: Int
     let name: String
     let code: String
-    let icon: String
+    let icon: String?
     let default_language: Bool
 }

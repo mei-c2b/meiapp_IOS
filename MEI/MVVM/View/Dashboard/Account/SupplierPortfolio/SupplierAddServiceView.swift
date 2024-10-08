@@ -16,10 +16,16 @@ struct SupplierAddServiceView: View {
     @FocusState var isCategoryFocused:Bool
     @FocusState var isSubCategoryFocused:Bool
     @FocusState var isUnityMeasureFocused:Bool
+    @FocusState var isQuantityFocused:Bool
     @FocusState var isPriceFocused:Bool
     @State var itemWith: CGFloat = 50
 //    @State var data: [String] = ["Afds","Art","Art","Afds","Art","Art", "d","njdksncjdks","cdscdsjk"]
     @State var categoryHeight: CGFloat = 60
+    @State var updateItemId: Int?
+    
+    @State private var itemAddOrUpdate = false
+    
+    @State private var scrollViewProxy: ScrollViewProxy?
     
   
     
@@ -45,12 +51,21 @@ struct SupplierAddServiceView: View {
                 portfolioAddItemBottomButton
             }
             .alert(isPresented: $showingAlert) {
-                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                    if itemAddOrUpdate {
+                        dismiss()
+                    }
+                })
             }
             .navigationBarHidden(true)
             .task {
                 viewModel.callCategoriesApi { status in
                     showingAlert = !status
+                    if let id = updateItemId {
+                        viewModel.callPortfolioItemsApi(itemID: id) { status in
+                            showingAlert = !status
+                        }
+                    }
                 }
             }
             .onTapGesture {
@@ -109,13 +124,14 @@ struct SupplierAddServiceView: View {
                             text: $viewModel.service,
                             placeholder: LocalizedText.enter_service___.localized(),focusedField: isServiceFocused
                         ).id(Field.serviceField)
+                            .onTapGesture { isServiceFocused = true; scrollViewProxy?.scrollTo(Field.serviceField)}
                         
                         VStack {
                             VStack(spacing:0) {
-                                if viewModel.data.count != 0 {
+                                if viewModel.arrSelectedCategoriesString.count != 0 {
                                     //                                    categorySubCategoryList
                                     GeometryReader { gr in
-                                        FlexibleView(availableWidth: gr.size.width, data: viewModel.data, spacing: 10, alignment: .leading) { element in
+                                        FlexibleView(availableWidth: gr.size.width, data: viewModel.arrSelectedCategoriesString, spacing: 10, alignment: .leading) { element in
                                             HStack(spacing: 0) {
                                                 Text(element)
                                                     .font(MeiFontMontserrat.medium(size: 12.0))
@@ -228,14 +244,14 @@ struct SupplierAddServiceView: View {
                                 })
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                 .keyboardType(.numberPad)
-                                .focused($isUnityMeasureFocused)
+                                .focused($isQuantityFocused)
                                 .toolbar {
-                                    if isUnityMeasureFocused {
+                                    if isQuantityFocused {
                                         ToolbarItemGroup(placement: .keyboard) {
                                             HStack{
                                                 Spacer()
                                                 Button("Done") {
-                                                    isUnityMeasureFocused = false
+                                                    isQuantityFocused = false
                                                 }
                                             }
                                             .padding()
@@ -253,7 +269,8 @@ struct SupplierAddServiceView: View {
                             .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
                         }
                         .padding(0)
-                        .id(Field.unityMeasureField)
+                        .id(Field.quantityField)
+                        .onTapGesture { isQuantityFocused = true; scrollViewProxy?.scrollTo(Field.quantityField)}
                         
                         //price
                         VStack(spacing: 6.0) {
@@ -298,6 +315,7 @@ struct SupplierAddServiceView: View {
                         }
                         .padding(0)
                         .id(Field.priceField)
+                        .onTapGesture { isPriceFocused = true; scrollViewProxy?.scrollTo(Field.priceField) }
                     })
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
@@ -308,6 +326,9 @@ struct SupplierAddServiceView: View {
                     //                        self.keyboard.removeObserver()
                     //                    }
                     //                    .padding(.bottom, keyboard.height > 0 ? (keyboard.height - 90) : keyboard.height)
+                }
+                .onAppear {
+                    scrollViewProxy = reader
                 }
             }
         }
@@ -352,8 +373,16 @@ struct SupplierAddServiceView: View {
         debugPrint("action add item button")
         hideKeyboard()
         if viewModel.validate() {
-            viewModel.callPostItemsApi { status in
-                showingAlert = !status
+            if let itemID = updateItemId {
+                viewModel.callPostUpdateItemsApi(itemID: itemID) { status in
+                    itemAddOrUpdate = status
+                    showingAlert = true
+                }
+            } else {
+                viewModel.callPostItemsApi { status in
+                    itemAddOrUpdate = status
+                    showingAlert = true
+                }
             }
         } else {
             showingAlert = true
@@ -374,7 +403,6 @@ struct SupplierAddServiceView: View {
     //this function called when cross icon button on tapped.
     func actionCrossIconButton() {
         debugPrint("action cross icon button")
-        
     }
 }
 

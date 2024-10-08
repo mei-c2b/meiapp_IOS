@@ -53,22 +53,10 @@ public class APIManager {
       failure("Invalid URL")
       return
     }
-      
-      
-//      AF.request(url, method: .post, parameters: parameters, encoding: JSONEncoding.default, headers: headers).response { response in
-//          switch response.result {
-//          case .success:
-//            success(response)
-//          case let .failure(error):
-//            failure(error.localizedDescription)
-//          }
-//      }
-
-      
-      print("parameters are \(parameters!)")
+      print("url is: \(serverURL)")
+      print("headers: \(headers)")
+      print("parameters are: \(parameters!)")
     // Network request
-      
-      
       AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
       .responseJSON { response in
           print("callPostAPI is \(response)")
@@ -87,6 +75,9 @@ public class APIManager {
         failure("Invalid URL")
         return
       }
+        
+        print("URL: \(url)")
+        print("Parameters: \(Parameters.self)")
         
       // Network request
         AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
