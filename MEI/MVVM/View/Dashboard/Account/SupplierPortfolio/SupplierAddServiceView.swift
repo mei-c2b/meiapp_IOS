@@ -347,7 +347,7 @@ struct SupplierAddServiceView: View {
             Button {
                 actionAddItemButton()
             } label: {
-                Text(LocalizedText.add_item.localized().uppercased())
+                Text(updateItemId != nil ? LocalizedText.update_item.localized().uppercased() : LocalizedText.add_item.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)

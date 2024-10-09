@@ -22,21 +22,58 @@ class SupplierSlotScheduleViewModel: ObservableObject {
     @Published var errorMessage : String?
     @Published var alertMessage : String?
     
+    private let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date()) ?? Date.now
+    private let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date()) ?? Date.now
+    
     func validation() -> Bool {
         var status: Bool = false
-        var scheduleSelected = false
+        var daySelected = false
+        var allAvailabilityDayScheduleSelectedArr: [Bool] = []
+        var allAvailabilityDayScheduleSelected = false
+        var invaledTime = false
+        
+        allAvailabilityDayScheduleSelectedArr.removeAll()
         for i in 0..<schedulesDaysArr.count {
             if schedulesDaysArr[i].day_on {
-                scheduleSelected = true
+                daySelected = true
+                var scheduleSelected = false
+                for j in 0..<schedulesDaysArr[i].schedules.count {
+                    if schedulesDaysArr[i].schedules[j].availability {
+                        debugPrint("validate time when availability on")
+                        scheduleSelected = true
+//                        if schedulesDaysArr[i].schedules[j].start_date == startDate && schedulesDaysArr[i].schedules[j].end_date == endDate {
+//                            invaledTime = true
+//                        }
+                        if schedulesDaysArr[i].schedules[j].start_date > schedulesDaysArr[i].schedules[j].end_date {
+                            invaledTime = true
+                        }
+                    } else {
+                        debugPrint("validate time when availability off")
+//                        if schedulesDaysArr[i].schedules[j].start_date == startDate && schedulesDaysArr[i].schedules[j].end_date == endDate {
+//                            invaledTime = true
+//                        }
+                        if schedulesDaysArr[i].schedules[j].start_date > schedulesDaysArr[i].schedules[j].end_date {
+                            invaledTime = true
+                        }
+                    }
+                }
+                allAvailabilityDayScheduleSelectedArr.append(scheduleSelected)
             }
         }
         
-        if scheduleSelected == false {
-            alertMessage = "please selecte one schedule"
-            showingAlert = true
+//        allAvailabilityDayScheduleSelected = allAvailabilityDayScheduleSelectedArr.contains(true)
+        allAvailabilityDayScheduleSelected = allAvailabilityDayScheduleSelectedArr.compactMap({ $0 == true ? nil : $0 }).count > 0 ? false : true
+        
+        if allAvailabilityDayScheduleSelected == false {
+            alertMessage = LocalizedAlertText.At_least_one_time_schedule_required_in_the_available_day
+        } else if invaledTime == true {
+            alertMessage = LocalizedAlertText.start_time_must_be_before_end_time
         } else {
             status = true
         }
+        
+        showingAlert = !status
+        
         return status
     }
     
@@ -69,7 +106,7 @@ class SupplierSlotScheduleViewModel: ObservableObject {
             
             if scheduleInsideArrayObject.schedules == nil || scheduleInsideArrayObject.schedules.count == 0 {
                 
-                scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, supplier_id: 2, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
+                scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
                 self.schedulesDaysArr[mainIndex] = scheduleInsideArrayObject
             }
             
@@ -89,7 +126,7 @@ class SupplierSlotScheduleViewModel: ObservableObject {
         }
         
         if scheduleInsideArrayObject.day_on == true {
-            scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, supplier_id: 2, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
+            scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
             self.schedulesDaysArr[mainIndex] = scheduleInsideArrayObject
             
         }
@@ -99,9 +136,8 @@ class SupplierSlotScheduleViewModel: ObservableObject {
         self.schedulesDaysArr[mainIndex].schedules.remove(at: indexInside)
     }
     
-    func postScheduleData(){
+    func postScheduleData(compilation: @escaping(_ status:Bool) -> Void){
         Task {
-            
             var params = NSMutableDictionary()
             do {
                 let encoder = JSONEncoder()
@@ -111,76 +147,31 @@ class SupplierSlotScheduleViewModel: ObservableObject {
                 
             } catch {
                 print("Error encoding JSON: \(error)")
+                alertMessage = "Error encoding JSON: \(error)"
+                errorMessage = "Error encoding JSON: \(error)"
+                isLoading = false
+                DispatchQueue.main.async {
+                    compilation(false)
+                }
             }
-            
+            print("schedule params: \(params)")
             APIServices.shared.postScheduleApi(parameters: params as! [String : Any]) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.alertMessage = response?.message ?? ""
                     self?.errorMessage = response?.message ?? ""
                     self?.isLoading = false
+                    compilation(response?.statusCode == 200)
                 }
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.alertMessage = failureMsg
                     self?.errorMessage = failureMsg
                     self?.isLoading = false
-                    self?.showingAlert = true
+                    compilation(false)
                 }
             }
-            
-            
-            
-            //            do {
-            //
-            //                //Convert to Data
-            //                let jsonData = try JSONSerialization.data(withJSONObject: self.schedulesDaysArr, options: JSONSerialization.WritingOptions.prettyPrinted)
-            //
-            //                //Convert back to string. Usually only do this for debugging
-            //                if let JSONString = String(data: jsonData, encoding: String.Encoding.utf8) {
-            //                   print(JSONString)
-            //                }
-            //
-            //                //In production, you usually want to try and cast as the root data structure. Here we are casting as a dictionary. If the root object is an array cast as [Any].
-            //                var json = try JSONSerialization.jsonObject(with: jsonData, options: JSONSerialization.ReadingOptions.mutableContainers) as? [String: Any]
-            //
-            //
-            //            } catch {
-            ////                print(error.description)
-            //            }
-            
-            
-            
-            
-            
-            
-            //            APIServices.shared.postScheduleApi(parameters: self.schedulesDaysArr) { result in
-            //                print(result)
-            //            } failure: { failureMsg in
-            //                print()
-            //            }
-            
-            
-            
-            //            var itemsArray : [String : Any] = array.compactMap{ Item(dictionary: $0) }
-            
-            
-            
-            //            let nsdict : NSDictionary = self.schedulesDaysArr
-            
-            //            APIServices.shared.postScheduleApi(parameters: self.schedulesDaysArr as [String : Any]) { result in
-            //                <#code#>
-            //            } failure: { failureMsg in
-            //                <#code#>
-            //            }
-            
-            //            getScheduleApi { result in
-            //                self.schedulesDaysArr = result?.data ?? []
-            //            } failure: { failureMsg in
-            
         }
-        
     }
-    
     
     func convertDataToJSON(data: NSData) -> AnyObject? {
         do {
@@ -191,65 +182,4 @@ class SupplierSlotScheduleViewModel: ObservableObject {
         return nil
     }
     
-    //    // Convert from JSON to nsdata
-    //    func jsonToNSData(json: AnyObject) -> NSData?{
-    //        do {
-    //            return try NSJSONSerialization.dataWithJSONObject(json, options: NSJSONWritingOptions.PrettyPrinted)
-    //        } catch let myJSONError {
-    //            print(myJSONError)
-    //        }
-    //        return nil;
-    //    }
-    
-    
-    
 }
-
-struct GetScheculesResponse: Codable {
-    var data: [SchedulesDataModel]?
-    var message : String?
-    var status : Bool?
-    var statusCode : Int?
-}
-
-struct SchedulesDataModel: Codable {
-    let day_id: Int?
-    let day_name: String?
-    var day_on: Bool
-    var schedules: [SchedulesInnerDataModel]
-}
-
-
-
-struct SchedulesInnerDataModel: Codable {
-    let id: Int?
-    let supplier_id: Int?
-    let day_id: Int?
-    var availability: Bool
-    var start_time: String?
-    var end_time: String?
-    
-    var start_date = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date()) ?? Date.now
-    var end_date = Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date()) ?? Date.now
-}
-
-struct SchedulesInnerDataModelUpdated: Codable {
-    let id: Int?
-    let supplier_id: Int?
-    let day_id: Int?
-    var availability: Bool
-    let start_time: String?
-    let end_time: String?
-    var start_date = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date()) ?? Date.now
-    var end_date = Calendar.current.date(bySettingHour: 23, minute: 59, second: 0, of: Date()) ?? Date.now
-    
-    var dateClosedRange: ClosedRange<Date> = {
-        let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
-        let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: Date())!
-        return startDate...endDate
-    }()
-    
-}
-
-
-

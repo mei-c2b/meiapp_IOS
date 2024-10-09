@@ -22,6 +22,7 @@ struct LocalizedText {
     static let incomplete_document_approval = "Incomplete Document Approval"
     static let please_add_portfolio_items = "Please add portfolio items"
     static let delete_item = "Delete Item"
+    static let update_item = "Update Item"
     
     //new added
     static let cancel = "Cancel"
@@ -305,7 +306,7 @@ struct LocalizedText {
     static let hrs = "Hrs"
     static let mins = "Mins"
     static let qty = "Qty"
-    static let qty_ = "Qty:"
+    static let qty_colon = "Qty:"
     static let hourly = "Hourly"
     static let delivery_at_your_address = "Delivery at your address"
     static let date_time = "Date/Time"
@@ -409,6 +410,9 @@ struct LocalizedAlertText {
     static let please_enter_the_price = "Please enter the price"
     static let are_you_sure_you_want_to_delete_the_item = "Are you sure you want to delete the item"
     static let please_enter_your_information = "Please enter your information"
+    
+    static let At_least_one_time_schedule_required_in_the_available_day = "At least one time schedule required in the available day"
+    static let start_time_must_be_before_end_time = "start time must be before end time"
     
     //----
     static let please_select_your_nationality = "Please select your nationality"

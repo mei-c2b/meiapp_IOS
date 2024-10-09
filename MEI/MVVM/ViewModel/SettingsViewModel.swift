@@ -10,6 +10,7 @@ import SwiftUI
 class SettingsViewModel: ObservableObject {
     
     @Published var isLoading = false
+    @Published var showAlert = false
      @Published var errorMessage: String?
     @Published var settings : [Setting] = []
     
@@ -57,11 +58,13 @@ class SettingsViewModel: ObservableObject {
                     compilation(response.statusCode == 200 ? true : false, response.message ?? "")
                 }
             }
-        failure: { error in
-            print(error)
-            self.errorMessage = error
-            compilation(false, error)
-        }
+            failure: { error in
+                print(error)
+                DispatchQueue.main.async {
+                    self.errorMessage = error
+                    compilation(false, error)
+                }
+            }
         }
     }
     
@@ -74,6 +77,28 @@ class SettingsViewModel: ObservableObject {
         param["language_id"] = request.language_id
         param["ip_address"] = request.ip_address
         return param
+    }
+    
+    func callUpdatePushNotificationApi(toggle: Bool, compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
+        Task {
+            APIServices.shared.callUpdatePushNotification(status: toggle) { response in
+                DispatchQueue.main.async {
+                    self.errorMessage = response?.message
+                    self.isLoading = false
+                    self.showAlert = true
+                    compilation(response?.statusCode == 200 ? true : false)
+                }
+            }
+            failure: { error in
+                print(error)
+                DispatchQueue.main.async {
+                    self.errorMessage = error
+                    self.showAlert = true
+                    compilation(false)
+                }
+            }
+        }
     }
     
 }

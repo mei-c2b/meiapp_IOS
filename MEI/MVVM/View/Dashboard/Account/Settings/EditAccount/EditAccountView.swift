@@ -26,8 +26,6 @@ struct EditAccountView: View {
     @FocusState var isAdditionalDirectionFocused:Bool
     @FocusState var isCityFocused:Bool
     
-    
-    
     @State var genderOption = [
         "Male".localized(),
         "Female".localized(),
@@ -111,58 +109,79 @@ struct EditAccountView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 29, content: {
                         HStack(content: {
-                            Image(uiImage: viewModel.image)
-                                .resizable()
-                                .frame(width: 103, height: 103)
-                                .background(MeiColor.white)
-                                .clipShape(Circle())
-                                .overlay {
-                                    Circle()
-                                        .stroke(MeiColor.red, lineWidth: 3.0)
-                                        .overlay {
-                                            VStack{
+                            HStack{
+                                if (UIImage(named: "placeholder_profile")!) != viewModel.image {
+                                    Image(uiImage: viewModel.image)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                } else {
+                                    AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
+                                        switch phase {
+                                        case .failure:
+                                            Image(.placeholderProfile)
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                        case .success(let image):
+                                            image
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                        default:
+                                            ProgressView()
+                                        }
+                                    }
+                                }
+                            }
+                            .frame(width: 103, height: 103)
+                            .background(MeiColor.white)
+                            .clipShape(Circle())
+                            .overlay {
+                                Circle()
+                                    .stroke(MeiColor.red, lineWidth: 3.0)
+                                    .overlay {
+                                        VStack{
+                                            Spacer()
+                                            HStack{
                                                 Spacer()
-                                                HStack{
-                                                    Spacer()
-                                                    Button {
-                                                        actionEditAccountPhotoButton()
-                                                    } label: {
-                                                        Image(.iconEdit)
-                                                            .aspectRatio(contentMode: .fit)
-                                                            .frame(width: 15,height: 15)
-                                                    }
-                                                    .frame(width: 36,height: 36)
-                                                    .background(MeiColor.red)
-                                                    .clipShape(Circle())
+                                                Button {
+                                                    actionEditAccountPhotoButton()
+                                                } label: {
+                                                    Image(.iconEdit)
+                                                        .resizable()
+                                                        .aspectRatio(contentMode: .fit)
+                                                        .frame(width: 15,height: 15)
                                                 }
-                                            }
-                                        }
-                                }
-                                .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
-                                .sheet(isPresented: $showPhotoLibrary) {
-                                    ImagePicker(sourceType: .photoLibrary, selectedImage: self.$viewModel.image)
-                                }
-                                .sheet(isPresented: $showCamera) {
-                                    ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.image)
-                                }
-                                .alert("MEI App", isPresented: $showPhotoPickerOption) {
-                                    Button("Photo Library", role: .destructive) {
-                                        self.showPhotoLibrary = true
-                                    }
-                                    Button("Camera", role: .destructive) {
-                                        if Utility().isCameraAvailable() == true {
-                                            self.showCamera = true
-                                        } else {
-                                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                                self.viewModel.alertMessage = "Camera is not available."
-                                                self.showingAlert = true
+                                                .frame(width: 36,height: 36)
+                                                .background(MeiColor.red)
+                                                .clipShape(Circle())
                                             }
                                         }
                                     }
-                                    Button(LocalizedText.cancel.localized(), role: .cancel) {}
-                                } message: {
-                                    Text("Choose Photo By")
+                            }
+                            .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
+                            .sheet(isPresented: $showPhotoLibrary) {
+                                ImagePicker(sourceType: .photoLibrary, selectedImage: self.$viewModel.image)
+                            }
+                            .sheet(isPresented: $showCamera) {
+                                ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.image)
+                            }
+                            .alert("MEI App", isPresented: $showPhotoPickerOption) {
+                                Button("Photo Library", role: .destructive) {
+                                    self.showPhotoLibrary = true
                                 }
+                                Button("Camera", role: .destructive) {
+                                    if Utility().isCameraAvailable() == true {
+                                        self.showCamera = true
+                                    } else {
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                            self.viewModel.alertMessage = "Camera is not available."
+                                            self.showingAlert = true
+                                        }
+                                    }
+                                }
+                                Button(LocalizedText.cancel.localized(), role: .cancel) {}
+                            } message: {
+                                Text("Choose Photo By")
+                            }
                             
                         })
                         //first_name

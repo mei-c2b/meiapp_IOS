@@ -130,7 +130,7 @@ struct ChooseServiceView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("$10.00 / \(index == 2 ? "\(LocalizedText.qty_.localized()) 1" : LocalizedText.hourly.localized())")
+                        Text("$10.00 / \(index == 2 ? "\(LocalizedText.qty_colon.localized()) 1" : LocalizedText.hourly.localized())")
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -205,7 +205,7 @@ struct ChooseServiceView: View {
                             }
                         } else {
                             HStack(spacing: 6.0) {
-                                Text(LocalizedText.qty_.localized())
+                                Text(LocalizedText.qty_colon.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 12.0))
                                     .foregroundColor(MeiColor.black)
                                     .lineLimit(1)

@@ -34,6 +34,10 @@ struct SupplierAddInformationView: View {
     
     @ObservedObject var keyboard: KeyboardObserver = KeyboardObserver()
     @State private var scrollViewProxy: ScrollViewProxy?
+    
+    @State private var showPhotoPickerOption = false
+    @State private var showPhotoLibrary = false
+    @State private var showCamera = false
 
     //MARK: View
     var body: some View {
@@ -107,29 +111,80 @@ struct SupplierAddInformationView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 29, content: {
                         HStack(content: {
-                            AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
-                                switch phase {
-                                case .failure:
-                                    Image(.placeholderProfile)
+                            HStack{
+                                if (UIImage(named: "placeholder_profile")!) != viewModel.image {
+                                    Image(uiImage: viewModel.image)
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
-                                case .success(let image):
-                                    image
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fill)
-                                default:
-                                    ProgressView()
+                                } else {
+                                    AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
+                                        switch phase {
+                                        case .failure:
+                                            Image(.placeholderProfile)
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                        case .success(let image):
+                                            image
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                        default:
+                                            ProgressView()
+                                        }
+                                    }
                                 }
                             }
                             .frame(width: 103, height: 103)
-                                .background(MeiColor.white)
-                                .clipShape(Circle())
-                                .overlay {
-                                    Circle()
-                                        .stroke(MeiColor.white, lineWidth: 3.0)
+                            .background(MeiColor.white)
+                            .clipShape(Circle())
+                            .overlay {
+                                Circle()
+                                    .stroke(MeiColor.red, lineWidth: 3.0)
+                                    .overlay {
+                                        VStack{
+                                            Spacer()
+                                            HStack{
+                                                Spacer()
+                                                Button {
+                                                    actionEditIconButton()
+                                                } label: {
+                                                    Image(.iconEdit)
+                                                        .resizable()
+                                                        .aspectRatio(contentMode: .fit)
+                                                        .frame(width: 15,height: 15)
+                                                }
+                                                .frame(width: 36,height: 36)
+                                                .background(MeiColor.red)
+                                                .clipShape(Circle())
+                                            }
+                                        }
+                                    }
+                            }
+                            .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
+                            .sheet(isPresented: $showPhotoLibrary) {
+                                ImagePicker(sourceType: .photoLibrary, selectedImage: self.$viewModel.image)
+                            }
+                            .sheet(isPresented: $showCamera) {
+                                ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.image)
+                            }
+                            .alert("MEI App", isPresented: $showPhotoPickerOption) {
+                                Button("Photo Library", role: .destructive) {
+                                    self.showPhotoLibrary = true
                                 }
-                                .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
-                                
+                                Button("Camera", role: .destructive) {
+                                    if Utility().isCameraAvailable() == true {
+                                        self.showCamera = true
+                                    } else {
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                            self.viewModel.alertMessage = "Camera is not available."
+                                            self.showingAlert = true
+                                        }
+                                    }
+                                }
+                                Button(LocalizedText.cancel.localized(), role: .cancel) {}
+                            } message: {
+                                Text("Choose Photo By")
+                            }
+                            
                         })
                         
                         //first_name
@@ -470,6 +525,12 @@ struct SupplierAddInformationView: View {
         } else {
             showingAlert = true
         }
+    }
+    //this function called when icon edit button on tapped
+    func actionEditIconButton() {
+        //show photo picker alert
+        debugPrint("supplier add information: edit photo")
+        self.showPhotoPickerOption = true
     }
     
 }

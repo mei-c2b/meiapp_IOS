@@ -237,7 +237,14 @@ struct SelectAppLanguage: View {
     
     func actionUpdateLanguage() {
         print("select app language: action update button")
-        self.selectedLanguageIndex != nil ? handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!) : print("change languageIndex not found!")
+        let languageID = viewModel.languages[self.selectedLanguageIndex!].id
+        viewModel.callUpdateLanguageApi(languageID: languageID) { status in
+            if status {
+                self.selectedLanguageIndex != nil ? handleAppLanguage(selectedlanguage: self.selectedLanguageIndex!) : print("change languageIndex not found!")
+            } else {
+                showAlert = true
+            }
+        }
     }
 
 }

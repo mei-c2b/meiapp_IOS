@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 
 class SupplierAddInformationViewModel: ObservableObject {
+    @Published var image = UIImage(named: "placeholder_profile")!
     @Published var firstName: String = ""
     @Published var lastName: String = ""
     @Published var gender: String?
@@ -70,11 +71,13 @@ class SupplierAddInformationViewModel: ObservableObject {
     
     private func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: 0.0, longitude: 0.0)
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: "\(latitude)", longitude: "\(longitude)")
         let reqestDict = updateUserParams(request: params)
         
+        let img = UIImage(named: "placeholder_profile")! == image ? nil : image
+        
 //        APIServices().callUpdateUser(parameters: reqestDict) { response in
-        APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: nil) { response in
+        APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: img) { response in
             DispatchQueue.main.async { [self] in
                 isLoading = false
                 errorMessage = response?.message ?? ""
@@ -122,6 +125,8 @@ class SupplierAddInformationViewModel: ObservableObject {
                 address = response?.data?.address ?? ""
                 apartmentzone = response?.data?.apartment_zone ?? ""
                 additionalDirection = response?.data?.additional_direction ?? ""
+                latitude = Double(response?.data?.latitude ?? "") ?? 0.0
+                longitude = Double(response?.data?.longitude ?? "") ?? 0.0
                 city = response?.data?.city ?? ""
                 compilation(response?.statusCode == 200)
             }

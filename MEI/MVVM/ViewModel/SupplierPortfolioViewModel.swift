@@ -8,7 +8,6 @@
 import Foundation
 
 class SupplierPortfolioViewModel: ObservableObject {
-//    @Published var actualSupplierServices: [SupplierService] = []
     @Published var supplierServices: [SupplierService] = []
     @Published var errorMessage: String?
     @Published var isLoading: Bool = false
@@ -24,7 +23,6 @@ class SupplierPortfolioViewModel: ObservableObject {
                     self?.isLoading = false
                     self?.errorMessage = response?.message
                     if response?.statusCode == 200 {
-//                        self?.actualSupplierServices = response?.data ?? []
                         self?.supplierServices = response?.data ?? []
                     }
                     compilation(response?.statusCode == 200)

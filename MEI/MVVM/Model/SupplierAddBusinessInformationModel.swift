@@ -32,6 +32,8 @@ struct PersonalizeInfo: Codable {
     let organizationID: Int
     let organizationDocumentNumber: String
     let organizationDocumentImg: String?
+//    let latitude: Double
+//    let longitude: Double
     let status: String
 
     enum CodingKeys: String, CodingKey {
@@ -43,6 +45,8 @@ struct PersonalizeInfo: Codable {
         case organizationID = "organization_id"
         case organizationDocumentNumber = "organization_document_number"
         case organizationDocumentImg = "organization_document_img"
+//        case latitude = "latitude"
+//        case longitude = "longitude"
         case status
     }
 }

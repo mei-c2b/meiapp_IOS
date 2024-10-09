@@ -92,6 +92,11 @@ struct AccountView: View {
         }
        // .environment(\.colorScheme, .dark)
         .background(.white)
+        .task {
+            viewModel.callUserInfoApi { status in
+                
+            }
+        }
 //        .preferredColorScheme(colorScheme)
 //        .onAppear{
 //            colorScheme = .dark

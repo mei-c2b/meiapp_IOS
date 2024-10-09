@@ -24,6 +24,8 @@ class PersonalDetailViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
+    @Published var latitude: Double = 0.0
+    @Published var longitude: Double = 0.0
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -56,7 +58,7 @@ class PersonalDetailViewModel: ObservableObject {
     
     func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city,latitude: 0.0, longitude: 0.0)
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city,latitude: "\(latitude)", longitude: "\(latitude)")
         let reqestDict = updateUserParams(request: params)
         
 //        APIServices().callUpdateUser(parameters: reqestDict) { response in

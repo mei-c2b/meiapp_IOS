@@ -14,6 +14,8 @@ class AccountViewModel: ObservableObject {
     @Published var qualifications: [Qualification] = []
     @Published var availability: [Availability] = []
     
+    @Published var userInfo: UserInfoModel?
+    
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
@@ -26,12 +28,7 @@ class AccountViewModel: ObservableObject {
     
     func fetchReview() {
         actualReviews = [
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00")
+         
         ]
         reviews = actualReviews
     }
@@ -152,5 +149,27 @@ class AccountViewModel: ObservableObject {
         param["ip_address"] = request.ip_address
 
         return param
+    }
+    
+    func callUserInfoApi(compilation: @escaping (_ status: Bool) -> Void) {
+        Task {
+            isLoading = true
+            APIServices.shared.callUserInfo { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self.userInfo = response?.data
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = error
+                    compilation(false)
+                }
+            }
+        }
     }
 }

@@ -19,6 +19,8 @@ struct SupplierSlotsScheduleView: View {
         return startDate...endDate
     }()
     
+    @State private var updateSchedule: Bool = false
+    
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
@@ -26,7 +28,7 @@ struct SupplierSlotsScheduleView: View {
                     EmptyView()
                 }
                 supplierSlotsScheduleHeaderView
-                ScrollView {
+                ScrollView(showsIndicators: false) {
                     VStack(spacing:20) {
                         supplierSlotsScheduleSubHeaderView
                         getDaysDataMainView
@@ -36,8 +38,15 @@ struct SupplierSlotsScheduleView: View {
             }.task {
                 viewModel.getSchedulesApiHit()
             }
+            .onAppear {
+                updateSchedule = false
+            }
             .alert(isPresented: $viewModel.showingAlert) {
-                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                    if updateSchedule {
+                        isActivePaymentView = updateSchedule
+                    }
+                })
             }
             .navigationBarHidden(true)
             .padding(0)
@@ -90,7 +99,7 @@ struct SupplierSlotsScheduleView: View {
         ForEach(0..<viewModel.schedulesDaysArr.count, id:\.self) { index in
             ZStack {
                 RoundedRectangle(cornerRadius: 15)
-                    .shadow(color: MeiColor.gray, radius: 4, x: 0, y: 0)
+                    .shadow(color: MeiColor.black.opacity(0.08), radius: 6, x: 0, y: 0)
                 VStack {
                     HStack{
                         Text(viewModel.schedulesDaysArr[index].day_name ?? "")
@@ -139,6 +148,10 @@ struct SupplierSlotsScheduleView: View {
                                                     let dateFormatter = DateFormatter()
                                                     dateFormatter.dateFormat = "HH:mm"
                                                     item.start_time = dateFormatter.string(from: newDate)
+//                                                    if item.start_time > item.end_time {
+//                                                        viewModel.alertMessage = LocalizedAlertText.start_time_must_be_before_end_time
+//                                                        viewModel.showingAlert = true
+//                                                    }
                                                 }
                                                 .onAppear {
                                                     let dateFormatter = DateFormatter()
@@ -176,6 +189,11 @@ struct SupplierSlotsScheduleView: View {
                                                 let dateFormatter = DateFormatter()
                                                 dateFormatter.dateFormat = "HH:mm"
                                                 item.end_time = dateFormatter.string(from: newDate)
+                                                
+//                                                if item.start_time > item.end_time {
+//                                                    viewModel.alertMessage = LocalizedAlertText.start_time_must_be_before_end_time
+//                                                    viewModel.showingAlert = true
+//                                                }
                                             }
                                             .onAppear{
                                                 let dateFormatter = DateFormatter()
@@ -243,10 +261,12 @@ struct SupplierSlotsScheduleView: View {
                 .padding(.vertical, 7)
                 .background(MeiColor.white)
                 .cornerRadius(15.0)
-                
-                
+                .overlay(
+                    RoundedRectangle(cornerRadius: 15)
+                        .stroke(MeiColor.lightGray, lineWidth: 1)
+                    )
             }
-            .padding(.horizontal, 4)
+            .padding(.horizontal, 20)
         }
     }
     
@@ -277,22 +297,12 @@ struct SupplierSlotsScheduleView: View {
     //this function called when next button on tapped.
     func actionNextButton() {
         debugPrint("action next button")
-        //        self.isActivePaymentView = true
         if viewModel.validation() {
-            viewModel.postScheduleData()
+            viewModel.postScheduleData { status in
+                updateSchedule = status
+                viewModel.showingAlert = true
+            }
         }
-      
-        //        APIServices.shared.postScheduleApi(parameters: para)
-    }
-    
-    private func formatDate(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        
-        formatter.dateFormat = "HH"
-        //        let date = dateFormatter.dateFromString(dateAsString)
-        
-        //        formatter.dateStyle = .medium
-        return formatter.string(from: date)
     }
     
 }

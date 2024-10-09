@@ -72,10 +72,12 @@ class EditAccountViewModel: ObservableObject {
 
     private func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: latitude, longitude: longitude)
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: "\(latitude)", longitude: "\(longitude)")
         let reqestDict = updateUserParams(request: params)
         
-        APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: image) { response in
+        let img = UIImage(named: "placeholder_profile")! == image ? nil : image
+        
+        APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: img) { response in
 //        APIServices().callUpdateUser(parameters: reqestDict) { response in
             DispatchQueue.main.async { [self] in
                 isLoading = false
@@ -124,6 +126,8 @@ class EditAccountViewModel: ObservableObject {
                 address = response?.data?.address ?? ""
                 apartmentzone = response?.data?.apartment_zone ?? ""
                 additionalDirection = response?.data?.additional_direction ?? ""
+                latitude = Double(response?.data?.latitude ?? "") ?? 0.0
+                longitude = Double(response?.data?.longitude ?? "") ?? 0.0
                 city = response?.data?.city ?? ""
                 compilation(response?.statusCode == 200)
             }

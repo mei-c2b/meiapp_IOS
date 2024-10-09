@@ -9,12 +9,14 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) var dismiss
+//    @Environment(\.openURL) var openURL
     @EnvironmentObject var appRootManager: AppRootManager
     @StateObject private var viewModel = SettingsViewModel()
     @State private var isActiveEditAccountView: Bool = false
     @State private var isActiveChangeLanguageView: Bool = false
     @State private var isActiveBankDetailsView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
+//    @State private var isActiveOpenLinkView: Bool = false
     @State private var isActiveDisputeView: Bool = false
     @State private var pushnotification: Bool = false
     @State private var showDeleteAccountAlert: Bool = false
@@ -22,27 +24,35 @@ struct SettingsView: View {
     @State var email = Prefs.shared.isEmail.isEmpty ? "john@dummymail.com" : Prefs.shared.isEmail
     
     var body: some View {
-        VStack {
-            NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
-                EmptyView()
+        ZStack {
+            VStack {
+                NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
+                    EmptyView()
+                }
+                NavigationLink(destination: BankDetailsView(), isActive: $isActiveBankDetailsView) {
+                    EmptyView()
+                }
+                NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
+                    EmptyView()
+                }
+                //            NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
+                //                EmptyView()
+                //            }
+                NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
+                    EmptyView()
+                }
+                //            NavigationLink(destination: OpenLinkView(), isActive: $isActiveOpenLinkView) {
+                //                EmptyView()
+                //            }
+                settingsHeader
+                settingsSubHeader
+                settingList
             }
-            NavigationLink(destination: BankDetailsView(), isActive: $isActiveBankDetailsView) {
-                EmptyView()
+            .navigationBarHidden(true)
+            if viewModel.isLoading {
+                SpinnerView()
             }
-            NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
-                EmptyView()
-            }
-//            NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
-//                EmptyView()
-//            }
-            NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
-                EmptyView()
-            }
-            settingsHeader
-            settingsSubHeader
-            settingList
         }
-        .navigationBarHidden(true)
     }
     
     var settingsHeader: some View {
@@ -144,6 +154,13 @@ struct SettingsView: View {
                     Toggle("", isOn: $pushnotification)
                         .tint(MeiColor.green)
                         .frame(width:50, height: 30)
+                        .onTapGesture {
+                            viewModel.callUpdatePushNotificationApi(toggle: pushnotification) { status in
+                                if status == false {
+                                    pushnotification.toggle()
+                                }
+                            }
+                        }
                 }
             } else {
                 Button {
@@ -190,6 +207,9 @@ struct SettingsView: View {
         } message: {
             Text(LocalizedText.are_you_sure_you_want_to_logout_.localized())
         }
+        .alert(isPresented: $viewModel.showAlert) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+        }
 
     }
     //MARK: Function
@@ -212,10 +232,14 @@ struct SettingsView: View {
             self.isActiveDisputeView = true
         case LocalizedText.faqs.localized():
             print("-- faqs --")
+//            self.isActiveOpenLinkView = true
+//            openURL(URL(string: "https://developer.apple.com")!)
         case LocalizedText.privacy_policy.localized():
             print("-- privacy policy --")
+//            openURL(URL(string: "https://developer.apple.com")!)
         case LocalizedText.terms_and_conditions.localized():
             print("-- terms and conditions --")
+//            openURL(URL(string: "https://developer.apple.com")!)
         case LocalizedText.logout.localized():
             print("-- logout --")
             self.showLogoutAlert = true

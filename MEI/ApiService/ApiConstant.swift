@@ -26,6 +26,9 @@ struct ServerURL {
     static let personalizeUserInfo = baseUrl+"user/personalize_user_info"
     static let items = baseUrl+"items" // this api use for delete, update, create and retrive portfolio item
     static let schedules = baseUrl+"schedules"
+    static let language = baseUrl+"user/language"
+    static let notificationStatus = baseUrl+"user/notification-status"
+    static let userInfo = baseUrl+"user-info"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -102,8 +105,8 @@ struct CreateUpdateUserRequest: Codable {
     var additional_direction : String
     var city : String
 //    var time_zone : String
-    var latitude: Double
-    var longitude: Double
+    var latitude: String
+    var longitude: String
 }
 struct CreatePersonalizeInfoRequest: Codable {
     var information : String
@@ -254,4 +257,18 @@ struct CreateUpdateItemsResponse: Codable {
     var status : Bool?
     var statusCode : Int?
 }
+
+struct CreateUpdateLanguageResponse: Codable {
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateUserInfoResponse: Codable {
+    var data: UserInfoModel?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
 

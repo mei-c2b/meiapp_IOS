@@ -473,30 +473,29 @@ struct APIServices {
         })
       }
     
+    
+    func callUserInfo(success: @escaping (_ result: CreateUserInfoResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.userInfo, headers: headers, parameters: nil, success: { response in
+          do {
+            if let data = response.data {
+              let createUserInfoResponse = try JSONDecoder().decode(CreateUserInfoResponse.self, from: data)
+              success(createUserInfoResponse)
+            }
+          } catch {
+            failure(FailureMessage(error.localizedDescription))
+          }
+        }, failure: { error in
+          failure(FailureMessage(error))
+        })
+      }
+    
       func postScheduleApi(parameters: Parameters, success: @escaping (_ result: GetScheculesResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-    //    var request = URLRequest(url: URL.init(string: "https://meiapp-api.visionsdemo.com/api/schedules")!)
-    //    request.httpMethod = "POST"
-    //    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-    ////    let values = ["06786984572365", "06644857247565", "06649998782227"]
-    //
-    //    request.httpBody = try! JSONSerialization.data(withJSONObject: parameters)
-    //    request.headers = headers
-    //    AF.request(request)                // Or `Alamofire.request(request)` in prior versions of Alamofire
-    //      .responseJSON { response in
-    //        switch response.result {
-    //        case .failure(let error):
-    //          print(error)
-    //
-    //          if let data = response.data, let responseString = String(data: data, encoding: .utf8) {
-    //            print(responseString)
-    //          }
-    //        case .success(let responseObject):
-    //          print(responseObject)
-    //        }
-    //    }
         APIManager.shared.callPostAPI(serverURL: ServerURL.schedules, headers: headers, parameters: parameters, success: { response in
           do {
             if let data = response.data {
@@ -511,7 +510,47 @@ struct APIServices {
         })
       }
     
+    // update language
+    func callUpdateLanguage(languageID: Int, success: @escaping (_ result: CreateUpdateLanguageResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+
+        APIManager.shared.callPutAPI(serverURL: ServerURL.language+"/\(languageID)", headers: headers, parameters: nil, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createUpdateLanguageResponse = try JSONDecoder().decode(CreateUpdateLanguageResponse.self, from: data)
+                    success(createUpdateLanguageResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
     
+    // update pushnotification
+    func callUpdatePushNotification(status: Bool, success: @escaping (_ result: CreateUpdateLanguageResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+
+        APIManager.shared.callPutAPI(serverURL: ServerURL.notificationStatus, headers: headers, parameters: ["send_push_notification": status], success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createUpdateLanguageResponse = try JSONDecoder().decode(CreateUpdateLanguageResponse.self, from: data)
+                    success(createUpdateLanguageResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
     
 }
 

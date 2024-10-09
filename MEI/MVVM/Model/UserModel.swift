@@ -18,4 +18,6 @@ struct User: Codable {
     let apartment_zone: String?
     let additional_direction: String?
     let profile_img: String?
+    let latitude: String?
+    let longitude: String?
 }
