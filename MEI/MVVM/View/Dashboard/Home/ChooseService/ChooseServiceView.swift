@@ -42,9 +42,9 @@ struct ChooseServiceView: View {
                     self.showingAlert = false
                 })
             } else if showingCategorySubcategoryDetail == true {
-                CategorySubCategoryPopView {
-                    self.showingCategorySubcategoryDetail = false
-                }
+//                CategorySubCategoryPopView {
+//                    self.showingCategorySubcategoryDetail = false
+//                }
             } else if showingAlertAdditionalInformationPopUpView {
                 AdditionalInformationPopUpView { text in
                     self.showingAlertAdditionalInformationPopUpView = false

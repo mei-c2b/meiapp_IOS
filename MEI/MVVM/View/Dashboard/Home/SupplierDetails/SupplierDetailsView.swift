@@ -12,7 +12,7 @@ struct SupplierDetailsView: View {
     @StateObject private var viewModel = SupplierDetailsViewModel()
     @State private var selectedTimeSlotIndex: Int?
     @State private var isActiveChooseServiceView: Bool = false
-    @State private var isActiveQualificationView: Bool = false
+    @State private var isActiveMyPortfolioView: Bool = false
     @State private var isActiveCustomerReviewView: Bool = false
     @State private var isActiveSupplierReviewView: Bool = false
     @State private var isActiveSupplierAddInformationView: Bool = false
@@ -21,6 +21,7 @@ struct SupplierDetailsView: View {
     @State private var isCustomerAccount: Bool = false
     @State private var isActiveSettingsView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
+    @State private var moreDataStringArray: [String] = []
     
     //MyQualificationView
     var body: some View {
@@ -31,7 +32,7 @@ struct SupplierDetailsView: View {
             NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
                 EmptyView()
             }
-            NavigationLink(destination: MyQualificationView(), isActive: $isActiveQualificationView){
+            NavigationLink(destination: MyPortfolioView(), isActive: $isActiveMyPortfolioView){
                 EmptyView()
             }
             NavigationLink(destination: ReviewsView(isCustomerReviews: true), isActive: $isActiveCustomerReviewView){
@@ -60,7 +61,7 @@ struct SupplierDetailsView: View {
                         } else {
                             aboutView
                             availabilityList
-                            qualificationList
+                            portfolioList
 //                            customerReviewList
                             supplierReviewList
                         }
@@ -76,7 +77,7 @@ struct SupplierDetailsView: View {
             .navigationBarHidden(true)
             .overlay {
                 if showingCategorySubcategoryDetail == true {
-                    CategorySubCategoryPopView {
+                    CategorySubCategoryPopView(data: moreDataStringArray) {
                         self.showingCategorySubcategoryDetail = false
                     }
                 }
@@ -412,7 +413,7 @@ struct SupplierDetailsView: View {
         }
     }
     
-    var qualificationList: some View {
+    var portfolioList: some View {
         VStack {
             HStack {
                 Text(LocalizedText.my_portfolio.localized())
@@ -420,7 +421,7 @@ struct SupplierDetailsView: View {
                     .foregroundColor(MeiColor.black)
                 Spacer()
                 Button(action: {
-                    actionQualificationSeeAll()
+                    actionPortfolioSeeAll()
                 }, label: {
                     Text("\(LocalizedText.see_all.localized()) (20)")
                         .font(MeiFontMontserrat.medium(size: 13.0))
@@ -431,8 +432,8 @@ struct SupplierDetailsView: View {
             Spacer().frame(height: 14)
             ScrollView(.horizontal,showsIndicators: false) {
                 LazyHStack(alignment: .top, spacing: 20) {
-                    ForEach(Array(viewModel.qualifications.enumerated()), id: \.offset) { index, qualification in
-                        self.qualification(1, qualification)
+                    ForEach(Array(viewModel.portfolio.enumerated()), id: \.offset) { index, portfolio in
+                        self.portfolio(1, portfolio)
                     }
                 }
                 .padding(.trailing, 20)
@@ -442,7 +443,7 @@ struct SupplierDetailsView: View {
     }
     
     
-    func qualification(_ index: Int,_ qualification: Qualification) -> some View {
+    func portfolio(_ index: Int,_ portfolio: PortfolioItem) -> some View {
         return VStack {
             VStack(spacing: 8.0, content: {
                 HStack(spacing: 14.0, content: {
@@ -478,7 +479,7 @@ struct SupplierDetailsView: View {
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.red)
                                    .onTapGesture {
-                                       self.actionMoreButton(index, qualification)
+                                       self.actionMoreButton(index, portfolio)
                                    }
                         }
                     })
@@ -625,8 +626,8 @@ struct SupplierDetailsView: View {
        
     }
     
-    func actionQualificationSeeAll() {
-        self.isActiveQualificationView = true
+    func actionPortfolioSeeAll() {
+        self.isActiveMyPortfolioView = true
     }
     
     func actionCustomerReviews() {
@@ -636,8 +637,12 @@ struct SupplierDetailsView: View {
         self.isActiveSupplierReviewView = true
     }
     
-    func actionMoreButton(_ index: Int,_ supplierService: Qualification) {
-        self.showingCategorySubcategoryDetail = true
+    func actionMoreButton(_ index: Int,_ supplierService: PortfolioItem) {
+        let data: [String] = (supplierService.categories ?? []).map({ "\($0.category_name ?? "") | \($0.sub_category_name ?? "")" })
+        if data.count > 1 {
+            self.moreDataStringArray = data
+            self.showingCategorySubcategoryDetail = true
+        }
     }
     
   
