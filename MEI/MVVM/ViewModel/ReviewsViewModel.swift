@@ -8,20 +8,47 @@
 import Foundation
 
 class ReviewsViewModel: ObservableObject {
-    @Published var actualReviews: [Review] = []
     @Published var reviews: [Review] = []
+    @Published var isLoading: Bool = true
+    @Published var showAlert: Bool = true
+    @Published var errorMessage: String?
     
-    func fetchReview() {
-        actualReviews = [
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00")
-        ]
-        reviews = actualReviews
+    private var limit: Int = 20
+    private var page: Int = 0
+    
+    func callSupplierReview(isSupplier: Bool, compilation: @escaping (_ status: Bool) -> Void) {
+        Task {
+            isLoading = true
+            APIServices.shared.callSupplierReview(isSupplier: isSupplier, limit: limit, page: page, success: { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self.reviews = response?.data ?? []
+                        self.reviews = self.reviews + self.reviews + self.reviews + self.reviews + self.reviews
+                    }
+                    self.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200)
+                }
+            }, failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = error
+                    self.showAlert = true
+                    compilation(false)
+                }
+            })
+        }
     }
     
+    func loadMoreItems() {
+        print("loading more data.")
+        Task {
+            DispatchQueue.main.async {
+                
+                self.reviews = self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews
+            }
+        }
+    }
     
 }

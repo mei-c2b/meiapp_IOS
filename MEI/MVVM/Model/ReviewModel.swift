@@ -8,8 +8,12 @@
 import Foundation
 
 struct Review: Codable {
-    let id: Int?
+    var id: Int?
     let booking_id: Int?
     let review_text: String?
-    let rating_value: Int?
+    let first_name: String?
+    let last_name: String?
+    let profile_img: String?
+    let rating_value: Double?
 }
+

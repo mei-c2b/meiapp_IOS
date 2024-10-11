@@ -25,10 +25,15 @@ struct ServerURL {
     static let personalizeInfo = baseUrl+"user/personalize-Info"
     static let personalizeUserInfo = baseUrl+"user/personalize_user_info"
     static let items = baseUrl+"items" // this api use for delete, update, create and retrive portfolio item
-    static let schedules = baseUrl+"schedules"
+    static let schedules = baseUrl+"schedules" // this api use for create and update schedules
     static let language = baseUrl+"user/language"
     static let notificationStatus = baseUrl+"user/notification-status"
     static let userInfo = baseUrl+"user-info"
+    static let supplierReviews = baseUrl+"supplier-reviews"
+    static let createConnectedAccount = baseUrl+"create-connected-account"
+    static let createAccountLink = baseUrl+"create-account-link"
+    static let stripeWebhook = baseUrl+"stripe_webhook"
+    static let supplierList = baseUrl+"supplier-list"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -122,7 +127,22 @@ struct CreateItemsRequest: Codable {
     let item_unit : String?
     let item_quantity : Int?
     let item_price : Int?
-    let category_sub_category : [SupplierCategorySubCategory]?
+    let category_sub_category : [PortfolioItemCategories]?
+}
+
+struct CreateSupplierListRequest: Codable {
+    let limit: Int
+    let page: Int
+    let category_ids: String
+    let organization_ids: String
+    let price_min: Double
+    let price_max: Double
+    let average_rating: Double
+    let sort_by: String
+    let sort_order: String
+    let lat: Double
+    let long: Double
+    let range: Double
 }
 
 //MARK: Response
@@ -224,14 +244,18 @@ struct CreatePersonalizeInfoResponse: Codable {
 }
 
 struct CreateItemsResponse: Codable {
-    var data: [SupplierService]?
+    var data: [PortfolioItem]?
     var message : String?
     var status : Bool?
     var statusCode : Int?
+    var total : Int?
+    var page : Int?
+    var per_page : Int?
+//    var skip : Int?
 }
 
 struct CreateItemIDResponse: Codable {
-    var data: SupplierService?
+    var data: PortfolioItem?
     var message : String?
     var status : Bool?
     var statusCode : Int?
@@ -245,14 +269,14 @@ struct CreateDeleteItemsResponse: Codable {
 }
 
 struct CreateAddItemsResponse: Codable {
-    var data: [SupplierService]?
+    var data: [PortfolioItem]?
     var message : String?
     var status : Bool?
     var statusCode : Int?
 }
 
 struct CreateUpdateItemsResponse: Codable {
-    var data: [SupplierService]?
+    var data: [PortfolioItem]?
     var message : String?
     var status : Bool?
     var statusCode : Int?
@@ -271,4 +295,44 @@ struct CreateUserInfoResponse: Codable {
     var statusCode : Int?
 }
 
+struct CreateSupplierReviewResponse: Codable {
+    var data: [Review]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+    var total : Int?
+    var page : Int?
+    var per_page : Int?
+}
+
+struct CreateConnectedAccountResponse: Codable {
+    var account_id: String?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateAccountLinkResponse: Codable {
+    var account_link: String?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateStripeWebhookResponse: Codable {
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateSupplierListResponse: Codable {
+    var data: [SupplierModel]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+    var total : Int?
+    var page : Int?
+    var per_page : Int?
+//    var skip : String?
+}
 

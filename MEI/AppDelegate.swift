@@ -31,3 +31,16 @@
 //      // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
 //    }
 //}
+
+import UIKit
+
+class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+        // Handle the URL
+        print("Received URL: \(url)")
+        NotificationCenter.default.post(name: .didReceiveURL, object: url)
+        return true
+    }
+}
+
+

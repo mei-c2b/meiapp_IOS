@@ -29,4 +29,3 @@ struct CategorySubCategory: Codable {
     var name : String?
     var icon_path : String?
 }
-

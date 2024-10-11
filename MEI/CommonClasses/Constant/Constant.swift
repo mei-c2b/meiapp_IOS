@@ -23,6 +23,8 @@ struct LocalizedText {
     static let please_add_portfolio_items = "Please add portfolio items"
     static let delete_item = "Delete Item"
     static let update_item = "Update Item"
+    static let not_availabel = "Not Availabel"
+    static let day_off = "Day Off"
     
     //new added
     static let cancel = "Cancel"

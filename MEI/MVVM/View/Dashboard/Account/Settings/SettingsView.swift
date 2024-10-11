@@ -16,7 +16,7 @@ struct SettingsView: View {
     @State private var isActiveChangeLanguageView: Bool = false
     @State private var isActiveBankDetailsView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
-//    @State private var isActiveOpenLinkView: Bool = false
+    @State private var isActiveOpenLinkView: Bool = false
     @State private var isActiveDisputeView: Bool = false
     @State private var pushnotification: Bool = false
     @State private var showDeleteAccountAlert: Bool = false
@@ -41,9 +41,9 @@ struct SettingsView: View {
                 NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
                     EmptyView()
                 }
-                //            NavigationLink(destination: OpenLinkView(), isActive: $isActiveOpenLinkView) {
-                //                EmptyView()
-                //            }
+                            NavigationLink(destination: OpenLinkView(), isActive: $isActiveOpenLinkView) {
+                                EmptyView()
+                            }
                 settingsHeader
                 settingsSubHeader
                 settingList
@@ -90,11 +90,23 @@ struct SettingsView: View {
     var settingsSubHeader: some View {
         VStack(spacing: 0) {
             HStack(spacing: 14.0) {
-                Image(.placeholderProfile)
-                    .resizable()
+                AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
+                    switch phase {
+                    case .failure:
+                        Image(.placeholderProfile)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                    default:
+                        ProgressView()
+                    }
+                }
+                .frame(width: 78,height: 78)
                     .background(MeiColor.white)
                     .clipShape(Circle())
-                    .frame(width: 78,height: 78)
                     .overlay {
                         Circle()
                             .stroke(MeiColor.red, lineWidth: 4)
@@ -126,6 +138,7 @@ struct SettingsView: View {
             }
             .padding(.all, 20)
             .onAppear {
+                pushnotification = Prefs.shared.isSendPushNotification
                 viewModel.fetchSettings()
             }
         }
@@ -232,14 +245,13 @@ struct SettingsView: View {
             self.isActiveDisputeView = true
         case LocalizedText.faqs.localized():
             print("-- faqs --")
-//            self.isActiveOpenLinkView = true
-//            openURL(URL(string: "https://developer.apple.com")!)
+            self.isActiveOpenLinkView = true
         case LocalizedText.privacy_policy.localized():
             print("-- privacy policy --")
-//            openURL(URL(string: "https://developer.apple.com")!)
+            self.isActiveOpenLinkView = true
         case LocalizedText.terms_and_conditions.localized():
             print("-- terms and conditions --")
-//            openURL(URL(string: "https://developer.apple.com")!)
+            self.isActiveOpenLinkView = true
         case LocalizedText.logout.localized():
             print("-- logout --")
             self.showLogoutAlert = true

@@ -6,5 +6,11 @@
 //
 
 import SwiftUI
-import Foundation
+    
+    func formatedDateTo24String(_ date: Date) -> String {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "HH:mm"
+        return dateFormatter.string(from: date)
+    }
+    
 

@@ -67,6 +67,7 @@ class LoginViewModel: ObservableObject {
                         Prefs.shared.isLastName = response?.data?.last_name ?? ""
                         Prefs.shared.isAccessToken = response?.data?.access_token ?? ""
                         Prefs.shared.isAccessTokenType = response?.data?.token_type ?? ""
+                        Prefs.shared.isSendPushNotification = response?.data?.send_push_notification ?? false
                     }
                     compilation(response?.statusCode == 200)
                 }

@@ -38,6 +38,7 @@ struct SupplierAddInformationView: View {
     @State private var showPhotoPickerOption = false
     @State private var showPhotoLibrary = false
     @State private var showCamera = false
+    @State var isPersonalInfoFlow: Bool = false
 
     //MARK: View
     var body: some View {
@@ -50,7 +51,7 @@ struct SupplierAddInformationView: View {
                 //            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierAddBusinessInformationView) {
                 //                EmptyView()
                 //            }
-                NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
+                NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow), isActive: $isActiveSupplierAddBusinessInformationView){
                     EmptyView()
                 }
                 supplierAddInfoView

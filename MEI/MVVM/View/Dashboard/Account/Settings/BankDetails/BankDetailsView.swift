@@ -8,16 +8,80 @@
 import SwiftUI
 
 struct BankDetailsView: View {
-    
+    @Environment(\.openURL) var openURL
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = BankDetailsViewModel()
+    @State private var blockAddAccount: Bool = false
+    @State private var accountLinkUrl: URL?
     
     var body: some View {
-        VStack(spacing:0) {
-            bankDetailsHeader
-            bankDetailsList
+        ZStack {
+            
+            if accountLinkUrl != nil {
+                WebView(url: accountLinkUrl!.absoluteString,
+                              onPageFinished: {
+                                  print("Page finished loading!")
+                              },
+                              onPageFailed: { error in
+                                  print("Failed to load page: \(error.localizedDescription)")
+                              },onBackButtonPressed: {
+                                   print("Back button pressed!")
+                                   // Call your custom function here
+                              })
+            } else {
+                
+                VStack(spacing:0) {
+                    bankDetailsHeader
+                    //            bankDetailsList
+                    addBankDetail
+                    Spacer()
+                }
+                .task {
+                    viewModel.callStripeWebhookApi { status in
+                        
+                    }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: .didReceiveURL)) { notification in
+                    if let receivedURL = notification.object as? URL {
+                        //                                    url = receivedURL
+                        print("receivedURL: \(receivedURL)")
+                    }
+                }
+            }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
         .navigationBarHidden(true)
+    }
+    
+    var addBankDetail: some View {
+            VStack(spacing: 20.0) {
+                Spacer()
+//                    Text(LocalizedText.bank.localized())
+//                        .font(MeiFontMontserrat.medium(size: 20))
+//                        .foregroundColor(MeiColor.black)
+//                        .multilineTextAlignment(.center)
+                Button(action: {
+                    actionAddBankDetail()
+                }, label: {
+                    Text(LocalizedText.add_bank_details.localized())
+                        .font(MeiFontMontserrat.extraBold(size: 16))
+                        .foregroundColor(MeiColor.white)
+                        .padding(.horizontal, 20)
+                })
+                .frame(height: 36)
+                .background(LinearGradient.buttonGradient)
+                .clipShape(RoundedRectangle(cornerRadius: 7.0))
+                Spacer()
+            }
+        .alert(isPresented: $viewModel.showAlert) {
+            Alert(title:
+                    Text(LocalizedText.alert.localized().capitalized),
+                  message: Text(viewModel.errorMessage ?? ""),
+                  dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+            })
+        }
     }
     
     var bankDetailsHeader: some View {
@@ -109,6 +173,19 @@ struct BankDetailsView: View {
         //navigate to previous open screen
         debugPrint("action back button")
         self.dismiss()
+    }
+    
+    func actionAddBankDetail() {
+        blockAddAccount = true
+        viewModel.callCreateConnectedAccountApi { status, accountLinkUrl  in
+            blockAddAccount = false
+            if let linkURL: URL = accountLinkUrl {
+                self.accountLinkUrl = linkURL
+//                openURL(linkURL) { accepted in
+//                    print("accepted: \(accepted)")
+//                }
+            }
+        }
     }
     
     

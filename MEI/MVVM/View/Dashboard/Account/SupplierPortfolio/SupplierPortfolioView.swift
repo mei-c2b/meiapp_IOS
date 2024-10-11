@@ -18,7 +18,8 @@ struct SupplierPortfolioView: View {
     @State private var showDeleteItemAlert: Bool = false
     @State private var updatePortfolio: Bool = false
     @State private var updateItemId: Int?
-    
+    @State private var moreDataStringArray: [String] = []
+    @State var isBusinessInfoFlow: Bool = false
    
     
     //MARK: View
@@ -28,7 +29,7 @@ struct SupplierPortfolioView: View {
                 NavigationLink(destination: SupplierAddServiceView(updateItemId: updateItemId), isActive: $isActiveSupplierAddServiceView) {
                     EmptyView()
                 }
-                NavigationLink(destination: SupplierSlotsScheduleView(), isActive: $isActiveSupplierSlotsScheduleView) {
+                NavigationLink(destination: SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow), isActive: $isActiveSupplierSlotsScheduleView) {
                     EmptyView()
                 }
                 portfolioHeaderView
@@ -67,7 +68,7 @@ struct SupplierPortfolioView: View {
             .navigationBarHidden(true)
             .overlay {
                 if showingCategorySubcategoryDetail == true {
-                    CategorySubCategoryPopView {
+                    CategorySubCategoryPopView(data: moreDataStringArray) {
                         self.showingCategorySubcategoryDetail = false
                     }
                 }
@@ -140,7 +141,7 @@ struct SupplierPortfolioView: View {
             }
     }
     
-    func supplierService(_ index: Int,_ supplierService: SupplierService) -> some View {
+    func supplierService(_ index: Int,_ supplierService: PortfolioItem) -> some View {
         return VStack {
             VStack(spacing: 8.0, content: {
                 HStack(spacing: 14.0) {
@@ -168,7 +169,7 @@ struct SupplierPortfolioView: View {
                                .lineLimit(1)
                                .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 7.0)
-                        if let firstItem: SupplierCategorySubCategory = supplierService.categories?.first {
+                        if let firstItem: PortfolioItemCategories = supplierService.categories?.first {
                             HStack {
                                 Text("\(firstItem.category_name ?? "") | \(firstItem.sub_category_name ?? "")")
                                     .font(MeiFontMontserrat.medium(size: 12.0))
@@ -265,9 +266,13 @@ struct SupplierPortfolioView: View {
         self.isActiveSupplierSlotsScheduleView = true
     }
     
-    func actionMoreButton(_ index: Int,_ supplierService: SupplierService) {
+    func actionMoreButton(_ index: Int,_ supplierService: PortfolioItem) {
         debugPrint("supplier portfolio: action more button")
-        self.showingCategorySubcategoryDetail = true
+        let data: [String] = (supplierService.categories ?? []).map({ "\($0.category_name ?? "") | \($0.sub_category_name ?? "")" })
+        if data.count > 1 {
+            self.moreDataStringArray = data
+            self.showingCategorySubcategoryDetail = true
+        }
     }
     
     func actionAddIconButton() {

@@ -20,12 +20,15 @@ struct SupplierSlotsScheduleView: View {
     }()
     
     @State private var updateSchedule: Bool = false
+    @State var isBusinessInfoFlow: Bool = false
     
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
-                NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView) {
-                    EmptyView()
+                if isBusinessInfoFlow == false {
+                    NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView) {
+                        EmptyView()
+                    }
                 }
                 supplierSlotsScheduleHeaderView
                 ScrollView(showsIndicators: false) {
@@ -142,6 +145,27 @@ struct SupplierSlotsScheduleView: View {
                                                 .labelsHidden()
                                                 .padding(.horizontal,0)
                                                 .id(item.start_date)
+                                            
+                                                .overlay {
+                                                        ZStack {
+                                                            Color.white
+                                                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                                                .cornerRadius(4)
+                                                            HStack {
+                                                                Text(formatedDateTo24String(item.start_date))
+                                                                    .font(MeiFontMontserrat.medium(size: 13))
+                                                                    .foregroundColor(MeiColor.gray)
+                                                                Image(.iconDown)
+                                                                    .renderingMode(.template)
+                                                                    .aspectRatio(contentMode: .fit)
+                                                                    .tint(MeiColor.gray)
+                                                                    .frame(width: 9,height:4)
+                                                            }
+                                                        }
+                                                        .allowsHitTesting(false)
+                                                    }
+
+
                                                 .onChange(of:  item.start_date) { newDate in
                                                     //                                                    print("selectedDate: \(selectedDate1)")
                                                     print("newDate: \(newDate)")
@@ -159,11 +183,11 @@ struct SupplierSlotsScheduleView: View {
                                                     item.start_time = dateFormatter.string(from: item.start_date)
                                                 }
                                         }.background(.clear)
-                                        Image(.iconDown)
-                                            .renderingMode(.template)
-                                            .aspectRatio(contentMode: .fit)
-                                            .tint(MeiColor.gray)
-                                            .frame(width: 9,height:4)
+//                                        Image(.iconDown)
+//                                            .renderingMode(.template)
+//                                            .aspectRatio(contentMode: .fit)
+//                                            .tint(MeiColor.gray)
+//                                            .frame(width: 9,height:4)
                                     }
                                 }
                                 Image(.iconRightArrow2)
@@ -179,6 +203,26 @@ struct SupplierSlotsScheduleView: View {
                                             .labelsHidden()
                                             .padding(.horizontal,0)
                                             .id(item.end_date)
+                                        
+                                            .overlay {
+                                                    ZStack {
+                                                        Color.white
+                                                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                                            .cornerRadius(4)
+                                                        HStack{
+                                                            Text(formatedDateTo24String(item.end_date))
+                                                                .font(MeiFontMontserrat.medium(size: 13))
+                                                                .foregroundColor(MeiColor.gray)
+                                                            Image(.iconDown)
+                                                                .renderingMode(.template)
+                                                                .aspectRatio(contentMode: .fit)
+                                                                .tint(MeiColor.gray)
+                                                                .frame(width: 9,height:4)
+                                                        }
+                                                    }
+                                                    .allowsHitTesting(false)
+                                                }
+                                        
                                         //                                            .onChange(of: item.end_date) { newDate in
                                         ////                                                    print("selectedDate: \(selectedDate1)")
                                         //                                                print("newDate: \(newDate)")
@@ -203,11 +247,11 @@ struct SupplierSlotsScheduleView: View {
                                         //                                            Text(item.end_time ?? "08:00")
                                         //                                                .font(MeiFontMontserrat.medium(size: 13))
                                         //                                                .foregroundColor(MeiColor.gray)
-                                        Image(.iconDown)
-                                            .renderingMode(.template)
-                                            .aspectRatio(contentMode: .fit)
-                                            .tint(MeiColor.gray)
-                                            .frame(width: 9,height:4)
+//                                        Image(.iconDown)
+//                                            .renderingMode(.template)
+//                                            .aspectRatio(contentMode: .fit)
+//                                            .tint(MeiColor.gray)
+//                                            .frame(width: 9,height:4)
                                     }
                                 }
                                 if indexInside == viewModel.schedulesDaysArr[index].schedules.count - 1 {
@@ -272,9 +316,13 @@ struct SupplierSlotsScheduleView: View {
     
     var supplierSlotScheduleNextBottomButton: some View {
         Button {
-            actionNextButton()
+            if isBusinessInfoFlow {
+                actionNextButton()
+            } else {
+                actionSaveButton()
+            }
         } label: {
-            Text(LocalizedText.next.localized().uppercased())
+            Text(isBusinessInfoFlow ? LocalizedText.save.localized().uppercased() : LocalizedText.next.localized().uppercased())
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)
@@ -291,15 +339,24 @@ struct SupplierSlotsScheduleView: View {
     //this function called when back button on tapped
     func actionBackButton() {
         //navigate to previous open screen
-        debugPrint("action back button")
+        debugPrint("supplier slots schedule: action back button")
         self.dismiss()
     }
     //this function called when next button on tapped.
     func actionNextButton() {
-        debugPrint("action next button")
+        debugPrint("supplier slots schedule: action next button")
         if viewModel.validation() {
             viewModel.postScheduleData { status in
                 updateSchedule = status
+                viewModel.showingAlert = true
+            }
+        }
+    }
+    
+    func actionSaveButton() {
+        debugPrint("supplier slots schedule: action save button")
+        if viewModel.validation() {
+            viewModel.postScheduleData { status in
                 viewModel.showingAlert = true
             }
         }

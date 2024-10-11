@@ -9,17 +9,41 @@ import SwiftUI
 
 struct OpenLinkView: View {
     @Environment(\.dismiss) var dismiss
+    private var titleString: String = "OpenLink Title"
     var body: some View {
-          NavigationView { // use it if needed
-              ZStack {
-                  Color.black.ignoresSafeArea()
-                  VStack(spacing: 0){
-                      WebView(url: "https://developer.apple.com")
-                  }
-                  .padding()
+//          NavigationView { // use it if needed
+                VStack(spacing: 0){
+                        VStack(spacing:0) {
+                            HStack(spacing:0) {
+                                Button(action: { dismiss() }) {
+                                    Image(.iconBack)
+                                        .aspectRatio(contentMode: .fit)
+                                        .frame(width: 6,height: 11)
+                                }
+                                .frame(width: 20,height: 20)
+                                Text(titleString)
+                                    .font(MeiFontMontserrat.bold(size: 16.0))
+                                    .foregroundColor(MeiColor.black)
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity)
+                                Spacer().frame(width: 20)
+                            }
+                            .padding(.horizontal, 20)
+                        }
+                        .frame(height: 60)
+                      WebView(url: "https://developer.apple.com",
+                                    onPageFinished: {
+                                        print("Page finished loading!")
+                                    },
+                                    onPageFailed: { error in
+                                        print("Failed to load page: \(error.localizedDescription)")
+                                    },onBackButtonPressed: {
+                                         print("Back button pressed!")
+                                         // Call your custom function here
+                                    })
               }
               .background(.white)
-          }
+              .navigationBarHidden(true)
       }
 
 }

@@ -21,7 +21,7 @@ class SupplierAddServiceViewModel: ObservableObject {
 //    @FocusState private var focusedView: FocusedView?
     @Published var categorySubcategaoryCount: Int = 0
     @Published var arrSelectedCategoriesString:[String] = []
-    @Published var arrSelectedCategories:[SupplierCategorySubCategory] = []
+    @Published var arrSelectedCategories:[PortfolioItemCategories] = []
     @Published var errorMessage:String = ""
     @Published var isLoading:Bool = false
     
@@ -239,7 +239,7 @@ extension SupplierAddServiceViewModel {
     
     func appendSelectedCategory() {
         if selectedCategoryID != nil && selectedCategory != nil && selectedCategoryID != nil && selectedCategoryID != nil {
-            let item: SupplierCategorySubCategory = SupplierCategorySubCategory(category_id: selectedCategoryID, category_name: selectedCategory, sub_category_id: selectedSubCategoryID, sub_category_name: selectedSubCategory)
+            let item: PortfolioItemCategories = PortfolioItemCategories(category_id: selectedCategoryID, category_name: selectedCategory, category_icon: nil, sub_category_id: selectedSubCategoryID, sub_category_name: selectedSubCategory)
             arrSelectedCategories.append(item)
             arrSelectedCategoriesString.append("\(selectedCategory ?? "") | \(selectedSubCategory ?? "")")
             selectedCategory = nil

@@ -8,30 +8,28 @@
 import SwiftUI
 
 struct AccountView: View {
+    
 //    @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appRootManager: AppRootManager
     @ObservedObject var viewModel = AccountViewModel()
     @State private var selectedTimeSlotIndex: Int?
-    @State private var isActiveQualificationView: Bool = false
+    @State private var isActiveMyPortfolioView: Bool = false
     @State private var isActiveCustomerReviewView: Bool = false
     @State private var isActiveSupplierReviewView: Bool = false
     @State private var isActiveSupplierAddInformationView: Bool = false
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
-    @State private var isCustomerAccount: Bool = true
+    @State private var isActiveSupplierPortfolioView: Bool = false
+    @State private var isCustomerAccount: Bool = !Prefs.shared.isSupplierAccount
     @State private var isActiveSettingsView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
-    
-    let htmlText = """
-        08:00 <span>&#8594;</span> 10:00 <br>
-        08:00 <span>&#8594;</span> 10:00 <br>
-        08:00 <span>&#8594;</span> 10:00 <br>
-        08:00 <span>&#8594;</span> 10:00
-        """
-    //MyQualificationView
-    
+    @State private var moreDataStringArray: [String] = []
+    @State private var isPersonalInfoFlow: Bool = false
+    @State private var isBusinessInfoFlow: Bool = false
+
+    //MARK: View
     var body: some View {
         ZStack {
             if (Prefs.shared.isAccessToken.isEmpty == true) {
@@ -43,7 +41,7 @@ struct AccountView: View {
                 NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
                     EmptyView()
                 }
-                NavigationLink(destination: MyQualificationView(), isActive: $isActiveQualificationView){
+                NavigationLink(destination: MyPortfolioView(), isActive: $isActiveMyPortfolioView){
                     EmptyView()
                 }
                 NavigationLink(destination: ReviewsView(isCustomerReviews: true), isActive: $isActiveCustomerReviewView){
@@ -52,10 +50,13 @@ struct AccountView: View {
                 NavigationLink(destination: ReviewsView(isCustomerReviews: false), isActive: $isActiveSupplierReviewView){
                     EmptyView()
                 }
-                NavigationLink(destination: SupplierAddInformationView(), isActive: $isActiveSupplierAddInformationView){
+                NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: isPersonalInfoFlow), isActive: $isActiveSupplierAddInformationView){
                     EmptyView()
                 }
                 NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
+                    EmptyView()
+                }
+                NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: isBusinessInfoFlow), isActive: $isActiveSupplierPortfolioView) {
                     EmptyView()
                 }
                 VStack(spacing: 0) {
@@ -63,16 +64,16 @@ struct AccountView: View {
                     accountProfileView
                     ScrollView {
                         VStack(spacing: 20) {
-//                            if isCustomerAccount {
-//                                aboutView
-//                                myReviewList
-//                            } else {
+                            if isCustomerAccount {
+                                aboutView
+                                myReviewList
+                            } else {
                                 aboutView
                                 availabilityList
-                                qualificationList
+                                portfolioList
                                 customerReviewList
                                 supplierReviewList
-//                            }
+                            }
                         }
                     }
                 }
@@ -83,12 +84,20 @@ struct AccountView: View {
                 }
                 .overlay {
                     if showingCategorySubcategoryDetail == true {
-                        CategorySubCategoryPopView {
+                        CategorySubCategoryPopView(data: moreDataStringArray) {
                             self.showingCategorySubcategoryDetail = false
                         }
                     }
                 }
             }
+            
+            if viewModel.isLoading {
+                SpinnerView()
+            }
+            
+        }
+        .alert(isPresented: $viewModel.showAlert) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
         }
        // .environment(\.colorScheme, .dark)
         .background(.white)
@@ -183,9 +192,20 @@ struct AccountView: View {
                 VStack(spacing: 0) {
                     VStack(spacing: 0){
                         ZStack {
-                            Image(.placeholderProfile)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
+                            AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
+                                switch phase {
+                                case .failure:
+                                    Image(.placeholderProfile)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                default:
+                                    ProgressView()
+                                }
+                            }
                                 .background(MeiColor.white)
                                 .clipShape(Circle())
                                 .overlay {
@@ -289,7 +309,7 @@ struct AccountView: View {
             }
             Spacer().frame(height: 14)
             HStack {
-                Text("Lorem im dolor sit amet, consectetur adipising elit. Pellentesque et ligula id psunulla")
+                Text(viewModel.userInfo?.about ?? LocalizedText.not_availabel.localized())
                     .font(MeiFontMontserrat.medium(size: 13.0))
                     .foregroundColor(MeiColor.gray)
                 Spacer()
@@ -310,7 +330,8 @@ struct AccountView: View {
             Spacer().frame(height: 14)
             ScrollView(.horizontal,showsIndicators: false) {
                 HStack(alignment: .top, spacing: 20) {
-                        ForEach(Array(viewModel.availability.enumerated()), id: \.offset) { index, availability in
+//                    let availabilityArray = (viewModel.userInfo?.supplier_schedules ?? []).compactMap({ $0.schedules.count > 0 ? $0 : nil })
+                    ForEach(Array((viewModel.userInfo?.supplier_schedules ?? []).enumerated()), id: \.offset) { index, availability in
                                 self.availability(index, availability)
                         }
                 }
@@ -320,73 +341,11 @@ struct AccountView: View {
         }
     }
     
-    /*func availability(_ index: Int,_ availability: Availability) -> some View { // old availability use for html text
+    func availability(_ index: Int,_ availability: SchedulesDataModel) -> some View {
         return VStack(spacing: 0) {
             VStack(alignment: .center, spacing: 0) {
                 HStack {
-                    Text(availability.day)
-                        .font(MeiFontMontserrat.semiBold(size: 14))
-                        .foregroundColor(MeiColor.black)
-                        .frame(alignment: .leading)
-                        .lineLimit(1)
-                    Spacer()
-                }
-                Spacer().frame(height: 7)
-                if self.selectedTimeSlotIndex == index {
-                    AttributedText(html: htmlText, numberOfLines: 0)
-                        .padding(0)
-                } else {
-                    AttributedText(html: htmlText, numberOfLines: 1)
-                        .padding(0)
-                }
-                /* used this scroll view foreach loop if slot time is not html string
-                 ScrollView(.vertical,showsIndicators: false) {
-                 LazyVStack(spacing: 3) {
-                 ForEach(Array(availability.slots.enumerated()), id: \.offset) { index, slot in
-                 availabilityTimeSlot(slot)
-                 }
-                 }
-                 .padding(0)
-                 }.padding(0)
-                 */
-                
-                Button {
-                    self.selectedTimeSlotIndex = (self.selectedTimeSlotIndex == index) ? nil : index
-                } label: {
-                    if (selectedTimeSlotIndex ==  index) {
-                        Image(.iconDown)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 9,height: 4)
-                            .rotationEffect(.degrees(180))
-                            .padding(.top,7)
-                            .padding(.horizontal,10)
-                            .padding(.bottom,10)
-                    } else {
-                        Image(.iconDown)
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 9,height: 4)
-                            .padding(.top,7)
-                            .padding(.horizontal,10)
-                            .padding(.bottom,10)
-                    }
-                }
-            }
-            .padding(.horizontal, 10)
-            .padding(.top, 10)
-            .clipShape(RoundedRectangle(cornerRadius: 15))
-            .overlay(
-                RoundedRectangle(cornerRadius: 15)
-                    .stroke(MeiColor.lightGray, lineWidth: 1)
-            )
-        }.frame(width: 130)
-    }*/
-    func availability(_ index: Int,_ availability: Availability) -> some View {
-        return VStack(spacing: 0) {
-            VStack(alignment: .center, spacing: 0) {
-                HStack {
-                    Text(availability.day)
+                    Text(availability.day_name ?? "")
                         .font(MeiFontMontserrat.semiBold(size: 14))
                         .foregroundColor(MeiColor.black)
                         .frame(alignment: .leading)
@@ -395,15 +354,21 @@ struct AccountView: View {
                 }
                 Spacer().frame(height: 7)
               
-               
-                VStack(spacing: 5) {
-                    if selectedTimeSlotIndex == index {
-                        ForEach(Array(availability.slots.enumerated()), id: \.offset) { index, slot in
-                            availabilityTimeSlot(slot)
-                        }
-                    } else {
-                        if let slot = availability.slots.first {
-                            availabilityTimeSlot(slot)
+                if availability.day_on == false {
+                    Text(LocalizedText.day_off.localized())
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundColor(MeiColor.gray)
+                } else {
+                    
+                    VStack(spacing: 5) {
+                        if selectedTimeSlotIndex == index {
+                            ForEach(Array(availability.schedules.enumerated()), id: \.offset) { index, slot in
+                                availabilityTimeSlot(slot)
+                            }
+                        } else {
+                            if let slot = availability.schedules.first {
+                                availabilityTimeSlot(slot)
+                            }
                         }
                     }
                 }
@@ -442,22 +407,22 @@ struct AccountView: View {
         }.frame(width: 130)
     }
     
-    func availabilityTimeSlot(_ slot: Slot) -> some View {
+    func availabilityTimeSlot(_ slot: SchedulesInnerDataModel) -> some View {
         return HStack(spacing: 10) {
-            Text(slot.start_time)
+            Text(formatedDateTo24String(slot.start_date))
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.gray)
             Image(.iconRightArrow4)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 13,height: 9)
-            Text(slot.end_time)
+            Text(formatedDateTo24String(slot.end_date))
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.gray)
         }
     }
     
-    var qualificationList: some View {
+    var portfolioList: some View {
         VStack {
             HStack {
                 Text(LocalizedText.my_portfolio.localized())
@@ -465,9 +430,9 @@ struct AccountView: View {
                     .foregroundColor(MeiColor.black)
                 Spacer()
                 Button(action: {
-                    actionQualificationSeeAll()
+                    actionPortfolioSeeAll()
                 }, label: {
-                    Text("\(LocalizedText.see_all.localized()) (20)")
+                    Text("\(LocalizedText.see_all.localized()) (\(viewModel.userInfo?.portfolio_items?.count ?? 0))")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })
@@ -476,8 +441,8 @@ struct AccountView: View {
             Spacer().frame(height: 14)
             ScrollView(.horizontal,showsIndicators: false) {
                 LazyHStack(alignment: .top, spacing: 20) {
-                    ForEach(Array(viewModel.qualifications.enumerated()), id: \.offset) { index, qualification in
-                        self.qualification(1, qualification)
+                    ForEach(Array((viewModel.userInfo?.portfolio_items ?? []).enumerated()), id: \.offset) { index, portfolio in
+                        self.portfolio(1, portfolio)
                     }
                 }
                 .padding(.trailing, 20)
@@ -487,44 +452,58 @@ struct AccountView: View {
     }
     
     
-    func qualification(_ index: Int,_ qualification: Qualification) -> some View {
+    func portfolio(_ index: Int,_ portfolio: PortfolioItem) -> some View {
         return VStack {
             VStack(spacing: 8.0, content: {
                 HStack(spacing: 14.0, content: {
-                    Image(.placeholderProfile)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.categories?.first?.category_icon ?? ""))) { phase in
+                        switch phase {
+                        case .failure:
+                            Image("placeholder_image")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        default:
+                            ProgressView()
+                        }
+                    }
+                    .frame(width: 77,height: 77)
                         .background(MeiColor.white)
                         .clipShape(Circle())
-                        .frame(width: 77,height: 77)
                         .overlay {
                             Circle()
                                 .stroke(MeiColor.red, lineWidth: 1.3)
                         }
                     VStack(alignment: .leading,spacing: nil, content: {
-                        Text("Transfer Center")
+                        Text(portfolio.item_name ?? "")
                                .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("$10.00 / Hourly")
+                        Text("$"+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == "0" ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
                         Spacer().frame(height: 7.0)
-                        
-                        HStack {
-                            Text("Transport  |  Transfer")
-                                .font(MeiFontMontserrat.medium(size: 12.0))
-                                .foregroundColor(MeiColor.gray)
-                                .lineLimit(1)
-                            Spacer()
-                            Text(LocalizedText.more___.localized())
-                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                   .foregroundColor(MeiColor.red)
-                                   .onTapGesture {
-                                       self.actionMoreButton(index, qualification)
-                                   }
+                        if let firstItem: PortfolioItemCategories = portfolio.categories?.first {
+                            HStack {
+                                Text("\(firstItem.category_name ?? "") | \(firstItem.sub_category_name ?? "")")
+                                    .font(MeiFontMontserrat.medium(size: 12.0))
+                                    .foregroundColor(MeiColor.gray)
+                                    .lineLimit(1)
+                                Spacer()
+                                if (portfolio.categories?.count ?? 0) > 1 {
+                                    Text(LocalizedText.more___.localized())
+                                        .font(MeiFontMontserrat.medium(size: 13.0))
+                                        .foregroundColor(MeiColor.red)
+                                        .onTapGesture {
+                                            self.actionMoreButton(index, portfolio)
+                                        }
+                                }
+                            }
                         }
                     })
                 })
@@ -541,15 +520,15 @@ struct AccountView: View {
     }
     
     var myReviewList: some View {
-        reviewList(title: LocalizedText.my_reviews.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
+        reviewList(title: LocalizedText.my_reviews.localized(), itemCount: viewModel.userInfo?.total_review_as_customer ?? 0, reviews: viewModel.userInfo?.review_as_customer ?? [], isCustomer: true)
     }
     
     var customerReviewList: some View {
-        reviewList(title: LocalizedText.reviews_as_customer.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: true)
+        reviewList(title: LocalizedText.reviews_as_customer.localized(), itemCount: viewModel.userInfo?.total_review_as_customer ?? 0, reviews: viewModel.userInfo?.review_as_customer ?? [], isCustomer: true)
     }
     
     var supplierReviewList: some View {
-        reviewList(title: LocalizedText.reviews_as_supplier.localized(), itemCount: 20, reviews: viewModel.reviews, isCustomer: false)
+        reviewList(title: LocalizedText.reviews_as_supplier.localized(), itemCount: viewModel.userInfo?.total_review_as_supplier ?? 0, reviews: viewModel.userInfo?.review_as_supplier ?? [], isCustomer: false)
     }
     
     func reviewList(title:String, itemCount:Int, reviews: [Review], isCustomer: Bool) -> some View {
@@ -566,7 +545,7 @@ struct AccountView: View {
                         actionSupplierReviews()
                     }
                 }, label: {
-                    Text("\(LocalizedText.see_all.localized()) (20)")
+                    Text("\(LocalizedText.see_all.localized()) (\(itemCount))")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })
@@ -590,12 +569,32 @@ struct AccountView: View {
         return VStack {
             VStack(alignment: .leading, spacing: 8.0, content: {
                 HStack(spacing: 14.0, content: {
-                    Image(.placeholderProfile)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                    HStack {
+                        if (review.profile_img ?? "").isEmpty {
+                            Image(.placeholderProfile)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        } else {
+                            AsyncImage(url: URL(string: ServerURL.imageUrl + (review.profile_img ?? ""))) { phase in
+                                switch phase {
+                                case .failure:
+                                    Image(.placeholderProfile)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                default:
+                                    ProgressView()
+                                }
+                            }
+                        }
+                    }
+                    .frame(width: 56,height: 56)
                         .background(MeiColor.white)
                         .clipShape(Circle())
-                        .frame(width: 56,height: 56)
+                      
 //                        .overlay {
 //                            Circle()
 //                                .stroke(MeiColor.white, lineWidth: 3.0)
@@ -603,22 +602,18 @@ struct AccountView: View {
                         .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                     VStack(spacing: 3, content: {
                         HStack {
-                            Text("Johny Mira")
+                            Text("\(review.first_name ?? "") \(review.last_name ?? "")")
                                    .font(MeiFontMontserrat.semiBold(size: 15.0))
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)
                             Spacer()
                         }
                         HStack {
-                            HStack(spacing: 2, content: {
-                                ForEach(0..<5) { item in
-                                    Image(.iconFilledStar)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 11,height: 11)
-                                }
-                            })
-                            Text("5.0")
+                            RatingsView(value: review.rating_value ?? 0.0, spacing: 2, starSize: 11) { value in
+                                print("rating changed")
+                            }
+                            .allowsHitTesting(false)
+                            Text("\((review.rating_value ?? 0.0), specifier: "%.1f")")
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)
@@ -626,7 +621,7 @@ struct AccountView: View {
                         }
                     })
                 })
-                Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et ligula.")
+                Text(review.review_text ?? "")
                     .font(MeiFontMontserrat.medium(size: 13.0))
                        .foregroundColor(MeiColor.gray)
             })
@@ -641,61 +636,65 @@ struct AccountView: View {
     }
     
     //MARK: Action
-    
     func actionSettingButton() {
-//        self.isActiveSettingView = true
-//        Prefs.shared.isDeviceToken = ""
+        debugPrint("account: action setting")
         self.isActiveSettingsView = true
     }
     
     func actionShareButton() {
-        //test
-//        isCustomerAccount.toggle()
+        debugPrint("account: action share")
     }
     
     func actionBusinessInfoButton() {
-        self.isActiveSupplierAddBusinessInformationView = true
+        debugPrint("account: action business info")
+        self.isBusinessInfoFlow = true
+        self.isActiveSupplierPortfolioView = true
     }
     
     func actionBecomeASupplierButton() {
+        debugPrint("account: action become a supplier")
+        self.isPersonalInfoFlow = false
         self.isActiveSupplierAddInformationView = true
     }
     
     func actionPersonalInfoButton() {
-       
+        debugPrint("account: action personal info")
+        self.isPersonalInfoFlow = true
+        self.isActiveSupplierAddInformationView = true
     }
     
-    func actionQualificationSeeAll() {
-        self.isActiveQualificationView = true
+    func actionPortfolioSeeAll() {
+        debugPrint("account: action porrtfolio see all")
+        self.isActiveMyPortfolioView = true
     }
     
     func actionCustomerReviews() {
+        debugPrint("account: action customer review")
         self.isActiveCustomerReviewView = true
     }
     func actionSupplierReviews() {
+        debugPrint("account: action supplier review")
         self.isActiveSupplierReviewView = true
     }
-    
     //this function called when login button on tapped.
     func actionLoginButton() {
         //navigate to Login screen
-        debugPrint("action Login")
-//        viewModel.callLoginApi { status in
-//            self.isActiveLoginView = status
-//        }
+        debugPrint("account: action Login")
         Prefs.shared.isAccessToken = ""
         Prefs.shared.isAccessTokenType = ""
-//        self.isActiveLoginView = true
         appRootManager.currentRoot = .authentication
-//        dismiss()
     }
     
-    func actionMoreButton(_ index: Int,_ supplierService: Qualification) {
-        self.showingCategorySubcategoryDetail = true
+    func actionMoreButton(_ index: Int,_ supplierService: PortfolioItem) {
+        debugPrint("account: action more")
+        let data: [String] = (supplierService.categories ?? []).map({ "\($0.category_name ?? "") | \($0.sub_category_name ?? "")" })
+        if data.count > 1 {
+            self.moreDataStringArray = data
+            self.showingCategorySubcategoryDetail = true
+        }
     }
   
 }
-
 
 #Preview {
     AccountView()

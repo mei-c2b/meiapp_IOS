@@ -31,12 +31,16 @@ struct SupplierAddBusinessInformationView: View {
     
     @State private var scrollViewProxy:ScrollViewProxy?
     
+    @State var isPersonalInfoFlow: Bool = false
+    
     //MARK: View
     var body: some View {
         //ContentView
         ZStack {
-            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
-                EmptyView()
+            if isPersonalInfoFlow == false {
+                NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
+                    EmptyView()
+                }
             }
             VStack {
                 supplierAddInfoView
@@ -358,9 +362,13 @@ struct SupplierAddBusinessInformationView: View {
     
     var supplierNextBottomButton: some View {
             Button {
-                actionNextButton()
+                if isPersonalInfoFlow {
+                    actionSaveButton()
+                } else {
+                    actionNextButton()
+                }
             } label: {
-                Text(LocalizedText.next.localized().uppercased())
+                Text(isPersonalInfoFlow ? LocalizedText.save.localized().uppercased() : LocalizedText.next.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
                     .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)
@@ -391,7 +399,20 @@ struct SupplierAddBusinessInformationView: View {
         if viewModel.validate() {
             viewModel.callSupplierAddInformationApi { status in
                 showingAlert = !status
-                self.isActiveSupplierPortfolioView = status            }
+                self.isActiveSupplierPortfolioView = status
+            }
+        } else {
+            showingAlert = true
+        }
+    }
+    
+    func actionSaveButton() {
+        debugPrint("supplier add business information: action save button")
+        hideKeyboard()
+        if viewModel.validate() {
+            viewModel.callSupplierAddInformationApi { status in
+                showingAlert = true
+            }
         } else {
             showingAlert = true
         }

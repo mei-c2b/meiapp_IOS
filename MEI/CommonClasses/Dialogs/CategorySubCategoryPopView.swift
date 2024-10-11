@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CategorySubCategoryPopView: View {
     
-    @State var data: [String] = ["Art | Craft", "Art | painting","Art | drawing","Art | model","Art | design"]
+    @State var data: [String]
     @State var categoryHeight: CGFloat = 60
     
     var actionDone: (() -> (Void))

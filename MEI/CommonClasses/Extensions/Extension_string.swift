@@ -64,6 +64,10 @@ extension String {
         
         return CGSize(width: width, height: height)
     }
-
+    
+    func safeAddingPercentEncoding(withAllowedCharacters allowedCharacters: CharacterSet) -> String? {
+           let allowedCharacters = CharacterSet(bitmapRepresentation: allowedCharacters.bitmapRepresentation)
+           return addingPercentEncoding(withAllowedCharacters: allowedCharacters)
+       }
 }
 

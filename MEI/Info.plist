@@ -19,5 +19,15 @@
 	<string>MEI App need access camera to take Photo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>MEI App need access photo library to take Photo.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.MEI</string>
+				<string>com.apple</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

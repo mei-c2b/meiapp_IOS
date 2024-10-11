@@ -16,12 +16,17 @@ struct ReviewsView: View {
     //MARK: View
     
     var body: some View {
-        VStack(spacing:0) {
-            reviewsHeaderView
-            reviewSubHeaderView
-            reviewsList
+        ZStack {
+            VStack(spacing:0) {
+                reviewsHeaderView
+                reviewSubHeaderView
+                reviewsList
+            }
+            .navigationBarHidden(true)
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var reviewsHeaderView: some View {
@@ -97,11 +102,20 @@ struct ReviewsView: View {
                         ForEach(Array(viewModel.reviews.enumerated()), id: \.offset) { index, review in
                             self.review(index, review)
                         }
+                        //Loading indicator
+                         if viewModel.reviews.isEmpty == false {
+                             ProgressView()
+                                 .onAppear {
+                                     viewModel.loadMoreItems()
+                                 }
+                         }
                     }
                     .padding(EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20))
                 }
                 .onAppear() {
-                    viewModel.fetchReview()
+                    viewModel.callSupplierReview(isSupplier: !isCustomerReviews) { status in
+                        
+                    }
                 }
             }
     }
@@ -123,7 +137,7 @@ struct ReviewsView: View {
                         .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                     VStack(spacing: 3, content: {
                         HStack {
-                            Text("Johny Mira")
+                            Text("\(review.first_name) \(review.last_name ?? "")")
                                    .font(MeiFontMontserrat.semiBold(size: 15.0))
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)

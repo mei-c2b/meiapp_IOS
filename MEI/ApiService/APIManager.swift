@@ -55,7 +55,7 @@ public class APIManager {
     }
       print("url is: \(serverURL)")
       print("headers: \(headers)")
-      print("parameters are: \(parameters!)")
+      print("parameters are: \(parameters ?? [:])")
     // Network request
       AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
       .responseJSON { response in
@@ -77,7 +77,8 @@ public class APIManager {
       }
         
         print("URL: \(url)")
-        print("Parameters: \(Parameters.self)")
+        print("header: \(headers)")
+        print("Parameters: \(parameters ?? [:])")
         
       // Network request
         AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)

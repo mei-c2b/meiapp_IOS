@@ -22,46 +22,66 @@ struct ServiceSupplierView: View {
     @State var safeAreaInsets: EdgeInsets = EdgeInsets()
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
+    @State var categoriesIds: [String]
+    @State var testcome: String?
+//    @State var isComingFrom: ViewIdentifier?
     
-    init() {
-        let thumbImage = UIImage(named: "icon_slider_thumb")
-        UISlider.appearance().setThumbImage(thumbImage, for: .normal)
-    }
+//    init() {
+//        let thumbImage = UIImage(named: "icon_slider_thumb")
+//        UISlider.appearance().setThumbImage(thumbImage, for: .normal)
+//    }
     
     
     //MARK: View
     var body: some View {
-        VStack(spacing: 0) {
-            NavigationLink(destination: ServiceSupplierFilterView(), isActive: $isActiveServiceSupplierFilterView) {
-                EmptyView()
+        ZStack {
+            VStack(spacing: 0) {
+                NavigationLink(destination: ServiceSupplierFilterView(), isActive: $isActiveServiceSupplierFilterView) {
+                    EmptyView()
+                }
+                NavigationLink(destination: SupplierDetailsView(), isActive: $isActiveSupplierDetailsView) {
+                    EmptyView()
+                }
+                serviceSupplierHeaderWithBackgroundOnTopSaveArea
+                serviceSupplierList
             }
-            NavigationLink(destination: SupplierDetailsView(), isActive: $isActiveSupplierDetailsView) {
-                EmptyView()
+            // .environment(\.colorScheme, .dark)
+            .navigationBarHidden(true)
+            .sheet(isPresented: $isActiveSortbyView) {
+                if #available(iOS 16.4, *) {
+                    ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
+                        .presentationDragIndicator(.visible)
+                        .presentationCornerRadius(40)
+                } else {
+                    // Fallback on earlier versions
+                    ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
+                        .presentationDragIndicator(.visible)
+                }
             }
-            serviceSupplierHeaderWithBackgroundOnTopSaveArea
-            serviceSupplierList
+//            .alert(isPresented: $viewModel.showAlert) {
+//                Alert(title: Text(LocalizedText.alert.localized().capitalized),
+//                      message: Text(viewModel.alertMessage ?? ""),
+//                      dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+//                    
+//                })
+//            }
+            .task {
+                viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in
+                    
+                }
+            }
+            //        .background(.white)
+            //        .preferredColorScheme(colorScheme)
+            //        .onAppear{
+            //            colorScheme = .dark
+            //        }
+            //        .onDisappear{
+            //            colorScheme = .light
+            //        }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-       // .environment(\.colorScheme, .dark)
-        .navigationBarHidden(true)
-        .sheet(isPresented: $isActiveSortbyView) {
-            if #available(iOS 16.4, *) {
-                ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
-                    .presentationDragIndicator(.visible)
-                    .presentationCornerRadius(40)
-            } else {
-                // Fallback on earlier versions
-                ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
-                    .presentationDragIndicator(.visible)
-            }
-        }
-//        .background(.white)
-//        .preferredColorScheme(colorScheme)
-//        .onAppear{
-//            colorScheme = .dark
-//        }
-//        .onDisappear{
-//            colorScheme = .light
-//        }
     }
     
     var serviceSupplierHeaderWithBackgroundOnTopSaveArea: some View {
@@ -192,7 +212,7 @@ struct ServiceSupplierView: View {
                     .padding(.all, 20)
                 }
                 .onAppear() {
-                    viewModel.fetchServiceSupplier()
+                   
                 }
             }
             .overlay {
@@ -305,8 +325,8 @@ struct ServiceSupplierView: View {
     
 }
 
-#Preview {
-    ServiceSupplierView()
-}
+//#Preview {
+//    ServiceSupplierView()
+//}
 
 

@@ -8,10 +8,13 @@
 import SwiftUI
 
 class HomeViewModel: ObservableObject {
-    @Published var actualCategories: [(ImageResource, String)] = []
-    @Published var categories: [(ImageResource, String)] = []
+    @Published var actualCategories: [Category] = []
+    @Published var categories: [Category] = []
     @Published var searchText: String = ""
     @Published var selectedCategoriesIds: [String] = []
+    @Published var showAlert: Bool = false
+    @Published var isLoading: Bool = false
+    @Published var errorMessage: String?
     
     var loginAttributedString: AttributedString {
         let string = LocalizedText.login.localized()
@@ -22,21 +25,27 @@ class HomeViewModel: ObservableObject {
         return attributedString
     }
     
-    func fetchCategories() {
-        actualCategories = [
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education"),
-            (ImageResource.education, "Education")
-        ]
-        categories = actualCategories
+    func callCategoriesApi(compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
+        Task {
+            APIServices.shared.getCategoryApi(parameters: nil) { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.errorMessage = response?.message ?? ""
+                    self?.isLoading = false
+                    if let responseData = response?.data {
+                        self?.actualCategories = responseData
+                        self?.categories = responseData
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { failureMsg in
+                DispatchQueue.main.async { [weak self] in
+                    self?.errorMessage = failureMsg
+                    self?.isLoading = false
+                    compilation(false)
+                }
+            }
+        }
     }
     
     func searchCategories() {
@@ -50,7 +59,7 @@ class HomeViewModel: ObservableObject {
     private func filterCategory() {
         assert(searchText.isEmpty == false, "category search text is not found!")
         let text: String = searchText.removeWhitespaces()
-        let newCategories = actualCategories.compactMap({$0.1.contains(text) ? $0 : nil})
+        let newCategories = actualCategories.compactMap({($0.name ?? "").contains(text) ? $0 : nil})
         debugPrint(newCategories)
         categories = newCategories
     }

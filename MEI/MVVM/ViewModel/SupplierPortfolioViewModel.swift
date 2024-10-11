@@ -8,7 +8,7 @@
 import Foundation
 
 class SupplierPortfolioViewModel: ObservableObject {
-    @Published var supplierServices: [SupplierService] = []
+    @Published var supplierServices: [PortfolioItem] = []
     @Published var errorMessage: String?
     @Published var isLoading: Bool = false
     @Published var showAlert: Bool = false

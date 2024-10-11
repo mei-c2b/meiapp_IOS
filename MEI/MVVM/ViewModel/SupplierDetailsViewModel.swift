@@ -11,7 +11,7 @@ class SupplierDetailsViewModel: ObservableObject {
     @Published var actualReviews: [Review] = []
     @Published var reviews: [Review] = []
     @Published var actualQualifications: [Qualification] = []
-    @Published var qualifications: [Qualification] = []
+    @Published var portfolio: [PortfolioItem] = []
     
     @Published var availability: [Availability] = []
     
@@ -31,25 +31,18 @@ class SupplierDetailsViewModel: ObservableObject {
     
     func fetchReview() {
         actualReviews = [
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
-           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00")
+//           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
+//           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
+//           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
+//           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
+//           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00"),
+//           Review(id: "#544564564", image: "profile", message: "test review message", creation_date: "15 Jun 24  |  10:00")
         ]
         reviews = actualReviews
     }
     
     func fetchQualification() {
-        actualQualifications = [
-         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00"),
-         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00"),
-         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00"),
-         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00"),
-         Qualification(id: "#544564564", message: "test review Qualification", creation_date: "15 Jun 24  |  10:00")
-        ]
-        qualifications = actualQualifications
+        
     }
     
     func fetchAvailability() {

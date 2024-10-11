@@ -87,6 +87,9 @@ class SettingsViewModel: ObservableObject {
                     self.errorMessage = response?.message
                     self.isLoading = false
                     self.showAlert = true
+                    if response?.statusCode == 200 {
+                        Prefs.shared.isSendPushNotification = toggle
+                    }
                     compilation(response?.statusCode == 200 ? true : false)
                 }
             }

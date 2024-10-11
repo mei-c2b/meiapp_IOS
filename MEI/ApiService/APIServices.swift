@@ -36,6 +36,7 @@ struct APIServices {
             failure(FailureMessage(error))
         })
     }
+   
     //Signup
     func callCreateSignup(parameters: Parameters? = nil, success: @escaping (_ result: CreateSignupResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
@@ -543,6 +544,153 @@ struct APIServices {
                 if let data = response.data {
                     let createUpdateLanguageResponse = try JSONDecoder().decode(CreateUpdateLanguageResponse.self, from: data)
                     success(createUpdateLanguageResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    // get review
+    func callSupplierReview(isSupplier: Bool, limit: Int, page:Int, success: @escaping (_ result: CreateSupplierReviewResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        let reviewType: String = isSupplier ? "supplier" : "customer"
+        APIManager.shared.callGetAPI(serverURL: ServerURL.supplierReviews+"?review_type=\(reviewType)&limit=\(limit)&page=\(page)", headers: headers, parameters: nil, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createSupplierReviewResponse = try JSONDecoder().decode(CreateSupplierReviewResponse.self, from: data)
+                    success(createSupplierReviewResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Create Connected Account
+    func callCreateConnectedAccount(parameters: Parameters, success: @escaping (_ result: CreateConnectedAccountResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        APIManager.shared.callPostAPI(serverURL: ServerURL.createConnectedAccount, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    //Customize the response because this api formate not match with all other api formate
+                    
+                    var customizeResponse = CreateConnectedAccountResponse()
+                    
+                    if let dict = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
+                        if let detail = dict["detail"] as? [[String: Any]] {
+                            if let msg = detail as? String {
+                                customizeResponse.message = msg
+                                customizeResponse.status = false
+                                customizeResponse.statusCode = 429
+                            }
+                        } else if let accountID = dict["account_id"] as? String {
+                            customizeResponse.account_id = accountID
+                            customizeResponse.status = true
+                            customizeResponse.statusCode = 200
+                        }
+                    }
+                    success(customizeResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Create Account Link
+    func callCreateAccountLink(accountID: String, success: @escaping (_ result: CreateAccountLinkResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        APIManager.shared.callPostAPI(serverURL: ServerURL.createAccountLink+"?account_id=\(accountID)", headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    //Customize the response because this api formate not match with all other api formate
+                    
+                    var customizeResponse = CreateAccountLinkResponse()
+                    
+                    if let dict = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
+                        if let detail = dict["detail"] as? [[String: Any]] {
+                            if let msg = detail as? String {
+                                customizeResponse.message = msg
+                                customizeResponse.status = false
+                                customizeResponse.statusCode = 429
+                            }
+                        } else if let accountLink = dict["account_link"] as? String {
+                            customizeResponse.account_link = accountLink
+                            customizeResponse.status = true
+                            customizeResponse.statusCode = 200
+                        }
+                    }
+                    success(customizeResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Stripe Webhook
+    func callStripeWebhook(success: @escaping (_ result: CreateStripeWebhookResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        APIManager.shared.callPostAPI(serverURL: ServerURL.stripeWebhook, headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    //Customize the response because this api formate not match with all other api formate
+                    
+                    var customizeResponse = CreateStripeWebhookResponse()
+                    
+                    if let dict = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
+                        if let detail = dict["detail"] as? String {
+                            customizeResponse.message = detail
+                            customizeResponse.status = false
+                            customizeResponse.statusCode = 401
+                        } else if let detail = dict["detail"] as? [[String: Any]] {
+                            if let msg = detail as? String {
+                                customizeResponse.message = msg
+                                customizeResponse.status = false
+                                customizeResponse.statusCode = 429
+                            }
+                        } else if let accountLink = dict["account_link"] as? String {
+
+                            customizeResponse.status = true
+                            customizeResponse.statusCode = 200
+                        }
+                    }
+                    success(customizeResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    
+    //Supplier List
+    func callSupplierListApi(parameters: Parameters, limit: Int, page:Int, sortBy: String, sortOrder: String, success: @escaping (_ result: CreateSupplierListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.supplierList+"?limit=\(limit)&page=\(page)&sort_by=\(sortBy)&sort_order=\(sortOrder)&category_ids=3,1", headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createSupplierListResponse = try JSONDecoder().decode(CreateSupplierListResponse.self, from: data)
+                    success(createSupplierListResponse)
                 }
             } catch {
                 failure(FailureMessage(error.localizedDescription))

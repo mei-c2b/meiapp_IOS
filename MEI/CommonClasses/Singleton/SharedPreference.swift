@@ -24,6 +24,8 @@ class Prefs
     private let firstName = "first_name"
     private let lastName = "last_name"
     private let profileImage = "profile_img"
+    private let sendPushNotification = "send_push_notification"
+    private let supplierAccount = "is_supplier"
         
     var isOpenFirstTime: Bool {
         set {
@@ -151,6 +153,26 @@ class Prefs
         }
         get {
             return defaults.string(forKey: profileImage) ?? ""
+        }
+    }
+    
+    var isSendPushNotification: Bool {
+        set {
+            defaults.setValue(newValue, forKey: sendPushNotification)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.bool(forKey: sendPushNotification)
+        }
+    }
+    
+    var isSupplierAccount: Bool {
+        set {
+            defaults.setValue(newValue, forKey: supplierAccount)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.bool(forKey: supplierAccount)
         }
     }
   
