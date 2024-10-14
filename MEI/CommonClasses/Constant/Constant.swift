@@ -25,6 +25,7 @@ struct LocalizedText {
     static let update_item = "Update Item"
     static let not_availabel = "Not Availabel"
     static let day_off = "Day Off"
+    static let select_a_date = "Select a Date"
     
     //new added
     static let cancel = "Cancel"
@@ -617,3 +618,8 @@ enum UnityMeasure: Int {
 
 //let provideAPIKey = "AIzaSyBFvxU1iHzA1HWiE22TP91oLvPn0ULGzfo"
 let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"
+
+
+struct DateFormate {
+    static let dd_MMM_yy_Line_HH_mm = "dd MMM yy | HH mm"
+}

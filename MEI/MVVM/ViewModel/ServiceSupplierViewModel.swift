@@ -8,8 +8,9 @@
 import Foundation
 
 class ServiceSupplierViewModel: ObservableObject {
-    @Published var serviceSupplier: [String] = []
+    @Published var serviceSupplier: [SupplierModel] = []
     @Published var isLoading: Bool = false
+    @Published var showAlert: Bool = false
     @Published var errorMessage: String?
     
     func callSupplierListApi(categoriesIds: [String], compilation: @escaping (_ status: Bool) -> Void) {
@@ -23,16 +24,19 @@ class ServiceSupplierViewModel: ObservableObject {
         
         Task {
             APIServices.shared.callSupplierListApi(parameters: requestDict, limit: 10, page: 0, sortBy: "name", sortOrder: "asc") { response in
-                DispatchQueue.main.async {
-                    self.errorMessage = response?.message
-                    self.isLoading = false
+                DispatchQueue.main.async { [weak self] in
+                    self?.errorMessage = response?.message
+                    self?.isLoading = false
+                    self?.serviceSupplier = response?.data ?? []
+                    self?.showAlert = !((response?.statusCode ?? 0) == 200)
                     compilation(true)
                 }
             }
             failure: { error in
-                DispatchQueue.main.async {
-                    self.errorMessage = error
-                    self.isLoading = false
+                DispatchQueue.main.async { [weak self] in
+                    self?.errorMessage = error
+                    self?.isLoading = false
+                    self?.showAlert = true
                     compilation(false)
                 }
             }

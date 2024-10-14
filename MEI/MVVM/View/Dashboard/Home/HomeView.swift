@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
 //    @Environment(\.dismiss) var dismiss
-    @StateObject var viewModel = HomeViewModel()
+    @StateObject private var viewModel = HomeViewModel()
     @EnvironmentObject var appRootManager: AppRootManager
 //    @State private var isActiveLoginView: Bool = false
     @State var isActiveServiceSupplierView: Bool = false
@@ -116,7 +116,7 @@ struct HomeView: View {
                             Spacer()
                         }
                         .padding(.vertical, 20)
-                        if viewModel.categories.isEmpty {
+                        if viewModel.categories.isEmpty && !viewModel.isLoading {
                             NoDataFoundView()
                         } else {
                             categoriesView
@@ -127,13 +127,11 @@ struct HomeView: View {
                     
                 }
             }
-    //        .alert(isPresented: $viewModel.showAlert, content: {
-    //            Alert(title: LocalizedText.alert.lowercased(), message: viewModel.errorMessage, dismissButton: .default(LocalizedText.ok.localized()))
-    //        })
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
             .task {
-                viewModel.callCategoriesApi { status in
-                    
-                }
+                viewModel.callCategoriesApi { status in }
             }
            // .environment(\.colorScheme, .dark)
             .background(.white)
@@ -220,10 +218,14 @@ struct HomeView: View {
                         Spacer()
                         //next arrow right icon
                         Button(action: { actionNextButton() }, label: {
-                            Image(.iconRightArrow)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 10, height: 17)
+                            ZStack {
+                                Image(.iconRightArrow)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 10, height: 17)
+                                    .padding()
+                            }
+                            .frame(width: 50, height: 50)
                         })
                         .frame(width: 50, height: 50)
                         .background(MeiColor.red)

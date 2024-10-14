@@ -137,7 +137,7 @@ struct ReviewsView: View {
                         .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                     VStack(spacing: 3, content: {
                         HStack {
-                            Text("\(review.first_name) \(review.last_name ?? "")")
+                            Text("\(review.first_name ?? "") \(review.last_name ?? "")")
                                    .font(MeiFontMontserrat.semiBold(size: 15.0))
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)

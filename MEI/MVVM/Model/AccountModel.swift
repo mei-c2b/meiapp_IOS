@@ -20,4 +20,16 @@ struct UserInfoModel: Codable {
     let review_as_supplier: [Review]?
     let review_as_customer: [Review]?
     let supplier_schedules: [SchedulesDataModel]?
+    let user_status: String?
+    let status_reason: String?
+    let address: String?
+    let city: String?
+    let apartment_zone: String?
+    let additional_direction: String?
 }
+
+     
+ 
+
+    
+ 

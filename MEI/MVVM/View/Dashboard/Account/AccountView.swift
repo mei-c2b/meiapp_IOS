@@ -77,11 +77,6 @@ struct AccountView: View {
                         }
                     }
                 }
-                .onAppear() {
-                    viewModel.fetchAvailability()
-                    viewModel.fetchQualification()
-                    viewModel.fetchReview()
-                }
                 .overlay {
                     if showingCategorySubcategoryDetail == true {
                         CategorySubCategoryPopView(data: moreDataStringArray) {
@@ -95,17 +90,18 @@ struct AccountView: View {
                 SpinnerView()
             }
             
+            
+        }
+        .task {
+            viewModel.callUserInfoApi { status in }
         }
         .alert(isPresented: $viewModel.showAlert) {
             Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
         }
        // .environment(\.colorScheme, .dark)
         .background(.white)
-        .task {
-            viewModel.callUserInfoApi { status in
-                
-            }
-        }
+        
+        
 //        .preferredColorScheme(colorScheme)
 //        .onAppear{
 //            colorScheme = .dark

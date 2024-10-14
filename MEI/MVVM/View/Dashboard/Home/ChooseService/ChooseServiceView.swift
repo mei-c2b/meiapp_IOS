@@ -9,14 +9,23 @@ import SwiftUI
 
 struct ChooseServiceView: View {
     @Environment(\.dismiss) var dismiss
-    let data : [String] = ["Csd","cs","Csd","cs","Csd","cs","Csd","cs","Csd","cs"]
-    
+    @StateObject private var viewModel = ChooseServiceViewModel()
     @State private var showingAlert: Bool = false
     @State private var showingAlertAdditionalInformationPopUpView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
     @State private var agreeWithAdditionalFee: Bool = false
     @State private var isActiveDropServiceAddressView: Bool = false
     @State private var isActivePickServiceAddressView: Bool = false
+    @State var supplierID: Int
+    @State private var selectedDate: Date = Date()
+    @State private var selectedServiceDate: Date?
+    
+    // Sample data for the dropdown
+    let hours: [Int] = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]
+    let mintues: [Int] = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]
+    
+    // State variable to hold the selected item
+    @State private var selectedItem: String = ""
     
     var body: some View {
         VStack {
@@ -31,6 +40,9 @@ struct ChooseServiceView: View {
             chooseServiceAddress
             chooseServiceInfo
             chooseServiceProceedBottomButton
+        }
+        .task {
+            viewModel.callSupplierServicesApi(supplierID: supplierID) { status in }
         }
         .overlay(content: {
             if showingAlert == true {
@@ -100,7 +112,7 @@ struct ChooseServiceView: View {
                         .foregroundColor(MeiColor.gray)
                         .padding(.horizontal,20)
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                        ForEach(Array(data.enumerated()), id: \.offset) { index, service in
+                        ForEach(Array(viewModel.services.enumerated()), id: \.offset) { index, service in
                             self.service(index, service)
                         }
                     }
@@ -109,15 +121,29 @@ struct ChooseServiceView: View {
             }
     }
     
-    func service(_ index: Int, _ service: String) -> some View {
+    func service(_ index: Int, _ service: PortfolioItem) -> some View {
         return VStack {
             VStack(spacing: 0, content: {
                 HStack(spacing: 14.0, content: {
-                    VStack {
-                        Image(.iconAirplane)
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 80,height: 80)
-                            .clipShape(Circle())
+//                    VStack {
+//                        Image(.iconAirplane)
+//                            .aspectRatio(contentMode: .fit)
+//                            .frame(width: 80,height: 80)
+//                            .clipShape(Circle())
+//                    }
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+(service.categories?.first?.category_icon ?? ""))) { phase in
+                        switch phase {
+                        case .failure:
+                            Image("placeholder_image")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        default:
+                            ProgressView()
+                        }
                     }
                     .frame(width: 102, height: 102)
                     .overlay {
@@ -125,31 +151,34 @@ struct ChooseServiceView: View {
                             .stroke(MeiColor.red, lineWidth: 1.3)
                     }
                     VStack(alignment: .leading,spacing: nil, content: {
-                        Text(index == 2 ? "Sweet Dolls" : "Transfer Center")
+                        Text(service.item_name ?? "")
                                .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("$10.00 / \(index == 2 ? "\(LocalizedText.qty_colon.localized()) 1" : LocalizedText.hourly.localized())")
+                        Text("$"+"\(Double(service.item_price ?? 0.0))"+" / "+((service.item_unit ?? "") == "0" ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(service.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
                         Spacer().frame(height: 7.0)
-                        
-                        HStack {
-                            Text("Transport  |  Transfer")
-                                .font(MeiFontMontserrat.medium(size: 12.0))
-                                .foregroundColor(MeiColor.gray)
-                                .lineLimit(1)
-                            Spacer()
-                            Text(LocalizedText.more___.localized())
-                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                   .foregroundColor(MeiColor.red)
-                                   .onTapGesture {
-                                       self.showingCategorySubcategoryDetail = true
-                                   }
+                        if let firstItem: PortfolioItemCategories = service.categories?.first {
+                            HStack {
+                                Text("\(firstItem.category_name ?? "") | \(firstItem.sub_category_name ?? "")")
+                                    .font(MeiFontMontserrat.medium(size: 12.0))
+                                    .foregroundColor(MeiColor.gray)
+                                    .lineLimit(1)
+                                Spacer()
+                                if (service.categories?.count ?? 0) > 1 {
+                                    Text(LocalizedText.more___.localized())
+                                        .font(MeiFontMontserrat.medium(size: 13.0))
+                                        .foregroundColor(MeiColor.red)
+                                        .onTapGesture {
+                                            self.showingCategorySubcategoryDetail = true
+                                        }
+                                }
+                            }
                         }
-                        if index == 2 {
+                        if service.item_unit == "0" {
                             HStack(spacing: 15) {
                                 HStack(spacing:4) {
                                     Text(LocalizedText.hrs_colon.localized())
@@ -273,11 +302,38 @@ struct ChooseServiceView: View {
                         .lineLimit(1)
                         .padding(.horizontal,2)
                     Spacer()
-                    Text("15 Jun 24  |  10:00")
+                    Text(selectedServiceDate != nil ? dateToString(selectedServiceDate!, formate: DateFormate.dd_MMM_yy_Line_HH_mm) : LocalizedText.select_a_date.localized())
                         .font(MeiFontMontserrat.semiBold(size: 13.0))
-                        .foregroundColor(MeiColor.black)
+                        .foregroundColor(selectedServiceDate != nil ? MeiColor.black : Color(uiColor: .placeholderText))
                         .lineLimit(1)
                         .padding(.horizontal,2)
+                        .padding(.vertical,10)
+                        .overlay {
+                            ZStack {
+                                DatePicker("Select a Date",
+                                           selection: $selectedDate,
+                                           in: Date()...,
+                                           displayedComponents: [.date, .hourAndMinute]
+                                           
+                                )
+                                .datePickerStyle(.compact)
+                                .environment(\.locale, .init(identifier: "en_GB"))
+                                .padding(.trailing,18)
+                                .onChange(of: selectedDate) { newValue in
+                                    selectedServiceDate = newValue
+                                }
+                                
+                                Text(selectedServiceDate != nil ? dateToString(selectedServiceDate!, formate: DateFormate.dd_MMM_yy_Line_HH_mm) : LocalizedText.select_a_date.localized())
+                                    .font(MeiFontMontserrat.semiBold(size: 13.0))
+                                    .foregroundColor(MeiColor.black)
+                                    .lineLimit(1)
+                                    .padding(.horizontal,2)
+                                    .padding(.vertical,10)
+                                    .background(MeiColor.pink)
+                                    .allowsHitTesting(false)
+                            }
+                        }
+                        .clipped()
                 }
             }
             .padding(.all, 20)
@@ -336,5 +392,5 @@ struct ChooseServiceView: View {
 }
 
 #Preview {
-    ChooseServiceView()
+    ChooseServiceView(supplierID: 1)
 }

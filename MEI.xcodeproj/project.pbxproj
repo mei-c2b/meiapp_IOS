@@ -14,6 +14,8 @@
 		2A084BF82C59069D0037D12B /* CongratulationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF72C59069D0037D12B /* CongratulationsView.swift */; };
 		2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD52C59F1C000118486 /* RatingView.swift */; };
 		2A1E7DD82C5A1C0300118486 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD72C5A1C0300118486 /* ChatView.swift */; };
+		2A24FC672CBD244F00852316 /* ChooseServiceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */; };
+		2A24FC6A2CBD2D4200852316 /* DavDatePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A24FC692CBD2D4200852316 /* DavDatePickerView.swift */; };
 		2A27DEDB2C36789E00BF3006 /* UserServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DED72C36789D00BF3006 /* UserServiceProtocol.swift */; };
 		2A27DEDC2C36789E00BF3006 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DED82C36789D00BF3006 /* APIClient.swift */; };
 		2A27DEDD2C36789E00BF3006 /* UserEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A27DED92C36789D00BF3006 /* UserEndpoint.swift */; };
@@ -210,6 +212,8 @@
 		2A084BF72C59069D0037D12B /* CongratulationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsView.swift; sourceTree = "<group>"; };
 		2A1E7DD52C59F1C000118486 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		2A1E7DD72C5A1C0300118486 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseServiceViewModel.swift; sourceTree = "<group>"; };
+		2A24FC692CBD2D4200852316 /* DavDatePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DavDatePickerView.swift; sourceTree = "<group>"; };
 		2A27DED72C36789D00BF3006 /* UserServiceProtocol.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserServiceProtocol.swift; sourceTree = "<group>"; };
 		2A27DED82C36789D00BF3006 /* APIClient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
 		2A27DED92C36789D00BF3006 /* UserEndpoint.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserEndpoint.swift; sourceTree = "<group>"; };
@@ -454,6 +458,14 @@
 			path = Rating;
 			sourceTree = "<group>";
 		};
+		2A24FC682CBD2D2400852316 /* DavDatePicker */ = {
+			isa = PBXGroup;
+			children = (
+				2A24FC692CBD2D4200852316 /* DavDatePickerView.swift */,
+			);
+			path = DavDatePicker;
+			sourceTree = "<group>";
+		};
 		2A27DED52C36787A00BF3006 /* CommonClasses */ = {
 			isa = PBXGroup;
 			children = (
@@ -590,7 +602,6 @@
 			children = (
 				2A3982542C3FC0EB009B98DD /* HomeView.swift */,
 				2AFD19D72C52538D0056DE09 /* ServiceSupplier */,
-				2A5CE7582C53705600B8948D /* ServiceSupplierFilter */,
 				2A5CE75E2C53C85600B8948D /* SupplierDetails */,
 				2ADDEC582C576FDC009495C2 /* ChooseService */,
 				2A084BF32C58BA270037D12B /* PickServiceAddress */,
@@ -626,6 +637,7 @@
 		2A4462962C463C1300AAB719 /* Utility */ = {
 			isa = PBXGroup;
 			children = (
+				2A24FC682CBD2D2400852316 /* DavDatePicker */,
 				2A86FB692CABDA310062DED6 /* ImageCropPicker */,
 				2AF859532CABB97600A298E2 /* PlacePickerView */,
 				2A4D65912CA41251006CB18A /* AsyncImageView */,
@@ -687,14 +699,6 @@
 				2A4F4E3C2C5CBDCD001BF261 /* ShapeView.swift */,
 			);
 			path = Shape;
-			sourceTree = "<group>";
-		};
-		2A5CE7582C53705600B8948D /* ServiceSupplierFilter */ = {
-			isa = PBXGroup;
-			children = (
-				2A5CE7592C53707900B8948D /* ServiceSupplierFilterView.swift */,
-			);
-			path = ServiceSupplierFilter;
 			sourceTree = "<group>";
 		};
 		2A5CE75B2C5377BF00B8948D /* RatingsView */ = {
@@ -1066,6 +1070,7 @@
 				2AA61D892C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift */,
 				2A4F4E392C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift */,
 				2A9489D22C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift */,
+				2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -1219,6 +1224,7 @@
 			children = (
 				2AFD19D82C5253AB0056DE09 /* ServiceSupplierView.swift */,
 				2A9489D62C6C85790077DAF8 /* ServiceSupplierSortbyView.swift */,
+				2A5CE7592C53707900B8948D /* ServiceSupplierFilterView.swift */,
 			);
 			path = ServiceSupplier;
 			sourceTree = "<group>";
@@ -1657,6 +1663,7 @@
 				2A27DEE72C367DEA00BF3006 /* Constant.swift in Sources */,
 				2A4F4E2F2C5CB0F1001BF261 /* TriangleView.swift in Sources */,
 				2AB45C132CAE58940021D83F /* SupplierAddBusinessInformationModel.swift in Sources */,
+				2A24FC672CBD244F00852316 /* ChooseServiceViewModel.swift in Sources */,
 				2A7616C02CA596F200DFD6F7 /* ViewControllerView.swift in Sources */,
 				2AF859592CABBF1000A298E2 /* SceneDelegate.swift in Sources */,
 				2AE870112C4E66E400E436AC /* SelectableModel.swift in Sources */,
@@ -1673,6 +1680,7 @@
 				2A4F4E3A2C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift in Sources */,
 				2AFD19D92C5253AB0056DE09 /* ServiceSupplierView.swift in Sources */,
 				2AC3B1602CB669440052D01A /* OpenLinkView.swift in Sources */,
+				2A24FC6A2CBD2D4200852316 /* DavDatePickerView.swift in Sources */,
 				2AA0048D2C3D0EBF00DFB209 /* TextFieldView.swift in Sources */,
 				2A31098E2C609BC3009B2BBA /* RaiseDisputeView.swift in Sources */,
 				2A6184CA2C4786A700234D0F /* AccountView.swift in Sources */,

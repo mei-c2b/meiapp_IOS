@@ -13,25 +13,15 @@ class AccountViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
-    func fetchReview() {
-    }
-    
-    func fetchQualification() {
-    }
-    
-    func fetchAvailability() {
-        
-    }
-    
     func callLogoutApi(compilation: @escaping (_ status: Bool) -> Void) {
         Task {
             isLoading = true
             let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token: "testv", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             
             APIServices.shared.callCreateLogin(parameters: requestDict) { response in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = response?.message
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
                     if response?.statusCode == 200 {
                         Prefs.shared.isAccessToken = ""
                         Prefs.shared.isAccessTokenType = ""
@@ -39,9 +29,9 @@ class AccountViewModel: ObservableObject {
                     compilation(response?.statusCode == 200)
                 }
             } failure: { error in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = error
+                DispatchQueue.main.async {  [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
                     compilation(false)
                 }
             }

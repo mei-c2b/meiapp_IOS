@@ -9,12 +9,12 @@ import SwiftUI
 
 struct ServiceSupplierView: View {
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = ServiceSupplierViewModel()
+    @StateObject private var viewModel = ServiceSupplierViewModel()
     @State var searchText: String = ""
     @State var isActiveSortbyView: Bool = false
     @State var isActiveServiceSupplierFilterView: Bool = false
     @State var isActiveSupplierDetailsView: Bool = false
-    @State var selectedRange: Double = 0.0
+    @State var selectedRange: Double = 1.0
     @State var minRange: Double = 1.0
     @State var maxRange: Double = 10.0
     
@@ -23,8 +23,7 @@ struct ServiceSupplierView: View {
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
     @State var categoriesIds: [String]
-    @State var testcome: String?
-//    @State var isComingFrom: ViewIdentifier?
+    @State private var supplierID: Int?
     
 //    init() {
 //        let thumbImage = UIImage(named: "icon_slider_thumb")
@@ -39,13 +38,16 @@ struct ServiceSupplierView: View {
                 NavigationLink(destination: ServiceSupplierFilterView(), isActive: $isActiveServiceSupplierFilterView) {
                     EmptyView()
                 }
-                NavigationLink(destination: SupplierDetailsView(), isActive: $isActiveSupplierDetailsView) {
+                NavigationLink(destination: SupplierDetailsView(supplierID: supplierID ?? 0), isActive: $isActiveSupplierDetailsView) {
                     EmptyView()
                 }
                 serviceSupplierHeaderWithBackgroundOnTopSaveArea
                 serviceSupplierList
             }
             // .environment(\.colorScheme, .dark)
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
             .navigationBarHidden(true)
             .sheet(isPresented: $isActiveSortbyView) {
                 if #available(iOS 16.4, *) {
@@ -117,11 +119,15 @@ struct ServiceSupplierView: View {
                 Button {
                     actionBackButton()
                 } label: {
-                    Image(.iconBack)
-                        .renderingMode(.template)
-                        .tint(MeiColor.white)
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                    ZStack{
+                        Image(.iconBack)
+                            .renderingMode(.template)
+                            .tint(MeiColor.white)
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 6, height: 11)
+                            .padding()
+                    }
+                    .frame(width: 30, height: 30)
                 }
                 .frame(width: 20, height: 20)
                 .offset(x:-6)
@@ -216,33 +222,50 @@ struct ServiceSupplierView: View {
                 }
             }
             .overlay {
-                VStack {
-                    Spacer()
-                    HStack {
+                ZStack{
+                    VStack {
                         Spacer()
-                        //next arrow right icon
-                        Button(action: { actionFilterButton() }, label: {
-                            Image(.iconFilter)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 30, height: 24)
-                        })
-                        .frame(width: 50, height: 50)
-                        .background(MeiColor.red)
-                        .cornerRadius(7.0)
+                        HStack {
+                            Spacer()
+                            //next arrow right icon
+                            Button(action: { actionFilterButton() }, label: {
+                                Image(.iconFilter)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 30, height: 24)
+                            })
+                            .frame(width: 50, height: 50)
+                            .background(MeiColor.red)
+                            .cornerRadius(7.0)
+                        }
+                    }
+                    .padding(.all, 20)
+                    if viewModel.serviceSupplier.isEmpty && !viewModel.isLoading {
+                            NoDataFoundView()
                     }
                 }
-                .padding(.all, 20)
             }
     }
     
-    func serviceSupplier(_ index: Int,_ serviceSupplier: String) -> some View {
+    func serviceSupplier(_ index: Int,_ serviceSupplier: SupplierModel) -> some View {
         return VStack {
             VStack(alignment: .leading, spacing: 8.0, content: {
                 HStack(spacing: 14.0, content: {
-                    Image(.placeholderProfile)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                    let urlString: String = ServerURL.imageUrl+(serviceSupplier.profile_img ?? "")
+                    AsyncImage(url: URL(string: urlString)) { phase in
+                        switch phase {
+                        case .failure:
+                            Image(.placeholderProfile)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        default:
+                            ProgressView()
+                        }
+                    }
                         .background(MeiColor.white)
                         .clipShape(Circle())
                         .frame(width: 56,height: 56)
@@ -253,33 +276,31 @@ struct ServiceSupplierView: View {
                         .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                     VStack(spacing: 3, content: {
                         HStack {
-                            Text("Johny Mira")
+                            Text("\(serviceSupplier.first_name ?? "") \(serviceSupplier.last_name ?? "")")
                                    .font(MeiFontMontserrat.semiBold(size: 15.0))
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)
                             Spacer()
-                            Text("2 " + LocalizedText.km.localized())
+                            Text("\(serviceSupplier.distance_from_location ?? 0.0) " + LocalizedText.km.localized())
                                 .font(MeiFontMontserrat.semiBold(size: 12.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)
                         }
                         HStack {
                             HStack(spacing: 2, content: {
-                                ForEach(0..<5) { item in
-                                    Image(.iconFilledStar)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 11,height: 11)
+                                RatingsView(value: serviceSupplier.average_review ?? 0.0, spacing: 2, starSize: 11) { value in
+                                    print("rating changed")
                                 }
+                                .allowsHitTesting(false)
                             })
-                            Text("5.0")
+                            Text("\(serviceSupplier.average_review ?? 0.0, specifier: "%.1f")")
                                 .font(MeiFontMontserrat.medium(size: 12.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)
                             Spacer()
                         }
                         HStack{
-                            Text("$\(10.00, specifier: "%.2f") - $\(50.00, specifier: "%.2f")")
+                            Text("$\(serviceSupplier.min_price ?? 0.0, specifier: "%.2f") - $\(serviceSupplier.max_price ?? 0.0, specifier: "%.2f")")
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                    .foregroundColor(MeiColor.red)
                                    .lineLimit(1)
@@ -287,7 +308,7 @@ struct ServiceSupplierView: View {
                         }
                     })
                 })
-                Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et ligula.")
+                Text(serviceSupplier.about ?? "")
                     .font(MeiFontMontserrat.medium(size: 13.0))
                        .foregroundColor(MeiColor.gray)
             })
@@ -300,7 +321,10 @@ struct ServiceSupplierView: View {
                 )
             .onTapGesture {
                 //navigate to SupplierDetailsView
-                self.isActiveSupplierDetailsView = true
+                supplierID = serviceSupplier.supplier_id
+                if supplierID != nil {
+                    self.isActiveSupplierDetailsView = true
+                }
             }
         }
     }
@@ -325,8 +349,8 @@ struct ServiceSupplierView: View {
     
 }
 
-//#Preview {
-//    ServiceSupplierView()
-//}
+#Preview {
+    ServiceSupplierView(categoriesIds: ["1"])
+}
 
 

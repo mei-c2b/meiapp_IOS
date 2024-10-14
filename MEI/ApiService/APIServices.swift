@@ -16,10 +16,6 @@ struct APIServices {
         headers["content-type"] = "application/json"
         print("Parameters---- \(parameters)")
         print("API Name---- \(ServerURL.login)")
-
-        
-        
-        
 //        APIManager.shared.callPostAPI(serverURL: ServerURL.login, headers: headers, parameters: parameters, success: { response in
         APIManager.shared.callMultipartFormDataPostAPI(serverURL: ServerURL.login, headers: headers, parameters: parameters, success: { response in
             print("response---- \(response)")
@@ -686,11 +682,50 @@ struct APIServices {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        APIManager.shared.callGetAPI(serverURL: ServerURL.supplierList+"?limit=\(limit)&page=\(page)&sort_by=\(sortBy)&sort_order=\(sortOrder)&category_ids=3,1", headers: headers, parameters: parameters, success: { response in
+        
+        //ServerURL.supplierList+"?limit=\(limit)&page=\(page)&sort_by=\(sortBy)&sort_order=\(sortOrder)&category_ids=3,1"
+        APIManager.shared.callGetAPI(serverURL: ServerURL.supplierList, headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
                     let createSupplierListResponse = try JSONDecoder().decode(CreateSupplierListResponse.self, from: data)
                     success(createSupplierListResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    // Supplier info
+    func callSupplierInfo(supplierID: Int, success: @escaping (_ result: CreateSupplierInfoResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.userInfo+"?supplier_id=\(supplierID)", headers: headers, parameters: nil, success: { response in
+          do {
+            if let data = response.data {
+              let createSupplierInfoResponse = try JSONDecoder().decode(CreateSupplierInfoResponse.self, from: data)
+              success(createSupplierInfoResponse)
+            }
+          } catch {
+            failure(FailureMessage(error.localizedDescription))
+          }
+        }, failure: { error in
+          failure(FailureMessage(error))
+        })
+      }
+    
+    //Supplier Servces Api : Service list
+    func callSupplierServicesApi(supplierID: Int, limit: Int, page: Int, success: @escaping (_ result: CreateSupplierItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.items+"?supplier_id=\(supplierID)&limit=\(limit)&page=\(page)", headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createSupplierItemsResponse = try JSONDecoder().decode(CreateSupplierItemsResponse.self, from: data)
+                    success(createSupplierItemsResponse)
                 }
             } catch {
                 failure(FailureMessage(error.localizedDescription))

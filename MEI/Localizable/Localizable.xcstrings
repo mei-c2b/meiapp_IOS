@@ -73,9 +73,6 @@
         }
       }
     },
-    "%@ (20)" : {
-
-    },
     "%@ %@" : {
       "localizations" : {
         "en" : {
@@ -147,12 +144,6 @@
           }
         }
       }
-    },
-    "$10.00 / %@" : {
-
-    },
-    "$10.00 / Hourly" : {
-
     },
     "4.5" : {
 
@@ -6637,9 +6628,6 @@
     "John Doe" : {
 
     },
-    "Johny Mira" : {
-
-    },
     "Key" : {
       "extractionState" : "manual"
     },
@@ -6891,9 +6879,6 @@
           }
         }
       }
-    },
-    "Lorem im dolor sit amet, consectetur adipising elit. Pellentesque et ligula id psunulla" : {
-
     },
     "Lorem ipdaum additional direction" : {
 
@@ -7794,6 +7779,9 @@
           }
         }
       }
+    },
+    "Number Picker" : {
+
     },
     "Ok" : {
       "extractionState" : "manual",
@@ -10957,6 +10945,12 @@
         }
       }
     },
+    "Select a Date" : {
+
+    },
+    "Select a Number" : {
+
+    },
     "Select Address..." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11240,6 +11234,9 @@
           }
         }
       }
+    },
+    "Selected Number: %@" : {
+
     },
     "Selected Range: %lld - %lld" : {
       "localizations" : {
@@ -12071,9 +12068,6 @@
         }
       }
     },
-    "Sweet Dolls" : {
-
-    },
     "Tell us what you need, and when do you need it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12328,12 +12322,6 @@
           }
         }
       }
-    },
-    "Transfer Center" : {
-
-    },
-    "Transport  |  Transfer" : {
-
     },
     "Tuesday" : {
       "extractionState" : "manual",

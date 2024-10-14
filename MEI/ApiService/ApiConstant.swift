@@ -28,7 +28,7 @@ struct ServerURL {
     static let schedules = baseUrl+"schedules" // this api use for create and update schedules
     static let language = baseUrl+"user/language"
     static let notificationStatus = baseUrl+"user/notification-status"
-    static let userInfo = baseUrl+"user-info"
+    static let userInfo = baseUrl+"user-info" // this api use for get supplier and user info
     static let supplierReviews = baseUrl+"supplier-reviews"
     static let createConnectedAccount = baseUrl+"create-connected-account"
     static let createAccountLink = baseUrl+"create-account-link"
@@ -336,3 +336,20 @@ struct CreateSupplierListResponse: Codable {
 //    var skip : String?
 }
 
+struct CreateSupplierInfoResponse: Codable {
+    var data: UserInfoModel?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateSupplierItemsResponse: Codable {
+    var data: [PortfolioItem]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+    var total : Int?
+    var page : Int?
+    var per_page : Int?
+//    var skip : Int?
+}
