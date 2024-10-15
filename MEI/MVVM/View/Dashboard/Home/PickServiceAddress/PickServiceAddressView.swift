@@ -9,36 +9,46 @@ import SwiftUI
 
 struct PickServiceAddressView: View {
     
+    @StateObject private var viewModel = BookingViewModel()
+    
     @Environment(\.dismiss) var dismiss
     @State private var isActiveCongratulationsView: Bool = false
     
     var body: some View {
-        VStack {
-            NavigationLink(destination: CongratulationsView(), isActive: $isActiveCongratulationsView) {
-                EmptyView()
-            }
-            pickSerivceAddressHeader
-            ScrollView {
-                Spacer().frame(height: 10)
-                VStack(alignment: .leading,spacing: 20) {
-                    Text(LocalizedText.collect_services_and_products_at_the_following_address.localized())
-                        .font(MeiFontMontserrat.medium(size: 15))
-                        .foregroundColor(MeiColor.gray)
-                    pickSerivceAddress
-                    VStack(alignment: .leading,spacing: 4) {
-                        Text(LocalizedText.additional_directions.localized())
-                            .font(MeiFontMontserrat.bold(size: 15))
-                            .foregroundColor(MeiColor.black)
-                        Text("Lorem ipdaum additional direction")
-                            .font(MeiFontMontserrat.medium(size: 13))
-                            .foregroundColor(MeiColor.gray)
-                    }
+        ZStack {
+            VStack {
+                NavigationLink(destination: CongratulationsView(), isActive: $isActiveCongratulationsView) {
+                    EmptyView()
                 }
-                .padding(.horizontal, 20)
+                pickSerivceAddressHeader
+                ScrollView {
+                    Spacer().frame(height: 10)
+                    VStack(alignment: .leading,spacing: 20) {
+                        Text(LocalizedText.collect_services_and_products_at_the_following_address.localized())
+                            .font(MeiFontMontserrat.medium(size: 15))
+                            .foregroundColor(MeiColor.gray)
+                        pickSerivceAddress
+                        VStack(alignment: .leading,spacing: 4) {
+                            Text(LocalizedText.additional_directions.localized())
+                                .font(MeiFontMontserrat.bold(size: 15))
+                                .foregroundColor(MeiColor.black)
+                            Text("Lorem ipdaum additional direction")
+                                .font(MeiFontMontserrat.medium(size: 13))
+                                .foregroundColor(MeiColor.gray)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                }
+                bookForBottomButton
             }
-            bookForBottomButton
+            .navigationBarHidden(true)
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var pickSerivceAddressHeader: some View {

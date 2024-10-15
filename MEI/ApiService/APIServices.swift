@@ -735,6 +735,28 @@ struct APIServices {
         })
     }
     
+    //Create Bookings Api
+    func callCreateBookingsApi(parameters: Parameters, success: @escaping (_ result: CreateBookingsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callPostAPI(serverURL: ServerURL.createBookings, headers: headers, parameters: parameters, success: { response in
+            var message = "msg"
+            do {
+                if let data = response.data {
+//                    debugPrint("CreateChangeLanguageResponse")
+                    let createBookingsResponse = try JSONDecoder().decode(CreateBookingsResponse.self, from: data)
+                    
+                    success(createBookingsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
 }
 
 extension APIServices {

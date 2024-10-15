@@ -109,7 +109,7 @@ struct ServiceSupplierFilterView: View {
                         .foregroundColor(MeiColor.black)
                         .lineLimit(1)
                     Spacer()
-                    Text("$\(viewModel.minRange, specifier: "%.2f") - $\(viewModel.maxRange, specifier: "%.2f")")
+                    Text("\(Constant.currencySymbol)\(viewModel.minRange, specifier: "%.2f") - $\(viewModel.maxRange, specifier: "%.2f")")
                         .font(MeiFontMontserrat.medium(size: 12))
                         .foregroundColor(MeiColor.gray)
                         .lineLimit(1)

@@ -17,10 +17,33 @@ struct PortfolioItem: Codable {
     let item_price: Double?
     let status: String?
     let categories: [PortfolioItemCategories]?
+    var selectedItem: String = ""
+    var showItemDropDown: Bool = false
+    var selectedItemIndex: Int?
+    var selectedQuantity: Int = 0
+    var selectedQuantityString: String = ""
+    var hours: Int = 0
+    var mintues: Int = 0
     
-    var selectedItem: String?
-    var showDropDown: Bool
-    var selectedIndex: Int?
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decodeIfPresent(Int.self, forKey: .id)
+        self.currency_id = try container.decodeIfPresent(Int.self, forKey: .currency_id)
+        self.supplier_id = try container.decodeIfPresent(Int.self, forKey: .supplier_id)
+        self.item_name = try container.decodeIfPresent(String.self, forKey: .item_name)
+        self.item_unit = try container.decodeIfPresent(String.self, forKey: .item_unit)
+        self.item_quantity = try container.decodeIfPresent(Int.self, forKey: .item_quantity)
+        self.item_price = try container.decodeIfPresent(Double.self, forKey: .item_price)
+        self.status = try container.decodeIfPresent(String.self, forKey: .status)
+        self.categories = try container.decodeIfPresent([PortfolioItemCategories].self, forKey: .categories)
+        //custom keys to control dropdown for choose service
+        self.selectedItem = ""
+        self.showItemDropDown = false
+        self.selectedItemIndex = nil
+        self.selectedItemIndex = 0
+        self.selectedQuantityString = ""
+    }
+    
 }
 
 struct PortfolioItemCategories: Codable {
@@ -29,16 +52,9 @@ struct PortfolioItemCategories: Codable {
     let category_icon: String?
     let sub_category_id: Int?
     let sub_category_name: String?
-    
-    init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category_id = try container.decodeIfPresent(Int.self, forKey: .category_id)
-        self.category_name = try container.decodeIfPresent(String.self, forKey: .category_name)
-        self.category_icon = try container.decodeIfPresent(String.self, forKey: .category_icon)
-        self.sub_category_id = try container.decodeIfPresent(Int.self, forKey: .sub_category_id)
-        self.sub_category_name = try container.decodeIfPresent(String.self, forKey: .sub_category_name)
-//        self.selectedItem = ""
-//        self.showDropDown = false
-//        self.selectedIndex = nil
-    }
 }
+
+
+//supplier user-info api adding new parameters in response supplier_image, is_customer_profile_completed, total_average_reviews, min_price, max_price and supplier_nationality_flag
+
+

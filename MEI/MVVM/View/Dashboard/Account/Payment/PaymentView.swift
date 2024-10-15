@@ -15,8 +15,8 @@ struct PaymentView: View {
 //    @State var isActiveDashboardView: Bool = false
     
     @State var subscriptions = [
-        MeiSubscription(id: "1", price: 500.00, name: LocalizedText.monthly_subscription.localized(), currency_code: "US", currency_symbol: "$", creation_date: "23 july 2023", isActive: true),
-        MeiSubscription(id: "2", price: 1500.00, name: LocalizedText.annual_subscription.localized(), currency_code: "US", currency_symbol: "$", creation_date: "23 july 2023", isActive: true)
+        MeiSubscription(id: "1", price: 500.00, name: LocalizedText.monthly_subscription.localized(), currency_code: "US", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true),
+        MeiSubscription(id: "2", price: 1500.00, name: LocalizedText.annual_subscription.localized(), currency_code: "US", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true)
     ]
     
     var body: some View {

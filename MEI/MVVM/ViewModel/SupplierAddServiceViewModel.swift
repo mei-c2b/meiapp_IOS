@@ -25,8 +25,6 @@ class SupplierAddServiceViewModel: ObservableObject {
     @Published var errorMessage:String = ""
     @Published var isLoading:Bool = false
     
-    
-
     @Published var selectedCategory: String?
     @Published var selectedCategoryIndex: Int?
     @Published var selectedCategoryID: Int?

@@ -34,6 +34,7 @@ struct ServerURL {
     static let createAccountLink = baseUrl+"create-account-link"
     static let stripeWebhook = baseUrl+"stripe_webhook"
     static let supplierList = baseUrl+"supplier-list"
+    static let createBookings = baseUrl+"create-bookings"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -352,4 +353,9 @@ struct CreateSupplierItemsResponse: Codable {
     var page : Int?
     var per_page : Int?
 //    var skip : Int?
+}
+struct CreateBookingsResponse: Codable {
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
 }

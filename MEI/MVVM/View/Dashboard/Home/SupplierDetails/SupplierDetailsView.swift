@@ -22,7 +22,7 @@ struct SupplierDetailsView: View {
     @State private var isActiveSettingsView: Bool = false
     @State private var showingCategorySubcategoryDetail: Bool = false
     @State private var moreDataStringArray: [String] = []
-    @State var supplierID: Int
+    @Binding var supplierID: Int
     
     //MyQualificationView
     var body: some View {
@@ -74,7 +74,10 @@ struct SupplierDetailsView: View {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
             }
             .task {
-                viewModel.callSupplierInfoApi(supplierID: supplierID) { status in }
+                print("supplierID is here \(supplierID)")
+                if supplierID != -1 {
+                    viewModel.callSupplierInfoApi(supplierID: supplierID) { status in }
+                }                
             }
             .navigationBarHidden(true)
             .overlay {
@@ -143,7 +146,7 @@ struct SupplierDetailsView: View {
             GeometryReader { proxy in
                 VStack(spacing: 0) {
                     VStack(spacing: 0){
-                        AsyncImage(url: URL(string: ServerURL.imageUrl+(viewModel.supplierInfo?.last_name ?? ""))) { phase in
+                        AsyncImage(url: URL(string: ServerURL.imageUrl+(viewModel.supplierInfo?.supplier_image ?? ""))) { phase in
                             switch phase {
                             case .failure:
                                 Image("placeholder_profile")
@@ -187,21 +190,19 @@ struct SupplierDetailsView: View {
                     }
                     HStack {
                         HStack(spacing: 2, content: {
-                            ForEach(0..<5) { item in
-                                Image(.iconFilledStar)
-                                    .resizable()
-                                    .frame(width: 11,height: 11)
+                            RatingsView(value: viewModel.supplierInfo?.total_average_reviews ?? 0.0, spacing: 2, starSize: 11) { value in
+                                print("rating changed")
                             }
+                            .allowsHitTesting(false)
                         })
-                        Text("5.0")
+                        Text("\((viewModel.supplierInfo?.total_average_reviews ?? 0.0), specifier: "%.1f")")
                             .font(MeiFontMontserrat.medium(size: 12.0))
                                .foregroundColor(MeiColor.gray)
                                .lineLimit(1)
-                       
                     }
                     .frame(height: 17)
                     HStack{
-                        Text("$\(10.00, specifier: "%.2f") - $\(50.00, specifier: "%.2f")")
+                        Text("\(Constant.currencySymbol)\((viewModel.supplierInfo?.min_price ?? 0.0), specifier: "%.2f") - $\((viewModel.supplierInfo?.max_price ?? 0.0), specifier: "%.2f")")
                             .font(MeiFontMontserrat.semiBold(size: 13))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -413,7 +414,7 @@ struct SupplierDetailsView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text("$"+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == "0" ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
+                        Text(Constant.currencySymbol+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == "0" ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -618,5 +619,5 @@ struct SupplierDetailsView: View {
 }
 
 #Preview {
-    SupplierDetailsView(supplierID: 1)
+    SupplierDetailsView(supplierID: .constant(-1))
 }

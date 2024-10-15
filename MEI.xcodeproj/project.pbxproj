@@ -12,6 +12,7 @@
 		2A084BF22C58B3450037D12B /* DropServiceAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF12C58B3450037D12B /* DropServiceAddressView.swift */; };
 		2A084BF52C58BA420037D12B /* PickServiceAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF42C58BA420037D12B /* PickServiceAddressView.swift */; };
 		2A084BF82C59069D0037D12B /* CongratulationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF72C59069D0037D12B /* CongratulationsView.swift */; };
+		2A1249312CBE37FC001C9A15 /* DropDownMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */; };
 		2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD52C59F1C000118486 /* RatingView.swift */; };
 		2A1E7DD82C5A1C0300118486 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD72C5A1C0300118486 /* ChatView.swift */; };
 		2A24FC672CBD244F00852316 /* ChooseServiceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */; };
@@ -120,6 +121,8 @@
 		2AB9642A2C4A600C00102DB4 /* KeyboardAwareModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB964292C4A600C00102DB4 /* KeyboardAwareModifier.swift */; };
 		2AB9642C2C4A687700102DB4 /* KeyboardObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB9642B2C4A687700102DB4 /* KeyboardObserver.swift */; };
 		2AB964302C4A746E00102DB4 /* SupplierAddBusinessInformationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB9642F2C4A746E00102DB4 /* SupplierAddBusinessInformationViewModel.swift */; };
+		2ABD600C2CBE962000E6AAC4 /* ChooseServiceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ABD600B2CBE962000E6AAC4 /* ChooseServiceModel.swift */; };
+		2ABD600E2CBE99B200E6AAC4 /* BookingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ABD600D2CBE99B200E6AAC4 /* BookingViewModel.swift */; };
 		2ABE81CE2C40FBAF0020F66B /* NoDataFoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ABE81CD2C40FBAF0020F66B /* NoDataFoundView.swift */; };
 		2AC22A842C37B0E400F8C929 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A832C37B0E400F8C929 /* SplashView.swift */; };
 		2AC22A892C37B75A00F8C929 /* SelectAppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A882C37B75A00F8C929 /* SelectAppLanguage.swift */; };
@@ -210,6 +213,7 @@
 		2A084BF12C58B3450037D12B /* DropServiceAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropServiceAddressView.swift; sourceTree = "<group>"; };
 		2A084BF42C58BA420037D12B /* PickServiceAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickServiceAddressView.swift; sourceTree = "<group>"; };
 		2A084BF72C59069D0037D12B /* CongratulationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsView.swift; sourceTree = "<group>"; };
+		2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropDownMenu.swift; sourceTree = "<group>"; };
 		2A1E7DD52C59F1C000118486 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		2A1E7DD72C5A1C0300118486 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
 		2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseServiceViewModel.swift; sourceTree = "<group>"; };
@@ -318,6 +322,8 @@
 		2AB964292C4A600C00102DB4 /* KeyboardAwareModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardAwareModifier.swift; sourceTree = "<group>"; };
 		2AB9642B2C4A687700102DB4 /* KeyboardObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardObserver.swift; sourceTree = "<group>"; };
 		2AB9642F2C4A746E00102DB4 /* SupplierAddBusinessInformationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierAddBusinessInformationViewModel.swift; sourceTree = "<group>"; };
+		2ABD600B2CBE962000E6AAC4 /* ChooseServiceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseServiceModel.swift; sourceTree = "<group>"; };
+		2ABD600D2CBE99B200E6AAC4 /* BookingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingViewModel.swift; sourceTree = "<group>"; };
 		2ABE81CD2C40FBAF0020F66B /* NoDataFoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoDataFoundView.swift; sourceTree = "<group>"; };
 		2AC22A832C37B0E400F8C929 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		2AC22A882C37B75A00F8C929 /* SelectAppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAppLanguage.swift; sourceTree = "<group>"; };
@@ -448,6 +454,14 @@
 				2A084BF72C59069D0037D12B /* CongratulationsView.swift */,
 			);
 			path = Congratulations;
+			sourceTree = "<group>";
+		};
+		2A12492F2CBE37F2001C9A15 /* DropDownMenu */ = {
+			isa = PBXGroup;
+			children = (
+				2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */,
+			);
+			path = DropDownMenu;
 			sourceTree = "<group>";
 		};
 		2A1E7DD42C59F1A100118486 /* Rating */ = {
@@ -637,6 +651,7 @@
 		2A4462962C463C1300AAB719 /* Utility */ = {
 			isa = PBXGroup;
 			children = (
+				2A12492F2CBE37F2001C9A15 /* DropDownMenu */,
 				2A24FC682CBD2D2400852316 /* DavDatePicker */,
 				2A86FB692CABDA310062DED6 /* ImageCropPicker */,
 				2AF859532CABB97600A298E2 /* PlacePickerView */,
@@ -1023,6 +1038,7 @@
 				2AFDA0EC2CAA79AB00A15166 /* HomeModel.swift */,
 				2AB45C122CAE58940021D83F /* SupplierAddBusinessInformationModel.swift */,
 				2A32BF092CB957F2007799B3 /* SupplierModel.swift */,
+				2ABD600B2CBE962000E6AAC4 /* ChooseServiceModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1071,6 +1087,7 @@
 				2A4F4E392C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift */,
 				2A9489D22C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift */,
 				2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */,
+				2ABD600D2CBE99B200E6AAC4 /* BookingViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -1577,6 +1594,7 @@
 				2A4F4E352C5CB102001BF261 /* ViewController.swift in Sources */,
 				2A62898E2C3EABFE00717869 /* PersonalDetailView.swift in Sources */,
 				2A27DF0D2C36CBCC00BF3006 /* Dialogs.swift in Sources */,
+				2ABD600E2CBE99B200E6AAC4 /* BookingViewModel.swift in Sources */,
 				2ABE81CE2C40FBAF0020F66B /* NoDataFoundView.swift in Sources */,
 				2A31098B2C60943B009B2BBA /* RaiseDisputePopUpView.swift in Sources */,
 				2A6289852C3E5A1A00717869 /* SignupViewModel.swift in Sources */,
@@ -1616,12 +1634,14 @@
 				2A93724A2C64CAD8003A9EEA /* TextFieldDropDownView.swift in Sources */,
 				2AB9642A2C4A600C00102DB4 /* KeyboardAwareModifier.swift in Sources */,
 				2A6E726F2CA14CD30024CDBE /* Loader.swift in Sources */,
+				2ABD600C2CBE962000E6AAC4 /* ChooseServiceModel.swift in Sources */,
 				2AE859012C48F3AE009767A5 /* PaddingLabel.swift in Sources */,
 				2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */,
 				2AC22A892C37B75A00F8C929 /* SelectAppLanguage.swift in Sources */,
 				2ADA34682C90695F005AAB83 /* AppState.swift in Sources */,
 				2AA65F282C61EE95000C2D81 /* DisputeConversationView.swift in Sources */,
 				2A32BF0A2CB957F2007799B3 /* SupplierModel.swift in Sources */,
+				2A1249312CBE37FC001C9A15 /* DropDownMenu.swift in Sources */,
 				2A27DF0B2C36BFE500BF3006 /* NoNetworkView.swift in Sources */,
 				2A5CE7682C53D9C800B8948D /* RangeSlider.swift in Sources */,
 				2A4462982C463C3600AAB719 /* Utility.swift in Sources */,

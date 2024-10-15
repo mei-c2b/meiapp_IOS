@@ -7,6 +7,11 @@
 
 import SwiftUI
 
+
+struct Constant {
+    static let currencySymbol = "$"
+}
+
 struct LocalizedText {
     
     
@@ -623,3 +628,4 @@ let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"
 struct DateFormate {
     static let dd_MMM_yy_Line_HH_mm = "dd MMM yy | HH mm"
 }
+

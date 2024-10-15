@@ -26,10 +26,10 @@ struct UserInfoModel: Codable {
     let city: String?
     let apartment_zone: String?
     let additional_direction: String?
+    let supplier_image: String?
+    let is_customer_profile_completed: Bool?
+    let total_average_reviews: Double?
+    let min_price: Double?
+    let max_price: Double?
+    let supplier_nationality_flag: String?
 }
-
-     
- 
-
-    
- 

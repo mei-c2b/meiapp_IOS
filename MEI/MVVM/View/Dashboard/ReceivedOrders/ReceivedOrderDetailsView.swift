@@ -366,7 +366,7 @@ struct ReceivedOrderDetailsView: View {
                     .foregroundColor(MeiColor.gray)
             }
             Spacer()
-            Text("$\(10.00, specifier: "%.2f")")
+            Text("\(Constant.currencySymbol)\(10.00, specifier: "%.2f")")
                 .font(MeiFontMontserrat.semiBold(size: 13))
                 .foregroundColor(MeiColor.red)
         }

@@ -163,7 +163,7 @@ struct SupplierPortfolioView: View {
                                .lineLimit(1)
                                .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 1.0)
-                        Text("$"+"\(Double(supplierService.item_price ?? 0))"+" / "+((supplierService.item_unit ?? "") == "0" ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(supplierService.item_quantity ?? 0)"))
+                        Text(Constant.currencySymbol+"\(Double(supplierService.item_price ?? 0))"+" / "+((supplierService.item_unit ?? "") == "0" ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(supplierService.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)

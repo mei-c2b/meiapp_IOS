@@ -23,7 +23,7 @@ struct ServiceSupplierView: View {
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
     @State var categoriesIds: [String]
-    @State private var supplierID: Int?
+    @State private var supplierID: Int = -1
     
 //    init() {
 //        let thumbImage = UIImage(named: "icon_slider_thumb")
@@ -38,7 +38,7 @@ struct ServiceSupplierView: View {
                 NavigationLink(destination: ServiceSupplierFilterView(), isActive: $isActiveServiceSupplierFilterView) {
                     EmptyView()
                 }
-                NavigationLink(destination: SupplierDetailsView(supplierID: supplierID ?? 0), isActive: $isActiveSupplierDetailsView) {
+                NavigationLink(destination: SupplierDetailsView(supplierID: $supplierID), isActive: $isActiveSupplierDetailsView) {
                     EmptyView()
                 }
                 serviceSupplierHeaderWithBackgroundOnTopSaveArea
@@ -74,9 +74,9 @@ struct ServiceSupplierView: View {
             }
             //        .background(.white)
             //        .preferredColorScheme(colorScheme)
-            //        .onAppear{
-            //            colorScheme = .dark
-            //        }
+//                    .onAppear{
+//                        colorScheme = .dark
+//                    }
             //        .onDisappear{
             //            colorScheme = .light
             //        }
@@ -300,7 +300,7 @@ struct ServiceSupplierView: View {
                             Spacer()
                         }
                         HStack{
-                            Text("$\(serviceSupplier.min_price ?? 0.0, specifier: "%.2f") - $\(serviceSupplier.max_price ?? 0.0, specifier: "%.2f")")
+                            Text("\(Constant.currencySymbol)\(serviceSupplier.min_price ?? 0.0, specifier: "%.2f") - $\(serviceSupplier.max_price ?? 0.0, specifier: "%.2f")")
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                    .foregroundColor(MeiColor.red)
                                    .lineLimit(1)
@@ -320,9 +320,10 @@ struct ServiceSupplierView: View {
                     .stroke(MeiColor.lightGray, lineWidth: 1)
                 )
             .onTapGesture {
+                supplierID = -1
                 //navigate to SupplierDetailsView
-                supplierID = serviceSupplier.supplier_id
-                if supplierID != nil {
+                supplierID = serviceSupplier.supplier_id ?? -1
+                if supplierID != -1 {
                     self.isActiveSupplierDetailsView = true
                 }
             }

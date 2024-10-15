@@ -6,28 +6,45 @@
 //
 
 import SwiftUI
+import GooglePlaces
 
 struct DropServiceAddressView: View {
-    
+    @StateObject private var viewModel = BookingViewModel()
     @Environment(\.dismiss) var dismiss
     @State private var apartmentZoneNumber: String = ""
     @State private var additionalDirections: String = ""
     @State private var city: String = ""
     @State private var isActiveCongratulationsView: Bool = false
+    @State private var selectedPlace: GMSPlace? = nil
+    @State private var showingPlacePicker = false
+    @State var address: String = ""
+    @State var latitude: Double = 0.0
+    @State var longitude: Double = 0.0
+    @State var errorMessage: String = ""
+    @State var showAlert: Bool = false
+
     
     var body: some View {
-        VStack {
-            NavigationLink(destination: CongratulationsView(), isActive: $isActiveCongratulationsView) {
-                EmptyView()
+        ZStack {
+            VStack {
+                NavigationLink(destination: CongratulationsView(), isActive: $isActiveCongratulationsView) {
+                    EmptyView()
+                }
+                dropServiceAddressHeader
+                ScrollView {
+                    chooseYourAddress
+                    dropServiceAddressTextFields
+                }
+                bookForBottomButton
             }
-            dropServiceAddressHeader
-            ScrollView {
-                chooseYourAddress
-                dropServiceAddressTextFields
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
             }
-            bookForBottomButton
+            .navigationBarHidden(true)
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var dropServiceAddressHeader: some View {
@@ -82,6 +99,17 @@ struct DropServiceAddressView: View {
             .cornerRadius(7)
         }
         .padding(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
+        .sheet(isPresented: $showingPlacePicker) {
+            PlacePickerView(selectedPlace: $selectedPlace)
+        }
+        .onChange(of: selectedPlace) { newValue in
+            if let place = newValue {
+                address = place.formattedAddress ?? ""
+                latitude = place.coordinate.latitude
+                longitude = place.coordinate.longitude
+                city = place.name ?? ""
+            }
+        }
     }
     
     var dropServiceAddressTextFields: some View {
@@ -207,7 +235,23 @@ struct DropServiceAddressView: View {
     func actionBooKForButton() {
         //navigate to
         print("action book for")
-        self.isActiveCongratulationsView = true
+        
+        if selectedPlace == nil {
+            errorMessage = "please select place"
+            showAlert = true
+        } else if apartmentZoneNumber.isEmpty {
+            errorMessage = "Please select apartment zone number"
+            showAlert = true
+        } else if additionalDirections.isEmpty {
+            errorMessage = "please select additional direction"
+            showAlert = true
+        } else if city.isEmpty {
+            errorMessage = LocalizedAlertText.please_enter_your_city_name
+            showAlert = true
+        } else {
+            self.isActiveCongratulationsView = true
+        }
+       
     }
 }
 

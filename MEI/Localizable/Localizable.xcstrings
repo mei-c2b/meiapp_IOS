@@ -123,6 +123,26 @@
         }
       }
     },
+    "%@%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$.2f"
+          }
+        }
+      }
+    },
+    "%@%.2f - $%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$.2f - $%3$.2f"
+          }
+        }
+      }
+    },
     "%lld" : {
 
     },
@@ -132,18 +152,8 @@
     "+$%.2f" : {
 
     },
-    "$%.2f" : {
+    "0" : {
 
-    },
-    "$%.2f - $%.2f" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "$%1$.2f - $%2$.2f"
-          }
-        }
-      }
     },
     "4.5" : {
 
