@@ -757,6 +757,27 @@ struct APIServices {
         })
     }
     
+    // get Bookings
+    func getBookings(isReceived: Bool, limit: Int, page:Int, success: @escaping (_ result: CreateGetBookingsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        let bookingType: String = isReceived ? "received" : "placed"
+        APIManager.shared.callGetAPI(serverURL: ServerURL.getBookings+"?booking_type=\(bookingType)&limit=\(limit)&page=\(page)&sort_by=\("order_number")&sort_order=\("asc")", headers: headers, parameters: nil, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createGetBookingsResponse = try JSONDecoder().decode(CreateGetBookingsResponse.self, from: data)
+                    success(createGetBookingsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
 }
 
 extension APIServices {

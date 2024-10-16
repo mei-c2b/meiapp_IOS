@@ -83,22 +83,22 @@
         }
       }
     },
+    "%@ %@%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@%3$.2f"
+          }
+        }
+      }
+    },
     "%@ | %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ | %2$@"
-          }
-        }
-      }
-    },
-    "%@ $%.2f" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ $%2$.2f"
           }
         }
       }
@@ -161,19 +161,10 @@
     "5.0" : {
 
     },
-    "10 Jun 24" : {
-
-    },
     "10:50" : {
 
     },
     "15 Jan 24" : {
-
-    },
-    "15 Jun 24  |  10:00" : {
-
-    },
-    "834 56342 Spencer Oval, West Daphnebury, VA 25073-9228" : {
 
     },
     "A to Z" : {
@@ -6889,9 +6880,6 @@
           }
         }
       }
-    },
-    "Lorem ipdaum additional direction" : {
-
     },
     "Lorem ipsum dolor sit amet, consectetur adipisci amt. Lorem ipsum dolor sit amet, consectetur cin  ipsum." : {
 

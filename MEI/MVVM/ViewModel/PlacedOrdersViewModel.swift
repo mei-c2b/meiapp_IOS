@@ -8,21 +8,43 @@
 import Foundation
 
 class PlacedOrdersViewModel: ObservableObject {
-    @Published var actualOrders: [Order] = []
-    @Published var orders: [Order] = []
+    @Published var actualOrders: [OrderModel] = []
+    @Published var orders: [OrderModel] = []
     @Published var searchText: String = ""
+    @Published var isLoading: Bool = false
+    @Published var showAlert: Bool = false
+    @Published var errorMessage: String?
     
+    private var limit: Int = 20
+    private var page: Int = 0
  
-    func fetchOrders() {
-        actualOrders = [
-            Order(user_name: "John", order_id: "#32133321", booking_date: "10 Jun 24", schedule_date: "15 Jun 24  |  10:00", price: 50.00, order_status: OrderStatus.pending),
-            Order(user_name: "John", order_id: "#32133321", booking_date: "10 Jun 24", schedule_date: "15 Jun 24  |  10:00", price: 50.00, order_status: OrderStatus.completed),
-            Order(user_name: "John", order_id: "#32133321", booking_date: "10 Jun 24", schedule_date: "15 Jun 24  |  10:00", price: 50.00, order_status: OrderStatus.accpeted),
-            Order(user_name: "John", order_id: "#32133321", booking_date: "10 Jun 24", schedule_date: "15 Jun 24  |  10:00", price: 50.00, order_status: OrderStatus.canceled),
-            Order(user_name: "John", order_id: "#32133321", booking_date: "10 Jun 24", schedule_date: "15 Jun 24  |  10:00", price: 50.00, order_status: OrderStatus.accpeted),
-            Order(user_name: "John", order_id: "#32133321", booking_date: "10 Jun 24", schedule_date: "15 Jun 24  |  10:00", price: 50.00, order_status: OrderStatus.completed),
-            Order(user_name: "John", order_id: "#32133321", booking_date: "10 Jun 24", schedule_date: "15 Jun 24  |  10:00", price: 50.00, order_status: OrderStatus.pending),
-        ]
-        orders = actualOrders
+    func callBookingsApi(compilation: @escaping (_ status: Bool) -> Void) {
+        Task {
+            isLoading = true
+            APIServices.shared.getBookings(isReceived: false, limit: limit, page: page, success: { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        if  self?.page == 0 {
+                            self?.actualOrders = response?.data ?? []
+                            self?.orders = response?.data ?? []
+                        } else {
+                            self?.actualOrders += response?.data ?? []
+                            self?.orders += response?.data ?? []
+                        }
+                    }
+                    self?.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200)
+                }
+            }, failure: { error in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                    self?.showAlert = true
+                    compilation(false)
+                }
+            })
+        }
     }
 }

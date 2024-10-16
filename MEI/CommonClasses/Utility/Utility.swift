@@ -31,16 +31,69 @@ class Utility {
 //    }
 
     
-    func orderStatus(status intValue: Int) -> OrderStatus {
-        switch intValue {
-        case OrderStatus.pending.value:
+//    func orderStatusData(_ status: String) -> (String,Color) {
+//            switch status {
+//            case OrderStatus.accpeted.rawValue:
+//                return (LocalizedText.accepted.localized(),MeiColor.yellow)//"Accpeted"
+//            case OrderStatus.pending.rawValue:
+//                return (LocalizedText.pending.localized(),MeiColor.orange)//"Pending"
+//            case OrderStatus.cancelled.rawValue:
+//                return (LocalizedText.cancelled.localized(),MeiColor.red)//"Canceled"
+//            case OrderStatus.complete.rawValue:
+//                return (LocalizedText.completed.localized(),MeiColor.green)//"Completed"
+//            case OrderStatus.paymentPending.rawValue:
+//                return (LocalizedText.pending_payment.localized(),MeiColor.orange)//"Pending Payment"
+//            case OrderStatus.confirmed.rawValue:
+//                return (LocalizedText.confirmed.localized(),MeiColor.yellow)//"Confirmed"
+//            case OrderStatus.completeClosed.rawValue:
+//                return (LocalizedText.complete_closed.localized(),MeiColor.green)//"Complete Closed"
+//            case OrderStatus.uncomplete.rawValue:
+//                return (LocalizedText.in_complete.localized(),MeiColor.yellow)//"Completed"
+//            case OrderStatus.uncompleteClosed.rawValue:
+//                return (LocalizedText.in_complete_closed.localized(),MeiColor.yellow)//"In Complete"
+//            case OrderStatus.supplierCompleted.rawValue:
+//                return (LocalizedText.supplier_completed.localized(),MeiColor.yellow)//"Supplier Completed"
+//            case OrderStatus.userCompleted.rawValue:
+//                return (LocalizedText.completed.localized(),MeiColor.green)//"Completed"
+//            case OrderStatus.rejected.rawValue:
+//                return (LocalizedText.rejected.localized(),MeiColor.red)//"Rejected"
+//            case OrderStatus.dispute.rawValue:
+//                return (LocalizedText.in_dispute.localized(),MeiColor.red)//"In Dispute"
+//            default:
+//                return ("", .clear)
+//            }
+//     
+//        
+//    }
+    
+    func orderStatus(status: String) -> OrderStatus {
+        switch status {
+        case OrderStatus.pending.rawValue:
             return OrderStatus.pending
-        case OrderStatus.completed.value:
-            return OrderStatus.completed
-        case OrderStatus.canceled.value:
-            return OrderStatus.canceled
-        case OrderStatus.accpeted.value:
+        case OrderStatus.complete.rawValue:
+            return OrderStatus.complete
+        case OrderStatus.cancelled.rawValue:
+            return OrderStatus.cancelled
+        case OrderStatus.accpeted.rawValue:
             return OrderStatus.accpeted
+        case OrderStatus.paymentPending.rawValue:
+            return OrderStatus.paymentPending
+        case OrderStatus.confirmed.rawValue:
+            return OrderStatus.confirmed
+        case OrderStatus.completeClosed.rawValue:
+            return OrderStatus.completeClosed
+        case OrderStatus.uncomplete.rawValue:
+            return OrderStatus.uncomplete
+        case OrderStatus.uncompleteClosed.rawValue:
+            return OrderStatus.uncompleteClosed
+        case OrderStatus.supplierCompleted.rawValue:
+            return OrderStatus.supplierCompleted
+        case OrderStatus.userCompleted.rawValue:
+            return OrderStatus.userCompleted
+        case OrderStatus.rejected.rawValue:
+            return OrderStatus.rejected
+        case OrderStatus.dispute.rawValue:
+            return OrderStatus.dispute
         default:
             return OrderStatus.pending
         }

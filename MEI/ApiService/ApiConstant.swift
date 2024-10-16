@@ -35,6 +35,7 @@ struct ServerURL {
     static let stripeWebhook = baseUrl+"stripe_webhook"
     static let supplierList = baseUrl+"supplier-list"
     static let createBookings = baseUrl+"create-bookings"
+    static let getBookings = baseUrl+"get-bookings"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -354,8 +355,20 @@ struct CreateSupplierItemsResponse: Codable {
     var per_page : Int?
 //    var skip : Int?
 }
+
 struct CreateBookingsResponse: Codable {
+    var data : [BookingDataModel]?
     var message : String?
     var status : Bool?
     var statusCode : Int?
+}
+
+struct CreateGetBookingsResponse: Codable {
+    var data: [OrderModel]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+    var total : Int?
+    var page : Int?
+    var per_page : Int?
 }

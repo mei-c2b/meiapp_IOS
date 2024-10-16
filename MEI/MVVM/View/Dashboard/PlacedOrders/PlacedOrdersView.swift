@@ -20,34 +20,45 @@ struct PlacedOrdersView: View {
     
     //MARK: View
     var body: some View {
-        VStack(spacing: 0) {
-            if (Prefs.shared.isAccessToken.isEmpty == true) {
-//                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
-//                    EmptyView()
-//                }
-                guestUserPlacedOrdersView
-            } else {
-                NavigationLink(destination: PlacedOrderDetailsView(), isActive: $isActivePlacedOrderDetailsView){
-                    EmptyView()
+        ZStack {
+            VStack(spacing: 0) {
+                if (Prefs.shared.isAccessToken.isEmpty == true) {
+                    //                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+                    //                    EmptyView()
+                    //                }
+                    guestUserPlacedOrdersView
+                } else {
+                    NavigationLink(destination: PlacedOrderDetailsView(), isActive: $isActivePlacedOrderDetailsView){
+                        EmptyView()
+                    }
+                    topHeaderView
+                    ordersList
                 }
-                topHeaderView
-                ordersList
+            }
+            // .environment(\.colorScheme, .dark)
+            .overlay {
+                if Prefs.shared.isAccessToken.isEmpty == false {
+                    placedOrderFilterView
+                }
+            }
+            .background(.white)
+            //        .preferredColorScheme(colorScheme)
+            //        .onAppear{
+            //            colorScheme = .dark
+            //        }
+            //        .onDisappear{
+            //            colorScheme = .light
+            //        }
+            .task {
+                viewModel.callBookingsApi { status in }
+            }
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
+            if viewModel.isLoading {
+                SpinnerView()
             }
         }
-       // .environment(\.colorScheme, .dark)
-        .overlay {
-            if Prefs.shared.isAccessToken.isEmpty == false {
-                placedOrderFilterView
-            }
-        }
-        .background(.white)
-//        .preferredColorScheme(colorScheme)
-//        .onAppear{
-//            colorScheme = .dark
-//        }
-//        .onDisappear{
-//            colorScheme = .light
-//        }
     }
     
     var placedOrderFilterView: some View {
@@ -197,19 +208,21 @@ struct PlacedOrdersView: View {
             VStack(spacing:0) {
                 ScrollView(showsIndicators: false) {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                        ForEach(Array(viewModel.orders.enumerated()), id: \.offset) { index, item in
-                            order(index,item)
+                        ForEach(Array(viewModel.orders.enumerated()), id: \.offset) { index, order in
+                            self.order(index,order)
                         }
                     }
                     .padding(.all, 20)
                 }
-                .onAppear() {
-                    viewModel.fetchOrders()
+                .overlay{
+                    if viewModel.orders.isEmpty && !viewModel.isLoading {
+                            NoDataFoundView()
+                    }
                 }
             }
     }
     
-    func order(_ index: Int,_ order: Order) -> some View {
+    func order(_ index: Int,_ order: OrderModel) -> some View {
         return HStack(spacing: 0) {
             ZStack {
                 HStack(spacing: 0) {
@@ -231,20 +244,26 @@ struct PlacedOrdersView: View {
                     VStack(spacing:1) {
                         HStack {
                             Spacer()
-                            Rectangle()
-                                .fill(order.order_status.color)
-                                .frame(width: 7, height: 7)
-                            Text(order.order_status.text)
-                                .font(MeiFontMontserrat.medium(size: 11))
-                                .foregroundStyle(MeiColor.gray)
+                            if let orderStatus = OrderStatus(rawValue: order.status) {
+                                Rectangle()
+                                    .fill(orderStatus.color)
+                                    .frame(width: 7, height: 7)
+                                Text(orderStatus.text)
+                                    .font(MeiFontMontserrat.medium(size: 11))
+                                    .foregroundStyle(MeiColor.gray)
+                            } else {
+                                Text("")
+                                    .font(MeiFontMontserrat.medium(size: 11))
+                                    .foregroundStyle(MeiColor.gray)
+                            }
                         }
                         HStack{
-                            Text(order.order_id).font(MeiFontMontserrat.semiBold(size: 15))
+                            Text(order.order_number).font(MeiFontMontserrat.semiBold(size: 15))
                             Spacer()
                          
                         }
                         HStack {
-                            Text(order.user_name)
+                            Text(order.customer_name)
                                 .font(MeiFontMontserrat.medium(size: 13))
                             Spacer()
                         }
@@ -252,7 +271,7 @@ struct PlacedOrdersView: View {
                             Text(LocalizedText.order_date_colon.localized())
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                 .frame(alignment: .top)
-                            Text(order.booking_date)
+                            Text(order.order_date_time.formattedOrderDate)
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.gray)
                             Spacer()
@@ -261,13 +280,13 @@ struct PlacedOrdersView: View {
                         HStack(alignment:.top,spacing:2) {
                                 Text(LocalizedText.booking_date_colon.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 13))
-                            Text(order.schedule_date)
+                            Text(order.booking_date_time.formattedBookingDate)
                                     .font(MeiFontMontserrat.medium(size: 13))
                                     .foregroundStyle(MeiColor.gray)
                                 Spacer()
                             }
                         HStack() {
-                            Text("- $" + "\(order.price)")
+                            Text("- \(Constant.currencySymbol)" + "\(order.total_price)")
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.red)
                             Spacer()

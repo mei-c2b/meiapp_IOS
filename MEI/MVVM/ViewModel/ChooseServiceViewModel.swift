@@ -14,6 +14,7 @@ class ChooseServiceViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var chooseService = ChooseServiceModel()
     @Published var selectedServiceDate: Date?
+    @Published var minimumPrice: Double = 0.0
     
     func callSupplierServicesApi(supplierID: Int, compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
@@ -74,8 +75,10 @@ class ChooseServiceViewModel: ObservableObject {
             errorMessage = "suppler id is required"
         } else if chooseService.totalPrice == 0.0 {
             errorMessage = "please select one item"
+        } else if chooseService.totalPrice < minimumPrice {
+            errorMessage = "minimum price \(minimumPrice) required"
         } else if selectedServiceDate == nil {
-            errorMessage = "Select a Date"
+            errorMessage = LocalizedText.select_a_date.localized()
         } else {
             status = true
         }
@@ -89,11 +92,11 @@ class ChooseServiceViewModel: ObservableObject {
         var totalPrice: Double = 0.0
         for i in 0..<services.count {
             if services[i].selectedQuantity > 0 {
-                let item = BookingItem(supplierItemID: services[i].supplier_id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].selectedQuantity, hours: services[i].hours, minutes: services[i].mintues)
+                let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].selectedQuantity, hours: services[i].hours, minutes: services[i].mintues)
                 bookingItems.append(item)
                 totalPrice += (item.itemPrice * Double(item.quantity))
             } else if services[i].hours > 0 || services[i].mintues > 0 {
-                let item = BookingItem(supplierItemID: services[i].supplier_id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].item_quantity!, hours: services[i].hours, minutes: services[i].mintues)
+                let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].item_quantity!, hours: services[i].hours, minutes: services[i].mintues)
                 
                 totalPrice += (item.itemPrice * Double(item.hours))+((item.itemPrice * Double(item.minutes))/2)
                 

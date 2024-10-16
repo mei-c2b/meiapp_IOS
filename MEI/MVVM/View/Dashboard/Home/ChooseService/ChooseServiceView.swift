@@ -17,9 +17,9 @@ struct ChooseServiceView: View {
     @State private var isActiveDropServiceAddressView: Bool = false
     @State private var isActivePickServiceAddressView: Bool = false
     @State var supplierID: Int
+    @State var supplierInfo: UserInfoModel
     @State private var selectedDate: Date = Date()
-   
-    
+  
     // Sample data for the dropdown
     let hours: [String] =  Array(0...24).map { String($0) }
     let mintues: [String] =  ["00","30"]
@@ -31,10 +31,10 @@ struct ChooseServiceView: View {
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: DropServiceAddressView(), isActive: $isActiveDropServiceAddressView) {
+                NavigationLink(destination: DropServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActiveDropServiceAddressView) {
                     EmptyView()
                 }
-                NavigationLink(destination: PickServiceAddressView(), isActive: $isActivePickServiceAddressView) {
+                NavigationLink(destination: PickServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActivePickServiceAddressView) {
                     EmptyView()
                 }
                 chooseServiceHeader
@@ -507,7 +507,7 @@ struct ChooseServiceView: View {
                         .lineLimit(1)
                         .padding(.horizontal,2)
                     Spacer()
-                    Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.dd_MMM_yy_Line_HH_mm) : LocalizedText.select_a_date.localized())
+                    Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.dd_MMM_yy_Line_HHColonmm) : LocalizedText.select_a_date.localized())
                         .font(MeiFontMontserrat.semiBold(size: 13.0))
                         .foregroundColor(viewModel.selectedServiceDate != nil ? MeiColor.black : Color(uiColor: .placeholderText))
                         .lineLimit(1)
@@ -526,9 +526,10 @@ struct ChooseServiceView: View {
                                 .padding(.trailing,18)
                                 .onChange(of: selectedDate) { newValue in
                                     viewModel.selectedServiceDate = newValue
+                                    viewModel.chooseService.bookingDateTime = dateToString(newValue, formate: DateFormate.dd_MMM_yy_HHColonmm)
                                 }
                                 
-                                Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.dd_MMM_yy_Line_HH_mm) : LocalizedText.select_a_date.localized())
+                                Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.dd_MMM_yy_Line_HHColonmm) : LocalizedText.select_a_date.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 13.0))
                                     .foregroundColor(MeiColor.black)
                                     .lineLimit(1)
@@ -593,12 +594,14 @@ struct ChooseServiceView: View {
     func actionProceedButton() {
         //navigate to
         debugPrint("action procced button")
+        viewModel.minimumPrice = supplierInfo.min_price ?? 0.0
+        viewModel.chooseService.paymentMode = "offline"
         if viewModel.validate() {
             self.showingAlertAdditionalInformationPopUpView = true
         }
     }
 }
 
-#Preview {
-    ChooseServiceView(supplierID: 1)
-}
+//#Preview {
+//    ChooseServiceView(supplierID: 1, supplierInfo: UserInfoModel)
+//}

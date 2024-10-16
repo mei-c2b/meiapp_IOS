@@ -20,4 +20,5 @@ class AppRootManager: ObservableObject {
         case authentication
         case dashboard
     }
+
 }

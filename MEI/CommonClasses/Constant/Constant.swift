@@ -7,13 +7,11 @@
 
 import SwiftUI
 
-
 struct Constant {
     static let currencySymbol = "$"
 }
 
 struct LocalizedText {
-    
     
     static let male = "Male"
     static let female = "Female"
@@ -31,6 +29,10 @@ struct LocalizedText {
     static let not_availabel = "Not Availabel"
     static let day_off = "Day Off"
     static let select_a_date = "Select a Date"
+    static let complete_closed = "Complete Closed"
+    static let in_complete_closed = "In Complete Closed"
+    static let supplier_completed = "Supplier Completed"
+    static let customer_completed = "Customer Completed"
     
     //new added
     static let cancel = "Cancel"
@@ -558,12 +560,20 @@ func getTagByGender(_ tag: String?) -> Int {
 
 
 
-enum OrderStatus: Int {
-    case pending = 1
-    case accpeted = 2
-    case canceled = 3
-    case completed = 4
-    
+enum OrderStatus: String {
+    case pending = "pending"
+    case accpeted = "accepted"
+    case cancelled = "cancelled"
+    case paymentPending = "payment_pending"
+    case confirmed = "confirmed"
+    case complete = "complete"
+    case completeClosed = "complete_closed"
+    case uncomplete = "uncomplete"
+    case uncompleteClosed = "uncomplete_closed"
+    case supplierCompleted = "supplier_completed"
+    case userCompleted = "user_completed"
+    case rejected = "rejected"
+    case dispute = "dispute"
 }
 
 extension OrderStatus {
@@ -573,11 +583,30 @@ extension OrderStatus {
             return LocalizedText.accepted.localized()//"Accpeted"
         case .pending:
             return LocalizedText.pending.localized()//"Pending"
-        case .canceled:
+        case .cancelled:
             return LocalizedText.cancelled.localized()//"Canceled"
-        case .completed:
+        case .complete:
             return LocalizedText.completed.localized()//"Completed"
+        case .paymentPending:
+            return LocalizedText.pending_payment.localized()//"Pending Payment"
+        case .confirmed:
+            return LocalizedText.confirmed.localized()//"Confirmed"
+        case .completeClosed:
+            return LocalizedText.complete_closed.localized()//"Complete Closed"
+        case .uncomplete:
+            return LocalizedText.in_complete.localized()//"Completed"
+        case .uncompleteClosed:
+            return LocalizedText.in_complete_closed.localized()//"In Complete"
+        case .supplierCompleted:
+            return LocalizedText.supplier_completed.localized()//"Supplier Completed"
+        case .userCompleted:
+            return LocalizedText.completed.localized()//"Completed"
+        case .rejected:
+            return LocalizedText.rejected.localized()//"Rejected"
+        case .dispute:
+            return LocalizedText.in_dispute.localized()//"In Dispute"
         }
+ 
     }
     
     var value: Int {
@@ -586,10 +615,28 @@ extension OrderStatus {
             return 2
         case .pending:
             return 1
-        case .canceled:
+        case .cancelled:
             return 3
-        case .completed:
+        case .complete:
             return 4
+        case .paymentPending:
+            return 3233
+        case .confirmed:
+            return 3233
+        case .completeClosed:
+            return 3233
+        case .uncomplete:
+            return 3233
+        case .uncompleteClosed:
+            return 3233
+        case .supplierCompleted:
+            return 3233
+        case .userCompleted:
+            return 3233
+        case .rejected:
+            return 3233
+        case .dispute:
+            return 3233
         }
     }
     
@@ -599,13 +646,32 @@ extension OrderStatus {
             return MeiColor.yellow
         case .pending:
             return MeiColor.orange
-        case .canceled:
+        case .cancelled:
             return MeiColor.red
-        case .completed:
+        case .complete:
             return MeiColor.green
+        case .paymentPending:
+            return MeiColor.orange
+        case .confirmed:
+            return MeiColor.yellow
+        case .completeClosed:
+            return MeiColor.green
+        case .uncomplete:
+            return MeiColor.yellow
+        case .uncompleteClosed:
+            return MeiColor.yellow
+        case .supplierCompleted:
+            return MeiColor.yellow
+        case .userCompleted:
+            return MeiColor.green
+        case .rejected:
+            return MeiColor.red
+        case .dispute:
+            return MeiColor.red
         }
-    }
+    }  
 }
+
 
 public enum SelectedLanguage: String {
     case english = "en"
@@ -626,6 +692,7 @@ let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"
 
 
 struct DateFormate {
-    static let dd_MMM_yy_Line_HH_mm = "dd MMM yy | HH mm"
+    static let dd_MMM_yy_Line_HHColonmm = "dd MMM yy | HH:mm"
+    static let dd_MMM_yy_HHColonmm = "dd MMM yy HH:mm"
 }
 

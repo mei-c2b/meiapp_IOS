@@ -10,14 +10,15 @@ import SwiftUI
 struct PickServiceAddressView: View {
     
     @StateObject private var viewModel = BookingViewModel()
-    
     @Environment(\.dismiss) var dismiss
     @State private var isActiveCongratulationsView: Bool = false
+    @State var supplierInfo: UserInfoModel
+    @State var chooseService: ChooseServiceModel
     
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: CongratulationsView(), isActive: $isActiveCongratulationsView) {
+                NavigationLink(destination: CongratulationsView(orderNumber: viewModel.bookingData.order_number, orderId:  "\(viewModel.bookingData.booking_id)"), isActive: $isActiveCongratulationsView) {
                     EmptyView()
                 }
                 pickSerivceAddressHeader
@@ -32,7 +33,7 @@ struct PickServiceAddressView: View {
                             Text(LocalizedText.additional_directions.localized())
                                 .font(MeiFontMontserrat.bold(size: 15))
                                 .foregroundColor(MeiColor.black)
-                            Text("Lorem ipdaum additional direction")
+                            Text(supplierInfo.additional_direction ?? "")
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundColor(MeiColor.gray)
                         }
@@ -93,7 +94,7 @@ struct PickServiceAddressView: View {
                     .foregroundColor(MeiColor.black)
                 Spacer()
             }
-            Text("834 56342 Spencer Oval, West Daphnebury, VA 25073-9228")
+            Text(supplierInfo.address ?? "")
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
         }
@@ -106,7 +107,7 @@ struct PickServiceAddressView: View {
         Button {
             actionBooKForButton()
         } label: {
-            Text("\(LocalizedText.book_for.localized().uppercased()) $\(100.00, specifier: "%.2f")")
+            Text("\(LocalizedText.book_for.localized().uppercased()) \(Constant.currencySymbol)\(chooseService.totalPrice, specifier: "%.2f")")
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)
@@ -131,10 +132,12 @@ struct PickServiceAddressView: View {
     func actionBooKForButton() {
         //navigate to
         print("action book for")
-        self.isActiveCongratulationsView = true
+        viewModel.callCreateBookingsApi(chooseService: chooseService) { status in
+            self.isActiveCongratulationsView = status
+        }
     }
 }
 
-#Preview {
-    PickServiceAddressView()
-}
+//#Preview {
+//    PickServiceAddressView()
+//}

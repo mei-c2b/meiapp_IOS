@@ -8,9 +8,9 @@
 import Foundation
 
 struct ChooseServiceModel: Codable {
-    var supplierID: Int?
-    var bookingDateTime: String?
-    var isDelivery: Bool?
+    var supplierID: Int
+    var bookingDateTime: String
+    var isDelivery: Bool
     var bookingAddress, bookingAddressAdditionalDirection: String?
     var additionalFee, discount, totalPrice: Double
     var additionalFeeReason, bookingAdditionalInformation, paymentMode: String
@@ -40,9 +40,9 @@ struct ChooseServiceModel: Codable {
     }
     
     init() {
-        self.supplierID = nil
-        self.bookingDateTime = nil
-        self.isDelivery = nil
+        self.supplierID = 0
+        self.bookingDateTime = ""
+        self.isDelivery = false
         self.bookingAddress = nil
         self.bookingAddressAdditionalDirection = nil
         self.additionalFee = 0

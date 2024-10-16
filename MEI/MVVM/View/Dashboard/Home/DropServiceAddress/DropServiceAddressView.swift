@@ -22,12 +22,14 @@ struct DropServiceAddressView: View {
     @State var longitude: Double = 0.0
     @State var errorMessage: String = ""
     @State var showAlert: Bool = false
+    @State var supplierInfo: UserInfoModel
+    @State var chooseService: ChooseServiceModel
 
     
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: CongratulationsView(), isActive: $isActiveCongratulationsView) {
+                NavigationLink(destination: CongratulationsView(orderNumber: viewModel.bookingData.order_number, orderId:  "\(viewModel.bookingData.booking_id)"), isActive: $isActiveCongratulationsView) {
                     EmptyView()
                 }
                 dropServiceAddressHeader
@@ -82,7 +84,7 @@ struct DropServiceAddressView: View {
                     .font(MeiFontMontserrat.bold(size: 14))
                     .foregroundColor(MeiColor.black)
                 Spacer()
-                Button(action: {}) {
+                Button(action: { showingPlacePicker.toggle() }) {
                     Image(.iconLocation)
                         .renderingMode(.template)
                         .aspectRatio(contentMode: .fit)
@@ -210,7 +212,7 @@ struct DropServiceAddressView: View {
         Button {
             actionBooKForButton()
         } label: {
-            Text("\(LocalizedText.book_for.localized().uppercased()) $\(100.00, specifier: "%.2f")")
+            Text("\(LocalizedText.book_for.localized().uppercased()) \(Constant.currencySymbol)\(chooseService.totalPrice, specifier: "%.2f")")
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)
@@ -235,26 +237,27 @@ struct DropServiceAddressView: View {
     func actionBooKForButton() {
         //navigate to
         print("action book for")
-        
         if selectedPlace == nil {
-            errorMessage = "please select place"
+            errorMessage = LocalizedText.choose_your_address.localized()
             showAlert = true
         } else if apartmentZoneNumber.isEmpty {
-            errorMessage = "Please select apartment zone number"
+            errorMessage = LocalizedAlertText.please_enter_your_apartmentzone_name.localized()
             showAlert = true
         } else if additionalDirections.isEmpty {
-            errorMessage = "please select additional direction"
+            errorMessage = LocalizedAlertText.please_enter_your_additional_direction.localized()
             showAlert = true
         } else if city.isEmpty {
-            errorMessage = LocalizedAlertText.please_enter_your_city_name
+            errorMessage = LocalizedAlertText.please_enter_your_city_name.localized()
             showAlert = true
         } else {
-            self.isActiveCongratulationsView = true
+            viewModel.callCreateBookingsApi(chooseService: chooseService) { status in
+                self.isActiveCongratulationsView = status
+            }
         }
-       
+        
     }
 }
 
-#Preview {
-    DropServiceAddressView()
-}
+//#Preview {
+//    DropServiceAddressView()
+//}

@@ -23,12 +23,15 @@ struct SupplierDetailsView: View {
     @State private var showingCategorySubcategoryDetail: Bool = false
     @State private var moreDataStringArray: [String] = []
     @Binding var supplierID: Int
+   
     
     //MyQualificationView
     var body: some View {
         ZStack {
-            NavigationLink(destination: ChooseServiceView(supplierID: supplierID), isActive: $isActiveChooseServiceView) {
-                EmptyView()
+            if viewModel.supplierInfo != nil {
+                NavigationLink(destination: ChooseServiceView(supplierID: supplierID, supplierInfo: viewModel.supplierInfo!), isActive: $isActiveChooseServiceView) {
+                    EmptyView()
+                }
             }
             NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
                 EmptyView()

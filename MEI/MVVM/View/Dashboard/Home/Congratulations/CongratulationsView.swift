@@ -8,8 +8,10 @@
 import SwiftUI
 
 struct CongratulationsView: View {
-    
+    @EnvironmentObject var appRootManager: AppRootManager
     @State private var isActiveDashboardView: Bool = false
+    @State var orderNumber: String = ""
+    @State var orderId: String = ""
     
     var body: some View {
         VStack {
@@ -27,7 +29,8 @@ struct CongratulationsView: View {
                 .font(MeiFontMontserrat.bold(size: 27))
                 .foregroundColor(MeiColor.black)
             Spacer().frame(height: 16)
-            Text(LocalizedText.your_order_id_has_been_placed__.localized())
+//            Text(LocalizedText.your_order_id_has_been_placed__.localized())
+            Text("Your order \(orderNumber) has been placed.".localized())
                 .font(MeiFontMontserrat.medium(size: 17))
                 .foregroundColor(MeiColor.gray)
             Spacer()

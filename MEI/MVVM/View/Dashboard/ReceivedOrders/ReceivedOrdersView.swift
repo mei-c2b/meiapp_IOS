@@ -10,7 +10,7 @@ import SwiftUI
 struct ReceivedOrdersView: View {
 //    @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appRootManager: AppRootManager
-    @ObservedObject var viewModel = ReceivedOrdersViewModel()
+    @StateObject var viewModel = ReceivedOrdersViewModel()
     @State var searchText: String = ""
     @State var isActiveSortbyView: Bool = false
     @State var isActiveFilterView: Bool = false
@@ -21,34 +21,45 @@ struct ReceivedOrdersView: View {
     
     //MARK: View
     var body: some View {
-        VStack(spacing: 0) {
-            if (Prefs.shared.isAccessToken.isEmpty == true) {
-//                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
-//                    EmptyView()
-//                }
-                guestUserReceivedOrdersView
-            } else {
-                NavigationLink(destination: ReceivedOrderDetailsView(), isActive: $isActiveReceivedOrderDetailsView){
-                    EmptyView()
+        ZStack {
+            VStack(spacing: 0) {
+                if (Prefs.shared.isAccessToken.isEmpty == true) {
+                    //                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+                    //                    EmptyView()
+                    //                }
+                    guestUserReceivedOrdersView
+                } else {
+                    NavigationLink(destination: ReceivedOrderDetailsView(), isActive: $isActiveReceivedOrderDetailsView){
+                        EmptyView()
+                    }
+                    topHeaderView
+                    ordersList
                 }
-                topHeaderView
-                ordersList
+            }
+            // .environment(\.colorScheme, .dark)
+            .overlay {
+                if Prefs.shared.isAccessToken.isEmpty == false {
+                    receivedOrderFilterView
+                }
+            }
+            .task {
+                viewModel.callBookingsApi { status in }
+            }
+            .background(.white)
+            //        .preferredColorScheme(colorScheme)
+            //        .onAppear{
+            //            colorScheme = .dark
+            //        }
+            //        .onDisappear{
+            //            colorScheme = .light
+            //        }
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
+            if viewModel.isLoading {
+                SpinnerView()
             }
         }
-       // .environment(\.colorScheme, .dark)
-        .overlay {
-            if Prefs.shared.isAccessToken.isEmpty == false {
-                receivedOrderFilterView
-            }
-        }
-        .background(.white)
-//        .preferredColorScheme(colorScheme)
-//        .onAppear{
-//            colorScheme = .dark
-//        }
-//        .onDisappear{
-//            colorScheme = .light
-//        }
         
     }
     
@@ -203,19 +214,21 @@ struct ReceivedOrdersView: View {
             VStack(spacing:0) {
                 ScrollView(showsIndicators: false) {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                        ForEach(Array(viewModel.orders.enumerated()), id: \.offset) { index, language in
-                            order(index)
+                        ForEach(Array(viewModel.orders.enumerated()), id: \.offset) { index, order in
+                            self.order(index,order)
                         }
                     }
                     .padding(.all, 20)
                 }
-                .onAppear() {
-                    viewModel.fetchOrders()
+                .overlay{
+                    if viewModel.orders.isEmpty && !viewModel.isLoading {
+                            NoDataFoundView()
+                    }
                 }
             }
     }
     
-    func order(_ index: Int) -> some View {
+   private func order(_ index: Int, _ order: OrderModel) -> some View {
         return HStack(spacing: 0) {
             ZStack {
                 HStack(spacing: 0) {
@@ -237,20 +250,26 @@ struct ReceivedOrdersView: View {
                     VStack(spacing:1) {
                         HStack {
                             Spacer()
-                            Rectangle()
-                                .fill(viewModel.orders[index].color)
-                                .frame(width: 7, height: 7)
-                            Text(viewModel.orders[index].text)
-                                .font(MeiFontMontserrat.medium(size: 11))
-                                .foregroundStyle(MeiColor.gray)
+                            if let orderStatus = OrderStatus(rawValue: order.status) {
+                                Rectangle()
+                                    .fill(orderStatus.color)
+                                    .frame(width: 7, height: 7)
+                                Text(orderStatus.text)
+                                    .font(MeiFontMontserrat.medium(size: 11))
+                                    .foregroundStyle(MeiColor.gray)
+                            } else {
+                                Text("")
+                                    .font(MeiFontMontserrat.medium(size: 11))
+                                    .foregroundStyle(MeiColor.gray)
+                            }
                         }
                         HStack{
-                            Text("#307-002-123").font(MeiFontMontserrat.semiBold(size: 15))
+                            Text(order.order_number).font(MeiFontMontserrat.semiBold(size: 15))
                             Spacer()
                            
                         }
                         HStack {
-                            Text("John Doe")
+                            Text(order.customer_name)
                                 .font(MeiFontMontserrat.medium(size: 13))
                             Spacer()
                         }
@@ -258,7 +277,7 @@ struct ReceivedOrdersView: View {
                             Text(LocalizedText.order_date_colon.localized())
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                 .frame(alignment: .top)
-                            Text("10 Jun 24")
+                            Text(order.order_date_time.formattedOrderDate)
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.gray)
                             Spacer()
@@ -267,13 +286,13 @@ struct ReceivedOrdersView: View {
                         HStack(alignment:.top,spacing:2) {
                             Text(LocalizedText.booking_date_colon.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 13))
-                                Text("15 Jun 24  |  10:00")
+                            Text(order.booking_date_time.formattedBookingDate)
                                     .font(MeiFontMontserrat.medium(size: 13))
                                     .foregroundStyle(MeiColor.gray)
                                 Spacer()
                             }
                         HStack() {
-                            Text("+ $" + "50.00")
+                            Text("+ \(Constant.currencySymbol)" + "\(order.total_price)")
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.red)
                             Spacer()
