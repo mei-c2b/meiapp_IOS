@@ -16,9 +16,183 @@ struct OrderModel: Codable {
     let order_date_time: String
     let supplier_name: String
     let status: String
+    
 }
 
 struct BookingDataModel: Codable {
     let booking_id: Int
     let order_number: String
 }
+
+struct OrderDetails: Codable {
+    let id: Int
+    let booking_date_time: String
+    let customer_name: String
+    let order_date_time: String
+    let order_number: String
+    let status: String
+    let supplier_name: String
+    let total_price: Double
+    
+    let additional_fee: Double
+    let additional_fee_reason: String
+    let apartment_zone: String
+    let bank_details_verified: String
+    let booking_additional_information: String
+    let booking_address: String
+    let booking_address_additional_direction: String
+    let cancelled_by: String?
+    let cancelled_reason: String?
+    let city: String
+    let customer_email: String
+    let discount: Double
+    let is_delivery: Bool
+    let is_review_posted: Bool
+    let latitude: String
+    let longitude: String
+    let payment_mode: String
+    let rating: Double
+    let supplier_email: String
+    let supplier_id: Int
+    let user_id: Int
+    let booking_items: [OrderItem]
+    
+    init() {
+        self.id = -1
+        self.booking_date_time = ""
+        self.customer_name = ""
+        self.order_date_time = ""
+        self.order_number = ""
+        self.status = ""
+        self.supplier_name = ""
+        self.total_price = 0.0
+        self.additional_fee = 0.0
+        self.additional_fee_reason = ""
+        self.apartment_zone = ""
+        self.bank_details_verified = ""
+        self.booking_additional_information = ""
+        self.booking_address = ""
+        self.booking_address_additional_direction = ""
+        self.cancelled_by = ""
+        self.cancelled_reason = ""
+        self.city = ""
+        self.customer_email = ""
+        self.discount = 0.0
+        self.is_delivery = false
+        self.is_review_posted = false
+        self.latitude = ""
+        self.longitude = ""
+        self.payment_mode = ""
+        self.rating = 0.0
+        self.supplier_email = ""
+        self.supplier_id = -1
+        self.user_id = -1
+        self.booking_items = []
+    }
+    
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decode(Int.self, forKey: .id)
+        self.booking_date_time = try container.decode(String.self, forKey: .booking_date_time)
+        self.customer_name = try container.decode(String.self, forKey: .customer_name)
+        self.order_date_time = try container.decode(String.self, forKey: .order_date_time)
+        self.order_number = try container.decode(String.self, forKey: .order_number)
+        self.status = try container.decode(String.self, forKey: .status)
+        self.supplier_name = try container.decode(String.self, forKey: .supplier_name)
+        self.total_price = try container.decode(Double.self, forKey: .total_price)
+        self.additional_fee = try container.decode(Double.self, forKey: .additional_fee)
+        self.additional_fee_reason = try container.decode(String.self, forKey: .additional_fee_reason)
+        self.apartment_zone = try container.decode(String.self, forKey: .apartment_zone)
+        self.bank_details_verified = try container.decode(String.self, forKey: .bank_details_verified)
+        self.booking_additional_information = try container.decode(String.self, forKey: .booking_additional_information)
+        self.booking_address = try container.decode(String.self, forKey: .booking_address)
+        self.booking_address_additional_direction = try container.decode(String.self, forKey: .booking_address_additional_direction)
+//        self.cancelled_by = try container.decode(String.self, forKey: .cancelled_by)
+//        self.cancelled_reason = try container.decode(String.self, forKey: .cancelled_reason)
+        self.cancelled_by = ""
+        self.cancelled_reason = ""
+        self.city = try container.decode(String.self, forKey: .city)
+        self.customer_email = try container.decode(String.self, forKey: .customer_email)
+        self.discount = try container.decode(Double.self, forKey: .discount)
+        self.is_delivery = try container.decode(Bool.self, forKey: .is_delivery)
+        self.is_review_posted = try container.decode(Bool.self, forKey: .is_review_posted)
+        self.latitude = try container.decode(String.self, forKey: .latitude)
+        self.longitude = try container.decode(String.self, forKey: .longitude)
+        self.payment_mode = try container.decode(String.self, forKey: .payment_mode)
+        self.rating = try container.decode(Double.self, forKey: .rating)
+        self.supplier_email = try container.decode(String.self, forKey: .supplier_email)
+        self.supplier_id = try container.decode(Int.self, forKey: .supplier_id)
+        self.user_id = try container.decode(Int.self, forKey: .user_id)
+        self.booking_items = try container.decode([OrderItem].self, forKey: .booking_items)
+    }
+    
+    
+}
+
+struct OrderItem: Codable {
+    let id: Int
+    let supplier_item_id: Int
+    let item_name: String
+    let item_price: Double
+    let item_unit: String
+    let quantity: Int
+    let hours: Int
+    let minutes: Int
+    
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decode(Int.self, forKey: .id)
+        self.supplier_item_id = try container.decode(Int.self, forKey: .supplier_item_id)
+        self.item_name = try container.decode(String.self, forKey: .item_name)
+        self.item_price = try container.decode(Double.self, forKey: .item_price)
+        self.item_unit = try container.decode(String.self, forKey: .item_unit)
+        self.quantity = try container.decode(Int.self, forKey: .quantity)
+        self.hours = try container.decode(Int.self, forKey: .hours)
+        self.minutes = try container.decode(Int.self, forKey: .minutes)
+    }
+}
+
+
+//{
+//    "additional_fee" : 0,
+//    "additional_fee_reason" : "",
+//    "apartment_zone" : "",
+//    "bank_details_verified" : "unverified",
+//    "booking_additional_information" : "",
+//    "booking_address" : "",
+//    "booking_address_additional_direction" : "",
+//    "booking_date_time" : "2024-10-24T18:52:00",
+//    "booking_items" : (
+//        {
+//            "hours" : 0,
+//            "id" : 21,
+//            "item_name" : "bag",
+//            "item_price" : 100,
+//            "item_unit" : 1,
+//            "minutes" : 0,
+//            "quantity" : 2,
+//            "supplier_item_id" : 17,
+//        }
+//    ),
+//    "cancelled_by" : "<null>",
+//    "cancelled_reason" : "<null>",
+//    "city" : "",
+//    "customer_email" : "David@yopmail.com",
+//    "customer_name" : "Rakesh Sharma",
+//    "discount" : 0,
+//    "id" : 25,
+//    "is_delivery" : 0,
+//    "is_review_posted" : 0,
+//    "latitude" : "",
+//    "longitude" : "",
+//    "order_date_time" : "2024-10-16T13:24:27",
+//    "order_number" : "#001-025",
+//    "payment_mode" : "offline",
+//    "rating" : "3.5",
+//    "status" : "pending",
+//    "supplier_email" : "abhishek@visions.net.in",
+//    "supplier_id" : 1,
+//    "supplier_name" : "Abhishek Soni",
+//    "total_price" : 200,
+//    "user_id" : 3,
+//}

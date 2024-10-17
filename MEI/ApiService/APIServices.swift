@@ -778,6 +778,66 @@ struct APIServices {
         })
     }
     
+    // get Booking
+    func getBooking(orderID:Int, success: @escaping (_ result: CreateBookingResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.getBooking+"/\(orderID)", headers: headers, parameters: nil, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createBookingResponse = try JSONDecoder().decode(CreateBookingResponse.self, from: data)
+                    success(createBookingResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    // Update Booking
+    func callUpdateBooking(orderID: Int, parameters: Parameters, success: @escaping (_ result: CreateUpdateBookingResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        
+        APIManager.shared.callPutAPI(serverURL: ServerURL.updateBooking, headers: headers, parameters: parameters, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createUpdateBookingResponse = try JSONDecoder().decode(CreateUpdateBookingResponse.self, from: data)
+                    success(createUpdateBookingResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }   
+    
+    //create Review Api
+    func callCreateReview(isSupplier: Bool, orderID:Int,parameters: Parameters, success: @escaping (_ result: CreateReviewResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        let reviewType = isSupplier ? "supplier" : "customer"
+        APIManager.shared.callPostAPI(serverURL: ServerURL.createReview+"/\(orderID)?reviewer_type=\(reviewType)", headers: headers, parameters: parameters, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createReviewResponse = try JSONDecoder().decode(CreateReviewResponse.self, from: data)
+                    success(createReviewResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
 }
 
 extension APIServices {

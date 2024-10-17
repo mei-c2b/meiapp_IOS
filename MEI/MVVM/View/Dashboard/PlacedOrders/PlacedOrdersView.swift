@@ -17,6 +17,7 @@ struct PlacedOrdersView: View {
     @State private var isActiveFilterView: Bool = false
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
+    @State private var orderID: Int = -1
     
     //MARK: View
     var body: some View {
@@ -28,7 +29,7 @@ struct PlacedOrdersView: View {
                     //                }
                     guestUserPlacedOrdersView
                 } else {
-                    NavigationLink(destination: PlacedOrderDetailsView(), isActive: $isActivePlacedOrderDetailsView){
+                    NavigationLink(destination: PlacedOrderDetailsView(orderID: $orderID), isActive: $isActivePlacedOrderDetailsView){
                         EmptyView()
                     }
                     topHeaderView
@@ -263,7 +264,7 @@ struct PlacedOrdersView: View {
                          
                         }
                         HStack {
-                            Text(order.customer_name)
+                            Text(order.supplier_name) //customer_name
                                 .font(MeiFontMontserrat.medium(size: 13))
                             Spacer()
                         }
@@ -298,7 +299,10 @@ struct PlacedOrdersView: View {
                 .padding(.vertical, 14)
             }
             .onTapGesture {
-                self.isActivePlacedOrderDetailsView = true
+                orderID = order.id
+                if orderID != -1 {
+                    self.isActivePlacedOrderDetailsView = true
+                }
             }
             .frame(minHeight: 125)
         }

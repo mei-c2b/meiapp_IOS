@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct Constant {
-    static let currencySymbol = "$"
+    static let currencySymbol = "BRL"
 }
 
 struct LocalizedText {
@@ -614,7 +614,7 @@ extension OrderStatus {
         case .accpeted:
             return 2
         case .pending:
-            return 1
+            return 0
         case .cancelled:
             return 3
         case .complete:
@@ -683,8 +683,12 @@ public enum SelectedLanguage: String {
 }
 
 enum UnityMeasure: Int {
-    case quantity = 0
-    case hourly = 1
+    case hourly = 0
+    case quantity = 1
+    
+    var text: String {
+        return "\(self.rawValue)"
+    }
 }
 
 //let provideAPIKey = "AIzaSyBFvxU1iHzA1HWiE22TP91oLvPn0ULGzfo"
@@ -696,3 +700,66 @@ struct DateFormate {
     static let dd_MMM_yy_HHColonmm = "dd MMM yy HH:mm"
 }
 
+//fun cancelOrder(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
+//    activityOrderDetailsBinding.payonline.visibility= View.GONE
+//    activityOrderDetailsBinding.cancelOrder.visibility= View.GONE
+//    activityOrderDetailsBinding.priceAdjustments.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
+//    activityOrderDetailsBinding.addreview.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
+//}
+//
+//
+//fun pendingOrder(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
+//    activityOrderDetailsBinding.payonline.visibility= View.GONE
+//    activityOrderDetailsBinding.cancelOrder.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.addreview.visibility= View.GONE
+//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
+//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
+//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
+//}
+//
+//fun supplierCompleteOrder(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
+//    activityOrderDetailsBinding.payonline.visibility= View.GONE
+//    activityOrderDetailsBinding.cancelOrder.visibility= View.GONE
+//    activityOrderDetailsBinding.addreview.visibility= View.GONE
+//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
+//    activityOrderDetailsBinding.completeorder.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.VISIBLE
+//}
+//
+//fun orderNotCompleted(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
+//    activityOrderDetailsBinding.payonline.visibility= View.GONE
+//    activityOrderDetailsBinding.cancelOrder.visibility= View.GONE
+//    activityOrderDetailsBinding.addreview.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
+//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
+//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
+//}
+//
+//fun orderReviewPosted(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
+//    activityOrderDetailsBinding.payonline.visibility= View.GONE
+//    activityOrderDetailsBinding.cancelOrder.visibility= View.GONE
+//    activityOrderDetailsBinding.addreview.visibility= View.GONE
+//    activityOrderDetailsBinding.priceAdjustments.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
+//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
+//}
+//
+//fun acceptOrderOffline(activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
+//    activityOrderDetailsBinding.payonline.visibility= View.GONE
+//    activityOrderDetailsBinding.cancelOrder.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.addreview.visibility= View.GONE
+//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
+//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
+//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
+//}
+//
+//fun acceptOrderOnline(activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
+//    activityOrderDetailsBinding.payonline.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.cancelOrder.visibility= View.VISIBLE
+//    activityOrderDetailsBinding.addreview.visibility= View.GONE
+//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
+//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
+//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
+//}

@@ -479,7 +479,7 @@ struct AccountView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text(Constant.currencySymbol+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == "0" ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
+                        Text(Constant.currencySymbol+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -639,6 +639,7 @@ struct AccountView: View {
     
     func actionShareButton() {
         debugPrint("account: action share")
+        appRootManager.currentRoot = .showDashboard
     }
     
     func actionBusinessInfoButton() {

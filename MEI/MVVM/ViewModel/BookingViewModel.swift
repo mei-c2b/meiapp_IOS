@@ -15,36 +15,33 @@ class BookingViewModel: ObservableObject {
     
     
     func callCreateBookingsApi(chooseService: ChooseServiceModel, compilation: @escaping (_ status: Bool) -> Void) {
-//        isLoading = true
-//        let requestDict = params(request: chooseService)
-//        
-//        Task {
-//            APIServices.shared.callCreateBookingsApi(parameters: requestDict) { response in
-//                DispatchQueue.main.async { [weak self] in
-//                    self?.errorMessage = response?.message
-//                    self?.isLoading = false
-//                    if let response = response {
-//                        if response.data != nil {
-//                            self?.bookingData = response.data!.count > 0 ? response.data![0] : BookingDataModel(booking_id: 0, order_number: "#iosOrder123")
-//                        }
-//                    }
-//                    self?.showAlert = !((response?.statusCode ?? 0) == 200)
-//                    compilation((response?.statusCode ?? 0) == 200)
-//                }
-//            }
-//            failure: { error in
-//                DispatchQueue.main.async { [weak self] in
-//                    self?.errorMessage = error.description
-//                    self?.isLoading = false
-//                    self?.showAlert = true
-//                    compilation(false)
-//                }
-//                print(error)
-//            }
-//        }
+        isLoading = true
+        let requestDict = params(request: chooseService)
         
-        bookingData = BookingDataModel(booking_id: 0, order_number: "#iosOrder123")
-        compilation(true)
+        Task {
+            APIServices.shared.callCreateBookingsApi(parameters: requestDict) { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.errorMessage = response?.message
+                    self?.isLoading = false
+                    if let response = response {
+                        if response.data != nil {
+                            self?.bookingData = response.data!.count > 0 ? response.data![0] : BookingDataModel(booking_id: 0, order_number: "#iosOrder123")
+                        }
+                    }
+                    self?.showAlert = !((response?.statusCode ?? 0) == 200)
+                    compilation((response?.statusCode ?? 0) == 200)
+                }
+            }
+            failure: { error in
+                DispatchQueue.main.async { [weak self] in
+                    self?.errorMessage = error.description
+                    self?.isLoading = false
+                    self?.showAlert = true
+                    compilation(false)
+                }
+                print(error)
+            }
+        }
     }
     
     private func params(request: ChooseServiceModel) -> [String:Any] {

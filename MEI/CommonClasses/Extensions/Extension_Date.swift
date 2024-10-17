@@ -57,6 +57,34 @@ extension String {
             return "Invalid date"
         }
     }
+    
+    var formattedServiceTime: String {
+//        let serviceTimeFormate: String = "HH:mm"
+        let arrTimeComponets = self.split(separator: ":")
+        
+        if arrTimeComponets.count == 0 {
+            return "Invalid Time"
+        } else if arrTimeComponets.count == 1 {
+            return "Invalid Time"
+        } else if arrTimeComponets.count == 2 {
+            if let hours = Int(arrTimeComponets[0]), let mintues = Int(arrTimeComponets[1]) {
+                if hours == 0 && mintues != 0 {
+                    return "\(hours).\((mintues*10)/60) \(LocalizedText.minutes.localized())"
+                } else if hours == 1 && mintues == 0 {
+                    return "\(hours).\((mintues*10)/60) \(LocalizedText.hours.localized())"
+                } else if hours >= 1 && mintues != 0 {
+                    return "\(hours).\((mintues*10)/60) \(LocalizedText.hours.localized())"
+                } else {
+                    return "Invalid Time"
+                }
+            } else {
+                return "Invalid Time"
+            }
+        } else {
+            return "Invalid Time"
+        }
+        
+    }
 }
 
 

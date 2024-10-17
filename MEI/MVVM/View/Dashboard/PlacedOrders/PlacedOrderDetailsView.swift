@@ -26,179 +26,207 @@ struct PlacedOrderDetailsView: View {
     @State var isReviewPosted: Bool = false
     @State var showingAlertRaiseDisputePopUpView: Bool = false
     @State var isShowDemo: Bool = true
+    @Binding var orderID: Int
     
-    var tooltipConfig = DefaultTooltipConfig()
-        
-    init() {
-        self.tooltipConfig.backgroundColor = MeiColor.lightPink
-        self.tooltipConfig.borderColor = .clear
-        self.tooltipConfig.side = .left
-    }
+   
     
     var body: some View {
-        VStack(spacing:0) {
-            NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
-                EmptyView()
-            }
-            NavigationLink(destination: RaiseDisputeView(onSubmit: {
-                self.demoOrderStatus = 7
-                self.demoStatusUpdate()
-            }), isActive: $isActiveRaiseDisputeView) {
-                EmptyView()
-            }
-            NavigationLink(destination: RatingView(onAddReview: { isReview in
-                if isReview == true {
-                    self.isReviewPosted = true
-                    self.demoStatusUpdate()
+        ZStack {
+            VStack(spacing:0) {
+                NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
+                    EmptyView()
                 }
-            }), isActive: $isActiveRatingView) {
-                EmptyView()
-            }
-            placedOrderHeader
-            ScrollViewReader { proxy in
-                ScrollView {
-                    VStack(spacing:20) {
-                        placedOrderAmount
-                        placedOrderPersonalDetails
-                        placedOrderDetails
-                        placedOrderSummary
-                        if demoOrderStatus != 0 {
-                            placedOrderPriceAdjustments
+                NavigationLink(destination: RaiseDisputeView(onSubmit: {
+                    self.demoOrderStatus = 7
+                    self.demoStatusUpdate()
+                }), isActive: $isActiveRaiseDisputeView) {
+                    EmptyView()
+                }
+                NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, onAddReview: { isReview in
+                    if isReview == true {
+                        self.isReviewPosted = true
+                        self.demoStatusUpdate()
+                    }
+                }), isActive: $isActiveRatingView) {
+                    EmptyView()
+                }
+                placedOrderHeader
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(spacing:20) {
+                            placedOrderAmount
+                            placedOrderPersonalDetails
+                            placedOrderDetails
+                            placedOrderSummary
+                            if demoOrderStatus != 0 {
+                                placedOrderPriceAdjustments
+                            }
+                            placedOrderDelivery
+                            placedOrderAdditionalInformation
+                            VStack(spacing:20) {
+                                @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
+                                
+                                if orderStatus == .pending {
+                                    placedOrderCancelOrder
+                                } else if orderStatus == .accpeted {
+                                    if orderStatus == .paymentPending {
+                                        placedOrderPayOnlineOrder
+                                    }
+                                    placedOrderCancelOrder
+                                } else if orderStatus == .confirmed  {
+                                    placedOrderCompleteThisOrder
+                                    placedOrderNotCompleted
+                                } else if orderStatus == .userCompleted ||  orderStatus == .complete {
+                                    if viewModel.orderDetails.is_review_posted {
+                                        placedOrderReviewPosted
+                                    } else {
+                                        placedOrderAddReview
+                                    }
+                                    placedOrderRaiseDispute
+                                } else if orderStatus == .uncomplete || orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .uncomplete || orderStatus == .supplierCompleted || orderStatus == .dispute {
+                                    if viewModel.orderDetails.is_review_posted {
+                                        placedOrderReviewPosted
+                                    } else {
+                                        placedOrderAddReview
+                                    }
+                                }
+                            }.padding(.horizontal,20)
+//                            VStack(spacing:20) {
+//                                if demoOrderStatus == 0 {
+//                                    placedOrderCancelOrder
+//                                } else if demoOrderStatus == 1 {
+//                                    if isRequestOnlinePayment {
+//                                        placedOrderPayOnlineOrder
+//                                    }
+//                                    placedOrderCancelOrder
+//                                } else if demoOrderStatus == 2  {
+//                                    placedOrderCompleteThisOrder
+//                                    placedOrderNotCompleted
+//                                } else if demoOrderStatus == 6 {
+//                                    if isReviewPosted {
+//                                        placedOrderReviewPosted
+//                                    } else {
+//                                        placedOrderAddReview
+//                                    }
+//                                    placedOrderRaiseDispute
+//                                } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
+//                                    if isReviewPosted {
+//                                        placedOrderReviewPosted
+//                                    } else {
+//                                        placedOrderAddReview
+//                                    }
+//                                }
+//                            }.padding(.horizontal,20)
                         }
-                        placedOrderDelivery
-                        placedOrderAdditionalInformation
-//                        VStack(spacing:20) {
-//                            if demoOrderStatus == 0 {
-//                                placedOrderCancelOrder
-//                            } else if demoOrderStatus == 1 {
-//                                if isRequestOnlinePayment {
-//                                    placedOrderPayOnlineOrder
-//                                }
-//                                placedOrderCancelOrder
-//                            } else if demoOrderStatus == 2  {
-//                                placedOrderCompleteThisOrder
-//                                placedOrderNotCompleted
-//                            } else if demoOrderStatus == 6 {
-//                                if isReviewPosted {
-//                                    placedOrderReviewPosted
-//                                } else {
-//                                    placedOrderAddReview
-//                                }
-//                                placedOrderRaiseDispute
-//                            } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
-//                                if isReviewPosted {
-//                                    placedOrderReviewPosted
-//                                } else {
-//                                    placedOrderAddReview
-//                                }
-//                            }
-//                        }.padding(.horizontal,20)
+                    }
+                    .onAppear{
+                        self.scrollViewProxy = proxy
+                        self.demoStatusUpdate()
                     }
                 }
-                .onAppear{
-                    self.scrollViewProxy = proxy
-                    self.demoStatusUpdate()
-                }
-            }
-            VStack(spacing:20) {
-                if demoOrderStatus == 0 {
-                    placedOrderCancelOrder
-                } else if demoOrderStatus == 1 {
-                    if isRequestOnlinePayment {
-                        placedOrderPayOnlineOrder
-                    }
-                    placedOrderCancelOrder
-                } else if demoOrderStatus == 2  {
-                    placedOrderCompleteThisOrder
-                    placedOrderNotCompleted
-                } else if demoOrderStatus == 6 {
-                    if isReviewPosted {
-                        placedOrderReviewPosted
-                    } else {
-                        placedOrderAddReview
-                    }
-                    placedOrderRaiseDispute
-                } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
-                    if isReviewPosted {
-                        placedOrderReviewPosted
-                    } else {
-                        placedOrderAddReview
-                    }
-                }
-            }.padding(.all,20)
-        }
-        .navigationBarHidden(true)
-        .overlay {
-            if showingAlertRequestOnlinePayment == true {
-                additionalDeliveryFeeAlert
-            }
-//            demoPlacedOrder
-//            if isShowDemo == true {
-//                VStack {
-//                    HStack {
-//                        Spacer()
-//                        VStack {
-//                            Button(action: {
-//                                if demoOrderStatus == 0 {
-//                                    self.demoOrderStatus = 1
-//                                    self.isRequestOnlinePayment = true
-//                                    self.demoStatusUpdate()
-//                                } else if demoOrderStatus == 1 {
-//                                    self.demoOrderStatus = 2
-//                                    self.demoStatusUpdate()
-//                                }
-//                            }) {
-//                                if demoOrderStatus == 0 {
-//                                    Text("Supplier: Accpet Order with online payment")
-//                                } else {
-//                                    Text("Supplier: completed this order")
-//                                }
-//                            }
-//                            Button(action: {
-//                                if demoOrderStatus == 0 {
-//                                    self.demoOrderStatus = 1
-//                                    self.demoStatusUpdate()
-//                                    self.isShowDemo = false
-//                                    self.isShowDemo = true
-//                                } else if demoOrderStatus == 1 {
-//                                    self.demoOrderStatus = 4
-//                                    self.demoStatusUpdate()
-//                                }
-//                            }) {
-//                                if demoOrderStatus == 0 {
-//                                    Text("Supplier: Accpet Order")
-//                                } else {
-//                                    Text("Supplier: Cancel order")
-//                                }
-//                            }
-//                            if demoOrderStatus == 0 {
-//                                Button(action: {
-//                                    self.demoOrderStatus = 3
-//                                    self.demoStatusUpdate()
-//                                }) {
-//                                    Text("Supplier: Reject Order")
-//                                }
-//                            }
+//                VStack(spacing:20) {
+//                    if demoOrderStatus == 0 {
+//                        placedOrderCancelOrder
+//                    } else if demoOrderStatus == 1 {
+//                        if isRequestOnlinePayment {
+//                            placedOrderPayOnlineOrder
+//                        }
+//                        placedOrderCancelOrder
+//                    } else if demoOrderStatus == 2  {
+//                        placedOrderCompleteThisOrder
+//                        placedOrderNotCompleted
+//                    } else if demoOrderStatus == 6 {
+//                        if isReviewPosted {
+//                            placedOrderReviewPosted
+//                        } else {
+//                            placedOrderAddReview
+//                        }
+//                        placedOrderRaiseDispute
+//                    } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
+//                        if isReviewPosted {
+//                            placedOrderReviewPosted
+//                        } else {
+//                            placedOrderAddReview
 //                        }
 //                    }
-//                    Spacer()
-//                }
-//                .onAppear {
-//                    DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
-//                        self.isShowDemo = false
-//                    }
-//                }
-//            } else {
-//                EmptyView()
-//            }
-            
-            if showingAlertRaiseDisputePopUpView {
-                RaiseDisputePopUpView(actionYes: {
-                    self.showingAlertRaiseDisputePopUpView = false
-                    self.isActiveRaiseDisputeView = true
-                }, actionNo: {
-                    self.showingAlertRaiseDisputePopUpView = false
-                })
+//                }.padding(.all,20)
+            }
+            .task {
+                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+            }
+            .navigationBarHidden(true)
+            .overlay {
+                if showingAlertRequestOnlinePayment == true {
+                    additionalDeliveryFeeAlert
+                }
+                //            demoPlacedOrder
+                //            if isShowDemo == true {
+                //                VStack {
+                //                    HStack {
+                //                        Spacer()
+                //                        VStack {
+                //                            Button(action: {
+                //                                if demoOrderStatus == 0 {
+                //                                    self.demoOrderStatus = 1
+                //                                    self.isRequestOnlinePayment = true
+                //                                    self.demoStatusUpdate()
+                //                                } else if demoOrderStatus == 1 {
+                //                                    self.demoOrderStatus = 2
+                //                                    self.demoStatusUpdate()
+                //                                }
+                //                            }) {
+                //                                if demoOrderStatus == 0 {
+                //                                    Text("Supplier: Accpet Order with online payment")
+                //                                } else {
+                //                                    Text("Supplier: completed this order")
+                //                                }
+                //                            }
+                //                            Button(action: {
+                //                                if demoOrderStatus == 0 {
+                //                                    self.demoOrderStatus = 1
+                //                                    self.demoStatusUpdate()
+                //                                    self.isShowDemo = false
+                //                                    self.isShowDemo = true
+                //                                } else if demoOrderStatus == 1 {
+                //                                    self.demoOrderStatus = 4
+                //                                    self.demoStatusUpdate()
+                //                                }
+                //                            }) {
+                //                                if demoOrderStatus == 0 {
+                //                                    Text("Supplier: Accpet Order")
+                //                                } else {
+                //                                    Text("Supplier: Cancel order")
+                //                                }
+                //                            }
+                //                            if demoOrderStatus == 0 {
+                //                                Button(action: {
+                //                                    self.demoOrderStatus = 3
+                //                                    self.demoStatusUpdate()
+                //                                }) {
+                //                                    Text("Supplier: Reject Order")
+                //                                }
+                //                            }
+                //                        }
+                //                    }
+                //                    Spacer()
+                //                }
+                //                .onAppear {
+                //                    DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
+                //                        self.isShowDemo = false
+                //                    }
+                //                }
+                //            } else {
+                //                EmptyView()
+                //            }
+                
+                if showingAlertRaiseDisputePopUpView {
+                    RaiseDisputePopUpView(actionYes: {
+                        self.showingAlertRaiseDisputePopUpView = false
+                        self.isActiveRaiseDisputeView = true
+                    }, actionNo: {
+                        self.showingAlertRaiseDisputePopUpView = false
+                    })
+                }
             }
         }
     }
@@ -234,7 +262,7 @@ struct PlacedOrderDetailsView: View {
     }
     
     var placedOrderAmount: some View {
-        Text("- $50.00")
+        Text("- \(Constant.currencySymbol)\(viewModel.orderDetails.total_price, specifier: "%.2f")")
             .font(MeiFontMontserrat.semiBold(size: 24))
             .foregroundColor(MeiColor.red)
             .padding(.horizontal, 20)
@@ -258,7 +286,7 @@ struct PlacedOrderDetailsView: View {
                         Image(.iconFilledStar)
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 11, height: 11)
-                        Text("\(4.5)".underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.gray))
+                        Text("\(viewModel.orderDetails.rating)".underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.gray))
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
@@ -268,7 +296,7 @@ struct PlacedOrderDetailsView: View {
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("John Doe")")
+                    Text("\(viewModel.orderDetails.supplier_name)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -277,7 +305,7 @@ struct PlacedOrderDetailsView: View {
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("mail@dummymail.com")")
+                    Text("\(viewModel.orderDetails.supplier_email)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                         .allowsHitTesting(false)
@@ -286,7 +314,7 @@ struct PlacedOrderDetailsView: View {
                     Text(LocalizedText.booking_address_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Text("\("438 Bernhard Loaf, Lake Brigettetown, LA 32512 -7742")")
+                    Text("\(viewModel.orderDetails.booking_address)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -294,7 +322,7 @@ struct PlacedOrderDetailsView: View {
                     Text(LocalizedText.additional_directions_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Text("\("Additional directionsLorem ipsum dolor sit amet, consectetur adipisci elit. Morbi luctus ")")
+                    Text("\(viewModel.orderDetails.booking_address_additional_direction)")
                         .font(MeiFontMontserrat.semiBold(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -325,7 +353,7 @@ struct PlacedOrderDetailsView: View {
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("#307-002-123")")
+                    Text("\(viewModel.orderDetails.order_number)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -336,28 +364,28 @@ struct PlacedOrderDetailsView: View {
                     Spacer()
                     HStack(spacing:4) {
                         Rectangle()
-                            .fill(demoOrderStatusColor)
+                            .fill(OrderStatus(rawValue: viewModel.orderDetails.status)?.color ?? .clear)
                             .frame(width: 7, height: 7)
-                        Text(demoOrderStatusString)
+                        Text(OrderStatus(rawValue: viewModel.orderDetails.status)?.text ?? "")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.order_date.localized()+":")
+                    Text(LocalizedText.order_date_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("31 Jun 24")")
+                    Text("\(viewModel.orderDetails.order_date_time.formattedOrderDate)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.booking_date.localized()+":")
+                    Text(LocalizedText.booking_date_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("05 Aug 24")")
+                    Text("\(viewModel.orderDetails.booking_date_time.formattedBookingDate)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -375,8 +403,8 @@ struct PlacedOrderDetailsView: View {
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             VStack(spacing:1){
-                ForEach(0...1, id: \.self) { order in
-                    self.order(order, order)
+                ForEach(Array(viewModel.orderDetails.booking_items.enumerated()), id: \.offset) { index, order in
+                    self.order(index, order)
                 }
             }
             .background(MeiColor.lightGray)
@@ -385,7 +413,7 @@ struct PlacedOrderDetailsView: View {
         .padding(.horizontal, 20)
     }
     
-    private func order(_ index:Int,_ order: Int) -> some View {
+    private func order(_ index:Int,_ order: OrderItem) -> some View {
         HStack{
             Image(.demoIconCar)
 //            .renderingMode(.template)
@@ -399,15 +427,15 @@ struct PlacedOrderDetailsView: View {
                     .frame(width: 29, height: 29)
             }
             VStack(alignment:.leading){
-                Text("\("Driver VIP")")
+                Text("\(order.item_name)")
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.black)
-                Text((index%2 == 0) ? "\(LocalizedText.qty.localized()): \(1)" : "\(LocalizedText.service_time.localized()): \(3.5, specifier: "%.1f") \(LocalizedText.hours.localized())")
+                Text((order.item_unit == UnityMeasure.quantity.text) ? "\(LocalizedText.qty.localized()): \(order.quantity)" : "\(LocalizedText.service_time.localized()): \("\(order.hours):\(order.minutes)".formattedServiceTime) ")
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
             }
             Spacer()
-            Text("\(Constant.currencySymbol)\(10.00, specifier: "%.2f")")
+            Text("\(Constant.currencySymbol)\(order.item_price, specifier: "%.2f")")
                 .font(MeiFontMontserrat.semiBold(size: 13))
                 .foregroundColor(MeiColor.red)
         }
@@ -434,7 +462,7 @@ struct PlacedOrderDetailsView: View {
                     .offset(x:-5)
                     
             }
-            .tooltip(self.toolTipDeliveryInfo, config: tooltipConfig) {
+            .tooltip(self.toolTipDeliveryInfo, config: viewModel.tooltipConfig) {
                 Text(LocalizedText.delivery_is_not_required_for_this_order.localized())
                     .font(MeiFontMontserrat.medium(size: 8))
                     .foregroundColor(MeiColor.gray)
@@ -459,7 +487,7 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.additional_information_.localized())
                 .font(MeiFontMontserrat.bold(size: 15))
                 .foregroundColor(MeiColor.black)
-            Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia")
+            Text(viewModel.orderDetails.booking_additional_information)
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
         }
@@ -474,7 +502,7 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.reason.localized())
                 .font(MeiFontMontserrat.extraBold(size: 15))
                 .foregroundColor(MeiColor.black)
-            Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia")
+            Text(viewModel.orderDetails.cancelled_reason ?? "")
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
         }
@@ -596,7 +624,7 @@ struct PlacedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("+$\(10.00, specifier: "%.2f")")
+                        Text("+\(Constant.currencySymbol)\(viewModel.orderDetails.additional_fee, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
@@ -607,7 +635,7 @@ struct PlacedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("-$\(5.00, specifier: "%.2f")")
+                        Text("-\(Constant.currencySymbol)\(viewModel.orderDetails.discount, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
@@ -618,7 +646,7 @@ struct PlacedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("\("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim porttitor")")
+                        Text("\(viewModel.orderDetails.additional_fee_reason)")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                             .multilineTextAlignment(.trailing)
@@ -739,5 +767,5 @@ struct PlacedOrderDetailsView: View {
 }
 
 #Preview {
-    PlacedOrderDetailsView()
+    PlacedOrderDetailsView(orderID: .constant(-1))
 }

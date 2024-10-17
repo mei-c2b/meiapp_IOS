@@ -20,33 +20,23 @@ struct ReceivedOrderDetailsView: View {
     @State private var showingAlertRequestOnlinePayment: Bool = false
     @State private var toolTipDeliveryInfo: Bool = false
     @State private var scrollViewProxy: ScrollViewProxy?
-    @State private var demoOrderStatus: Int = 0
-    @State private var demoOrderStatusString: String = ""
-    @State private var demoOrderStatusColor: Color = MeiColor.orange
+//    @State private var demoOrderStatus: Int = 0
+//    @State private var demoOrderStatusString: String = ""
+//    @State private var demoOrderStatusColor: Color = MeiColor.orange
     @State var infoSize: CGSize = CGSize.zero
     @State var deliveryInfoCenter: CGPoint = CGPoint()
     @State var deliveryInfoSize: CGSize = CGSizeZero
-    
-    var tooltipConfig = DefaultTooltipConfig()
-        
-        init() {
-//            self.tooltipConfig.enableAnimation = true
-//            self.tooltipConfig.animationOffset = 10
-//            self.tooltipConfig.animationTime = 1
-            self.tooltipConfig.backgroundColor = MeiColor.lightPink
-            self.tooltipConfig.borderColor = .clear
-            self.tooltipConfig.side = .left
-        }
+    @Binding var orderID: Int
     
     var body: some View {
         VStack(spacing:0) {
             NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
                 EmptyView()
             }
-            NavigationLink(destination: RatingView(onAddReview: { isReview in
+            NavigationLink(destination: RatingView(isSupplier: true, orderID: $orderID, onAddReview: { isReview in
                 if isReview == true {
-                    self.demoOrderStatus = 5
-                    self.demoStatusUpdate()
+//                    self.demoOrderStatus = 5
+//                    self.demoStatusUpdate()
                 }
             }), isActive: $isActiveRatingView) {
                 EmptyView()
@@ -54,20 +44,37 @@ struct ReceivedOrderDetailsView: View {
             receivedOrderHeader
             ScrollViewReader { proxy in
                 ScrollView {
+                    @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
                     VStack(spacing:20) {
                         receivedOrderAmount
                         receivedOrderPersonalDetails
                         receivedOrderDetails
                         receivedOrderSummary
-                        if demoOrderStatus != 0 {
+                        if orderStatus != .pending {
                             receivedOrderPriceAdjustments
                         }
                         receivedOrderDelivery
                         receivedOrderAdditionalInformation
-                        if demoOrderStatus == 0 {
+                        if orderStatus == .pending {
                             receivedOrderTextFields
                             receivedOrderRequestOnlinePayment
                         }
+                        VStack(spacing:20) {
+                            if orderStatus == .pending || orderStatus == .paymentPending {
+                                receivedOrderAcceptOrder
+                                receivedOrderRejectOrder
+                            } else if orderStatus == .complete || orderStatus == .accpeted || orderStatus == .confirmed || orderStatus == .userCompleted {
+                                receivedOrderCompleteThisOrder
+                                receivedOrderCancelOrder
+                            } else if orderStatus == .cancelled || orderStatus == .supplierCompleted || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .rejected || orderStatus == .dispute {
+                                if viewModel.orderDetails.is_review_posted {
+                                    receivedOrderReviewPosted
+                                } else {
+                                    receivedOrderAddReview
+                                }
+                            }
+                        }.padding(.horizontal,20)
+                        
 //                        VStack(spacing:20) {
 //                            if demoOrderStatus == 0 {
 //                                receivedOrderAcceptOrder
@@ -122,7 +129,7 @@ struct ReceivedOrderDetailsView: View {
                 }
                 .onAppear{
                     self.scrollViewProxy = proxy
-                    self.demoStatusUpdate()
+//                    self.demoStatusUpdate()
                 }
             }
             // Saves the positions of the boxes to the state, so we can draw the line
@@ -131,19 +138,22 @@ struct ReceivedOrderDetailsView: View {
                 if (pref.id == "deliveryInfo") { deliveryInfoCenter = pref.absolutePosition }
               }
             }
-            VStack(spacing:20) {
-                if demoOrderStatus == 0 {
-                    receivedOrderAcceptOrder
-                    receivedOrderRejectOrder
-                } else if demoOrderStatus == 1 {
-                    receivedOrderCompleteThisOrder
-                    receivedOrderCancelOrder
-                } else if demoOrderStatus == 2 || demoOrderStatus == 4 {
-                    receivedOrderAddReview
-                } else if demoOrderStatus == 5 {
-                    receivedOrderReviewPosted
-                }
-            }.padding(.all,20)
+//            VStack(spacing:20) {
+//                if demoOrderStatus == 0 {
+//                    receivedOrderAcceptOrder
+//                    receivedOrderRejectOrder
+//                } else if demoOrderStatus == 1 {
+//                    receivedOrderCompleteThisOrder
+//                    receivedOrderCancelOrder
+//                } else if demoOrderStatus == 2 || demoOrderStatus == 4 {
+//                    receivedOrderAddReview
+//                } else if demoOrderStatus == 5 {
+//                    receivedOrderReviewPosted
+//                }
+//            }.padding(.all,20)
+        }
+        .task {
+            viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
         }
         .navigationBarHidden(true)
         .overlay {
@@ -191,7 +201,7 @@ struct ReceivedOrderDetailsView: View {
     }
     
     var receivedOrderAmount: some View {
-        Text("+ $50.00")
+        Text("+ \(Constant.currencySymbol)\(viewModel.orderDetails.total_price, specifier: "%.2f")")
             .font(MeiFontMontserrat.semiBold(size: 24))
             .foregroundColor(MeiColor.red)
             .padding(.horizontal, 20)
@@ -213,11 +223,9 @@ struct ReceivedOrderDetailsView: View {
                     Spacer()
                     HStack(spacing:4){
                         Image(.iconFilledStar)
-                        //                        .renderingMode(.template)
-                        //                        .foregroundColor(MeiColor.red)
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 11, height: 11)
-                        Text("\(4.5)".underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.gray))
+                        Text("\(viewModel.orderDetails.rating)".underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.gray))
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
@@ -227,7 +235,7 @@ struct ReceivedOrderDetailsView: View {
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("John Doe")")
+                    Text("\(viewModel.orderDetails.customer_name)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -236,7 +244,7 @@ struct ReceivedOrderDetailsView: View {
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("mail@dummymail.com")")
+                    Text("\(viewModel.orderDetails.customer_email)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                         .allowsHitTesting(false)
@@ -245,7 +253,7 @@ struct ReceivedOrderDetailsView: View {
                     Text(LocalizedText.booking_address_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Text("\("438 Bernhard Loaf, Lake Brigettetown, LA 32512 -7742")")
+                    Text("\(viewModel.orderDetails.booking_address)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -253,7 +261,7 @@ struct ReceivedOrderDetailsView: View {
                     Text(LocalizedText.additional_directions_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Text("\("Additional directionsLorem ipsum dolor sit amet, consectetur adipisci elit. Morbi luctus ")")
+                    Text("\(viewModel.orderDetails.booking_address_additional_direction)")
                         .font(MeiFontMontserrat.semiBold(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -284,7 +292,7 @@ struct ReceivedOrderDetailsView: View {
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("#307-002-123")")
+                    Text("\(viewModel.orderDetails.order_number)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -295,9 +303,9 @@ struct ReceivedOrderDetailsView: View {
                     Spacer()
                     HStack(spacing:4) {
                         Rectangle()
-                            .fill(demoOrderStatusColor)
+                            .fill(OrderStatus(rawValue: viewModel.orderDetails.status)?.color ?? .clear)
                             .frame(width: 7, height: 7)
-                        Text(demoOrderStatusString)
+                        Text(OrderStatus(rawValue: viewModel.orderDetails.status)?.text ?? "")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
@@ -307,16 +315,16 @@ struct ReceivedOrderDetailsView: View {
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("31 Jun 24")")
+                    Text("\(viewModel.orderDetails.order_date_time.formattedOrderDate)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
                 HStack(alignment:.top,spacing:10){
-                    Text(LocalizedText.booking_date.localized()+":")
+                    Text(LocalizedText.booking_date_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    Text("\("05 Aug 24")")
+                    Text("\(viewModel.orderDetails.booking_date_time.formattedBookingDate)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -334,8 +342,8 @@ struct ReceivedOrderDetailsView: View {
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             VStack(spacing:1){
-                ForEach(0...1, id: \.self) { order in
-                    self.order(order, order)
+                ForEach(Array(viewModel.orderDetails.booking_items.enumerated()), id: \.offset) { index, order in
+                    self.order(index, order)
                 }
             }
             .background(MeiColor.lightGray)
@@ -344,7 +352,7 @@ struct ReceivedOrderDetailsView: View {
         .padding(.horizontal, 20)
     }
     
-    private func order(_ index:Int,_ order: Int) -> some View {
+    private func order(_ index:Int,_ order: OrderItem) -> some View {
         HStack{
             Image(.demoIconCar)
 //            .renderingMode(.template)
@@ -358,15 +366,15 @@ struct ReceivedOrderDetailsView: View {
                     .frame(width: 29, height: 29)
             }
             VStack(alignment:.leading){
-                Text("\("Driver VIP")")
+                Text("\(order.item_name)")
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.black)
-                Text((index%2 == 0) ? "\(LocalizedText.qty.localized()): \(1)" : "\(LocalizedText.service_time.localized()): \(3.5, specifier: "%.1f") \(LocalizedText.hours.localized())")
+                Text((order.item_unit == UnityMeasure.quantity.text) ? "\(LocalizedText.qty.localized()): \(order.quantity)" : "\(LocalizedText.service_time.localized()): \("\(order.hours):\(order.minutes)".formattedServiceTime) ")
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
             }
             Spacer()
-            Text("\(Constant.currencySymbol)\(10.00, specifier: "%.2f")")
+            Text("\(Constant.currencySymbol)\(order.item_price, specifier: "%.2f")")
                 .font(MeiFontMontserrat.semiBold(size: 13))
                 .foregroundColor(MeiColor.red)
         }
@@ -384,6 +392,7 @@ struct ReceivedOrderDetailsView: View {
                 self.toolTipDeliveryInfo.toggle()
             }) {
                 Image(.iconInfo2)
+                    .resizable()
                     .renderingMode(.template)
                     .foregroundColor(MeiColor.black)
                     .aspectRatio(contentMode: .fit)
@@ -391,7 +400,7 @@ struct ReceivedOrderDetailsView: View {
                     .overlay(AbsolutePositionReader("deliveryInfo"))
                     .offset(x:5)
             }
-            .tooltip(self.toolTipDeliveryInfo, config: tooltipConfig) {
+            .tooltip(self.toolTipDeliveryInfo, config: viewModel.tooltipConfig) {
 //                            VStack{
                         Text(LocalizedText.delivery_is_not_required_for_this_order.localized())
                             .font(MeiFontMontserrat.medium(size: 8))
@@ -423,7 +432,7 @@ struct ReceivedOrderDetailsView: View {
             Text(LocalizedText.add_information_colon.localized())
                 .font(MeiFontMontserrat.bold(size: 15))
                 .foregroundColor(MeiColor.black)
-            Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia")
+            Text(viewModel.orderDetails.booking_additional_information)
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
         }
@@ -663,7 +672,7 @@ struct ReceivedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("+$\(10.00, specifier: "%.2f")")
+                        Text("+\(Constant.currencySymbol)\(viewModel.orderDetails.additional_fee, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
@@ -674,7 +683,7 @@ struct ReceivedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("-$\(5.00, specifier: "%.2f")")
+                        Text("-\(Constant.currencySymbol)\(viewModel.orderDetails.discount, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
@@ -685,7 +694,7 @@ struct ReceivedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("\("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim porttitor")")
+                        Text("\(viewModel.orderDetails.additional_fee_reason)")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                             .multilineTextAlignment(.trailing)
@@ -700,33 +709,39 @@ struct ReceivedOrderDetailsView: View {
     
     //MARK: Function
     
-    private func demoStatusUpdate() {
-        switch demoOrderStatus {
-        case 0:
-            self.demoOrderStatusString = LocalizedText.pending.localized()
-            self.demoOrderStatusColor = MeiColor.yellow
-        case 1:
-            if isRequestOnlinePayment {
-                self.demoOrderStatusString = LocalizedText.pending_payment.localized()
-            } else {
-                self.demoOrderStatusString = LocalizedText.confirmed.localized()
-            }
-            self.demoOrderStatusColor = MeiColor.yellow
-        case 2:
-            self.demoOrderStatusString = LocalizedText.completed.localized()
-            self.demoOrderStatusColor = MeiColor.green
-        case 3:
-            self.demoOrderStatusString = LocalizedText.rejected.localized()
-            self.demoOrderStatusColor = MeiColor.red
-        case 4:
-            self.demoOrderStatusString = LocalizedText.cancelled.localized()
-            self.demoOrderStatusColor = MeiColor.red
-        case 5:
-            print("check it")
-        default:
-            print("demoOrderStatus not matched.")
-        }
-    }
+//    private func demoStatusUpdate() {
+//        switch demoOrderStatus {
+//        case 0:
+//            self.demoOrderStatusString = LocalizedText.pending.localized()
+//            self.demoOrderStatusColor = MeiColor.yellow
+//        case 1:
+//            if isRequestOnlinePayment {
+//                self.demoOrderStatusString = LocalizedText.pending_payment.localized()
+//            } else {
+//                self.demoOrderStatusString = LocalizedText.confirmed.localized()
+//            }
+//            self.demoOrderStatusColor = MeiColor.yellow
+//        case 2:
+//            self.demoOrderStatusString = LocalizedText.completed.localized()
+//            self.demoOrderStatusColor = MeiColor.green
+//        case 3:
+//            self.demoOrderStatusString = LocalizedText.rejected.localized()
+//            self.demoOrderStatusColor = MeiColor.red
+//        case 4:
+//            self.demoOrderStatusString = LocalizedText.cancelled.localized()
+//            self.demoOrderStatusColor = MeiColor.red
+//        case 5:
+//            print("check it")
+//        default:
+//            print("demoOrderStatus not matched.")
+//        }
+//    }
+    
+//    func roundTwoDecimal(value: Double) -> String {
+//        var text = ""
+//        text = ("\(value, specifier: "%.2f")")
+//       return text
+//    }
     
     //MARK: Action
     
@@ -742,20 +757,20 @@ struct ReceivedOrderDetailsView: View {
     }
     
     func actionAcceptOrderButton() {
-        self.demoOrderStatus = 1
-        self.demoStatusUpdate()
+//        self.demoOrderStatus = 1
+//        self.demoStatusUpdate()
     }
     func actionRejectOrderButton() {
-        self.demoOrderStatus = 3
-        self.demoStatusUpdate()
+//        self.demoOrderStatus = 3
+//        self.demoStatusUpdate()
     }
     func actionCompleteThisOrderButton() {
-        self.demoOrderStatus = 2
-        self.demoStatusUpdate()
+//        self.demoOrderStatus = 2
+//        self.demoStatusUpdate()
     }
     func actionCancelOrderButton() {
-        self.demoOrderStatus = 4
-        self.demoStatusUpdate()
+//        self.demoOrderStatus = 4
+//        self.demoStatusUpdate()
     }
     func actionAddReviewButton() {
         self.isActiveRatingView = true
@@ -763,5 +778,5 @@ struct ReceivedOrderDetailsView: View {
 }
 
 #Preview {
-    ReceivedOrderDetailsView()
+    ReceivedOrderDetailsView(orderID: .constant(-1))
 }

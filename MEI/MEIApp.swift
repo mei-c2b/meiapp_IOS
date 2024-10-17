@@ -38,7 +38,10 @@ struct MEIApp: App {
                 case .dashboard:
                     NavigationStack{
                         DashboardView()
-//                        SupplierPortfolioView()
+                    }
+                case .showDashboard:
+                    NavigationStack{
+                        DashboardView()
                     }
                 }
             }

@@ -19,6 +19,7 @@ class AppRootManager: ObservableObject {
         case firstTimeFlow
         case authentication
         case dashboard
+        case showDashboard
     }
 
 }

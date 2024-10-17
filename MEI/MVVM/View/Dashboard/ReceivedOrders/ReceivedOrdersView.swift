@@ -18,6 +18,7 @@ struct ReceivedOrdersView: View {
     @State private var isActiveReceivedOrderDetailsView: Bool = false
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
+    @State private var orderID: Int = -1
     
     //MARK: View
     var body: some View {
@@ -29,7 +30,7 @@ struct ReceivedOrdersView: View {
                     //                }
                     guestUserReceivedOrdersView
                 } else {
-                    NavigationLink(destination: ReceivedOrderDetailsView(), isActive: $isActiveReceivedOrderDetailsView){
+                    NavigationLink(destination: ReceivedOrderDetailsView(orderID:$orderID), isActive: $isActiveReceivedOrderDetailsView){
                         EmptyView()
                     }
                     topHeaderView
@@ -305,7 +306,10 @@ struct ReceivedOrdersView: View {
             }
             .frame(minHeight: 125)
             .onTapGesture {
-                self.isActiveReceivedOrderDetailsView = true
+                orderID = order.id
+                if orderID != -1 {
+                    self.isActiveReceivedOrderDetailsView = true
+                }
             }
         }
         

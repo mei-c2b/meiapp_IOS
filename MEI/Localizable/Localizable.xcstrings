@@ -4,8 +4,15 @@
     "" : {
 
     },
-    "- $50.00" : {
-
+    "- %@%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "- %1$@%2$.2f"
+          }
+        }
+      }
     },
     "--Select--" : {
       "extractionState" : "manual",
@@ -48,8 +55,15 @@
         }
       }
     },
-    "-$%.2f" : {
-
+    "-%@%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "-%1$@%2$.2f"
+          }
+        }
+      }
     },
     "#307-002-123" : {
 
@@ -103,12 +117,12 @@
         }
       }
     },
-    "%@: %.1f %@" : {
+    "%@: %@ " : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@: %2$.1f %3$@"
+            "value" : "%1$@: %2$@ "
           }
         }
       }
@@ -146,11 +160,25 @@
     "%lld" : {
 
     },
-    "+ $50.00" : {
-
+    "+ %@%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "+ %1$@%2$.2f"
+          }
+        }
+      }
     },
-    "+$%.2f" : {
-
+    "+%@%.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "+%1$@%2$.2f"
+          }
+        }
+      }
     },
     "0" : {
 
@@ -6882,9 +6910,6 @@
       }
     },
     "Lorem ipsum dolor sit amet, consectetur adipisci amt. Lorem ipsum dolor sit amet, consectetur cin  ipsum." : {
-
-    },
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi luctus enim ac porttitor lacinia" : {
 
     },
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et ligula." : {

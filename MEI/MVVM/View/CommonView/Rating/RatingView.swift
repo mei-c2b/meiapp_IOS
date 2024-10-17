@@ -9,9 +9,9 @@ import SwiftUI
 
 struct RatingView: View {
     @Environment(\.dismiss) var dismiss
-    @State private var isAnonymous: Bool = false
-    @State private var textReview: String = ""
-    @State private var rating: Double = 2
+    @State private var viewModel = RatingViewModel()
+    @State var isSupplier: Bool
+    @Binding var orderID: Int
     
     var onAddReview: ((Bool) -> Void)?
     
@@ -33,19 +33,19 @@ struct RatingView: View {
                             .foregroundColor(MeiColor.black)
                         Spacer().frame(height: 13)
                         HStack {
-                            RatingsView(value: rating, spacing: 7, starSize: 24) { value in
-                                rating = value
+                            RatingsView(value: viewModel.rating, spacing: 7, starSize: 24) { value in
+                                viewModel.rating = value
                             }
                         }.frame(height: 23)
                         Spacer().frame(height: 50)
-                        TextEditorFieldView(text: $textReview,placeholder: LocalizedText.your_review.localized())
+                        TextEditorFieldView(text: $viewModel.textReview,placeholder: LocalizedText.your_review.localized())
                             .id(Field.reviewField)
                             .padding(.horizontal, 20)
                             .frame(height:110)
                         Spacer().frame(height: 20)
                         HStack(alignment: .top, spacing: 6) {
-                            Button(action: { isAnonymous.toggle() }) {
-                                Image(isAnonymous ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
+                            Button(action: { viewModel.isAnonymous.toggle() }) {
+                                Image(viewModel.isAnonymous ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
                                     .frame(width: 15,height: 15)
                             }
                             Text(LocalizedText.post_review_as_anonymous.localized())
@@ -119,12 +119,15 @@ struct RatingView: View {
     func actionPostReviewButton() {
         //navigate to previous open screen
         print("action post review button")
-        self.onAddReview?(true)
-        self.dismiss()
-        print(rating)
+        if viewModel.validate() {
+            viewModel.createReview(isSupplier: isSupplier, orderID: orderID) { status in
+                self.onAddReview?(status)
+                self.dismiss()
+            }
+        }
     }
 }
 
-#Preview {
-    RatingView()
-}
+//#Preview {
+//    RatingView()
+//}

@@ -61,7 +61,8 @@ struct CongratulationsView: View {
     func actionDoneButton() {
         //navigate to
         print("action done button")
-        self.isActiveDashboardView = true
+//        self.isActiveDashboardView = true
+        appRootManager.currentRoot = .showDashboard
     }
 }
 
