@@ -111,15 +111,15 @@ class SelectAppLanguageViewModel: ObservableObject {
                 DispatchQueue.main.async {
                     self.errorMessage = response?.message
                     self.isLoading = false
-                    compilation(response?.statusCode == 200 ? true : false)
                 }
+                compilation(response?.statusCode == 200 ? true : false)
             }
             failure: { error in
                 print(error)
                 DispatchQueue.main.async {
                     self.errorMessage = error
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }  

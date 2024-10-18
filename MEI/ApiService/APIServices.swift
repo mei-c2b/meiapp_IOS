@@ -804,7 +804,7 @@ struct APIServices {
         headers["content-type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         
-        APIManager.shared.callPutAPI(serverURL: ServerURL.updateBooking, headers: headers, parameters: parameters, success: { response in
+        APIManager.shared.callPutAPI(serverURL: ServerURL.updateBooking+"/\(orderID)", headers: headers, parameters: parameters, success: { response in
             print("response---- \(response)")
             do {
                 if let data = response.data {
@@ -820,10 +820,10 @@ struct APIServices {
     }   
     
     //create Review Api
-    func callCreateReview(isSupplier: Bool, orderID:Int,parameters: Parameters, success: @escaping (_ result: CreateReviewResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callCreateReview(reviewType: Int, orderID:Int,parameters: Parameters, success: @escaping (_ result: CreateReviewResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
-        let reviewType = isSupplier ? "supplier" : "customer"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         APIManager.shared.callPostAPI(serverURL: ServerURL.createReview+"/\(orderID)?reviewer_type=\(reviewType)", headers: headers, parameters: parameters, success: { response in
             print("response---- \(response)")
             do {

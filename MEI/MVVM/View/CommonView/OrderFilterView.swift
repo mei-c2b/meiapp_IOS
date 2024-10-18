@@ -19,12 +19,17 @@ struct OrderFilterView: View {
     ]
     @State var categoryHeight: CGFloat = 60
     @State private var orderNumber: String = ""
-    @State private var orderDate: String = ""
-    @State private var bookingDate: String = ""
-    
     @FocusState var isOrderNumber:Bool
     @FocusState var isOrderDate:Bool
     @FocusState var isBookingDate:Bool
+    @State var selectedOrderDate: Date = Date()
+    @State var orderDate: Date?
+    @State var orderDateString: String = ""
+    @State var selectedBookingDate: Date = Date()
+    @State var bookingDate: Date?
+    @State var bookingDateString: String = ""
+    
+
     
     var body: some View {
         GeometryReader { proxy in
@@ -98,28 +103,78 @@ struct OrderFilterView: View {
                 }, focusedField: isOrderNumber
             )
             HStack(spacing: 20.0) {
-                TextFieldWithIconButtons(
-                    titleFont: MeiFontMontserrat.semiBold(size: 14.0),
-                    title: LocalizedText.order_date.localized(),
-                    text: $orderDate,
-                    placeholder: LocalizedText.select_date___.localized(),
-                    rightButtonIcon: Image(.iconCalenderCircircle),
-                    frameRightButtonIcon: CGSize(width: 28, height:28),
-                    onRightButtonTap: {
-                        print("Show password toggle button")
-                    }, focusedField: isOrderDate
-                )
-                TextFieldWithIconButtons(
-                    titleFont: MeiFontMontserrat.semiBold(size: 14.0),
-                    title: LocalizedText.booking_date.localized(),
-                    text: $bookingDate,
-                    placeholder: LocalizedText.enter_password___.localized(),
-                    rightButtonIcon: Image(.iconCalenderCircircle),
-                    frameRightButtonIcon: CGSize(width: 28, height:28),
-                    onRightButtonTap: {
-                        print("Show password toggle button")
-                    }, focusedField: isBookingDate
-                )
+                ZStack{
+                    Rectangle().fill(.clear).overlay {
+                        HStack {
+                            Rectangle()
+                                .fill(.clear)
+                                .frame(width: 50)
+                        DatePicker(LocalizedText.select_date___.localized(),
+                                   selection: $selectedOrderDate,
+                                   in: Date()...,
+                                   displayedComponents: [.date]
+                                   
+                        )
+                        .datePickerStyle(.compact)
+                        .environment(\.locale, .init(identifier: "en_GB"))
+                        .padding(.trailing,18)
+                        .onChange(of: selectedOrderDate) { newValue in
+                            orderDate = newValue
+                            orderDateString = dateToString(newValue, formate: DateFormate.dd_MMM_yy)
+                        }
+                        }
+                        .padding(.top, 23)
+                    }
+                    TextFieldWithIconButtons(
+                        titleFont: MeiFontMontserrat.semiBold(size: 14.0),
+                        title: LocalizedText.order_date.localized(),
+                        text: $orderDateString,
+                        placeholder: LocalizedText.select_date___.localized(),
+                        rightButtonIcon: Image(.iconCalenderCircircle),
+                        frameRightButtonIcon: CGSize(width: 28, height:28),
+                        onRightButtonTap: {
+                            print("Show password toggle button")
+                        }, focusedField: isOrderDate
+                    )
+                    .background(.white)
+                    .allowsHitTesting(false)
+                }
+                ZStack {
+                    Rectangle().fill(.clear).overlay {
+                        HStack {
+                            Rectangle()
+                                .fill(.clear)
+                                .frame(width: 50)
+                            DatePicker(LocalizedText.select_date___.localized(),
+                                       selection: $selectedBookingDate,
+                                       in: Date()...,
+                                       displayedComponents: [.date]
+                                       
+                            )
+                            .datePickerStyle(.compact)
+                            .environment(\.locale, .init(identifier: "en_GB"))
+                            .padding(.trailing,18)
+                            .onChange(of: selectedOrderDate) { newValue in
+                                bookingDate = newValue
+                                bookingDateString = dateToString(newValue, formate: DateFormate.dd_MMM_yy)
+                            }
+                        }
+                        .padding(.top, 23)
+                    }
+                    TextFieldWithIconButtons(
+                        titleFont: MeiFontMontserrat.semiBold(size: 14.0),
+                        title: LocalizedText.booking_date.localized(),
+                        text: $bookingDateString,
+                        placeholder: LocalizedText.enter_password___.localized(),
+                        rightButtonIcon: Image(.iconCalenderCircircle),
+                        frameRightButtonIcon: CGSize(width: 28, height:28),
+                        onRightButtonTap: {
+                            print("Show password toggle button")
+                        }, focusedField: isBookingDate
+                    )
+                    .background(.white)
+                    .allowsHitTesting(false)
+                }
             }
         }
         .padding(.horizontal,20)

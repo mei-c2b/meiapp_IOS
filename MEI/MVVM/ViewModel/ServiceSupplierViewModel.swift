@@ -29,16 +29,16 @@ class ServiceSupplierViewModel: ObservableObject {
                     self?.isLoading = false
                     self?.serviceSupplier = response?.data ?? []
                     self?.showAlert = !((response?.statusCode ?? 0) == 200)
-                    compilation(true)
                 }
+                compilation(true)
             }
             failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = error
                     self?.isLoading = false
                     self?.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }

@@ -101,6 +101,10 @@ public class APIManager {
         return
       }
         
+        print("URL: \(url)")
+        print("header: \(headers)")
+        print("Parameters: \(parameters ?? [:])")
+        
       // Network request
         AF.request(url, method: .put, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
         .responseJSON { response in

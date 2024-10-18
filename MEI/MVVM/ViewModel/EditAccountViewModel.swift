@@ -83,15 +83,15 @@ class EditAccountViewModel: ObservableObject {
                 isLoading = false
                 errorMessage = response?.message ?? ""
                 alertMessage = response?.message ?? ""
-                compilation(response?.statusCode == 200)
             }
+            compilation(response?.statusCode == 200)
         } failure: { error in
             DispatchQueue.main.async { [self] in
                 isLoading = false
                 errorMessage = error
                 alertMessage = error
-                compilation(false)
             }
+            compilation(false)
         }
     } 
     
@@ -129,15 +129,15 @@ class EditAccountViewModel: ObservableObject {
                 latitude = Double(response?.data?.latitude ?? "") ?? 0.0
                 longitude = Double(response?.data?.longitude ?? "") ?? 0.0
                 city = response?.data?.city ?? ""
-                compilation(response?.statusCode == 200)
             }
+            compilation(response?.statusCode == 200)
         } failure: { error in
             DispatchQueue.main.async { [self] in
                 isLoading = false
                 errorMessage = error
                 alertMessage = error
-                compilation(false)
             }
+            compilation(false)
         }
     }
     

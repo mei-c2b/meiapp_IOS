@@ -99,15 +99,15 @@ class SupplierAddServiceViewModel: ObservableObject {
                     if let responseData = response?.data {
                         self?.updateCategories(categories: response?.data ?? [])
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = failureMsg
                     self?.alertMessage = failureMsg
                     self?.isLoading = false
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }
@@ -133,14 +133,14 @@ class SupplierAddServiceViewModel: ObservableObject {
                             self?.arrSelectedCategoriesString = (data.categories ?? []).map({ ("\($0.category_name ?? "") | \($0.sub_category_name ?? "")") })
                         }
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = failureMsg
-                    compilation(false)
                 }
+                compilation(false)
             }
 
         }
@@ -156,15 +156,15 @@ class SupplierAddServiceViewModel: ObservableObject {
                     self?.errorMessage = response?.message ?? ""
                     self?.alertMessage = response?.message ?? ""
                     self?.isLoading = false
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = failureMsg
                     self?.alertMessage = failureMsg
                     self?.isLoading = false
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     } 
@@ -178,15 +178,15 @@ class SupplierAddServiceViewModel: ObservableObject {
                     self?.errorMessage = response?.message ?? ""
                     self?.alertMessage = response?.message ?? ""
                     self?.isLoading = false
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = failureMsg
                     self?.alertMessage = failureMsg
                     self?.isLoading = false
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }

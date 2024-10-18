@@ -202,6 +202,7 @@ struct AccountView: View {
                                     ProgressView()
                                 }
                             }
+                            .frame(width: 103, height: 103)
                                 .background(MeiColor.white)
                                 .clipShape(Circle())
                                 .overlay {

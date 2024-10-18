@@ -29,142 +29,148 @@ struct ReceivedOrderDetailsView: View {
     @Binding var orderID: Int
     
     var body: some View {
-        VStack(spacing:0) {
-            NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
-                EmptyView()
-            }
-            NavigationLink(destination: RatingView(isSupplier: true, orderID: $orderID, onAddReview: { isReview in
-                if isReview == true {
-//                    self.demoOrderStatus = 5
-//                    self.demoStatusUpdate()
+        ZStack {
+            VStack(spacing:0) {
+                NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
+                    EmptyView()
                 }
-            }), isActive: $isActiveRatingView) {
-                EmptyView()
-            }
-            receivedOrderHeader
-            ScrollViewReader { proxy in
-                ScrollView {
-                    @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
-                    VStack(spacing:20) {
-                        receivedOrderAmount
-                        receivedOrderPersonalDetails
-                        receivedOrderDetails
-                        receivedOrderSummary
-                        if orderStatus != .pending {
-                            receivedOrderPriceAdjustments
-                        }
-                        receivedOrderDelivery
-                        receivedOrderAdditionalInformation
-                        if orderStatus == .pending {
-                            receivedOrderTextFields
-                            receivedOrderRequestOnlinePayment
-                        }
+                NavigationLink(destination: RatingView(isSupplier: true, orderID: $orderID, onAddReview: { isReview in
+                    if isReview == true {
+                        //                    self.demoOrderStatus = 5
+                        //                    self.demoStatusUpdate()
+                    }
+                }), isActive: $isActiveRatingView) {
+                    EmptyView()
+                }
+                receivedOrderHeader
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
                         VStack(spacing:20) {
-                            if orderStatus == .pending || orderStatus == .paymentPending {
-                                receivedOrderAcceptOrder
-                                receivedOrderRejectOrder
-                            } else if orderStatus == .complete || orderStatus == .accpeted || orderStatus == .confirmed || orderStatus == .userCompleted {
-                                receivedOrderCompleteThisOrder
-                                receivedOrderCancelOrder
-                            } else if orderStatus == .cancelled || orderStatus == .supplierCompleted || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .rejected || orderStatus == .dispute {
-                                if viewModel.orderDetails.is_review_posted {
-                                    receivedOrderReviewPosted
-                                } else {
-                                    receivedOrderAddReview
-                                }
+                            receivedOrderAmount
+                            receivedOrderPersonalDetails
+                            receivedOrderDetails
+                            receivedOrderSummary
+                            if  viewModel.orderDetails.payment_mode == PaymentMode.online.text {
+                                receivedOrderPriceAdjustments
                             }
-                        }.padding(.horizontal,20)
-                        
-//                        VStack(spacing:20) {
-//                            if demoOrderStatus == 0 {
-//                                receivedOrderAcceptOrder
-//                                receivedOrderRejectOrder
-//                            } else if demoOrderStatus == 1 {
-//                                receivedOrderCompleteThisOrder
-//                                receivedOrderCancelOrder
-//                            } else if demoOrderStatus == 2 || demoOrderStatus == 4 {
-//                                receivedOrderAddReview
-//                            } else if demoOrderStatus == 5 {
-//                                receivedOrderReviewPosted
-//                            }
-//                        }.padding(.horizontal,20)
-                      
-                    }
-                    
-                    .overlay {
-                        Group {
-                            VStack(spacing:0) {
-                                HStack {
-                                    Spacer()
-                                    VStack{
-                                        Text(LocalizedText.delivery_is_not_required_for_this_order.localized())
-                                            .font(MeiFontMontserrat.medium(size: 8))
-                                            .foregroundColor(MeiColor.gray)
+                            receivedOrderDelivery
+                            receivedOrderAdditionalInformation
+                            if  viewModel.orderDetails.payment_mode == PaymentMode.offline.text && orderStatus == .pending {
+                                receivedOrderTextFields
+                                receivedOrderRequestOnlinePayment
+                            }
+                            VStack(spacing:20) {
+                                if orderStatus == .pending || orderStatus == .paymentPending || orderStatus == .complete {
+                                    receivedOrderAcceptOrder
+                                    receivedOrderRejectOrder
+                                } else if orderStatus == .accpeted || orderStatus == .confirmed || orderStatus == .userCompleted {
+                                    receivedOrderCompleteThisOrder
+                                    receivedOrderCancelOrder
+                                } else if orderStatus == .cancelled || orderStatus == .supplierCompleted || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .rejected || orderStatus == .dispute || orderStatus == .uncomplete {
+                                    if viewModel.orderDetails.is_review_posted {
+                                        receivedOrderReviewPosted
+                                    } else {
+                                        receivedOrderAddReview
                                     }
-                                    .padding(.all,6)
-                                    .frame(width: 107)
-                                    .background(MeiColor.lightPink)
-                                    .cornerRadius(7)
-                                    .readSize(onChange: { size in
-//                                        self.infoSize = size
-                                    })
-                                    
                                 }
-                                HStack {
-                                    Spacer()
-                                    Triangle()
-                                        .fill(MeiColor.lightPink)
-                                        .frame(width: 20, height: 15)
-                                        .rotationEffect(Angle(degrees: 180))
-                                }
-                                .padding(.horizontal, 20)
-                            }
+                            }.padding(.horizontal,20)
+                            Spacer()
+                            
+                            //                        VStack(spacing:20) {
+                            //                            if demoOrderStatus == 0 {
+                            //                                receivedOrderAcceptOrder
+                            //                                receivedOrderRejectOrder
+                            //                            } else if demoOrderStatus == 1 {
+                            //                                receivedOrderCompleteThisOrder
+                            //                                receivedOrderCancelOrder
+                            //                            } else if demoOrderStatus == 2 || demoOrderStatus == 4 {
+                            //                                receivedOrderAddReview
+                            //                            } else if demoOrderStatus == 5 {
+                            //                                receivedOrderReviewPosted
+                            //                            }
+                            //                        }.padding(.horizontal,20)
+                            
                         }
-                        .readSize(onChange: { size in
-                            deliveryInfoSize = size
-                        })
-                        .offset(y: -(deliveryInfoCenter.y - deliveryInfoSize.height))
-                        .padding(.horizontal, 20)
+                        
+                        .overlay {
+                            Group {
+                                VStack(spacing:0) {
+                                    HStack {
+                                        Spacer()
+                                        VStack{
+                                            Text(LocalizedText.delivery_is_not_required_for_this_order.localized())
+                                                .font(MeiFontMontserrat.medium(size: 8))
+                                                .foregroundColor(MeiColor.gray)
+                                        }
+                                        .padding(.all,6)
+                                        .frame(width: 107)
+                                        .background(MeiColor.lightPink)
+                                        .cornerRadius(7)
+                                        .readSize(onChange: { size in
+                                            //                                        self.infoSize = size
+                                        })
+                                        
+                                    }
+                                    HStack {
+                                        Spacer()
+                                        Triangle()
+                                            .fill(MeiColor.lightPink)
+                                            .frame(width: 20, height: 15)
+                                            .rotationEffect(Angle(degrees: 180))
+                                    }
+                                    .padding(.horizontal, 20)
+                                }
+                            }
+                            .readSize(onChange: { size in
+                                deliveryInfoSize = size
+                            })
+                            .offset(y: -(deliveryInfoCenter.y - deliveryInfoSize.height))
+                            .padding(.horizontal, 20)
+                        }
+                    }
+                    .onAppear{
+                        self.scrollViewProxy = proxy
+                        //                    self.demoStatusUpdate()
                     }
                 }
-                .onAppear{
-                    self.scrollViewProxy = proxy
-//                    self.demoStatusUpdate()
+                // Saves the positions of the boxes to the state, so we can draw the line
+                .onPreferenceChange(AbsolutePositionKey.self) { preferences in
+                    for pref in preferences {
+                        if (pref.id == "deliveryInfo") { deliveryInfoCenter = pref.absolutePosition }
+                    }
+                }
+                //            VStack(spacing:20) {
+                //                if demoOrderStatus == 0 {
+                //                    receivedOrderAcceptOrder
+                //                    receivedOrderRejectOrder
+                //                } else if demoOrderStatus == 1 {
+                //                    receivedOrderCompleteThisOrder
+                //                    receivedOrderCancelOrder
+                //                } else if demoOrderStatus == 2 || demoOrderStatus == 4 {
+                //                    receivedOrderAddReview
+                //                } else if demoOrderStatus == 5 {
+                //                    receivedOrderReviewPosted
+                //                }
+                //            }.padding(.all,20)
+            }
+            .task {
+                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+            }
+            .navigationBarHidden(true)
+            .overlay {
+                if showingAlertRequestOnlinePayment == true {
+                    AdditionalDeliveryFeePopUpView(message:LocalizedAlertText.additional_fees_for_administrative_and_payment_gateway_services_will_be_applied_to_your_account.localized(), actionYes: {
+                        self.isRequestOnlinePayment = true
+                        self.showingAlertRequestOnlinePayment = false
+                    }, actionNo: {
+                        self.isRequestOnlinePayment = false
+                        self.showingAlertRequestOnlinePayment = false
+                    })
                 }
             }
-            // Saves the positions of the boxes to the state, so we can draw the line
-            .onPreferenceChange(AbsolutePositionKey.self) { preferences in
-              for pref in preferences {
-                if (pref.id == "deliveryInfo") { deliveryInfoCenter = pref.absolutePosition }
-              }
-            }
-//            VStack(spacing:20) {
-//                if demoOrderStatus == 0 {
-//                    receivedOrderAcceptOrder
-//                    receivedOrderRejectOrder
-//                } else if demoOrderStatus == 1 {
-//                    receivedOrderCompleteThisOrder
-//                    receivedOrderCancelOrder
-//                } else if demoOrderStatus == 2 || demoOrderStatus == 4 {
-//                    receivedOrderAddReview
-//                } else if demoOrderStatus == 5 {
-//                    receivedOrderReviewPosted
-//                }
-//            }.padding(.all,20)
-        }
-        .task {
-            viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
-        }
-        .navigationBarHidden(true)
-        .overlay {
-            if showingAlertRequestOnlinePayment == true {
-                AdditionalDeliveryFeePopUpView(message:LocalizedAlertText.additional_fees_for_administrative_and_payment_gateway_services_will_be_applied_to_your_account.localized(), actionYes: {
-                    self.isRequestOnlinePayment = true
-                    self.showingAlertRequestOnlinePayment = false
-                }, actionNo: {
-                    self.isRequestOnlinePayment = false
-                    self.showingAlertRequestOnlinePayment = false
-                })
+            if viewModel.isLoading {
+                SpinnerView()
             }
         }
     }
@@ -759,18 +765,22 @@ struct ReceivedOrderDetailsView: View {
     func actionAcceptOrderButton() {
 //        self.demoOrderStatus = 1
 //        self.demoStatusUpdate()
+        viewModel.updateOrderDetail(orderID: orderID, status: .accpeted) { status in }
     }
     func actionRejectOrderButton() {
 //        self.demoOrderStatus = 3
 //        self.demoStatusUpdate()
+        viewModel.updateOrderDetail(orderID: orderID, status: .rejected) { status in }
     }
     func actionCompleteThisOrderButton() {
 //        self.demoOrderStatus = 2
 //        self.demoStatusUpdate()
+        viewModel.updateOrderDetail(orderID: orderID, status: .supplierCompleted) { status in }
     }
     func actionCancelOrderButton() {
 //        self.demoOrderStatus = 4
 //        self.demoStatusUpdate()
+        viewModel.updateOrderDetail(orderID: orderID, status: .cancelled) { status in }
     }
     func actionAddReviewButton() {
         self.isActiveRatingView = true

@@ -30,13 +30,13 @@ class BankDetailsViewModel: ObservableObject {
                     self?.errorMessage = response?.message
                     self?.isLoading = false
                     self?.showAlert = !((response?.statusCode ?? 0) == 200)
-                    if response?.statusCode == 200 {
-                        self?.callCreateAccountLinkApi(accountID: response?.account_id ?? "") { status, accountLinkUrl in
-                            compilation(status, accountLinkUrl)
-                        }
-                    } else {
-                        compilation(response?.statusCode == 200 ? true : false, nil)
+                }
+                if response?.statusCode == 200 {
+                    self.callCreateAccountLinkApi(accountID: response?.account_id ?? "") { status, accountLinkUrl in
+                        compilation(status, accountLinkUrl)
                     }
+                } else {
+                    compilation(response?.statusCode == 200 ? true : false, nil)
                 }
             }
             failure: { error in
@@ -44,8 +44,8 @@ class BankDetailsViewModel: ObservableObject {
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = error
                     self?.showAlert = true
-                    compilation(false, nil)
                 }
+                compilation(false, nil)
             }
         }
     }
@@ -58,18 +58,18 @@ class BankDetailsViewModel: ObservableObject {
                     self?.errorMessage = response?.message
                     self?.isLoading = false
                     self?.showAlert = !((response?.statusCode ?? 0) == 200)
-                    let urlString: String = response?.account_link ?? ""
-                    let accountLinkUrl: URL? = URL(string: urlString)
-                    compilation(response?.statusCode == 200 ? true : false, accountLinkUrl)
                 }
+                let urlString: String = response?.account_link ?? ""
+                let accountLinkUrl: URL? = URL(string: urlString)
+                compilation(response?.statusCode == 200 ? true : false, accountLinkUrl)
             }
             failure: { error in
                 print(error)
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = error
                     self?.showAlert = true
-                    compilation(false, nil)
                 }
+                compilation(false, nil)
             }
         }
     }
@@ -82,16 +82,16 @@ class BankDetailsViewModel: ObservableObject {
                     self?.errorMessage = response?.message
                     self?.isLoading = false
                     self?.showAlert = !((response?.statusCode ?? 0) == 200)
-                    compilation(response?.statusCode == 200 ? true : false)
                 }
+                compilation(response?.statusCode == 200 ? true : false)
             }
             failure: { error in
                 print(error)
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = error
                     self?.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }

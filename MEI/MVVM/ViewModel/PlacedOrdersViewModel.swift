@@ -35,15 +35,15 @@ class PlacedOrdersViewModel: ObservableObject {
                         }
                     }
                     self?.showAlert = !(response?.statusCode == 200)
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             }, failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = error
                     self?.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
             })
         }
     }

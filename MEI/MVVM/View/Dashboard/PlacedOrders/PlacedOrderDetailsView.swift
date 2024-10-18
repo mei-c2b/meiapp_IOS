@@ -19,9 +19,9 @@ struct PlacedOrderDetailsView: View {
     @State private var showingAlertRequestOnlinePayment: Bool = false
     @State private var toolTipDeliveryInfo: Bool = false
     @State private var scrollViewProxy: ScrollViewProxy?
-    @State private var demoOrderStatus: Int = 0
-    @State private var demoOrderStatusString: String = ""
-    @State private var demoOrderStatusColor: Color = MeiColor.orange
+//    @State private var demoOrderStatus: Int = 0
+//    @State private var demoOrderStatusString: String = ""
+//    @State private var demoOrderStatusColor: Color = MeiColor.orange
     @State var infoSize: CGSize = CGSize.zero
     @State var isReviewPosted: Bool = false
     @State var showingAlertRaiseDisputePopUpView: Bool = false
@@ -37,15 +37,15 @@ struct PlacedOrderDetailsView: View {
                     EmptyView()
                 }
                 NavigationLink(destination: RaiseDisputeView(onSubmit: {
-                    self.demoOrderStatus = 7
-                    self.demoStatusUpdate()
+//                    self.demoOrderStatus = 7
+//                    self.demoStatusUpdate()
                 }), isActive: $isActiveRaiseDisputeView) {
                     EmptyView()
                 }
                 NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, onAddReview: { isReview in
                     if isReview == true {
                         self.isReviewPosted = true
-                        self.demoStatusUpdate()
+//                        self.demoStatusUpdate()
                     }
                 }), isActive: $isActiveRatingView) {
                     EmptyView()
@@ -54,36 +54,36 @@ struct PlacedOrderDetailsView: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         VStack(spacing:20) {
+                            @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
                             placedOrderAmount
                             placedOrderPersonalDetails
                             placedOrderDetails
                             placedOrderSummary
-                            if demoOrderStatus != 0 {
+                            if viewModel.orderDetails.payment_mode != PaymentMode.offline.text || orderStatus == .cancelled {
                                 placedOrderPriceAdjustments
                             }
                             placedOrderDelivery
                             placedOrderAdditionalInformation
                             VStack(spacing:20) {
-                                @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
-                                
+                              
                                 if orderStatus == .pending {
                                     placedOrderCancelOrder
-                                } else if orderStatus == .accpeted {
-                                    if orderStatus == .paymentPending {
-                                        placedOrderPayOnlineOrder
-                                    }
+                                } else if orderStatus == .paymentPending {
+                                    placedOrderPayOnlineOrder
                                     placedOrderCancelOrder
-                                } else if orderStatus == .confirmed  {
+                                } else if orderStatus == .complete  {
+                                    
+                                } else if orderStatus == .confirmed || orderStatus == .accpeted || orderStatus == .supplierCompleted {
                                     placedOrderCompleteThisOrder
                                     placedOrderNotCompleted
-                                } else if orderStatus == .userCompleted ||  orderStatus == .complete {
+                                } else if orderStatus == .uncomplete {
                                     if viewModel.orderDetails.is_review_posted {
                                         placedOrderReviewPosted
                                     } else {
                                         placedOrderAddReview
                                     }
                                     placedOrderRaiseDispute
-                                } else if orderStatus == .uncomplete || orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .uncomplete || orderStatus == .supplierCompleted || orderStatus == .dispute {
+                                } else if orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted || orderStatus == .dispute {
                                     if viewModel.orderDetails.is_review_posted {
                                         placedOrderReviewPosted
                                     } else {
@@ -91,6 +91,8 @@ struct PlacedOrderDetailsView: View {
                                     }
                                 }
                             }.padding(.horizontal,20)
+                            
+                            Spacer()
 //                            VStack(spacing:20) {
 //                                if demoOrderStatus == 0 {
 //                                    placedOrderCancelOrder
@@ -121,7 +123,7 @@ struct PlacedOrderDetailsView: View {
                     }
                     .onAppear{
                         self.scrollViewProxy = proxy
-                        self.demoStatusUpdate()
+//                        self.demoStatusUpdate()
                     }
                 }
 //                VStack(spacing:20) {
@@ -227,6 +229,9 @@ struct PlacedOrderDetailsView: View {
                         self.showingAlertRaiseDisputePopUpView = false
                     })
                 }
+            }
+            if viewModel.isLoading {
+                SpinnerView()
             }
         }
     }
@@ -673,45 +678,45 @@ struct PlacedOrderDetailsView: View {
     
     //MARK: Function
     
-    private func demoStatusUpdate() {
-        switch demoOrderStatus {
-        case 0:
-            self.demoOrderStatusString = LocalizedText.pending.localized()
-            self.demoOrderStatusColor = MeiColor.yellow
-        case 1:
-            if isRequestOnlinePayment && ispayedOnlinePayment == false {
-                self.demoOrderStatusString = LocalizedText.pending_payment.localized()
-            } else {
-                self.demoOrderStatusString = LocalizedText.confirmed.localized()
-            }
-            self.demoOrderStatusColor = MeiColor.yellow
-        case 2:
-            print("Supplier: completed this order")
-        case 3:
-            self.demoOrderStatusString = LocalizedText.rejected.localized()
-            self.demoOrderStatusColor = MeiColor.red
-        case 4:
-            print("Supplier: cancel order")
-            self.demoOrderStatusString = LocalizedText.cancelled.localized()
-            self.demoOrderStatusColor = MeiColor.red
-        case 5:
-            print("Supplier: add review to customer")
-        case 6:
-            self.demoOrderStatusString = LocalizedText.in_complete.localized()
-            self.demoOrderStatusColor = MeiColor.yellow
-        case 7:
-            self.demoOrderStatusString = LocalizedText.in_dispute.localized()
-            self.demoOrderStatusColor = MeiColor.red
-        case 8:
-            self.demoOrderStatusString = LocalizedText.completed.localized()
-            self.demoOrderStatusColor = MeiColor.green
-        case 9:
-            self.demoOrderStatusString = LocalizedText.cancelled.localized()
-            self.demoOrderStatusColor = MeiColor.red
-        default:
-            print("demoOrderStatus not matched.")
-        }
-    }
+//    private func demoStatusUpdate() {
+//        switch demoOrderStatus {
+//        case 0:
+//            self.demoOrderStatusString = LocalizedText.pending.localized()
+//            self.demoOrderStatusColor = MeiColor.yellow
+//        case 1:
+//            if isRequestOnlinePayment && ispayedOnlinePayment == false {
+//                self.demoOrderStatusString = LocalizedText.pending_payment.localized()
+//            } else {
+//                self.demoOrderStatusString = LocalizedText.confirmed.localized()
+//            }
+//            self.demoOrderStatusColor = MeiColor.yellow
+//        case 2:
+//            print("Supplier: completed this order")
+//        case 3:
+//            self.demoOrderStatusString = LocalizedText.rejected.localized()
+//            self.demoOrderStatusColor = MeiColor.red
+//        case 4:
+//            print("Supplier: cancel order")
+//            self.demoOrderStatusString = LocalizedText.cancelled.localized()
+//            self.demoOrderStatusColor = MeiColor.red
+//        case 5:
+//            print("Supplier: add review to customer")
+//        case 6:
+//            self.demoOrderStatusString = LocalizedText.in_complete.localized()
+//            self.demoOrderStatusColor = MeiColor.yellow
+//        case 7:
+//            self.demoOrderStatusString = LocalizedText.in_dispute.localized()
+//            self.demoOrderStatusColor = MeiColor.red
+//        case 8:
+//            self.demoOrderStatusString = LocalizedText.completed.localized()
+//            self.demoOrderStatusColor = MeiColor.green
+//        case 9:
+//            self.demoOrderStatusString = LocalizedText.cancelled.localized()
+//            self.demoOrderStatusColor = MeiColor.red
+//        default:
+//            print("demoOrderStatus not matched.")
+//        }
+//    }
     
     var additionalDeliveryFeeAlert: some View {
         AdditionalDeliveryFeePopUpView(message:LocalizedAlertText.additional_fees_for_administrative_and_payment_gateway_services_will_be_applied_to_your_account, actionYes: {
@@ -737,28 +742,33 @@ struct PlacedOrderDetailsView: View {
     }
     
     func actionPayOnlineButton() {
-        self.ispayedOnlinePayment = true
-        self.demoStatusUpdate()
-        self.isShowDemo = true
+//        self.ispayedOnlinePayment = true
+//        self.demoStatusUpdate()
+//        self.isShowDemo = true
+        viewModel.updateOrderDetail(orderID: orderID, status: .complete) { status in }
     }
     
     func actionCompleteThisOrderButton() {
-        self.demoOrderStatus = 8
-        self.demoStatusUpdate()
+//        self.demoOrderStatus = 8
+//        self.demoStatusUpdate()
+        viewModel.updateOrderDetail(orderID: orderID, status: .userCompleted) { status in }
     }
     
     func actionCancelOrderButton() {
-        self.demoOrderStatus = 9
-        self.demoStatusUpdate()
+//        self.demoOrderStatus = 9
+//        self.demoStatusUpdate()
+        viewModel.updateOrderDetail(orderID: orderID, status: .cancelled) { status in }
     }
     
     func actionOrderRaiseDisputeButton() {
-        self.showingAlertRaiseDisputePopUpView = true
+//        self.showingAlertRaiseDisputePopUpView = true
+        viewModel.updateOrderDetail(orderID: orderID, status: .dispute) { status in }
     }
     
     func actionOrderNotCompletedButton() {
-        self.demoOrderStatus = 6
-        self.demoStatusUpdate()
+//        self.demoOrderStatus = 6
+//        self.demoStatusUpdate()
+        viewModel.updateOrderDetail(orderID: orderID, status: .uncomplete) { status in }
     }
     
     func actionAddReviewButton() {

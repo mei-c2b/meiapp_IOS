@@ -26,14 +26,14 @@ class AccountViewModel: ObservableObject {
                         Prefs.shared.isAccessToken = ""
                         Prefs.shared.isAccessTokenType = ""
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async {  [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = error
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }
@@ -62,15 +62,15 @@ class AccountViewModel: ObservableObject {
                         Prefs.shared.isSupplierAccount = response?.data?.is_supplier ?? false
                     }
                     self.showAlert = !(response?.statusCode == 200)
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
                     self.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }

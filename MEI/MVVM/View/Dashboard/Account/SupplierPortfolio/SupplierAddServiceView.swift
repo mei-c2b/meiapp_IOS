@@ -248,13 +248,13 @@ struct SupplierAddServiceView: View {
                                 .toolbar {
                                     if isQuantityFocused {
                                         ToolbarItemGroup(placement: .keyboard) {
-                                            HStack{
+//                                            HStack{
                                                 Spacer()
                                                 Button("Done") {
                                                     isQuantityFocused = false
                                                 }
-                                            }
-                                            .padding()
+//                                            }
+//                                            .padding()
                                         }
                                     }
                                 }
@@ -293,13 +293,13 @@ struct SupplierAddServiceView: View {
                                 .toolbar {
                                    if isPriceFocused {
                                         ToolbarItemGroup(placement: .keyboard) {
-                                            HStack{
+//                                            HStack{
                                                 Spacer()
                                                 Button("Done") {
                                                     isPriceFocused = false
                                                 }
-                                            }
-                                            .padding()
+//                                            }
+//                                            .padding()
                                         }
                                     }
                                 }

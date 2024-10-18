@@ -23,14 +23,14 @@ class MyPortfolioViewModel: ObservableObject {
                     if response?.statusCode == 200 {
                         self?.portfolio = response?.data ?? []
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = failureMsg
-                    compilation(false)
                 }
+                compilation(false)
             }
 
         }

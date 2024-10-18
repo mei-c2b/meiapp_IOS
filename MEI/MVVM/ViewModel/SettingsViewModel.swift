@@ -62,8 +62,8 @@ class SettingsViewModel: ObservableObject {
                 print(error)
                 DispatchQueue.main.async {
                     self.errorMessage = error
-                    compilation(false, error)
                 }
+                compilation(false, error)
             }
         }
     }
@@ -90,16 +90,16 @@ class SettingsViewModel: ObservableObject {
                     if response?.statusCode == 200 {
                         Prefs.shared.isSendPushNotification = toggle
                     }
-                    compilation(response?.statusCode == 200 ? true : false)
                 }
+                compilation(response?.statusCode == 200 ? true : false)
             }
             failure: { error in
                 print(error)
                 DispatchQueue.main.async {
                     self.errorMessage = error
                     self.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }

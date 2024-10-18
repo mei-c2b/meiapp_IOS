@@ -160,15 +160,15 @@ class SupplierSlotScheduleViewModel: ObservableObject {
                     self?.alertMessage = response?.message ?? ""
                     self?.errorMessage = response?.message ?? ""
                     self?.isLoading = false
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.alertMessage = failureMsg
                     self?.errorMessage = failureMsg
                     self?.isLoading = false
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }

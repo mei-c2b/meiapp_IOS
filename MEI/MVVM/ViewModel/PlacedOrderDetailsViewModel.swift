@@ -40,17 +40,45 @@ class PlacedOrderDetailsViewModel: ObservableObject {
                         }
                     }
                     self?.showAlert = !(response?.statusCode == 200)
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             }, failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = error
                     self?.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
             })
         }
     }
     
+    func updateOrderDetail(orderID: Int, status: OrderStatus, compilation: @escaping (_ status: Bool) -> Void) {
+        let requestDict: [String : Any] = ["additional_fee":orderDetails.additional_fee,"discount":orderDetails.discount,"additional_fee_reason":orderDetails.additional_fee_reason,"payment_mode":orderDetails.payment_mode,"status":status.rawValue]
+        Task {
+            isLoading = true
+            APIServices.shared.callUpdateBooking(orderID: orderID, parameters: requestDict, success: { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        if let data = response?.data {
+                            self?.actualOrderDetails = data
+                            self?.orderDetails = data
+                        }
+                    }
+                    self?.showAlert = !(response?.statusCode == 200)
+                }
+                compilation(response?.statusCode == 200)
+            }, failure: { error in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                    self?.showAlert = true
+                }
+                compilation(false)
+            })
+        }
+    }
+
 }

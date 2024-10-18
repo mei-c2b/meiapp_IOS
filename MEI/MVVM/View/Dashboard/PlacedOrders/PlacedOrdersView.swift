@@ -277,7 +277,6 @@ struct PlacedOrdersView: View {
                                 .foregroundStyle(MeiColor.gray)
                             Spacer()
                         }
-
                         HStack(alignment:.top,spacing:2) {
                                 Text(LocalizedText.booking_date_colon.localized())
                                     .font(MeiFontMontserrat.semiBold(size: 13))

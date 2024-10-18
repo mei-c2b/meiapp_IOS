@@ -558,8 +558,6 @@ func getTagByGender(_ tag: String?) -> Int {
     }
 }
 
-
-
 enum OrderStatus: String {
     case pending = "pending"
     case accpeted = "accepted"
@@ -577,7 +575,7 @@ enum OrderStatus: String {
 }
 
 extension OrderStatus {
-    var text: String {
+    var text: String { // Localized text
         switch self {
         case .accpeted:
             return LocalizedText.accepted.localized()//"Accpeted"
@@ -691,6 +689,25 @@ enum UnityMeasure: Int {
     }
 }
 
+enum PaymentMode: String {
+    case offline = "offline"
+    case online = "online"
+    
+    var text: String {
+        return "\(self.rawValue)"
+    }
+}
+
+enum ReviewType: Int {
+    case supplier = 0
+    case customer = 1
+    
+    var text: String {
+        return "\(self.rawValue)"
+    }
+}
+
+
 //let provideAPIKey = "AIzaSyBFvxU1iHzA1HWiE22TP91oLvPn0ULGzfo"
 let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"
 
@@ -698,6 +715,7 @@ let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"
 struct DateFormate {
     static let dd_MMM_yy_Line_HHColonmm = "dd MMM yy | HH:mm"
     static let dd_MMM_yy_HHColonmm = "dd MMM yy HH:mm"
+    static let dd_MMM_yy = "dd MMM yy"
 }
 
 //fun cancelOrder(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {

@@ -29,16 +29,16 @@ class BookingViewModel: ObservableObject {
                         }
                     }
                     self?.showAlert = !((response?.statusCode ?? 0) == 200)
-                    compilation((response?.statusCode ?? 0) == 200)
                 }
+                compilation((response?.statusCode ?? 0) == 200)
             }
             failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = error.description
                     self?.isLoading = false
                     self?.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
                 print(error)
             }
         }

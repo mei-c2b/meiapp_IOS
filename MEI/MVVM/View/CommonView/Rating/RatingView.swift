@@ -9,59 +9,70 @@ import SwiftUI
 
 struct RatingView: View {
     @Environment(\.dismiss) var dismiss
-    @State private var viewModel = RatingViewModel()
+    @StateObject private var viewModel = RatingViewModel()
     @State var isSupplier: Bool
     @Binding var orderID: Int
     
     var onAddReview: ((Bool) -> Void)?
     
     var body: some View {
-        VStack(alignment: .center) {
-            ratingHeader
-            GeometryReader { geometry in
-                ScrollView {
-                    VStack {
-                        Spacer().frame(height: 40)
-                        HStack {
-                            Image(.placeholderStar)
-                                .aspectRatio(contentMode: .fit)
-                        }
-                        .frame(height: 114)
-                        Spacer().frame(height: 60)
-                        Text(LocalizedText.give_your_rating.localized())
-                            .font(MeiFontMontserrat.bold(size: 15))
-                            .foregroundColor(MeiColor.black)
-                        Spacer().frame(height: 13)
-                        HStack {
-                            RatingsView(value: viewModel.rating, spacing: 7, starSize: 24) { value in
-                                viewModel.rating = value
+        ZStack {
+            VStack(alignment: .center) {
+                ratingHeader
+                GeometryReader { geometry in
+                    ScrollView {
+                        VStack {
+                            Spacer().frame(height: 40)
+                            HStack {
+                                Image(.placeholderStar)
+                                    .aspectRatio(contentMode: .fit)
                             }
-                        }.frame(height: 23)
-                        Spacer().frame(height: 50)
-                        TextEditorFieldView(text: $viewModel.textReview,placeholder: LocalizedText.your_review.localized())
-                            .id(Field.reviewField)
+                            .frame(height: 114)
+                            Spacer().frame(height: 60)
+                            Text(LocalizedText.give_your_rating.localized())
+                                .font(MeiFontMontserrat.bold(size: 15))
+                                .foregroundColor(MeiColor.black)
+                            Spacer().frame(height: 13)
+                            HStack {
+                                RatingsView(value: viewModel.rating, spacing: 7, starSize: 24) { value in
+                                    viewModel.rating = value
+                                }
+                            }.frame(height: 23)
+                            Spacer().frame(height: 50)
+                            TextEditorFieldView(text: $viewModel.textReview,placeholder: LocalizedText.your_review.localized())
+                                .id(Field.reviewField)
+                                .padding(.horizontal, 20)
+                                .frame(height:110)
+                            Spacer().frame(height: 20)
+                            HStack(alignment: .top, spacing: 6) {
+                                Button(action: { viewModel.isAnonymous.toggle() }) {
+                                    Image(viewModel.isAnonymous ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
+                                        .frame(width: 15,height: 15)
+                                }
+                                Text(LocalizedText.post_review_as_anonymous.localized())
+                                    .font(MeiFontMontserrat.medium(size: 13))
+                                    .foregroundColor(MeiColor.gray)
+                                Spacer()
+                            }
                             .padding(.horizontal, 20)
-                            .frame(height:110)
-                        Spacer().frame(height: 20)
-                        HStack(alignment: .top, spacing: 6) {
-                            Button(action: { viewModel.isAnonymous.toggle() }) {
-                                Image(viewModel.isAnonymous ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
-                                    .frame(width: 15,height: 15)
-                            }
-                            Text(LocalizedText.post_review_as_anonymous.localized())
-                                .font(MeiFontMontserrat.medium(size: 13))
-                                .foregroundColor(MeiColor.gray)
                             Spacer()
+                            postReviewBottomButton
                         }
-                        .padding(.horizontal, 20)
-                        Spacer()
-                        postReviewBottomButton
+                        .frame(height: geometry.size.height)
                     }
-                    .frame(height: geometry.size.height)
                 }
             }
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            }
+            .navigationBarHidden(true)
+            .onTapGesture {
+                hideKeyboard()
+            }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var ratingHeader: some View {

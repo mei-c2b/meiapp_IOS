@@ -28,15 +28,15 @@ class ReviewsViewModel: ObservableObject {
                         self.reviews = self.reviews + self.reviews + self.reviews + self.reviews + self.reviews
                     }
                     self.showAlert = !(response?.statusCode == 200)
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             }, failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
                     self.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
             })
         }
     }

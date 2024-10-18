@@ -36,14 +36,14 @@ class HomeViewModel: ObservableObject {
                         self?.actualCategories = responseData
                         self?.categories = responseData
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = failureMsg
                     self?.isLoading = false
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }

@@ -287,13 +287,13 @@ struct ChooseServiceView: View {
                                                         .toolbar {
                                                             if isQuantityFocused {
                                                                 ToolbarItemGroup(placement: .keyboard) {
-                                                                    HStack{
+//                                                                    HStack{
                                                                         Spacer()
                                                                         Button("Done") {
                                                                             isQuantityFocused = false
                                                                         }
-                                                                    }
-                                                                    .padding()
+//                                                                    }
+//                                                                    .padding()
                                                                 }
                                                             }
                                                         }
@@ -595,7 +595,7 @@ struct ChooseServiceView: View {
         //navigate to
         debugPrint("action procced button")
         viewModel.minimumPrice = supplierInfo.min_price ?? 0.0
-        viewModel.chooseService.paymentMode = "offline"
+        viewModel.chooseService.paymentMode = PaymentMode.offline.text
         if viewModel.validate() {
             self.showingAlertAdditionalInformationPopUpView = true
         }

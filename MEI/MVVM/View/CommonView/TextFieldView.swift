@@ -197,19 +197,19 @@ struct TextEditorFieldView: View {
                     .toolbar {
                         if isInputActive == true {
                             ToolbarItemGroup(placement: .keyboard) {
-                                HStack{
+//                                HStack{
                                     Spacer()
                                     Button("Done") {
                                         print("Done")
                                         isInputActive = false
                                     }
-                                }
-                                .padding()
+//                                }
+//                                .padding()
                             }
                         }
                     }
                
-                if text.isEmpty {
+                if text.isEmpty && isInputActive == false { 
                     VStack {
                         HStack {
                             Text(placeholder)
@@ -246,6 +246,7 @@ struct TextEditorField: View {
     @Binding var text: String
     var placeholder: String
     @FocusState var isInputActive: Bool
+    @State private var showPlaceholder: Bool = false
   
     
     @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
@@ -277,19 +278,25 @@ struct TextEditorField: View {
                     .toolbar {
                         if isInputActive == true {
                             ToolbarItemGroup(placement: .keyboard) {
-                                HStack{
+//                                HStack{
                                     Spacer()
                                     Button("Done") {
                                         print("Done")
                                         isInputActive = false
                                     }
-                                }
-                                .padding()
+//                                }
+//                                .padding()
                             }
                         }
                     }
+                    .onAppear{
+                        showPlaceholder = text.isEmpty
+                    }
+                    .onChange(of: text) { newValue in
+                        showPlaceholder = newValue.isEmpty
+                    }
                
-                if text.isEmpty {
+                if showPlaceholder {
                     VStack {
                         HStack {
                             Text(placeholder)
@@ -303,7 +310,6 @@ struct TextEditorField: View {
                     }
                     .allowsHitTesting(false)
                 }
-               
             }
             .padding(.horizontal, 9.0)
             .frame(minHeight: 48.0)

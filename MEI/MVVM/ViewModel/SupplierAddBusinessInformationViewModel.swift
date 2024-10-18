@@ -97,15 +97,15 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                         self.selectionNationalityString = self.selectionNationality.map({ $0.country_name ?? ""})
                         print("selectionNationalityString: \(self.selectionNationalityString)")
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
                     self.alertMessage = error
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }
@@ -131,15 +131,15 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                         }
                         print("selectionOrganizationString: \(self?.selectionOrganizationString)")
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = error
                     self?.alertMessage = error
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }
@@ -157,15 +157,15 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                         self.selectionDocumentTypeString = self.selectionDocumentType.map({ $0.title ?? ""})
                         print("selectionDocumentTypeString: \(self.selectionDocumentTypeString)")
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
                     self.alertMessage = error
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }
@@ -215,15 +215,15 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                     if response?.statusCode == 200 {
 //                        self.selectionDocumentType = response?.data ?? []
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.alertMessage = error
                     self.errorMessage = error
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }
@@ -261,15 +261,15 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                             self?.documentStatus = !(responseData.status == "Incomplete")
                         }
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = error
                     self?.alertMessage = error
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }

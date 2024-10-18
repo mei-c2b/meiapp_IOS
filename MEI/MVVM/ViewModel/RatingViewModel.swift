@@ -19,9 +19,11 @@ class RatingViewModel: ObservableObject {
         var status = false
         
         if rating == 0.0 {
-            errorMessage = ""
+            errorMessage = "some rating required"
         } else if textReview.isEmpty {
-            errorMessage = ""
+            errorMessage = "please add your review"
+        } else if textReview.removeWhitespaces().isEmpty {
+            errorMessage = "please add some word"
         } else {
             status = true
         }
@@ -31,15 +33,17 @@ class RatingViewModel: ObservableObject {
     
  
     func createReview(isSupplier: Bool, orderID: Int, compilation: @escaping (_ status: Bool) -> Void) {
+        let requestDict = paramReview(request: CreateReviewRequest(review_text: textReview, rating_value: rating, review_anonymous: isAnonymous ? "1" : "0"))
         Task {
             isLoading = true
-            APIServices.shared.callCreateReview(isSupplier: isSupplier, orderID: orderID, parameters: [:], success: { response in
+            APIServices.shared.callCreateReview(reviewType: isSupplier ? ReviewType.supplier.rawValue : ReviewType.customer.rawValue, orderID: orderID, parameters: requestDict, success: { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message
                     self?.showAlert = !(response?.statusCode == 200)
                     compilation(response?.statusCode == 200)
                 }
+               
             }, failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
@@ -47,7 +51,17 @@ class RatingViewModel: ObservableObject {
                     self?.showAlert = true
                     compilation(false)
                 }
+                
             })
         }
     }
+    
+    private func paramReview(request: CreateReviewRequest) -> [String:Any] {
+        var param = [String:Any]()
+        param["rating_value"] = request.rating_value
+        param["review_text"] = request.review_text
+        param["review_anonymous"] = request.review_anonymous
+        return param
+    }
+    
 }

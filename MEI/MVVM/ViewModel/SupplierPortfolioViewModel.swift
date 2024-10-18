@@ -25,14 +25,14 @@ class SupplierPortfolioViewModel: ObservableObject {
                     if response?.statusCode == 200 {
                         self?.supplierServices = response?.data ?? []
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = failureMsg
-                    compilation(false)
                 }
+                compilation(false)
             }
 
         }
@@ -57,17 +57,16 @@ class SupplierPortfolioViewModel: ObservableObject {
                         self?.showAlert = true
                     }
                     self?.showAlert = true
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { failureMsg in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = failureMsg
                     self?.showAlert = true
-                    compilation(false)
                 }
+                compilation(false)
             }
-
         }
     }
     

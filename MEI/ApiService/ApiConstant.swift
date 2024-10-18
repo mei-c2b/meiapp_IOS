@@ -149,12 +149,18 @@ struct CreateSupplierListRequest: Codable {
     let long: Double
     let range: Double
 }
-struct CreateUpdateBookingRequest: Codable {
+struct CreateUpdateBookingAdditionalFeeRequest: Codable {
     let additional_fee: Double
     let discount: Double
     let additional_fee_reason: String
     let payment_mode: String
-    let status: String
+    let status: OrderStatus.RawValue
+}
+
+struct CreateReviewRequest: Codable {
+    let review_text: String
+    let rating_value: Double
+    let review_anonymous: String
 }
 
 //MARK: Response

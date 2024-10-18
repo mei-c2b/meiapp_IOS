@@ -69,14 +69,14 @@ class LoginViewModel: ObservableObject {
                         Prefs.shared.isAccessTokenType = response?.data?.token_type ?? ""
                         Prefs.shared.isSendPushNotification = response?.data?.send_push_notification ?? false
                     }
-                    compilation(response?.statusCode == 200)
                 }
+                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
-                    compilation(false)
                 }
+                compilation(false)
             }
         }
     }
