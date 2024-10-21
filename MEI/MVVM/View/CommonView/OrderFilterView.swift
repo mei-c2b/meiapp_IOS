@@ -8,28 +8,32 @@
 import SwiftUI
 
 struct OrderFilterView: View {
+    
     @Environment(\.dismiss) var dismiss
-    @State var isSelectedID: Int?
+    @State var isSelectedID: String?
     @State private var sortbyOrderStatus: [String] = [
-        LocalizedText.all.localized(),
-        LocalizedText.pending.localized(),
-        LocalizedText.accpeted.localized(),
-        LocalizedText.completed.localized(),
-        LocalizedText.cancelled.localized()
+        OrderStatus.all.text,
+        OrderStatus.pending.text,
+        OrderStatus.accpeted.text,
+        OrderStatus.userCompleted.text,
+        OrderStatus.cancelled.text
     ]
     @State var categoryHeight: CGFloat = 60
-    @State private var orderNumber: String = ""
+    @State var orderNumber: String = ""
     @FocusState var isOrderNumber:Bool
     @FocusState var isOrderDate:Bool
     @FocusState var isBookingDate:Bool
-    @State var selectedOrderDate: Date = Date()
+    @State private var selectedOrderDate: Date = Date()
     @State var orderDate: Date?
-    @State var orderDateString: String = ""
-    @State var selectedBookingDate: Date = Date()
+    @State private var orderDateString: String = ""
+    @State private var selectedBookingDate: Date = Date()
     @State var bookingDate: Date?
-    @State var bookingDateString: String = ""
+    @State private var bookingDateString: String = ""
     
-
+    @State var isStopOrderUpdateDate : Bool = false
+    @State var isStopBookingUpdateDate : Bool = false
+    
+    var callbackOrderFilter: ((OrderStatus?,String?,Date?,Date?)->Void)? = nil
     
     var body: some View {
         GeometryReader { proxy in
@@ -42,16 +46,23 @@ struct OrderFilterView: View {
                 Divider()
                 ScrollView {
                     VStack(spacing: 20.0) {
-                        Spacer().frame(height: 26)
+                        Spacer().frame(height: 0) //26.0
                         filterByOrderStatus
                         filterByOrderNumberAndDate
                         Spacer()
                     }
                 }
-                filterByApplyBottomButton
+                orderFilterBottomView
             }
             .onAppear {
-                isSelectedID = 0
+                if let book: Date = bookingDate {
+                    selectedBookingDate = book
+                    bookingDateString = dateToString(book, formate: DateFormate.dd_MMM_yy)
+                }
+                if let order: Date = orderDate {
+                    selectedOrderDate = order
+                    orderDateString = dateToString(order, formate: DateFormate.dd_MMM_yy)
+                }
             }
         }
     }
@@ -73,10 +84,10 @@ struct OrderFilterView: View {
                             .padding(.vertical, 12)
                             .overlay {
                                 RoundedRectangle(cornerRadius: 4.0)
-                                    .stroke(isSelectedID == element.hashValue ? MeiColor.red : MeiColor.lightGray,lineWidth: 1.0)
+                                    .stroke(isSelectedID == element ? MeiColor.red : MeiColor.lightGray,lineWidth: 1.0)
                             }
                             .onTapGesture {
-                                isSelectedID = element.hashValue
+                                isSelectedID = element
                             }
                     }
                     .fixedSize()
@@ -111,7 +122,7 @@ struct OrderFilterView: View {
                                 .frame(width: 50)
                         DatePicker(LocalizedText.select_date___.localized(),
                                    selection: $selectedOrderDate,
-                                   in: Date()...,
+//                                   in: Date()...,
                                    displayedComponents: [.date]
                                    
                         )
@@ -119,8 +130,11 @@ struct OrderFilterView: View {
                         .environment(\.locale, .init(identifier: "en_GB"))
                         .padding(.trailing,18)
                         .onChange(of: selectedOrderDate) { newValue in
-                            orderDate = newValue
-                            orderDateString = dateToString(newValue, formate: DateFormate.dd_MMM_yy)
+                            if isStopOrderUpdateDate == false {
+                                orderDate = newValue
+                                orderDateString = dateToString(newValue, formate: DateFormate.dd_MMM_yy)
+                            }
+                            isStopOrderUpdateDate = false
                         }
                         }
                         .padding(.top, 23)
@@ -133,7 +147,6 @@ struct OrderFilterView: View {
                         rightButtonIcon: Image(.iconCalenderCircircle),
                         frameRightButtonIcon: CGSize(width: 28, height:28),
                         onRightButtonTap: {
-                            print("Show password toggle button")
                         }, focusedField: isOrderDate
                     )
                     .background(.white)
@@ -147,16 +160,19 @@ struct OrderFilterView: View {
                                 .frame(width: 50)
                             DatePicker(LocalizedText.select_date___.localized(),
                                        selection: $selectedBookingDate,
-                                       in: Date()...,
+//                                       in: Date()...,
                                        displayedComponents: [.date]
                                        
                             )
                             .datePickerStyle(.compact)
                             .environment(\.locale, .init(identifier: "en_GB"))
                             .padding(.trailing,18)
-                            .onChange(of: selectedOrderDate) { newValue in
-                                bookingDate = newValue
-                                bookingDateString = dateToString(newValue, formate: DateFormate.dd_MMM_yy)
+                            .onChange(of: selectedBookingDate) { newValue in
+                                if isStopBookingUpdateDate == false {
+                                    bookingDate = newValue
+                                    bookingDateString = dateToString(newValue, formate: DateFormate.dd_MMM_yy)
+                                }
+                                isStopBookingUpdateDate = false
                             }
                         }
                         .padding(.top, 23)
@@ -165,11 +181,10 @@ struct OrderFilterView: View {
                         titleFont: MeiFontMontserrat.semiBold(size: 14.0),
                         title: LocalizedText.booking_date.localized(),
                         text: $bookingDateString,
-                        placeholder: LocalizedText.enter_password___.localized(),
+                        placeholder: LocalizedText.select_date___.localized(),
                         rightButtonIcon: Image(.iconCalenderCircircle),
                         frameRightButtonIcon: CGSize(width: 28, height:28),
                         onRightButtonTap: {
-                            print("Show password toggle button")
                         }, focusedField: isBookingDate
                     )
                     .background(.white)
@@ -180,7 +195,21 @@ struct OrderFilterView: View {
         .padding(.horizontal,20)
     }
     
-    var filterByApplyBottomButton: some View {
+    var orderFilterBottomView: some View {
+        HStack(spacing: 20.0) {
+            Button(action: {actionResetButton()}) {
+                Text(LocalizedText.reset.localized().uppercased())
+                    .font(MeiFontMontserrat.extraBold(size: 16.0))
+                    .foregroundColor(MeiColor.black)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 50)
+            .overlay {
+                RoundedRectangle(cornerRadius: 7.0)
+                    .stroke(MeiColor.black,lineWidth: 1)
+            }
             Button {
                 actionApplyButton()
             } label: {
@@ -194,14 +223,35 @@ struct OrderFilterView: View {
             .frame(height: 50)
             .background(LinearGradient.buttonGradient)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
+        }
             .padding(20.0)
     }
     
     //MARK: Acition
     func actionApplyButton() {
         //apply
-        debugPrint("action apply button")
+        debugPrint("order filter: action apply button")
+        let orderStatus = convertToOrderStatus(isSelectedID ?? "")
+        if orderDate != nil || bookingDate != nil || orderNumber.isEmpty == false || orderStatus != nil {
+            callbackOrderFilter?(orderStatus,orderNumber,orderDate,bookingDate)
+        }
         self.dismiss()
+    }
+    func actionResetButton() {
+        //apply
+        debugPrint("order filter: action reset button")
+//
+//
+        orderDate = nil
+        bookingDate = nil
+        orderNumber = ""
+        isSelectedID = ""
+        bookingDateString = ""
+        orderDateString = ""
+        isStopOrderUpdateDate = true
+        selectedOrderDate = Date()
+        isStopBookingUpdateDate = true
+        selectedBookingDate = Date()
     }
 }
 

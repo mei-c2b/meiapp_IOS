@@ -79,12 +79,38 @@ struct PlacedOrdersView: View {
                 .cornerRadius(7.0)
                 .sheet(isPresented: $isActiveFilterView) {
                     if #available(iOS 16.4, *) {
-                        OrderFilterView()                         .presentationDetents([.height(500), .large])
+                        OrderFilterView(
+                            isSelectedID: viewModel.orderStatus?.text,
+                            orderNumber: viewModel.orderStatus?.text ?? "",
+                            orderDate: viewModel.orderDate,
+                            bookingDate: viewModel.bookingDate,
+                            callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
+                            print("placed orders: action apply order filter")
+                            viewModel.orderStatus = orderStatus
+                            viewModel.orderNumber = orderNumber
+                            viewModel.orderDate = orderDate
+                            viewModel.bookingDate = bookingDate
+                            viewModel.callBookingsApi { status in }
+                        })
+                            .presentationDetents([.height(500), .large])
                             .presentationDragIndicator(.visible)
                             .presentationCornerRadius(40)
                     } else {
                         // Fallback on earlier versions
-                        OrderFilterView()                         .presentationDetents([.height(500), .large])
+                        OrderFilterView(
+                            isSelectedID: viewModel.orderStatus?.text,
+                            orderNumber: viewModel.orderStatus?.text ?? "",
+                            orderDate: viewModel.orderDate,
+                            bookingDate: viewModel.bookingDate,
+                            callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
+                            print("placed orders: action apply order filter")
+                            viewModel.orderStatus = orderStatus
+                            viewModel.orderNumber = orderNumber
+                            viewModel.orderDate = orderDate
+                            viewModel.bookingDate = bookingDate
+                            viewModel.callBookingsApi { status in }
+                        })
+                            .presentationDetents([.height(500), .large])
                             .presentationDragIndicator(.visible)
                     }
                 }
@@ -183,12 +209,24 @@ struct PlacedOrdersView: View {
                         .cornerRadius(20)
                         .sheet(isPresented: $isActiveSortbyView) {
                             if #available(iOS 16.4, *) {
-                                PlaceOrderSortbyView()                         .presentationDetents([.height(600)])
+                                PlacedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID:  viewModel.sortOrder?.sortOrderText, callbackPlacedOrdersSort: { sortBy, sortOrder in
+                                    print("callback placed orders sortby")
+                                    viewModel.sortBy = sortBy
+                                    viewModel.sortOrder = sortOrder
+                                    viewModel.callBookingsApi { status in }
+                                })
+                                    .presentationDetents([.height(600)])
                                     .presentationDragIndicator(.visible)
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
-                                PlaceOrderSortbyView()                         .presentationDetents([.height(600)])
+                                PlacedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID:  viewModel.sortOrder?.sortOrderText, callbackPlacedOrdersSort: { sortBy, sortOrder in
+                                    print("callback placed orders sortby")
+                                    viewModel.sortBy = sortBy
+                                    viewModel.sortOrder = sortOrder
+                                    viewModel.callBookingsApi { status in }
+                                })
+                                    .presentationDetents([.height(600)])
                                     .presentationDragIndicator(.visible)
                             }
                         }
@@ -311,22 +349,24 @@ struct PlacedOrdersView: View {
     //MARK: Action
     
     func actionSortByButton() {
+        print("placed orders: action sortby")
         isActiveSortbyView.toggle()
     }
     
     func actionSearchButton() {
-        
+        print("placed orders: search on submit")
     }
     //this function called when login button on tapped.
     func actionLoginButton() {
         //navigate to Login screen
-        debugPrint("action Login")
+        debugPrint("placed orders: action login")
 //        self.isActiveLoginView = true
         appRootManager.currentRoot = .authentication
 //        dismiss()
     }
     
     func actionFilterButton() {
+        print("placed orders: action filter")
         self.isActiveFilterView = true
     }
 }

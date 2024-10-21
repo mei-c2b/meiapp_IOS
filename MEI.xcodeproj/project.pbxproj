@@ -105,7 +105,7 @@
 		2A93724D2C64E8BA003A9EEA /* DavSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A93724C2C64E8BA003A9EEA /* DavSlider.swift */; };
 		2A9489D32C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9489D22C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift */; };
 		2A9489D72C6C85790077DAF8 /* ServiceSupplierSortbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9489D62C6C85790077DAF8 /* ServiceSupplierSortbyView.swift */; };
-		2A9489D92C6CD62E0077DAF8 /* PlaceOrderSortbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9489D82C6CD62E0077DAF8 /* PlaceOrderSortbyView.swift */; };
+		2A9489D92C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9489D82C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift */; };
 		2A9489DB2C6CDA390077DAF8 /* ReceivedOrderSortbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9489DA2C6CDA390077DAF8 /* ReceivedOrderSortbyView.swift */; };
 		2AA0048D2C3D0EBF00DFB209 /* TextFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA0048C2C3D0EBF00DFB209 /* TextFieldView.swift */; };
 		2AA61D882C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA61D872C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift */; };
@@ -309,7 +309,7 @@
 		2A93724C2C64E8BA003A9EEA /* DavSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DavSlider.swift; sourceTree = "<group>"; };
 		2A9489D22C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSupplierFilterViewModel.swift; sourceTree = "<group>"; };
 		2A9489D62C6C85790077DAF8 /* ServiceSupplierSortbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSupplierSortbyView.swift; sourceTree = "<group>"; };
-		2A9489D82C6CD62E0077DAF8 /* PlaceOrderSortbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceOrderSortbyView.swift; sourceTree = "<group>"; };
+		2A9489D82C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacedOrdersSortbyView.swift; sourceTree = "<group>"; };
 		2A9489DA2C6CDA390077DAF8 /* ReceivedOrderSortbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedOrderSortbyView.swift; sourceTree = "<group>"; };
 		2AA0048C2C3D0EBF00DFB209 /* TextFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldView.swift; sourceTree = "<group>"; };
 		2AA61D872C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedOrderDetailsView.swift; sourceTree = "<group>"; };
@@ -649,7 +649,7 @@
 			children = (
 				2A4462902C4634E700AAB719 /* PlacedOrdersView.swift */,
 				2A4F4E372C5CB209001BF261 /* PlacedOrderDetailsView.swift */,
-				2A9489D82C6CD62E0077DAF8 /* PlaceOrderSortbyView.swift */,
+				2A9489D82C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift */,
 			);
 			path = PlacedOrders;
 			sourceTree = "<group>";
@@ -1587,7 +1587,7 @@
 				2AE870072C4E3C8E00E436AC /* SupplierAddServiceView.swift in Sources */,
 				2A69BFF72CA6E55000BD319C /* Extension_Date.swift in Sources */,
 				2A85034D2C4F819700427F8B /* SubscriptionModel.swift in Sources */,
-				2A9489D92C6CD62E0077DAF8 /* PlaceOrderSortbyView.swift in Sources */,
+				2A9489D92C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift in Sources */,
 				2AE8590A2C4938C4009767A5 /* ReviewsViewModel.swift in Sources */,
 				2A8503502C4FB0BC00427F8B /* SupplierSlotsScheduleView.swift in Sources */,
 				2A5CE7602C53C86B00B8948D /* SupplierDetailsView.swift in Sources */,

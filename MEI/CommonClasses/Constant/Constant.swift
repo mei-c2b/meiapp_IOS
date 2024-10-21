@@ -559,9 +559,10 @@ func getTagByGender(_ tag: String?) -> Int {
 }
 
 enum OrderStatus: String {
-    case pending = "pending"
-    case accpeted = "accepted"
-    case cancelled = "cancelled"
+    case all = ""  // this case used by only orders filter
+    case pending = "pending" // this OrderStatus also use for orders filter
+    case accpeted = "accepted" // this OrderStatus also use for orders filter
+    case cancelled = "cancelled" // this OrderStatus also use for orders filter
     case paymentPending = "payment_pending"
     case confirmed = "confirmed"
     case complete = "complete"
@@ -569,7 +570,7 @@ enum OrderStatus: String {
     case uncomplete = "uncomplete"
     case uncompleteClosed = "uncomplete_closed"
     case supplierCompleted = "supplier_completed"
-    case userCompleted = "user_completed"
+    case userCompleted = "user_completed" // this OrderStatus also use for orders filter
     case rejected = "rejected"
     case dispute = "dispute"
 }
@@ -577,6 +578,8 @@ enum OrderStatus: String {
 extension OrderStatus {
     var text: String { // Localized text
         switch self {
+        case .all:
+            return LocalizedText.all.localized()//"All"
         case .accpeted:
             return LocalizedText.accepted.localized()//"Accpeted"
         case .pending:
@@ -607,39 +610,43 @@ extension OrderStatus {
  
     }
     
-    var value: Int {
-        switch self {
-        case .accpeted:
-            return 2
-        case .pending:
-            return 0
-        case .cancelled:
-            return 3
-        case .complete:
-            return 4
-        case .paymentPending:
-            return 3233
-        case .confirmed:
-            return 3233
-        case .completeClosed:
-            return 3233
-        case .uncomplete:
-            return 3233
-        case .uncompleteClosed:
-            return 3233
-        case .supplierCompleted:
-            return 3233
-        case .userCompleted:
-            return 3233
-        case .rejected:
-            return 3233
-        case .dispute:
-            return 3233
-        }
-    }
+//    var value: Int {
+//        switch self {
+//        case .all:
+//            return -1
+//        case .accpeted:
+//            return 2
+//        case .pending:
+//            return 0
+//        case .cancelled:
+//            return 3
+//        case .complete:
+//            return 4
+//        case .paymentPending:
+//            return 3233
+//        case .confirmed:
+//            return 3233
+//        case .completeClosed:
+//            return 3233
+//        case .uncomplete:
+//            return 3233
+//        case .uncompleteClosed:
+//            return 3233
+//        case .supplierCompleted:
+//            return 3233
+//        case .userCompleted:
+//            return 3233
+//        case .rejected:
+//            return 3233
+//        case .dispute:
+//            return 3233
+//        }
+//    }
     
     var color: Color {
         switch self {
+        case .all:
+            return MeiColor.yellow
         case .accpeted:
             return MeiColor.yellow
         case .pending:
@@ -667,7 +674,7 @@ extension OrderStatus {
         case .dispute:
             return MeiColor.red
         }
-    }  
+    }
 }
 
 
@@ -707,6 +714,126 @@ enum ReviewType: Int {
     }
 }
 
+enum BookingType: String {
+    case received = "received"
+    case placed = "placed"
+    
+    var text: String {
+        return "\(self.rawValue)"
+    }
+}
+
+enum SortBy: String {
+    case orderNumber = "order_number"
+    case orderStatus = "order_status"
+    case orderDate = "order_date"
+    case bookingDate = "booking_date"
+    case customerName = "customer_name" // used for received order sortby only
+    case supplierName = "supplier_name" // used for placed order sortby only
+    case amount = "amount"
+    
+    var text: String {
+        return "\(self.rawValue)"
+    }
+}
+
+enum SortOrder: String {
+    case lowestToHighest =  "Lowest to Highest"
+    case hightToLowest = "Highest to Lowest"
+    case newestToOldest = "Newest to Oldest"
+    case oldestToNewest = "Oldest to Newest"
+    case aToZ = "A to Z"
+    case zToA = "Z to A"
+    
+    var text: String {
+        switch self {
+        case .lowestToHighest:
+            return LocalizedText.lowest_to_hight.localized()
+        case .hightToLowest:
+            return LocalizedText.hight_to_lowest.localized()
+        case .newestToOldest:
+            return LocalizedText.newest_to_oldest.localized()
+        case .oldestToNewest:
+            return LocalizedText.oldest_to_newest.localized()
+        case .aToZ:
+            return LocalizedText.a_to_z.localized()
+        case .zToA:
+            return LocalizedText.z_to_a.localized()
+        }
+    }
+    
+    var sortOrderText: String { // this variable use for sort_order
+        switch self {
+        case .lowestToHighest:
+            return "asc"
+        case .hightToLowest:
+            return "des"
+        case .newestToOldest:
+            return "asc"
+        case .oldestToNewest:
+            return "des"
+        case .aToZ:
+            return "asc"
+        case .zToA:
+            return "des"
+        }
+    }
+}
+
+func convertToSortOrder(_ locaizedString: String) -> SortOrder? {
+    switch locaizedString {
+    case LocalizedText.lowest_to_hight.localized():
+        return .lowestToHighest
+    case LocalizedText.hight_to_lowest.localized():
+        return .hightToLowest
+    case LocalizedText.newest_to_oldest.localized():
+        return .newestToOldest
+    case LocalizedText.oldest_to_newest.localized():
+        return .oldestToNewest
+    case LocalizedText.a_to_z.localized():
+        return .aToZ
+    case LocalizedText.z_to_a.localized():
+        return .zToA
+    default:
+        return nil
+    }
+}
+
+func convertToOrderStatus(_ localizedString: String) -> OrderStatus? {  
+    switch localizedString {
+    case LocalizedText.all.localized(): // this case used by only orders filter
+        return .all
+    case LocalizedText.accepted.localized(): // this OrderStatus also use for orders filter
+        return .accpeted
+    case LocalizedText.pending.localized(): // this OrderStatus also use for orders filter
+        return .pending
+    case LocalizedText.completed.localized(): // this OrderStatus also use for orders filter
+        return .userCompleted
+    case LocalizedText.cancelled.localized(): // this OrderStatus also use for orders filter
+        return .cancelled
+    case LocalizedText.pending_payment.localized():
+        return .paymentPending
+    case LocalizedText.confirmed.localized():
+        return .confirmed
+    case LocalizedText.complete_closed.localized():
+        return .completeClosed
+    case LocalizedText.in_complete.localized():
+        return .uncomplete
+    case LocalizedText.in_complete_closed.localized():
+        return .uncompleteClosed
+    case LocalizedText.supplier_completed.localized():
+        return .supplierCompleted
+    case LocalizedText.rejected.localized():
+        return .rejected
+    case LocalizedText.completed.localized():
+        return .complete
+    case LocalizedText.in_dispute.localized():
+        return .dispute
+    default:
+        return nil
+    }
+}
+
 
 //let provideAPIKey = "AIzaSyBFvxU1iHzA1HWiE22TP91oLvPn0ULGzfo"
 let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"
@@ -717,67 +844,3 @@ struct DateFormate {
     static let dd_MMM_yy_HHColonmm = "dd MMM yy HH:mm"
     static let dd_MMM_yy = "dd MMM yy"
 }
-
-//fun cancelOrder(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
-//    activityOrderDetailsBinding.payonline.visibility= View.GONE
-//    activityOrderDetailsBinding.cancelOrder.visibility= View.GONE
-//    activityOrderDetailsBinding.priceAdjustments.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
-//    activityOrderDetailsBinding.addreview.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
-//}
-//
-//
-//fun pendingOrder(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
-//    activityOrderDetailsBinding.payonline.visibility= View.GONE
-//    activityOrderDetailsBinding.cancelOrder.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.addreview.visibility= View.GONE
-//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
-//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
-//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
-//}
-//
-//fun supplierCompleteOrder(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
-//    activityOrderDetailsBinding.payonline.visibility= View.GONE
-//    activityOrderDetailsBinding.cancelOrder.visibility= View.GONE
-//    activityOrderDetailsBinding.addreview.visibility= View.GONE
-//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
-//    activityOrderDetailsBinding.completeorder.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.VISIBLE
-//}
-//
-//fun orderNotCompleted(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
-//    activityOrderDetailsBinding.payonline.visibility= View.GONE
-//    activityOrderDetailsBinding.cancelOrder.visibility= View.GONE
-//    activityOrderDetailsBinding.addreview.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
-//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
-//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
-//}
-//
-//fun orderReviewPosted(activity: Activity, activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
-//    activityOrderDetailsBinding.payonline.visibility= View.GONE
-//    activityOrderDetailsBinding.cancelOrder.visibility= View.GONE
-//    activityOrderDetailsBinding.addreview.visibility= View.GONE
-//    activityOrderDetailsBinding.priceAdjustments.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
-//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
-//}
-//
-//fun acceptOrderOffline(activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
-//    activityOrderDetailsBinding.payonline.visibility= View.GONE
-//    activityOrderDetailsBinding.cancelOrder.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.addreview.visibility= View.GONE
-//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
-//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
-//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
-//}
-//
-//fun acceptOrderOnline(activityOrderDetailsBinding: ActivityPlacedOrderDetailsBinding) {
-//    activityOrderDetailsBinding.payonline.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.cancelOrder.visibility= View.VISIBLE
-//    activityOrderDetailsBinding.addreview.visibility= View.GONE
-//    activityOrderDetailsBinding.priceAdjustments.visibility= View.GONE
-//    activityOrderDetailsBinding.completeorder.visibility= View.GONE
-//    activityOrderDetailsBinding.orderNotCompleted.visibility= View.GONE
-//}

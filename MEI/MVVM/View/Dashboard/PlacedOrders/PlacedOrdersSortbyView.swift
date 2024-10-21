@@ -1,5 +1,5 @@
 //
-//  PlaceOrderSortbyView.swift
+//  PlacedOrdersSortbyView.swift
 //  MEI
 //
 //  Created by Visions  IOS on 14/08/24.
@@ -7,48 +7,53 @@
 
 import SwiftUI
 
-struct PlaceOrderSortbyView: View {
+struct PlacedOrdersSortbyView: View {
     
+    @Environment(\.dismiss) var dismiss
     @State private var sortbyOrderNumber: [String] = [
-        LocalizedText.lowest_to_hight.localized(),
-        LocalizedText.hight_to_lowest.localized()
+        SortOrder.lowestToHighest.text,
+        SortOrder.hightToLowest.text
     ]
     @State var byOrderNumberHeight: CGFloat = 60
     
     @State private var sortbyStatus: [String] = [
-        LocalizedText.a_to_z.localized(),
-        LocalizedText.z_to_a.localized()
+        SortOrder.aToZ.text,
+        SortOrder.zToA.text
     ]
     @State var byStatusHeight: CGFloat = 60
     
     @State private var sortbyOrderDate: [String] = [
-        LocalizedText.oldest_to_newest.localized(),
-        LocalizedText.newest_to_oldest.localized()
+        SortOrder.oldestToNewest.text,
+        SortOrder.newestToOldest.text
     ]
     @State var byOrderDateHeight: CGFloat = 60
     
     
     @State private var sortbyBookingDate: [String] = [
-        LocalizedText.oldest_to_newest.localized(),
-        LocalizedText.newest_to_oldest.localized()
+        SortOrder.oldestToNewest.text,
+        SortOrder.newestToOldest.text
     ]
     @State var byBookingDateHeight: CGFloat = 60
     
     @State private var sortbySupplierName: [String] = [
-        LocalizedText.a_to_z.localized(),
-        LocalizedText.z_to_a.localized()
+        SortOrder.aToZ.text,
+        SortOrder.zToA.text
     ]
     @State var bySupplierNameHeight: CGFloat = 60
     
     @State private var sortbyAmount: [String] = [
-        LocalizedText.lowest_to_hight.localized(),
-        LocalizedText.hight_to_lowest.localized()
+        SortOrder.lowestToHighest.text,
+        SortOrder.hightToLowest.text
     ]
     @State var byAmountHeight: CGFloat = 60
   
-    
+  
+    @State var isSelectedSortBy: SortBy?
     @State var isSelectedItemID: String?
-    @State var isSelectedID: Int?
+//    @State var isSelectedID: Int?
+    
+    var callbackPlacedOrdersSort: ((SortBy, SortOrder)->Void)? = nil
+    
     
     
     var body: some View {
@@ -69,6 +74,10 @@ struct PlaceOrderSortbyView: View {
                     ScrollView {
                         allSortBy
                     }
+                }
+                HStack(spacing: 20.0) {
+                    sortByResetBottomButton
+                    sortByApplyBottomButton
                 }
             }
         }
@@ -105,9 +114,10 @@ struct PlaceOrderSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .orderNumber) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .orderNumber
                                     isSelectedItemID = element
                                 }
                         }
@@ -144,9 +154,10 @@ struct PlaceOrderSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .orderStatus) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .orderStatus
                                     isSelectedItemID = element
                                 }
                         }
@@ -182,9 +193,10 @@ struct PlaceOrderSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .orderDate) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .orderDate
                                     isSelectedItemID = element
                                 }
                         }
@@ -220,9 +232,10 @@ struct PlaceOrderSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .bookingDate) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .bookingDate
                                     isSelectedItemID = element
                                 }
                         }
@@ -258,9 +271,10 @@ struct PlaceOrderSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .supplierName) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .supplierName
                                     isSelectedItemID = element
                                 }
                         }
@@ -296,9 +310,10 @@ struct PlaceOrderSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .amount) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .amount
                                     isSelectedItemID = element
                                 }
                         }
@@ -315,10 +330,58 @@ struct PlaceOrderSortbyView: View {
         .frame(height: byAmountHeight + 24)
     }
     
-   
+    var sortByApplyBottomButton: some View {
+            Button {
+                actionApplyButton()
+            } label: {
+                Text(LocalizedText.apply.localized().uppercased())
+                    .font(MeiFontMontserrat.extraBold(size: 16.0))
+                    .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 50)
+            .background(LinearGradient.buttonGradient)
+            .clipShape(RoundedRectangle(cornerRadius: 7.0))
+//            .padding(20.0)
+    }  
+    
+    var sortByResetBottomButton: some View {
+        Button(action: {actionResetButton()}) {
+            Text(LocalizedText.reset.localized().uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .overlay {
+            RoundedRectangle(cornerRadius: 7.0)
+                .stroke(MeiColor.black,lineWidth: 1)
+        }
+    }
+    
+    //MARK: Acition
+    func actionApplyButton() {
+        //apply
+        debugPrint("place order sortby: action apply button")
+        if let sorby = isSelectedSortBy, let sortorder = convertToSortOrder(isSelectedItemID ?? "") {
+            callbackPlacedOrdersSort?(sorby, sortorder)
+        }
+        self.dismiss()
+    } 
+    
+    func actionResetButton() {
+        //apply
+        debugPrint("place order sortby: action reset button")
+        isSelectedSortBy = nil
+        isSelectedItemID = nil
+    }
     
 }
 
 #Preview {
-    PlaceOrderSortbyView()
+    PlacedOrdersSortbyView()
 }

@@ -81,12 +81,38 @@ struct ReceivedOrdersView: View {
                 .cornerRadius(7.0)
                 .sheet(isPresented: $isActiveFilterView) {
                     if #available(iOS 16.4, *) {
-                        OrderFilterView()                         .presentationDetents([.height(500)])
+                        OrderFilterView(
+                            isSelectedID: viewModel.orderStatus?.text,
+                            orderNumber: viewModel.orderStatus?.text ?? "",
+                            orderDate: viewModel.orderDate,
+                            bookingDate: viewModel.bookingDate,
+                            callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
+                            print("received orders: action apply order filter")
+                            viewModel.orderStatus = orderStatus
+                            viewModel.orderNumber = orderNumber
+                            viewModel.orderDate = orderDate
+                            viewModel.bookingDate = bookingDate
+                            viewModel.callBookingsApi { status in }
+                        })
+                            .presentationDetents([.height(500)])
                             .presentationDragIndicator(.visible)
                             .presentationCornerRadius(40)
                     } else {
                         // Fallback on earlier versions
-                        OrderFilterView()                         .presentationDetents([.height(500)])
+                        OrderFilterView(
+                            isSelectedID: viewModel.orderStatus?.text,
+                            orderNumber: viewModel.orderStatus?.text ?? "",
+                            orderDate: viewModel.orderDate,
+                            bookingDate: viewModel.bookingDate,
+                            callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
+                            print("received orders: action apply order filter")
+                            viewModel.orderStatus = orderStatus
+                            viewModel.orderNumber = orderNumber
+                            viewModel.orderDate = orderDate
+                            viewModel.bookingDate = bookingDate
+                            viewModel.callBookingsApi { status in }
+                        })
+                            .presentationDetents([.height(500)])
                             .presentationDragIndicator(.visible)
                     }
                 }
@@ -187,12 +213,24 @@ struct ReceivedOrdersView: View {
                         .cornerRadius(20)
                         .sheet(isPresented: $isActiveSortbyView) {
                             if #available(iOS 16.4, *) {
-                                ReceivedOrderSortbyView()                         .presentationDetents([.height(600)])
+                                ReceivedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackReceivedOrdersSort: { sortBy, sortOrder in
+                                    print("callback received orders sortby")
+                                    viewModel.sortBy = sortBy
+                                    viewModel.sortOrder = sortOrder
+                                    viewModel.callBookingsApi { status in }
+                                })
+                                    .presentationDetents([.height(600)])
                                     .presentationDragIndicator(.visible)
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
-                                ReceivedOrderSortbyView()                         .presentationDetents([.height(600)])
+                                ReceivedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackReceivedOrdersSort: { sortBy, sortOrder in
+                                    print("callback received orders sortby")
+                                    viewModel.sortBy = sortBy
+                                    viewModel.sortOrder = sortOrder
+                                    viewModel.callBookingsApi { status in }
+                                })
+                                    .presentationDetents([.height(600)])
                                     .presentationDragIndicator(.visible)
                             }
                         }

@@ -10,7 +10,14 @@ import Foundation
 class ReceivedOrdersViewModel: ObservableObject {
     @Published var actualOrders: [OrderModel] = []
     @Published var orders: [OrderModel] = []
+    
     @Published var searchText: String = ""
+    @Published var orderStatus: OrderStatus?
+    @Published var orderNumber: String?
+    @Published var orderDate: Date?
+    @Published var bookingDate: Date?
+    @Published var sortBy: SortBy?
+    @Published var sortOrder: SortOrder?
     
     @Published var isLoading: Bool = false
     @Published var showAlert: Bool = false
@@ -18,11 +25,14 @@ class ReceivedOrdersViewModel: ObservableObject {
     
     private var limit: Int = 20
     private var page: Int = 0
-    
+
     func callBookingsApi(compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
+        
+        let request = CreateBookingRequest(booking_type: BookingType.received.text, page: "\(page)", limit: "\(limit)", order_status: orderStatus?.rawValue, order_number: orderNumber, order_date: orderDate, booking_date: bookingDate, sort_by: sortBy?.rawValue, sort_order: sortOrder?.sortOrderText, search: searchText)
+        
         Task {
-            isLoading = true
-            APIServices.shared.getBookings(isReceived: true, limit: limit, page: page, success: { response in
+            APIServices.shared.getBookings(request: request, success: { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message
@@ -48,6 +58,8 @@ class ReceivedOrdersViewModel: ObservableObject {
             })
         }
     }
+    
+   
     
   
 }

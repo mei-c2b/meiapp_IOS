@@ -311,12 +311,14 @@ struct LoginView: View {
         debugPrint("action login button")
         if (validate() == true) {
             viewModel.callLoginApi { status in
-                if status {
-//                    isActiveDashboardView = true
-                    appRootManager.currentRoot = .dashboard
-                } else {
-                    alertMessage = viewModel.errorMessage ?? ""
-                    showingAlert = true
+                DispatchQueue.main.async {
+                    if status {
+    //                    isActiveDashboardView = true
+                        appRootManager.currentRoot = .dashboard
+                    } else {
+                        alertMessage = viewModel.errorMessage ?? ""
+                        showingAlert = true
+                    }
                 }
             }
         }

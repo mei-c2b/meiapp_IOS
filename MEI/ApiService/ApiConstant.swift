@@ -163,6 +163,19 @@ struct CreateReviewRequest: Codable {
     let review_anonymous: String
 }
 
+struct CreateBookingRequest: Codable {
+    let booking_type: BookingType.RawValue
+    let page: String
+    let limit: String
+    let order_status: OrderStatus.RawValue?
+    let order_number: String?
+    let order_date: Date?
+    let booking_date: Date?
+    let sort_by: String?
+    let sort_order: String?
+    let search: String?
+}
+
 //MARK: Response
 struct CreateSignupResponse: Codable {
     let status: Bool?

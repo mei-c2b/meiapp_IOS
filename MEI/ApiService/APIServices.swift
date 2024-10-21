@@ -758,12 +758,14 @@ struct APIServices {
     }
     
     // get Bookings
-    func getBookings(isReceived: Bool, limit: Int, page:Int, success: @escaping (_ result: CreateGetBookingsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func getBookings(request: CreateBookingRequest, success: @escaping (_ result: CreateGetBookingsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        let bookingType: String = isReceived ? "received" : "placed"
-        APIManager.shared.callGetAPI(serverURL: ServerURL.getBookings+"?booking_type=\(bookingType)&limit=\(limit)&page=\(page)&sort_by=\("order_number")&sort_order=\("asc")", headers: headers, parameters: nil, success: { response in
+        let bookingDate: String = request.booking_date != nil ? dateToString(request.booking_date!, formate: DateFormate.dd_MMM_yy) : ""
+        let orderDate: String = request.order_date != nil ? dateToString(request.order_date!, formate: DateFormate.dd_MMM_yy) : ""
+        let orderNumber: String = (request.order_number ?? "").replacingOccurrences(of: "#", with: "%")
+        APIManager.shared.callGetAPI(serverURL: ServerURL.getBookings+"?booking_type=\(request.booking_type)&limit=\(request.limit)&page=\(request.page)&sort_by=\(request.sort_by ?? "")&sort_order=\(request.sort_order ?? "")&order_number=\(orderNumber)&order_status=\(request.order_status ?? "")&search=\(request.search ?? "")&booking_date=\(bookingDate)&order_date=\(orderDate)", headers: headers, parameters: nil, success: { response in
             print("response---- \(response)")
             do {
                 if let data = response.data {
