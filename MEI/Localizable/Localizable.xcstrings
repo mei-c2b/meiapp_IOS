@@ -180,9 +180,6 @@
         }
       }
     },
-    "0" : {
-
-    },
     "4.5" : {
 
     },
@@ -634,9 +631,6 @@
         }
       }
     },
-    "Add" : {
-
-    },
     "Add Address" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -920,9 +914,6 @@
           }
         }
       }
-    },
-    "Added Numbers:" : {
-
     },
     "Additional Direction" : {
       "extractionState" : "manual",
@@ -6656,6 +6647,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "item"
+          }
+        }
+      }
+    },
+    "Item %lld selectedItem: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Item %1$lld selectedItem: %2$lld"
           }
         }
       }

@@ -26,6 +26,10 @@ class Prefs
     private let profileImage = "profile_img"
     private let sendPushNotification = "send_push_notification"
     private let supplierAccount = "is_supplier"
+    private let receivedOrdersFilter = "received_orders_filter"
+    private let placedOrdersFilter = "placed_orders_filter"
+    private let receivedOrdersSortBy = "received_orders_sortby"
+    private let placedOrdersSortBy = "placed_orders_sortby"
         
     var isOpenFirstTime: Bool {
         set {
@@ -175,6 +179,70 @@ class Prefs
             return defaults.bool(forKey: supplierAccount)
         }
     }
+    
+    var filterReceivedOrders: FilterOrders {
+        set {
+            if let data = encodeToJSON(newValue) {
+                defaults.setValue(data, forKey: receivedOrdersFilter)
+                defaults.synchronize()
+            }
+        }
+        get {
+            if let data = defaults.data(forKey: receivedOrdersFilter), let filter: FilterOrders = decodeFromJSON(data) {
+                return filter
+            } else {
+                return FilterOrders(orderStatus: nil, orderNumber: nil, orderDate: nil, bookingDate: nil)
+            }
+        }
+    }
+    
+    var filterPlacedOrders: FilterOrders {
+        set {
+            if let data = encodeToJSON(newValue) {
+                defaults.setValue(data, forKey: placedOrdersFilter)
+                defaults.synchronize()
+            }
+        }
+        get {
+            if let data = defaults.data(forKey: placedOrdersFilter), let filter: FilterOrders = decodeFromJSON(data) {
+                return filter
+            } else {
+                return FilterOrders(orderStatus: nil, orderNumber: nil, orderDate: nil, bookingDate: nil)
+            }
+        }
+    }
+    
+    var sortbyReceivedOrders: SortByOrders {
+        set {
+            if let data = encodeToJSON(newValue) {
+                defaults.setValue(data, forKey: receivedOrdersSortBy)
+                defaults.synchronize()
+            }
+        }
+        get {
+            if let data = defaults.data(forKey: receivedOrdersSortBy), let sortby: SortByOrders = decodeFromJSON(data) {
+                return sortby
+            } else {
+                return SortByOrders(sortBy: nil, sortOrder: nil)
+            }
+        }
+    }
+    
+    var sortbyPlacedOrders: SortByOrders {
+        set {
+            if let data = encodeToJSON(newValue) {
+                defaults.setValue(data, forKey: placedOrdersSortBy)
+                defaults.synchronize()
+            }
+        }
+        get {
+            if let data = defaults.data(forKey: placedOrdersSortBy), let sortby: SortByOrders = decodeFromJSON(data) {
+                return sortby
+            } else {
+                return SortByOrders(sortBy: nil, sortOrder: nil)
+            }
+        }
+    }
   
     class var shared: Prefs {
         struct Static {
@@ -186,4 +254,37 @@ class Prefs
 }
 
 
+struct FilterOrders: Codable {
+    let orderStatus: OrderStatus.RawValue?
+    let orderNumber: String?
+    let orderDate: Date?
+    let bookingDate: Date?
+}
+
+struct SortByOrders: Codable {
+    let sortBy: SortBy.RawValue?
+    let sortOrder: SortOrder.RawValue?
+}
+
+func encodeToJSON<T: Codable>(_ value: T) -> Data? {
+    let encoder = JSONEncoder()
+    do {
+        let jsonData = try encoder.encode(value)
+        return jsonData
+    } catch {
+        print("Error encoding \(T.self): \(error)")
+        return nil
+    }
+}
+
+func decodeFromJSON<T: Codable>(_ data: Data) -> T? {
+    let decoder = JSONDecoder()
+    do {
+        let value = try decoder.decode(T.self, from: data)
+        return value
+    } catch {
+        print("Error decoding \(T.self): \(error)")
+        return nil
+    }
+}
 

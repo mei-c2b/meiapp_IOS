@@ -70,12 +70,13 @@ public class APIManager {
   }
     
     func callGetAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
-      
-      guard var url = URLComponents(string: "\(serverURL)") else {
+        
+      let escapedString = serverURL.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed )
+        
+      guard var url = URL(string: escapedString ?? "") else {
         failure("Invalid URL")
         return
       }
-        
         print("URL: \(url)")
         print("header: \(headers)")
         print("Parameters: \(parameters ?? [:])")

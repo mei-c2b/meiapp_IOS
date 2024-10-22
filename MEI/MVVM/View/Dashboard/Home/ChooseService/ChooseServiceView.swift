@@ -20,13 +20,24 @@ struct ChooseServiceView: View {
     @State var supplierInfo: UserInfoModel
     @State private var selectedDate: Date = Date()
   
-    // Sample data for the dropdown
-    let hours: [String] =  Array(0...24).map { String($0) }
-    let mintues: [String] =  ["00","30"]
-    
+
     // State variable to hold the selected item
     @State private var selectedItem: String = ""
     @FocusState var isQuantityFocused:Bool
+    
+    //hours
+    let hours = Array(0...24).map { String($0) }
+    @State private var selectedHours: String = "00"
+    @State private var showHours = false
+    @State private var hourIndex: Int? = 0
+    @State private var listHourIndex: Int?
+    //mintues
+    let mintues = ["00","30"]
+    @State private var selectedMintues: String = "00"
+    @State private var showMintues = false
+    @State private var mintuesIndex: Int? = 0
+    @State private var listMintuesIndex: Int?
+    
     
     var body: some View {
         ZStack {
@@ -54,6 +65,18 @@ struct ChooseServiceView: View {
                 viewModel.callSupplierServicesApi(supplierID: supplierID) { status in }
             }
             .overlay(content: {
+                
+                if showHours {
+                    ZStack { DropDownMenu(options: hours, selectedOptionIndex: $hourIndex, showDropdown: $showHours) }.frame(maxWidth: .infinity, maxHeight: .infinity).background(.black.opacity(0.5)).onTapGesture {
+                        showHours = false
+                    }
+                }
+                if showMintues {
+                    ZStack { DropDownMenu(options: mintues, selectedOptionIndex: $mintuesIndex, showDropdown: $showMintues) }.frame(maxWidth: .infinity, maxHeight: .infinity).background(.black.opacity(0.5)).onTapGesture {
+                        showMintues = false
+                    }
+                }
+                
                 if showingAlert == true {
                     AdditionalDeliveryFeePopUpView(actionYes: {
                         self.agreeWithAdditionalFee = true
@@ -85,6 +108,9 @@ struct ChooseServiceView: View {
 //                            }
                             hideKeyboard()
                         }
+                    } actionClose: {
+                        showingAlertAdditionalInformationPopUpView = false
+                        hideKeyboard()
                     }
                     .onTapGesture{
                         hideKeyboard()
@@ -145,186 +171,34 @@ struct ChooseServiceView: View {
                     .padding(.horizontal,20)
                 LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
                     ForEach(Array($viewModel.services.enumerated()), id: \.offset) { index, $service in
-                        //                            self.service(index, service)
-                        VStack{
-                            VStack(spacing: 0) {
-                                HStack(spacing: 14.0) {
-                                    AsyncImage(url: URL(string: ServerURL.imageUrl+(service.categories?.first?.category_icon ?? ""))) { phase in
-                                        switch phase {
-                                        case .failure:
-                                            Image("placeholder_image")
-                                                .resizable()
-                                                .aspectRatio(contentMode: .fit)
-                                        case .success(let image):
-                                            image
-                                                .resizable()
-                                                .aspectRatio(contentMode: .fit)
-                                        default:
-                                            ProgressView()
-                                        }
-                                    }
-                                    .frame(width: 102, height: 102)
-                                    .overlay {
-                                        Circle()
-                                            .stroke(MeiColor.red, lineWidth: 1.3)
-                                    }
-                                    VStack(alignment: .leading,spacing: nil) {
-                                        Text(service.item_name ?? "")
-                                            .font(MeiFontMontserrat.semiBold(size: 15.0))
-                                            .foregroundColor(MeiColor.black)
-                                            .lineLimit(1)
-                                        Spacer().frame(height: 1.0)
-                                        let priceRange: String = (Constant.currencySymbol+"\(Double(service.item_price ?? 0.0))"+" / "+((service.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(service.item_quantity ?? 0)"))
-//                                        Text("$"+"\(Double(service.item_price ?? 0.0))"+" / "+((service.item_unit ?? "") == "0" ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(service.item_quantity ?? 0)"))
-                                        Text(priceRange)
-                                            .font(MeiFontMontserrat.semiBold(size: 13.0))
-                                            .foregroundColor(MeiColor.red)
-                                            .lineLimit(1)
-                                        Spacer().frame(height: 7.0)
-                                        if let firstItem: PortfolioItemCategories = service.categories?.first {
-                                            HStack {
-                                                Text("\(firstItem.category_name ?? "") | \(firstItem.sub_category_name ?? "")")
-                                                    .font(MeiFontMontserrat.medium(size: 12.0))
-                                                    .foregroundColor(MeiColor.gray)
-                                                    .lineLimit(1)
-                                                Spacer()
-                                                if (service.categories?.count ?? 0) > 1 {
-                                                    Text(LocalizedText.more___.localized())
-                                                        .font(MeiFontMontserrat.medium(size: 13.0))
-                                                        .foregroundColor(MeiColor.red)
-                                                        .onTapGesture {
-                                                            self.showingCategorySubcategoryDetail = true
-                                                        }
-                                                }
-                                            }
-                                        }
-                                        if service.item_unit == "0" {
-                                            HStack(spacing: 15) {
-                                                HStack(spacing:4) {
-                                                    Text(LocalizedText.hrs_colon.localized())
-                                                        .font(MeiFontMontserrat.semiBold(size: 12.0))
-                                                        .foregroundColor(MeiColor.black)
-                                                        .lineLimit(1)
-                                                    Button(action: { }) {
-                                                        HStack(spacing: 8) {
-                                                            Text("\(02)")
-                                                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                                                .foregroundColor(MeiColor.gray)
-                                                                .lineLimit(1)
-                                                            Image(.iconDown)
-                                                                .renderingMode(.template)
-                                                                .tint(MeiColor.gray)
-                                                                .aspectRatio(contentMode: .fit)
-                                                                .frame(width: 9,height: 4)
-                                                        }
-                                                        .padding(.horizontal, 4)
-                                                    }
-                                                    .frame(width: 44, height: 20)
-                                                    .overlay(
-                                                        RoundedRectangle(cornerRadius: 2)
-                                                            .stroke(MeiColor.lightGray, lineWidth: 1)
-                                                    )
-                                                }
-                                                
-                                                HStack(spacing:4) {
-                                                    Text(LocalizedText.mins_colon.localized())
-                                                        .font(MeiFontMontserrat.semiBold(size: 12.0))
-                                                        .foregroundColor(MeiColor.black)
-                                                        .lineLimit(1)
-                                                    Button(action: { }) {
-                                                        HStack(spacing: 8) {
-                                                            Text("\(30)")
-                                                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                                                .foregroundColor(MeiColor.gray)
-                                                                .lineLimit(1)
-                                                            Image(.iconDown)
-                                                                .renderingMode(.template)
-                                                                .tint(MeiColor.gray)
-                                                                .aspectRatio(contentMode: .fit)
-                                                                .frame(width: 9,height: 4)
-                                                        }
-                                                        .padding(.horizontal, 4)
-                                                    }
-                                                    .frame(width: 44, height: 20)
-                                                    .overlay(
-                                                        RoundedRectangle(cornerRadius: 2)
-                                                            .stroke(MeiColor.lightGray, lineWidth: 1)
-                                                    )
-                                                }
-                                            }
-                                        } else {
-                                            HStack(spacing: 6.0) {
-                                                Text(LocalizedText.qty_colon.localized())
-                                                    .font(MeiFontMontserrat.semiBold(size: 12.0))
-                                                    .foregroundColor(MeiColor.black)
-                                                    .lineLimit(1)
-                                                Button(action: { viewModel.decrimentQuantity(index) }) {
-                                                    Image(.iconMinus)
-                                                        .aspectRatio(contentMode: .fit)
-                                                        .frame(width: 20,height: 20)
-                                                }
-                                                HStack {
-//                                                    Text("\(service.selectedQuantity)")
-//                                                        .font(MeiFontMontserrat.medium(size: 13.0))
-//                                                        .foregroundColor(MeiColor.gray)
-//                                                        .lineLimit(1)
-//                                                        .padding(.horizontal,2)
-                                                  
-                                                       TextField("0", text: $service.selectedQuantityString, onEditingChanged: { (editingChanged) in
-
-                                                       })
-                                                       .frame(width: 30, alignment: .center)
-                                                       .multilineTextAlignment(.center)
-                                                       .font(MeiFontMontserrat.medium(size: 13.0))
-                                                       .foregroundColor(MeiColor.gray)
-                                                       .lineLimit(1)
-                                                       .padding(.horizontal,2)
-                                                       .onChange(of: service.selectedQuantityString) { newValue in
-                                                           viewModel.updateQuantity(index, quantity: newValue)
-                                                       }
-                                                        .keyboardType(.numberPad)
-                                                        .focused($isQuantityFocused)
-                                                        .toolbar {
-                                                            if isQuantityFocused {
-                                                                ToolbarItemGroup(placement: .keyboard) {
-//                                                                    HStack{
-                                                                        Spacer()
-                                                                        Button("Done") {
-                                                                            isQuantityFocused = false
-                                                                        }
-//                                                                    }
-//                                                                    .padding()
-                                                                }
-                                                            }
-                                                        }
-                                                    
-                                                }
-                                                .frame(width: 30, height: 20)
-                                                .overlay(
-                                                    RoundedRectangle(cornerRadius: 2)
-                                                        .stroke(MeiColor.lightGray, lineWidth: 1)
-                                                )
-                                                Button(action: { viewModel.incrementQuantity(index) }) {
-                                                    Image(.iconPlus)
-                                                        .aspectRatio(contentMode: .fit)
-                                                        .frame(width: 20,height: 20)
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            .padding(EdgeInsets(top: 15, leading: 15, bottom: 15, trailing: 15))
-                            .clipShape(RoundedRectangle(cornerRadius: 15))
-                            .frame(height: 133)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 15)
-                                    .stroke(MeiColor.lightGray, lineWidth: 1)
-                            )
-                        }
+                        self.service(index, service)
                     }
                 }
                 .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
+            }
+            .onChange(of: showMintues) { newValue in
+                if newValue == false {
+                    selectedMintues = "00"
+                    if let sIndex: Int = listMintuesIndex {
+                        if let mIndex: Int = mintuesIndex {
+                            viewModel.services[sIndex].mintues = Int(mintues[mIndex]) ?? 0
+                        }
+                    }
+                    listMintuesIndex = nil
+                    mintuesIndex =  nil
+                }
+            }
+            .onChange(of: showHours) { newValue in
+                if newValue == false {
+                    selectedHours = "00"
+                    if let sIndex: Int = listHourIndex {
+                        if let hIndex: Int = hourIndex {
+                            viewModel.services[sIndex].hours = Int(hours[hIndex]) ?? 0
+                        }
+                    }
+                    listHourIndex = nil
+                    hourIndex =  nil
+                }
             }
         }
     }
@@ -381,16 +255,28 @@ struct ChooseServiceView: View {
                                 }
                             }
                         }
-                        if service.item_unit == "0" {
+                        if service.item_unit == UnityMeasure.hourly.text {
                             HStack(spacing: 15) {
                                 HStack(spacing:4) {
+                                    let hours: String = "\(service.hours < 10 ? "0" : "")\(service.hours)"
                                     Text(LocalizedText.hrs_colon.localized())
                                         .font(MeiFontMontserrat.semiBold(size: 12.0))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
-                                    Button(action: { }) {
+                                    Button(action: {
+                                        selectedHours = hours;
+//                                        hourIndex = self.hours.indices{ self.hours[$0] == hours }
+                                        for i in 0..<self.hours.count {
+                                            if self.hours[i] == "\(service.hours)" {
+                                                hourIndex = i
+                                                break;
+                                            }
+                                        }
+                                        listHourIndex = index;
+                                        showHours = true
+                                    }) {
                                         HStack(spacing: 8) {
-                                            Text("\(02)")
+                                            Text(hours)
                                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                                 .foregroundColor(MeiColor.gray)
                                                 .lineLimit(1)
@@ -407,17 +293,29 @@ struct ChooseServiceView: View {
                                         RoundedRectangle(cornerRadius: 2)
                                             .stroke(MeiColor.lightGray, lineWidth: 1)
                                         )
-                                    //                                    DropDownMenu(options: hours, selectedOptionIndex: service.selectedItemIndex, showDropdown: service.showItemDropDown)
+//                            DropDownMenu(options: hours, selectedOptionIndex: service.selectedItemIndex, showDropdown: service.showItemDropDown)
                                 }
                                 
                                 HStack(spacing:4) {
+                                    let mintues: String = "\(service.mintues < 10 ? "0" : "")\(service.mintues)"
                                     Text(LocalizedText.mins_colon.localized())
                                         .font(MeiFontMontserrat.semiBold(size: 12.0))
                                         .foregroundColor(MeiColor.black)
                                         .lineLimit(1)
-                                    Button(action: { }) {
+                                    Button(action: {
+                                        selectedMintues = mintues;
+//                                        mintuesIndex = self.mintues.indices{ self.mintues[$0] == mintues }
+                                        for i in 0..<self.mintues.count {
+                                            if self.mintues[i] == mintues {
+                                                mintuesIndex = i
+                                                break;
+                                            }
+                                        }
+                                        listMintuesIndex = index;
+                                        showMintues = true
+                                    }) {
                                         HStack(spacing: 8) {
-                                            Text("\(30)")
+                                            Text(mintues)
                                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                                 .foregroundColor(MeiColor.gray)
                                                 .lineLimit(1)

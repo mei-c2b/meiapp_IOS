@@ -232,16 +232,18 @@ struct OrderFilterView: View {
         //apply
         debugPrint("order filter: action apply button")
         let orderStatus = convertToOrderStatus(isSelectedID ?? "")
-        if orderDate != nil || bookingDate != nil || orderNumber.isEmpty == false || orderStatus != nil {
-            callbackOrderFilter?(orderStatus,orderNumber,orderDate,bookingDate)
-        }
+        callbackOrderFilter?(orderStatus,orderNumber,orderDate,bookingDate)
         self.dismiss()
     }
     func actionResetButton() {
         //apply
         debugPrint("order filter: action reset button")
 //
-//
+
+//        &sort_by=&sort_order=&
+//        order_number=Completed
+//        order_date=
+
         orderDate = nil
         bookingDate = nil
         orderNumber = ""

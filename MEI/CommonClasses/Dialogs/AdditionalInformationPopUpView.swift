@@ -9,6 +9,7 @@ import SwiftUI
 
 struct AdditionalInformationPopUpView: View {
     var actionContinue: ((String) -> (Void))
+    var actionClose: (() -> (Void))
     
     @State private var textAdditionalInformation: String = ""
     
@@ -54,13 +55,17 @@ struct AdditionalInformationPopUpView: View {
                     .cornerRadius(20)
                 }
                 .padding(.all, 20)
+                .onTapGesture {}
             }
             .frame(width: geometryReader.size.width, height: geometryReader.size.height)
             .background(Color.black.opacity(0.5))
+            .onTapGesture {
+//                actionClose()
+            }
         }
     }
 }
 
 #Preview {
-    AdditionalInformationPopUpView(actionContinue: {_ in })
+    AdditionalInformationPopUpView(actionContinue: {_ in }, actionClose: { })
 }

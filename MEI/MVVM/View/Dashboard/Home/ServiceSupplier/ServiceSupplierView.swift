@@ -29,7 +29,8 @@ struct ServiceSupplierView: View {
 //        let thumbImage = UIImage(named: "icon_slider_thumb")
 //        UISlider.appearance().setThumbImage(thumbImage, for: .normal)
 //    }
-    
+    @State var rangeTimeRemaining: Int = 0
+    @State var timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
     //MARK: View
     var body: some View {
@@ -181,6 +182,23 @@ struct ServiceSupplierView: View {
                         trackHeight: 8.0,
                         knobImage: Image(.iconSliderThumb)
                     )
+                    .onChange(of: selectedRange) { newValue in
+                        print("selectedRange changed")
+                        viewModel.range = newValue
+                        rangeTimeRemaining = 5
+                        timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+                    }
+                    .onReceive(timer) { _ in
+                        if rangeTimeRemaining > 0 {
+                            rangeTimeRemaining -= 1
+                        } else {
+                            timer.upstream.connect().cancel()
+                            print("call supplier list api")
+                        }
+                    }
+                    .onSubmit {
+                        print("onSubmit changed")
+                    }
                     HStack {
                         Text("\(minRange) " + LocalizedText.km.localized())
                             .foregroundColor(MeiColor.white)

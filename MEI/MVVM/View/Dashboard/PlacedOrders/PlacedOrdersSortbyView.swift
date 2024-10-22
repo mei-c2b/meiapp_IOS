@@ -52,7 +52,7 @@ struct PlacedOrdersSortbyView: View {
     @State var isSelectedItemID: String?
 //    @State var isSelectedID: Int?
     
-    var callbackPlacedOrdersSort: ((SortBy, SortOrder)->Void)? = nil
+    var callbackPlacedOrdersSort: ((SortBy?, SortOrder?)->Void)? = nil
     
     
     
@@ -79,6 +79,7 @@ struct PlacedOrdersSortbyView: View {
                     sortByResetBottomButton
                     sortByApplyBottomButton
                 }
+                .padding(20.0)
             }
         }
     }
@@ -367,9 +368,9 @@ struct PlacedOrdersSortbyView: View {
     func actionApplyButton() {
         //apply
         debugPrint("place order sortby: action apply button")
-        if let sorby = isSelectedSortBy, let sortorder = convertToSortOrder(isSelectedItemID ?? "") {
-            callbackPlacedOrdersSort?(sorby, sortorder)
-        }
+        let sorby = isSelectedSortBy
+        let sortorder = convertToSortOrder(isSelectedItemID ?? "")
+        callbackPlacedOrdersSort?(sorby, sortorder)
         self.dismiss()
     } 
     

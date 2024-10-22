@@ -97,7 +97,7 @@ struct DropDownMenu: View {
                     }
                 }
             }
-            .foregroundStyle(Color.white)
+            .foregroundStyle(MeiColor.midLightGray)
             .background(RoundedRectangle(cornerRadius: 5).fill(MeiColor.lightPink))
         }
         .frame(width: menuWdith, height: buttonHeight, alignment: .top)

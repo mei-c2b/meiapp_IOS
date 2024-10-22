@@ -19,6 +19,8 @@ struct ReceivedOrdersView: View {
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
     @State private var orderID: Int = -1
+//    @FocusState var isSearchFocused:Bool
+    @FocusState private var focusedField: Field?
     
     //MARK: View
     var body: some View {
@@ -34,7 +36,26 @@ struct ReceivedOrdersView: View {
                         EmptyView()
                     }
                     topHeaderView
+                        .onAppear{
+                            let sortby = Prefs.shared.sortbyReceivedOrders
+                            viewModel.sortBy = SortBy(rawValue: sortby.sortBy ?? "")
+                            viewModel.sortOrder = SortOrder(rawValue: sortby.sortOrder ?? "")
+                            
+                            let filter = Prefs.shared.filterReceivedOrders
+                            viewModel.orderStatus = OrderStatus(rawValue: filter.orderStatus ?? "")
+                            viewModel.orderNumber = filter.orderNumber
+                            viewModel.orderDate = filter.orderDate
+                            viewModel.bookingDate = filter.bookingDate
+                        }
                     ordersList
+                }
+            }
+            .onTapGesture {
+                if (Prefs.shared.isAccessToken.isEmpty == false) {
+                    if focusedField == .searchField {
+                        print("received orders: view on tapped when search keyboard is visible")
+                        actionSearchButton()
+                    }
                 }
             }
             // .environment(\.colorScheme, .dark)
@@ -44,7 +65,9 @@ struct ReceivedOrdersView: View {
                 }
             }
             .task {
-                viewModel.callBookingsApi { status in }
+                if (Prefs.shared.isAccessToken.isEmpty == false) {
+                    viewModel.callBookingsApi { status in }
+                }
             }
             .background(.white)
             //        .preferredColorScheme(colorScheme)
@@ -83,11 +106,14 @@ struct ReceivedOrdersView: View {
                     if #available(iOS 16.4, *) {
                         OrderFilterView(
                             isSelectedID: viewModel.orderStatus?.text,
-                            orderNumber: viewModel.orderStatus?.text ?? "",
+                            orderNumber: viewModel.orderNumber ?? "",
                             orderDate: viewModel.orderDate,
                             bookingDate: viewModel.bookingDate,
                             callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
                             print("received orders: action apply order filter")
+                                
+                            Prefs.shared.filterReceivedOrders = FilterOrders(orderStatus: orderStatus?.rawValue, orderNumber: orderNumber, orderDate: orderDate, bookingDate: bookingDate)
+                                
                             viewModel.orderStatus = orderStatus
                             viewModel.orderNumber = orderNumber
                             viewModel.orderDate = orderDate
@@ -101,11 +127,14 @@ struct ReceivedOrdersView: View {
                         // Fallback on earlier versions
                         OrderFilterView(
                             isSelectedID: viewModel.orderStatus?.text,
-                            orderNumber: viewModel.orderStatus?.text ?? "",
+                            orderNumber: viewModel.orderNumber ?? "",
                             orderDate: viewModel.orderDate,
                             bookingDate: viewModel.bookingDate,
                             callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
                             print("received orders: action apply order filter")
+                                
+                                Prefs.shared.filterReceivedOrders = FilterOrders(orderStatus: orderStatus?.rawValue, orderNumber: orderNumber, orderDate: orderDate, bookingDate: bookingDate)
+                                
                             viewModel.orderStatus = orderStatus
                             viewModel.orderNumber = orderNumber
                             viewModel.orderDate = orderDate
@@ -184,12 +213,13 @@ struct ReceivedOrdersView: View {
                                 .font(MeiFontMontserrat.medium(size: 12.0))
                                 .foregroundColor(MeiColor.white)
                                 .onSubmit {
-                                    
-                                    //                                actionSearchButton()
+                                    print("received orders: search onSubmit")
+                                    actionSearchButton()
                                 }
                                 .accentColor(.white)
+                                .focused($focusedField, equals: .searchField)
                             Button {
-                                //                            actionSearchButton()
+                                actionSearchButton()
                             } label: {
                                 Image(.iconSearch)
                                     .frame(width: 16.0, height: 16.0)
@@ -215,22 +245,28 @@ struct ReceivedOrdersView: View {
                             if #available(iOS 16.4, *) {
                                 ReceivedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackReceivedOrdersSort: { sortBy, sortOrder in
                                     print("callback received orders sortby")
+                                    
+                                    Prefs.shared.sortbyReceivedOrders = SortByOrders(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
+                                    
                                     viewModel.sortBy = sortBy
                                     viewModel.sortOrder = sortOrder
                                     viewModel.callBookingsApi { status in }
                                 })
-                                    .presentationDetents([.height(600)])
+                                    .presentationDetents([.height(580)])
                                     .presentationDragIndicator(.visible)
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
                                 ReceivedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackReceivedOrdersSort: { sortBy, sortOrder in
                                     print("callback received orders sortby")
+                                    
+                                    Prefs.shared.sortbyReceivedOrders = SortByOrders(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
+                                    
                                     viewModel.sortBy = sortBy
                                     viewModel.sortOrder = sortOrder
                                     viewModel.callBookingsApi { status in }
                                 })
-                                    .presentationDetents([.height(600)])
+                                    .presentationDetents([.height(580)])
                                     .presentationDragIndicator(.visible)
                             }
                         }
@@ -360,7 +396,9 @@ struct ReceivedOrdersView: View {
     }
     
     func actionSearchButton() {
-        
+        debugPrint("received orders: action search button")
+        focusedField = nil
+        viewModel.callBookingsApi { status in }
     }
     //this function called when login button on tapped.
     func actionLoginButton() {

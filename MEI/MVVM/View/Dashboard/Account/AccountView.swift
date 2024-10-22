@@ -93,7 +93,9 @@ struct AccountView: View {
             
         }
         .task {
-            viewModel.callUserInfoApi { status in }
+            if (Prefs.shared.isAccessToken.isEmpty == false) {
+                viewModel.callUserInfoApi { status in }
+            }
         }
         .alert(isPresented: $viewModel.showAlert) {
             Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))

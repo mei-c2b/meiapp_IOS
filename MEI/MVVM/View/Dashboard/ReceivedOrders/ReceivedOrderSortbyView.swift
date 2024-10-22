@@ -52,7 +52,7 @@ struct ReceivedOrdersSortbyView: View {
     @State var isSelectedItemID: String?
 //    @State var isSelectedID: Int?
     
-    var callbackReceivedOrdersSort: ((SortBy, SortOrder)->Void)? = nil
+    var callbackReceivedOrdersSort: ((SortBy?, SortOrder?)->Void)? = nil
     
     var body: some View {
         GeometryReader { proxy in
@@ -77,6 +77,7 @@ struct ReceivedOrdersSortbyView: View {
                     sortByResetBottomButton
                     sortByApplyBottomButton
                 }
+                .padding(20.0)
             }
         }
     }
@@ -365,9 +366,9 @@ struct ReceivedOrdersSortbyView: View {
     func actionApplyButton() {
         //apply
         debugPrint("received order sortby: action apply button")
-        if let sorby = isSelectedSortBy, let sortorder = convertToSortOrder(isSelectedItemID ?? "") {
-            callbackReceivedOrdersSort?(sorby, sortorder)
-        }
+        let sorby = isSelectedSortBy
+        let sortorder = convertToSortOrder(isSelectedItemID ?? "")
+        callbackReceivedOrdersSort?(sorby, sortorder)
         self.dismiss()
     }
     

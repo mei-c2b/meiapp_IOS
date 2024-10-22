@@ -18,6 +18,7 @@ struct PlacedOrdersView: View {
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
     @State private var orderID: Int = -1
+    @FocusState private var focusedField: Field?
     
     //MARK: View
     var body: some View {
@@ -34,6 +35,25 @@ struct PlacedOrdersView: View {
                     }
                     topHeaderView
                     ordersList
+                        .onAppear{
+                            let sortby = Prefs.shared.sortbyReceivedOrders
+                            viewModel.sortBy = SortBy(rawValue: sortby.sortBy ?? "")
+                            viewModel.sortOrder = SortOrder(rawValue: sortby.sortOrder ?? "")
+                            
+                            let filter = Prefs.shared.filterPlacedOrders
+                            viewModel.orderStatus = OrderStatus(rawValue: filter.orderStatus ?? "")
+                            viewModel.orderNumber = filter.orderNumber
+                            viewModel.orderDate = filter.orderDate
+                            viewModel.bookingDate = filter.bookingDate
+                        }
+                }
+            }
+            .onTapGesture {
+                if (Prefs.shared.isAccessToken.isEmpty == false) {
+                    if focusedField == .searchField {
+                        print("placed orders: view on tapped when search keyboard is visible")
+                        actionSearchButton()
+                    }
                 }
             }
             // .environment(\.colorScheme, .dark)
@@ -51,7 +71,9 @@ struct PlacedOrdersView: View {
             //            colorScheme = .light
             //        }
             .task {
-                viewModel.callBookingsApi { status in }
+                if (Prefs.shared.isAccessToken.isEmpty == false) {
+                    viewModel.callBookingsApi { status in }
+                }
             }
             .alert(isPresented: $viewModel.showAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
@@ -86,6 +108,9 @@ struct PlacedOrdersView: View {
                             bookingDate: viewModel.bookingDate,
                             callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
                             print("placed orders: action apply order filter")
+                                
+                                Prefs.shared.filterPlacedOrders = FilterOrders(orderStatus: orderStatus?.rawValue, orderNumber: orderNumber, orderDate: orderDate, bookingDate: bookingDate)
+                                
                             viewModel.orderStatus = orderStatus
                             viewModel.orderNumber = orderNumber
                             viewModel.orderDate = orderDate
@@ -104,6 +129,9 @@ struct PlacedOrdersView: View {
                             bookingDate: viewModel.bookingDate,
                             callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
                             print("placed orders: action apply order filter")
+                                
+                                Prefs.shared.filterPlacedOrders = FilterOrders(orderStatus: orderStatus?.rawValue, orderNumber: orderNumber, orderDate: orderDate, bookingDate: bookingDate)
+                                
                             viewModel.orderStatus = orderStatus
                             viewModel.orderNumber = orderNumber
                             viewModel.orderDate = orderDate
@@ -181,9 +209,11 @@ struct PlacedOrdersView: View {
                                 .font(MeiFontMontserrat.medium(size: 12.0))
                                 .foregroundColor(MeiColor.white)
                                 .onSubmit {
+                                    print("placed orders: search onSubmit")
                                     actionSearchButton()
                                 }
                                 .accentColor(.white)
+                                .focused($focusedField, equals: .searchField)
                             Button {
                                 actionSearchButton()
                             } label: {
@@ -211,22 +241,28 @@ struct PlacedOrdersView: View {
                             if #available(iOS 16.4, *) {
                                 PlacedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID:  viewModel.sortOrder?.sortOrderText, callbackPlacedOrdersSort: { sortBy, sortOrder in
                                     print("callback placed orders sortby")
+                                    
+                                    Prefs.shared.sortbyPlacedOrders = SortByOrders(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
+                                    
                                     viewModel.sortBy = sortBy
                                     viewModel.sortOrder = sortOrder
                                     viewModel.callBookingsApi { status in }
                                 })
-                                    .presentationDetents([.height(600)])
+                                    .presentationDetents([.height(580)])
                                     .presentationDragIndicator(.visible)
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
                                 PlacedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID:  viewModel.sortOrder?.sortOrderText, callbackPlacedOrdersSort: { sortBy, sortOrder in
                                     print("callback placed orders sortby")
+                                    
+                                    Prefs.shared.sortbyPlacedOrders = SortByOrders(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
+                                    
                                     viewModel.sortBy = sortBy
                                     viewModel.sortOrder = sortOrder
                                     viewModel.callBookingsApi { status in }
                                 })
-                                    .presentationDetents([.height(600)])
+                                    .presentationDetents([.height(580)])
                                     .presentationDragIndicator(.visible)
                             }
                         }
@@ -349,12 +385,14 @@ struct PlacedOrdersView: View {
     //MARK: Action
     
     func actionSortByButton() {
-        print("placed orders: action sortby")
+        debugPrint("placed orders: action sortby")
         isActiveSortbyView.toggle()
     }
     
     func actionSearchButton() {
-        print("placed orders: search on submit")
+        debugPrint("placed orders: action search button")
+        focusedField = nil
+        viewModel.callBookingsApi { status in }
     }
     //this function called when login button on tapped.
     func actionLoginButton() {
@@ -366,7 +404,7 @@ struct PlacedOrdersView: View {
     }
     
     func actionFilterButton() {
-        print("placed orders: action filter")
+        debugPrint("placed orders: action filter")
         self.isActiveFilterView = true
     }
 }

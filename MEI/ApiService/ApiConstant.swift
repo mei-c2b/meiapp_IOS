@@ -10,6 +10,8 @@ import SwiftUI
 struct ServerURL {
     static let imageUrl = "https://meiapp-api.visionsdemo.com/"
     static let baseUrl = "https://meiapp-api.visionsdemo.com/api/"
+//    static let imageUrl = "http://192.168.25.44:8000/"
+//    static let baseUrl = "http://192.168.25.44:8000/api/"
     static let languages = baseUrl+"languages"
     static let login = baseUrl+"auth/login"
     static let forgotPassword = baseUrl+"auth/forgot_password"
@@ -149,6 +151,7 @@ struct CreateSupplierListRequest: Codable {
     let long: Double
     let range: Double
 }
+
 struct CreateUpdateBookingAdditionalFeeRequest: Codable {
     let additional_fee: Double
     let discount: Double

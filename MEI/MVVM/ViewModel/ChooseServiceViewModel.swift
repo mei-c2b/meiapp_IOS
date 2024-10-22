@@ -98,7 +98,7 @@ class ChooseServiceViewModel: ObservableObject {
             } else if services[i].hours > 0 || services[i].mintues > 0 {
                 let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].item_quantity!, hours: services[i].hours, minutes: services[i].mintues)
                 
-                totalPrice += (item.itemPrice * Double(item.hours))+((item.itemPrice * Double(item.minutes))/2)
+                totalPrice += (item.itemPrice * Double(item.hours))+((item.itemPrice/60) * 30)
                 
                 bookingItems.append(item)
             }

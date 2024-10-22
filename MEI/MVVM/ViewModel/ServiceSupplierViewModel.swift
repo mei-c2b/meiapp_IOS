@@ -13,6 +13,21 @@ class ServiceSupplierViewModel: ObservableObject {
     @Published var showAlert: Bool = false
     @Published var errorMessage: String?
     
+    private var limit: Int = 10
+    private var page: Int = 0
+  
+    @Published var organization_ids: String?
+    @Published var price_min: Double?
+    @Published var price_max: Double?
+    @Published var average_rating: Double?
+    @Published var sort_by: String?
+    @Published var sort_order: String?
+    @Published var lat: Double?
+    @Published var long: Double?
+    @Published var range: Double = 1.0
+    
+    
+    
     func callSupplierListApi(categoriesIds: [String], compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         
@@ -20,10 +35,10 @@ class ServiceSupplierViewModel: ObservableObject {
             return accumulator.isEmpty ? accumulator + category : accumulator + ",\(category)"
         }
        
-        let requestDict: [String:Any] = createSupplierListParams(request: CreateSupplierListRequest(limit: 10, page: 0, category_ids: categories, organization_ids: "", price_min: 0.0, price_max: 0.0, average_rating: 0.0, sort_by: "name", sort_order: "asc", lat: 0.0, long: 0.0, range: 0.0))
+        let requestDict = CreateSupplierListRequest(limit: limit, page: page, category_ids: categories, organization_ids: "", price_min: price_min ?? 0.0, price_max: price_max ?? 0.0, average_rating: average_rating ?? 0.0, sort_by: sort_by ?? "", sort_order: sort_order ?? "", lat: lat ?? 0.0, long: long ?? 0.0, range: range ?? 0.0)
         
         Task {
-            APIServices.shared.callSupplierListApi(parameters: requestDict, limit: 10, page: 0, sortBy: "name", sortOrder: "asc") { response in
+            APIServices.shared.callSupplierListApi(request: requestDict) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = response?.message
                     self?.isLoading = false
@@ -43,17 +58,7 @@ class ServiceSupplierViewModel: ObservableObject {
         }
     }
     
-    private func createSupplierListParams(request: CreateSupplierListRequest) -> [String: Any] {
-        var params: [String: Any] = [:]
-        params["category_ids"] = request.category_ids
-//        params["sort_by"] = request.sort_by
-//        params["sort_order"] = request.sort_order
-//        params["limit"] = request.limit
-//        params["page"] = request.page
-//        params["lat"] = request.lat
-//        params["long"] = request.long
-        return params
-    }
+    
   
 }
 

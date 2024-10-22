@@ -678,13 +678,13 @@ struct APIServices {
     
     
     //Supplier List
-    func callSupplierListApi(parameters: Parameters, limit: Int, page:Int, sortBy: String, sortOrder: String, success: @escaping (_ result: CreateSupplierListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callSupplierListApi(request: CreateSupplierListRequest, success: @escaping (_ result: CreateSupplierListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         
-        //ServerURL.supplierList+"?limit=\(limit)&page=\(page)&sort_by=\(sortBy)&sort_order=\(sortOrder)&category_ids=3,1"
-        APIManager.shared.callGetAPI(serverURL: ServerURL.supplierList, headers: headers, parameters: nil, success: { response in
+        let url = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&sort_by=\(request.sort_by)&sort_order=\(request.sort_order)&category_ids=\(request.category_ids)"
+        APIManager.shared.callGetAPI(serverURL: url, headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
                     let createSupplierListResponse = try JSONDecoder().decode(CreateSupplierListResponse.self, from: data)
@@ -764,8 +764,8 @@ struct APIServices {
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         let bookingDate: String = request.booking_date != nil ? dateToString(request.booking_date!, formate: DateFormate.dd_MMM_yy) : ""
         let orderDate: String = request.order_date != nil ? dateToString(request.order_date!, formate: DateFormate.dd_MMM_yy) : ""
-        let orderNumber: String = (request.order_number ?? "").replacingOccurrences(of: "#", with: "%")
-        APIManager.shared.callGetAPI(serverURL: ServerURL.getBookings+"?booking_type=\(request.booking_type)&limit=\(request.limit)&page=\(request.page)&sort_by=\(request.sort_by ?? "")&sort_order=\(request.sort_order ?? "")&order_number=\(orderNumber)&order_status=\(request.order_status ?? "")&search=\(request.search ?? "")&booking_date=\(bookingDate)&order_date=\(orderDate)", headers: headers, parameters: nil, success: { response in
+//        let orderNumber: String = (request.order_number ?? "").replacingOccurrences(of: "#", with: "%")
+        APIManager.shared.callGetAPI(serverURL: ServerURL.getBookings+"?booking_type=\(request.booking_type)&limit=\(request.limit)&page=\(request.page)&sort_by=\(request.sort_by ?? "")&sort_order=\(request.sort_order ?? "")&order_number=\(request.order_number ?? "")&order_status=\(request.order_status ?? "")&search=\(request.search ?? "")&booking_date=\(bookingDate)&order_date=\(orderDate)", headers: headers, parameters: nil, success: { response in
             print("response---- \(response)")
             do {
                 if let data = response.data {
