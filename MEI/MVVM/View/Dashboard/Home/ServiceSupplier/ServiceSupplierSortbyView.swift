@@ -8,36 +8,35 @@
 import SwiftUI
 
 struct ServiceSupplierSortbyView: View {
-    
+    @Environment(\.dismiss) var dismiss
     @State private var sortbyPrice: [String] = [
-        LocalizedText.lowest_to_hight.localized(),
-        LocalizedText.hight_to_lowest.localized()
+        SortOrder.lowestToHighest.text,
+        SortOrder.hightToLowest.text
     ]
     @State var byPriceHeight: CGFloat = 60
     
     @State private var sortbyDistance: [String] = [
-        LocalizedText.closest_to_furthest.localized(),
-        LocalizedText.furthest_to_closest.localized()
+        SortOrder.closest_to_furthest.text,
+        SortOrder.furthest_to_closest.text
     ]
     @State var byDistanceHeight: CGFloat = 60
     
     @State private var sortbyRating: [String] = [
-        LocalizedText.low_to_high.localized(),
-        LocalizedText.high_to_low.localized()
+        SortOrder.lowToHigh.text,
+        SortOrder.highToLow.text
     ]
     @State var byRatingHeight: CGFloat = 60
     
     @State private var sortbyName: [String] = [
-        LocalizedText.a_to_z.localized(),
-        LocalizedText.z_to_a.localized()
+        SortOrder.aToZ.text,
+        SortOrder.zToA.text
     ]
     @State var byNameHeight: CGFloat = 60
     
-    
-  
-    
+    @State var isSelectedSortBy: SortBy?
     @State var isSelectedItemID: String?
-    @State var isSelectedID: Int?
+    
+    var callbackServiceSupplierSort: ((SortBy?, SortOrder?)->Void)? = nil
     
     
     var body: some View {
@@ -59,6 +58,11 @@ struct ServiceSupplierSortbyView: View {
                         allSortBy
                     }
                 }
+                HStack(spacing: 20.0) {
+                    sortByResetBottomButton
+                    sortByApplyBottomButton
+                }
+                .padding(20.0)
             }
         }
     }
@@ -92,9 +96,10 @@ struct ServiceSupplierSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .price) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .price
                                     isSelectedItemID = element
                                 }
                         }
@@ -131,9 +136,10 @@ struct ServiceSupplierSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .distance) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .distance
                                     isSelectedItemID = element
                                 }
                         }
@@ -169,9 +175,10 @@ struct ServiceSupplierSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .rating) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .rating
                                     isSelectedItemID = element
                                 }
                         }
@@ -207,9 +214,10 @@ struct ServiceSupplierSortbyView: View {
                                 .padding(.vertical, 10)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 4.0)
-                                        .stroke(isSelectedItemID == element ? MeiColor.red :
+                                        .stroke((isSelectedItemID == element && isSelectedSortBy == .name) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
+                                    isSelectedSortBy = .name
                                     isSelectedItemID = element
                                 }
                         }
@@ -224,6 +232,55 @@ struct ServiceSupplierSortbyView: View {
             .padding(.horizontal, 20)
         }
         .frame(height: byNameHeight + 24)
+    }
+    
+    var sortByApplyBottomButton: some View {
+            Button {
+                actionApplyButton()
+            } label: {
+                Text(LocalizedText.apply.localized().uppercased())
+                    .font(MeiFontMontserrat.extraBold(size: 16.0))
+                    .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 50)
+            .background(LinearGradient.buttonGradient)
+            .clipShape(RoundedRectangle(cornerRadius: 7.0))
+    }
+    
+    var sortByResetBottomButton: some View {
+        Button(action: {actionResetButton()}) {
+            Text(LocalizedText.reset.localized().uppercased())
+                .font(MeiFontMontserrat.extraBold(size: 16.0))
+                .foregroundColor(MeiColor.black)
+                .frame(maxWidth: .infinity)
+                .contentShape(Rectangle())
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 50)
+        .overlay {
+            RoundedRectangle(cornerRadius: 7.0)
+                .stroke(MeiColor.black,lineWidth: 1)
+        }
+    }
+    
+    //MARK: Acition
+    func actionApplyButton() {
+        //apply
+        debugPrint("service supplier sortby: action apply button")
+        let sorby = isSelectedSortBy
+        let sortorder = convertToSortOrder(isSelectedItemID ?? "")
+        callbackServiceSupplierSort?(sorby, sortorder)
+        self.dismiss()
+    }
+    
+    func actionResetButton() {
+        //apply
+        debugPrint("service supplier sortby: action reset button")
+        isSelectedSortBy = nil
+        isSelectedItemID = nil
     }
     
    

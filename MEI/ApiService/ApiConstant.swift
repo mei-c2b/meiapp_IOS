@@ -41,6 +41,7 @@ struct ServerURL {
     static let getBooking = baseUrl+"get-booking"
     static let updateBooking = baseUrl+"update-booking"
     static let createReview = baseUrl+"create-reviews"
+    static let regions = baseUrl+"regions"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -142,6 +143,7 @@ struct CreateSupplierListRequest: Codable {
     let page: Int
     let category_ids: String
     let organization_ids: String
+    let country_ids: String
     let price_min: Double
     let price_max: Double
     let average_rating: Double
@@ -426,6 +428,13 @@ struct CreateUpdateBookingResponse: Codable {
 }
 
 struct CreateReviewResponse: Codable {
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateRegoinsResponse: Codable {
+    var data: [Region]?
     var message : String?
     var status : Bool?
     var statusCode : Int?

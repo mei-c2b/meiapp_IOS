@@ -7,153 +7,128 @@
 
 import SwiftUI
 
-struct FilterItemList: Equatable {
-    let id: String
-    let item : String
-    
-    init(id: String, item: String) {
-        self.id = id
-        self.item = item
-    }
-}
-
 class ServiceSupplierFilterViewModel: ObservableObject {
-    @Published var nationalityArray: [FilterItemList] = []
-    @Published var states: [FilterItemList] = []
-    @Published var selectedStates: [FilterItemList] = []
-    @Published var selectedNationality: FilterItemList?
     @Published var selectAll:Bool = false
-    
-    let rangeValue: ClosedRange<Double> = 0...200
-    @Published var minRange: Double = 20
-    @Published var maxRange: Double = 80
-    @Published var selectedOrganization: String?
-    @Published var selectedOrganizationIndex: Int?
+    let rangeValue: ClosedRange<Double> = Constant.supplierListFilterMinPrice...Constant.supplierListFilterMaxPrice
+    @Published var minRange: Double = Constant.supplierListFilterMinPrice
+    @Published var maxRange: Double = Constant.supplierListFilterMaxPrice
     @State var selectedOption: String?
     @Published var rating: Double = 0.0
-    
-    
-    
-    var europeCapitals: [FilterItemList] = [
-        FilterItemList(id: "0", item: "Liechtenstein"),
-        FilterItemList(id: "1", item: "Monaco"),
-        FilterItemList(id: "2", item: "San Marino"),
-        FilterItemList(id: "3", item: "Holy See"),
-        FilterItemList(id: "4", item: "Belgium"),
-        FilterItemList(id: "5", item: "Sweden"),
-        FilterItemList(id: "6", item: "Portugal"),
-    ]
-    var asiaCapitals: [FilterItemList] = [
-        FilterItemList(id: "0", item: "Liechtenstein"),
-        FilterItemList(id: "1", item: "Monaco"),
-        FilterItemList(id: "2", item: "San Marino"),
-        FilterItemList(id: "5", item: "Sweden"),
-        FilterItemList(id: "6", item: "Portugal")
-    ]
-    var africaCapitals: [FilterItemList] = [
-        FilterItemList(id: "0", item: "Liechtenstein"),
-        FilterItemList(id: "1", item: "Monaco"),
-        FilterItemList(id: "2", item: "San Marino"),
-        FilterItemList(id: "3", item: "Holy See"),
-        FilterItemList(id: "4", item: "Belgium")
-    ]
-    var oceanaCapitals: [FilterItemList] = [
-        FilterItemList(id: "4", item: "Belgium"),
-        FilterItemList(id: "5", item: "Sweden"),
-        FilterItemList(id: "6", item: "Portugal")
-    ]
-    
-    func fetchNationality() {
-        nationalityArray = [
-            FilterItemList(id: "0", item: "Europe"),
-            FilterItemList(id: "1", item: "Asia"),
-            FilterItemList(id: "2", item: "Africa"),
-            FilterItemList(id: "3", item: "Oceana")
-        ]
+    @Published var isLoading: Bool = false
+    @Published var errorMessage: String?
+    @Published var organization: String?
+    @Published var organizationIndex: Int?
+    @Published var organizationId: Int?
+    @Published var selectionOrganizationString: [String] = []
+    @Published var selectionOrganization: [Organization] = []
+    @Published var selectedRegion: Region?
+    @Published var selectedCountry: [Country] = []
+    @Published var countries: [Country] = []
+    @Published var regions: [Region] = []
+     
+    func fetchOrganizations(countryName: String, compilation: @escaping (_ status: Bool)  -> Void) {
+        self.isLoading = true
+        Task {
+            APIServices.shared.callOrganizationsApi(country_name: countryName) { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self?.selectionOrganization = response?.data ?? []
+                        self?.selectionOrganizationString = (self?.selectionOrganization ?? []).map({ $0.org_name ?? ""})
+                        if let id = self?.organizationId {
+                                self?.updateOrganization(id: id)
+                        }
+                        print("selectionOrganizationString: \(self?.selectionOrganizationString)")
+                    }
+                }
+                compilation(response?.statusCode == 200)
+            } failure: { error in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                }
+                compilation(false)
+            }
+        }
     }
     
-    
-    @State var selectionOrganization = [
-           "Private",
-           "Goverment",
-           "Private Limited"
-       ]
-    
-    func updateStateList() {
-        guard let selectedNationality = selectedNationality else {
-            return
+    func fetchRegions(compilation: @escaping (_ status: Bool)  -> Void) {
+        self.isLoading = true
+        Task {
+            APIServices.shared.callRegoinsApi() { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self?.regions = response?.data ?? []
+                    }
+                }
+                compilation(response?.statusCode == 200)
+            } failure: { error in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                }
+                compilation(false)
+            }
         }
-        
-        switch selectedNationality.id {
-        case "0":
-            if states != europeCapitals {
-                states = europeCapitals
-                selectedStates = []
-                selectAll = false
-            }
-        case "1":
-            if states != asiaCapitals {
-                states = asiaCapitals
-                selectedStates = []
-                selectAll = false
-            }
-        case "2":
-            if states != africaCapitals {
-                states = africaCapitals
-                selectedStates = []
-                selectAll = false
-            }
-        case "3":
-            if states != oceanaCapitals {
-                states = oceanaCapitals
-                selectedStates = []
-                selectAll = false
-            }
-        default:
-            states = []
-        }
-      
-        print("states count:",states.count)
     }
     
-    func toggleState(_ item: FilterItemList) {
-        if isStateSelected(item) {
-            removeItemState(item)
+    func updateOrganization(id: Int) {
+        organizationId = id
+        if (organization ?? "").isEmpty && selectionOrganization.count > 0 {
+            if let index: Int = selectionOrganization.firstIndex(where: ({ $0.id == id })) {
+                organization = selectionOrganization[index].org_name
+                organizationIndex = index
+            }
+        }
+    }
+    
+    func updateCountryList() {
+        countries = selectedRegion?.countries ?? []
+        selectedCountry = []
+        selectAll = false
+    }
+    
+    func toggleCountry(_ item: Country) {
+        if isCountrySelected(item) {
+            removeItemCountry(item)
         } else {
-            addItemState(item)
+            addItemCountry(item)
         }
     }
     
-    private func removeItemState(_ item: FilterItemList) {
-        self.selectedStates.removeAll { value in
+    private func removeItemCountry(_ item: Country) {
+        self.selectedCountry.removeAll { value in
             value.id == item.id
         }
-        self.updateSelectAllStatus()
+        self.updateSelectAllCountry()
     }
     
-    private func addItemState(_ item: FilterItemList) {
-        self.selectedStates.append(item)
-        self.updateSelectAllStatus()
+    private func addItemCountry(_ item: Country) {
+        self.selectedCountry.append(item)
+        self.updateSelectAllCountry()
     }
     
-    private func updateSelectAllStatus() {
-        selectAll = selectedStates.count == states.count
+    private func updateSelectAllCountry() {
+        selectAll = selectedCountry.count == countries.count
     }
     
     func toggleSelectAll() {
-        if selectedStates.count == states.count {
-            selectedStates.removeAll()
+        if selectedCountry.count == countries.count {
+            selectedCountry.removeAll()
         } else {
-            selectedStates.removeAll()
-            for item in states {
-                selectedStates.append(item)
+            selectedCountry.removeAll()
+            for item in countries {
+                selectedCountry.append(item)
             }
         }
-        self.updateSelectAllStatus()
+        self.updateSelectAllCountry()
     }
     
-    func isStateSelected(_ item: FilterItemList) -> Bool {
-        var values: [Bool] = selectedStates.compactMap({ value in
+    func isCountrySelected(_ item: Country) -> Bool {
+        var values: [Bool] = selectedCountry.compactMap({ value in
             if value.id == item.id {
                 return true
             } else {
@@ -165,13 +140,26 @@ class ServiceSupplierFilterViewModel: ObservableObject {
     
     func reset() {
         selectAll = false
-        selectedStates = []
-        states = []
-        selectedNationality = nil
-        minRange = 20
-        maxRange = 80
-        selectedOrganization = nil
+        selectedCountry = []
+        countries = []
+        selectedRegion = nil
+        minRange = Constant.supplierListFilterMinPrice
+        maxRange = Constant.supplierListFilterMaxPrice
+        organization = nil
         
+    }
+    
+    func appliedValues() -> (Double,Double,Double,Organization?,Region?) {
+        var organizationValue: Organization?
+        if let index = organizationIndex, selectionOrganization.count > index {
+            organizationValue = selectionOrganization[index]
+        }
+        var regionValue: Region?
+        if let tempRegion = selectedRegion, selectedCountry.count > 0 {
+            regionValue = Region(id: tempRegion.id, region_name: tempRegion.region_name, description: tempRegion.description, countries: selectedCountry)
+        }
+        
+        return (preciseRound(rating, precision: .tenths), preciseRound(minRange, precision: .hundredths), preciseRound(maxRange, precision: .hundredths), organizationValue, regionValue)
     }
     
 }

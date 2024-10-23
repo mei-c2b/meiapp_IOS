@@ -9,19 +9,12 @@ import SwiftUI
 
 struct ServiceSupplierFilterView: View {
     @Environment(\.dismiss) var dismiss
-   
-//    @State private var organization: String = ""
     @FocusState private var isOrganizationFocused:Bool
     @StateObject private var viewModel = ServiceSupplierFilterViewModel()
     @State private var showingOrganization: Bool = false
-  
-//    @State var minRange: CGFloat = 0.0
-//    @State var maxRange: CGFloat = 200
+    var setOldValue: (Double,Double,Double,Organization?,Region?)?
+    var callbackApply: ((Double,Double,Double,Organization?,Region?)->Void)?
     
-//    @State var minValue: Double = 0
-//    @State var maxValue: Double = 100
-    
-   
     var body: some View {
         VStack(spacing:0){
             ServiceSupplierFilterHeader
@@ -30,6 +23,37 @@ struct ServiceSupplierFilterView: View {
             filterOrganization
             filterNationality
             supplierFliterApplyBottomButton
+        }
+        .task {
+            if let filter = setOldValue {
+                viewModel.rating = filter.0
+                viewModel.minRange = filter.1
+                viewModel.maxRange = filter.2
+                viewModel.organization = filter.3?.org_name
+                
+                viewModel.fetchOrganizations(countryName: "india") { status in
+//                    for item in viewModel.selectionOrganization {
+//                        if item.id == filter.3?.id {
+//                            viewModel.organization = filter.3?.org_name
+//                        }
+//                    }
+                }
+                viewModel.fetchRegions() { status in
+                    for item in viewModel.regions {
+                        if item.id == filter.4?.id {
+                            viewModel.selectedRegion = item
+                            viewModel.countries = item.countries ?? []
+                            viewModel.regions = viewModel.regions
+                            viewModel.countries = viewModel.countries
+                            viewModel.selectedCountry = filter.4?.countries ?? []
+                            break;
+                        }
+                    }
+                }
+            } else {
+                viewModel.fetchOrganizations(countryName: "india") { status in }
+                viewModel.fetchRegions() { status in }
+            }
         }
         .navigationBarHidden(true)
     }
@@ -125,11 +149,6 @@ struct ServiceSupplierFilterView: View {
                     rightKnobImage: Image(.iconSliderThumb),
                     thumbShadowColor: MeiColor.lightPink2
                 )
-//                GeometryReader { geometry in
-//                    VStack {
-//                        RangeSliderView(scaleMinValue: 0, scaleMaxValue: 0,slideMinRange: 0, slideMaxRange: 400, minValue: $minValue, maxValue: $maxValue, minimumpercentageVal: 40, barWidth: 300, backgroundTrackColor: MeiColor.lightPink2, selectedTrackColor: MeiColor.red, lableWidth: 89)
-//                    }
-//                }
                 Spacer().frame(height: 20)
             }
             .frame(height: 90)
@@ -144,7 +163,7 @@ struct ServiceSupplierFilterView: View {
     }
     
     var filterOrganization: some View {
-        TextFieldDropDownView(title: LocalizedText.organization.localized(),selectionOption: $viewModel.selectionOrganization, selectedOption: $viewModel.selectedOrganization, tag: $viewModel.selectedOrganizationIndex)
+        TextFieldDropDownView(title: LocalizedText.organization.localized(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
             .id(Field.categoryField)
             .padding(.horizontal, 20)
             .padding(.top, 20)
@@ -161,8 +180,8 @@ struct ServiceSupplierFilterView: View {
                 HStack {
                     nationalityList
                         .frame(width: geometry.size.width/2)
-                    if viewModel.states.count > 0 {
-                        stateList
+                    if viewModel.regions.count > 0 {
+                        countryList
                             .frame(width: geometry.size.width/2)
                     } else{
                         Spacer()
@@ -170,9 +189,6 @@ struct ServiceSupplierFilterView: View {
                 }
             }
         }
-        .onAppear(perform: {
-            self.viewModel.fetchNationality()
-        })
         .padding(.horizontal, 20)
         .padding(.top, 20)
     }
@@ -180,15 +196,15 @@ struct ServiceSupplierFilterView: View {
     var nationalityList: some View {
         ScrollView {
             VStack(spacing:15) {
-                ForEach(Array(viewModel.nationalityArray.enumerated()), id: \.offset) { index, item in
+                ForEach(Array(viewModel.regions.enumerated()), id: \.offset) { index, region in
                     VStack{
                         HStack {
-                            Text(item.item)
+                            Text(region.region_name ?? "")
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundColor(MeiColor.gray)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                            if viewModel.selectedNationality?.id == item.id {
-                                Text("\(viewModel.selectedStates.count)")
+                            if viewModel.selectedRegion?.id == region.id {
+                                Text("\(viewModel.selectedCountry.count)")
                                     .font(MeiFontMontserrat.medium(size: 13))
                                     .foregroundColor(MeiColor.gray)
                             }
@@ -197,60 +213,64 @@ struct ServiceSupplierFilterView: View {
                         .padding(.horizontal, 14)
                         .overlay(
                             RoundedRectangle(cornerRadius: 8)
-                                .stroke(viewModel.selectedNationality?.id == item.id ? MeiColor.red : MeiColor.gray, lineWidth: 0.3)
+                                .stroke(viewModel.selectedRegion?.id == region.id ? MeiColor.red : MeiColor.gray, lineWidth: 0.3)
                         )
                     }
                     .contentShape(Rectangle())
                     .padding(.all, 1)
                     .onTapGesture {
                         print("select nationality")
-                        viewModel.selectedNationality = item
-                        viewModel.updateStateList()
+                        viewModel.selectedRegion = region
+                        viewModel.updateCountryList()
                     }
                 }
             }
             .onAppear(perform: {
-                viewModel.updateStateList()
+                viewModel.updateCountryList()
             })
         }
     }
     
-    var stateList: some View {
-        VStack(spacing:0){
-            if viewModel.states.count > 1 {
-                HStack {
-                    Text(LocalizedText.select_all.localized().underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.red))
-                        .font(MeiFontMontserrat.medium(size: 13))
-                        .foregroundColor(MeiColor.gray)
-                    Spacer()
-                    Button(action: { actionSelectAllButton() }) {
-                        Image(viewModel.selectAll ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
-                    }
-                }
-                .padding(EdgeInsets(top: 14, leading: 14, bottom: 6, trailing: 14))
-            }
-            ScrollView {
-                VStack(spacing:20) {
-                    ForEach(Array(viewModel.states.enumerated()), id: \.offset) { index, item in
+    var countryList: some View {
+        VStack{
+            if viewModel.countries.count > 0 {
+                VStack(spacing:0){
+                    if viewModel.countries.count > 1 {
                         HStack {
-                            Text(item.item)
+                            Text(LocalizedText.select_all.localized().underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.red))
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundColor(MeiColor.gray)
                             Spacer()
-                            Button(action: {
-                                viewModel.toggleState(item)
-                            }) {
-                                Image( viewModel.isStateSelected(item) ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
+                            Button(action: { actionSelectAllButton() }) {
+                                Image(viewModel.selectAll ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
                             }
                         }
+                        .padding(EdgeInsets(top: 14, leading: 14, bottom: 6, trailing: 14))
                     }
-                }
-                .padding(.all, 14)
+                    ScrollView {
+                        VStack(spacing:20) {
+                            ForEach(Array(viewModel.countries.enumerated()), id: \.offset) { index, country in
+                                HStack {
+                                    Text(country.country_name ?? "")
+                                        .font(MeiFontMontserrat.medium(size: 13))
+                                        .foregroundColor(MeiColor.gray)
+                                    Spacer()
+                                    Button(action: {
+                                        viewModel.toggleCountry(country)
+                                    }) {
+                                        Image( viewModel.isCountrySelected(country) ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
+                                    }
+                                }
+                            }
+                        }
+                        .padding(.all, 14)
+                    }
+                }.overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(Color.gray, lineWidth: 0.5)
+                )
             }
-        }.overlay(
-            RoundedRectangle(cornerRadius: 8)
-                .stroke(Color.gray, lineWidth: 1)
-        )
+        }
     }
     
     var supplierFliterApplyBottomButton: some View {
@@ -293,6 +313,8 @@ struct ServiceSupplierFilterView: View {
     func actionApplyButton() {
         //apply
         debugPrint("action apply button")
+        let filter = viewModel.appliedValues()
+        callbackApply?(filter.0,filter.1,filter.2,filter.3,filter.4)
         self.dismiss()
         
     }

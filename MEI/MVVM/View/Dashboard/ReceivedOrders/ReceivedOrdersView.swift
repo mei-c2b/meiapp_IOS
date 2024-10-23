@@ -245,9 +245,7 @@ struct ReceivedOrdersView: View {
                             if #available(iOS 16.4, *) {
                                 ReceivedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackReceivedOrdersSort: { sortBy, sortOrder in
                                     print("callback received orders sortby")
-                                    
                                     Prefs.shared.sortbyReceivedOrders = SortByOrders(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
-                                    
                                     viewModel.sortBy = sortBy
                                     viewModel.sortOrder = sortOrder
                                     viewModel.callBookingsApi { status in }

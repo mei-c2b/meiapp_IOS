@@ -683,7 +683,10 @@ struct APIServices {
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         
-        let url = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&sort_by=\(request.sort_by)&sort_order=\(request.sort_order)&category_ids=\(request.category_ids)"
+        let url = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&category_ids=\(request.category_ids)&organization_ids=\(request.organization_ids)&country_ids=\(request.country_ids)&price_min=\(request.price_min)&price_max=\(request.price_max)&sort_by=\(request.sort_by)&sort_order=\(request.sort_order)&lat=\(request.lat)&long=\(request.long)&range=\(request.range)"
+        
+        
+//        &average_rating=\(request.average_rating)
         APIManager.shared.callGetAPI(serverURL: url, headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
@@ -832,6 +835,44 @@ struct APIServices {
                 if let data = response.data {
                     let createReviewResponse = try JSONDecoder().decode(CreateReviewResponse.self, from: data)
                     success(createReviewResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Organizations Api
+    func callOrganizationsApi(country_name: String, success: @escaping (_ result: CreateOrganizationsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.organizations + "?country_name=\(country_name)", headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createOrganizationsResponse = try JSONDecoder().decode(CreateOrganizationsResponse.self, from: data)
+                    success(createOrganizationsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Regoins Api
+    func callRegoinsApi(success: @escaping (_ result: CreateRegoinsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.regions, headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createRegoinsResponse = try JSONDecoder().decode(CreateRegoinsResponse.self, from: data)
+                    success(createRegoinsResponse)
                 }
             } catch {
                 failure(FailureMessage(error.localizedDescription))

@@ -30,6 +30,8 @@ class Prefs
     private let placedOrdersFilter = "placed_orders_filter"
     private let receivedOrdersSortBy = "received_orders_sortby"
     private let placedOrdersSortBy = "placed_orders_sortby"
+    private let supplierFilter = "supplier_filter"
+    private let supplierSortby = "supplier_sortby"
         
     var isOpenFirstTime: Bool {
         set {
@@ -243,6 +245,38 @@ class Prefs
             }
         }
     }
+    
+    var filterSuppliers: FilterSuppliers {
+        set {
+            if let data = encodeToJSON(newValue) {
+                defaults.setValue(data, forKey: supplierFilter)
+                defaults.synchronize()
+            }
+        }
+        get {
+            if let data = defaults.data(forKey: supplierFilter), let filter: FilterSuppliers = decodeFromJSON(data) {
+                return filter
+            } else {
+                return FilterSuppliers(rating: nil, minPrice: nil, maxPrice: nil, organization: nil, region: nil)
+            }
+        }
+    }
+    
+    var sortbySuppliers: SortBySuppliers {
+        set {
+            if let data = encodeToJSON(newValue) {
+                defaults.setValue(data, forKey: supplierSortby)
+                defaults.synchronize()
+            }
+        }
+        get {
+            if let data = defaults.data(forKey: supplierSortby), let sortby: SortBySuppliers = decodeFromJSON(data) {
+                return sortby
+            } else {
+                return SortBySuppliers(sortBy: nil, sortOrder: nil)
+            }
+        }
+    }
   
     class var shared: Prefs {
         struct Static {
@@ -262,6 +296,19 @@ struct FilterOrders: Codable {
 }
 
 struct SortByOrders: Codable {
+    let sortBy: SortBy.RawValue?
+    let sortOrder: SortOrder.RawValue?
+}
+
+struct FilterSuppliers: Codable {
+    let rating: Double?
+    let minPrice: Double?
+    let maxPrice: Double?
+    let organization: Organization?
+    let region: Region?
+}
+
+struct SortBySuppliers: Codable {
     let sortBy: SortBy.RawValue?
     let sortOrder: SortOrder.RawValue?
 }

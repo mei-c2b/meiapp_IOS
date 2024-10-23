@@ -239,7 +239,7 @@ struct PlacedOrdersView: View {
                         .cornerRadius(20)
                         .sheet(isPresented: $isActiveSortbyView) {
                             if #available(iOS 16.4, *) {
-                                PlacedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID:  viewModel.sortOrder?.sortOrderText, callbackPlacedOrdersSort: { sortBy, sortOrder in
+                                PlacedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID:  viewModel.sortOrder?.text, callbackPlacedOrdersSort: { sortBy, sortOrder in
                                     print("callback placed orders sortby")
                                     
                                     Prefs.shared.sortbyPlacedOrders = SortByOrders(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
@@ -253,7 +253,7 @@ struct PlacedOrdersView: View {
                                     .presentationCornerRadius(40)
                             } else {
                                 // Fallback on earlier versions
-                                PlacedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID:  viewModel.sortOrder?.sortOrderText, callbackPlacedOrdersSort: { sortBy, sortOrder in
+                                PlacedOrdersSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID:  viewModel.sortOrder?.text, callbackPlacedOrdersSort: { sortBy, sortOrder in
                                     print("callback placed orders sortby")
                                     
                                     Prefs.shared.sortbyPlacedOrders = SortByOrders(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)

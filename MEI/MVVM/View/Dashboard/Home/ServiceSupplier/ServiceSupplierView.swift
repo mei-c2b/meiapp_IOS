@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import GooglePlaces
 
 struct ServiceSupplierView: View {
     @Environment(\.dismiss) var dismiss
@@ -15,8 +16,8 @@ struct ServiceSupplierView: View {
     @State var isActiveServiceSupplierFilterView: Bool = false
     @State var isActiveSupplierDetailsView: Bool = false
     @State var selectedRange: Double = 1.0
-    @State var minRange: Double = 1.0
-    @State var maxRange: Double = 10.0
+    @State var minRange: Double = Constant.supplierListMinRange
+    @State var maxRange: Double = Constant.supplierListMaxRange
     
     @State var headerSize: CGSize = CGSizeZero
     @State var safeAreaInsets: EdgeInsets = EdgeInsets()
@@ -24,6 +25,8 @@ struct ServiceSupplierView: View {
     @Environment(\.colorScheme) var colorScheme
     @State var categoriesIds: [String]
     @State private var supplierID: Int = -1
+    @State private var selectedPlace: GMSPlace? = nil
+    @State private var showingPlacePicker = false
     
 //    init() {
 //        let thumbImage = UIImage(named: "icon_slider_thumb")
@@ -36,7 +39,18 @@ struct ServiceSupplierView: View {
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
-                NavigationLink(destination: ServiceSupplierFilterView(), isActive: $isActiveServiceSupplierFilterView) {
+                NavigationLink(destination: ServiceSupplierFilterView(setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.region), callbackApply: { averageRating,minPrice,maxPrice,organization,region in
+                    print("service supplier: callback apply received")
+                    
+                    Prefs.shared.filterSuppliers = FilterSuppliers(rating: averageRating, minPrice: minPrice, maxPrice: maxPrice, organization: organization, region: region)
+                    
+                    viewModel.average_rating = averageRating
+                    viewModel.price_min = minPrice
+                    viewModel.price_max = maxPrice
+                    viewModel.organization = organization
+                    viewModel.region = region
+                    viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                }), isActive: $isActiveServiceSupplierFilterView) {
                     EmptyView()
                 }
                 NavigationLink(destination: SupplierDetailsView(supplierID: $supplierID), isActive: $isActiveSupplierDetailsView) {
@@ -52,14 +66,40 @@ struct ServiceSupplierView: View {
             .navigationBarHidden(true)
             .sheet(isPresented: $isActiveSortbyView) {
                 if #available(iOS 16.4, *) {
-                    ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
+                    ServiceSupplierSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackServiceSupplierSort: { sortBy, sortOrder in
+                        print("callback placed orders sortby")
+                        Prefs.shared.sortbySuppliers = SortBySuppliers(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
+                        viewModel.sortBy = sortBy
+                        viewModel.sortOrder = sortOrder
+                        viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                    })
+                        .presentationDetents([.height(500)])
                         .presentationDragIndicator(.visible)
                         .presentationCornerRadius(40)
                 } else {
                     // Fallback on earlier versions
-                    ServiceSupplierSortbyView()                         .presentationDetents([.height(400)])
+                    ServiceSupplierSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackServiceSupplierSort: { sortBy, sortOrder in
+                        print("callback placed orders sortby")
+                        Prefs.shared.sortbySuppliers = SortBySuppliers(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
+                        viewModel.sortBy = sortBy
+                        viewModel.sortOrder = sortOrder
+                        viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                    })
+                        .presentationDetents([.height(500)])
                         .presentationDragIndicator(.visible)
                 }
+            }
+            .onAppear{
+                let sortby = Prefs.shared.sortbySuppliers
+                viewModel.sortBy = SortBy(rawValue: sortby.sortBy ?? "")
+                viewModel.sortOrder = SortOrder(rawValue: sortby.sortOrder ?? "")
+                
+                let filter = Prefs.shared.filterSuppliers
+                viewModel.average_rating = filter.rating ?? 0.0
+                viewModel.price_min = filter.minPrice ?? Constant.supplierListFilterMinPrice
+                viewModel.price_max = filter.maxPrice ?? Constant.supplierListFilterMaxPrice
+                viewModel.organization = filter.organization
+                viewModel.region = filter.region
             }
 //            .alert(isPresented: $viewModel.showAlert) {
 //                Alert(title: Text(LocalizedText.alert.localized().capitalized),
@@ -69,9 +109,7 @@ struct ServiceSupplierView: View {
 //                })
 //            }
             .task {
-                viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in
-                    
-                }
+                viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
             }
             //        .background(.white)
             //        .preferredColorScheme(colorScheme)
@@ -132,24 +170,26 @@ struct ServiceSupplierView: View {
                 }
                 .frame(width: 20, height: 20)
                 .offset(x:-6)
-                Text("Avenida das Flores, 730 - Bom Jardim sector 47 dk")
-                    .font(MeiFontMontserrat.semiBold(size: 13.0))
-                    .foregroundColor(MeiColor.white)
-                    .lineLimit(1)
-                    .frame(height: 20)
-                    .padding(.trailing, 6)
-                
-                Button {
-                    
-                } label: {
-                    Image(.iconClose2)
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                HStack(spacing: 0) {
+                    Text(viewModel.address ?? "") //"Avenida das Flores, 730 - Bom Jardim sector 47 dk"
+                        .font(MeiFontMontserrat.semiBold(size: 13.0))
+                        .foregroundColor(MeiColor.white)
+                        .lineLimit(1)
+                        .frame(height: 20)
+                        .padding(.trailing, 6)
+                    Spacer()
                 }
-                .frame(width: 20, height: 20)
-                Button {
-                    
-                } label: {
+                if viewModel.address?.isEmpty == false {
+                    Button {
+                        actionRemoveLocationButton()
+                    } label: {
+                        Image(.iconClose2)
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 6, height: 11)
+                    }
+                    .frame(width: 20, height: 20)
+                }
+                Button { actionLocationButton() } label: {
                     Image(.iconLocation)
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 13, height: 16)
@@ -157,6 +197,16 @@ struct ServiceSupplierView: View {
                 .frame(width: 40, height: 40)
                 .background(MeiColor.midRed)
                 .clipShape(Circle())
+                .sheet(isPresented: $showingPlacePicker) {
+                    PlacePickerView(selectedPlace: $selectedPlace)
+                }
+                .onChange(of: selectedPlace) { newValue in
+                    if let place = newValue {
+                        viewModel.address = place.formattedAddress
+                        viewModel.latitude = place.coordinate.latitude
+                        viewModel.longitude = place.coordinate.longitude
+                    }
+                }
             }
             .frame(height: 40)
             Spacer().frame(height: 20)
@@ -168,7 +218,7 @@ struct ServiceSupplierView: View {
                             .font(MeiFontMontserrat.bold(size: 14))
                         Spacer()
 //                        Text("\(preciseRound(selectedRange, precision: .ones)) " + LocalizedText.km.localized())
-                        Text("\(Int(selectedRange)) " + LocalizedText.km.localized())
+                        Text("\(Int(selectedRange))" + LocalizedText.km.localized())
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                     }
@@ -354,15 +404,30 @@ struct ServiceSupplierView: View {
     //this function called when back button on tapped
     func actionBackButton() {
         //navigate to previous open screen
-        debugPrint("action back button")
+        debugPrint("supplier list: action back button")
         self.dismiss()
     }
     
     func actionSortByButton() {
+        debugPrint("supplier list: action sortby button")
         isActiveSortbyView.toggle()
     }
     
+    func actionLocationButton() {
+        debugPrint("supplier list: action location button")
+        showingPlacePicker.toggle()
+    }
+    
+    func actionRemoveLocationButton() {
+        debugPrint("supplier list: action remove location button")
+        selectedPlace = nil
+        viewModel.address = nil
+        viewModel.latitude = nil
+        viewModel.longitude = nil
+    }
+    
     func actionFilterButton() {
+        debugPrint("supplier list: action filter button")
         self.isActiveServiceSupplierFilterView = true
     }
     

@@ -9,6 +9,10 @@ import SwiftUI
 
 struct Constant {
     static let currencySymbol = "BRL"
+    static let supplierListFilterMinPrice: Double = 0.0
+    static let supplierListFilterMaxPrice: Double = 2000.0
+    static let supplierListMinRange: Double = 1.0
+    static let supplierListMaxRange: Double = 10.0
 }
 
 struct LocalizedText {
@@ -731,6 +735,10 @@ enum SortBy: String {
     case customerName = "customer_name" // used for received order sortby only
     case supplierName = "supplier_name" // used for placed order sortby only
     case amount = "amount"
+    case distance = "distance"
+    case rating = "rating"
+    case name = "name" // used for service supplier sortby only
+    case price = "price" // used for service supplier sortby only
     
     var text: String {
         return "\(self.rawValue)"
@@ -744,6 +752,10 @@ enum SortOrder: String {
     case oldestToNewest = "Oldest to Newest"
     case aToZ = "A to Z"
     case zToA = "Z to A"
+    case lowToHigh = "Low to High"
+    case highToLow = "High to Low"
+    case closest_to_furthest = "Closest to Furthest"
+    case furthest_to_closest = "Furthest to Closest"
     
     var text: String {
         switch self {
@@ -759,6 +771,14 @@ enum SortOrder: String {
             return LocalizedText.a_to_z.localized()
         case .zToA:
             return LocalizedText.z_to_a.localized()
+        case .lowToHigh:
+            return LocalizedText.low_to_high.localized()
+        case .highToLow:
+            return LocalizedText.high_to_low.localized()
+        case .closest_to_furthest:
+            return LocalizedText.closest_to_furthest.localized()
+        case .furthest_to_closest:
+            return LocalizedText.furthest_to_closest.localized()
         }
     }
     
@@ -775,6 +795,14 @@ enum SortOrder: String {
         case .aToZ:
             return "asc"
         case .zToA:
+            return "des"
+        case .lowToHigh:
+            return "asc"
+        case .highToLow:
+            return "des"
+        case .closest_to_furthest:
+            return "asc"
+        case .furthest_to_closest:
             return "des"
         }
     }
@@ -794,6 +822,14 @@ func convertToSortOrder(_ locaizedString: String) -> SortOrder? {
         return .aToZ
     case LocalizedText.z_to_a.localized():
         return .zToA
+    case LocalizedText.low_to_high.localized():
+        return .lowToHigh
+    case LocalizedText.high_to_low.localized():
+        return .highToLow
+    case LocalizedText.closest_to_furthest.localized():
+        return .closest_to_furthest
+    case LocalizedText.furthest_to_closest.localized():
+        return .furthest_to_closest
     default:
         return nil
     }
