@@ -12,8 +12,11 @@ struct ServiceSupplierFilterView: View {
     @FocusState private var isOrganizationFocused:Bool
     @StateObject private var viewModel = ServiceSupplierFilterViewModel()
     @State private var showingOrganization: Bool = false
+    var selectedAddressCountryName: String = ""
     var setOldValue: (Double,Double,Double,Organization?,Region?)?
     var callbackApply: ((Double,Double,Double,Organization?,Region?)->Void)?
+    @State private var refreshDoubleSlider: Bool = false
+    @State private var refreshNationality: Bool = false
     
     var body: some View {
         VStack(spacing:0){
@@ -27,31 +30,37 @@ struct ServiceSupplierFilterView: View {
         .task {
             if let filter = setOldValue {
                 viewModel.rating = filter.0
+                refreshDoubleSlider.toggle()
                 viewModel.minRange = filter.1
                 viewModel.maxRange = filter.2
                 viewModel.organization = filter.3?.org_name
                 
-                viewModel.fetchOrganizations(countryName: "india") { status in
-//                    for item in viewModel.selectionOrganization {
-//                        if item.id == filter.3?.id {
-//                            viewModel.organization = filter.3?.org_name
-//                        }
-//                    }
+                viewModel.fetchOrganizations(countryName: selectedAddressCountryName) { status in
+                    DispatchQueue.main.async {
+                        for organization in viewModel.selectionOrganization {
+                            if organization.id == filter.3?.id {
+                                debugPrint("set old organization values")
+                                viewModel.organization = filter.3?.org_name
+                            }
+                        }
+                    }
                 }
                 viewModel.fetchRegions() { status in
-                    for item in viewModel.regions {
-                        if item.id == filter.4?.id {
-                            viewModel.selectedRegion = item
-                            viewModel.countries = item.countries ?? []
-                            viewModel.regions = viewModel.regions
-                            viewModel.countries = viewModel.countries
-                            viewModel.selectedCountry = filter.4?.countries ?? []
-                            break;
+                    DispatchQueue.main.async {
+                        for region in viewModel.regions {
+                            if region.id == filter.4?.id {
+                                debugPrint("set old nationality values")
+                                viewModel.selectedRegion = region
+                                viewModel.countries = region.countries ?? []
+                                viewModel.selectedCountry = filter.4?.countries ?? []
+                                refreshNationality.toggle()
+                                break;
+                            }
                         }
                     }
                 }
             } else {
-                viewModel.fetchOrganizations(countryName: "india") { status in }
+                viewModel.fetchOrganizations(countryName: selectedAddressCountryName) { status in }
                 viewModel.fetchRegions() { status in }
             }
         }
@@ -138,17 +147,11 @@ struct ServiceSupplierFilterView: View {
                         .foregroundColor(MeiColor.gray)
                         .lineLimit(1)
                 }
-                DavRangeSlider(
-                    rangeValue: viewModel.rangeValue,
-                    lowerRange: $viewModel.minRange,
-                    upperRange: $viewModel.maxRange,
-                    trackColor: MeiColor.lightPink2,
-                    activeTrackColor: MeiColor.red,
-                    trackHeight: 8,
-                    leftKnobImage: Image(.iconSliderThumb),
-                    rightKnobImage: Image(.iconSliderThumb),
-                    thumbShadowColor: MeiColor.lightPink2
-                )
+                if refreshDoubleSlider {
+                    doubleSlider
+                } else {
+                    doubleSlider
+                }
                 Spacer().frame(height: 20)
             }
             .frame(height: 90)
@@ -160,6 +163,20 @@ struct ServiceSupplierFilterView: View {
         .padding(.horizontal, 20)
         .padding(.top, 30)
         
+    }
+    
+    private var doubleSlider: some View {
+        DavRangeSlider(
+            rangeValue: viewModel.rangeValue,
+            lowerRange: $viewModel.minRange,
+            upperRange: $viewModel.maxRange,
+            trackColor: MeiColor.lightPink2,
+            activeTrackColor: MeiColor.red,
+            trackHeight: 8,
+            leftKnobImage: Image(.iconSliderThumb),
+            rightKnobImage: Image(.iconSliderThumb),
+            thumbShadowColor: MeiColor.lightPink2
+        )
     }
     
     var filterOrganization: some View {
@@ -178,8 +195,13 @@ struct ServiceSupplierFilterView: View {
                     Spacer()
                 }
                 HStack {
-                    nationalityList
-                        .frame(width: geometry.size.width/2)
+                    if refreshNationality {
+                        nationalityList
+                            .frame(width: geometry.size.width/2)
+                    } else {
+                        nationalityList
+                            .frame(width: geometry.size.width/2)
+                    }
                     if viewModel.regions.count > 0 {
                         countryList
                             .frame(width: geometry.size.width/2)
@@ -226,7 +248,11 @@ struct ServiceSupplierFilterView: View {
                 }
             }
             .onAppear(perform: {
-                viewModel.updateCountryList()
+                if refreshNationality == true {
+                    refreshNationality.toggle()
+                } else {
+                    viewModel.updateCountryList()
+                }
             })
         }
     }

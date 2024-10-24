@@ -683,10 +683,44 @@ struct APIServices {
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         
-        let url = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&category_ids=\(request.category_ids)&organization_ids=\(request.organization_ids)&country_ids=\(request.country_ids)&price_min=\(request.price_min)&price_max=\(request.price_max)&sort_by=\(request.sort_by)&sort_order=\(request.sort_order)&lat=\(request.lat)&long=\(request.long)&range=\(request.range)"
+        var url: String = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&category_ids=\(request.category_ids)"
         
+        if request.organization_ids.isEmpty == false {
+            url += "&organization_ids=\(request.organization_ids)"
+        }
         
-//        &average_rating=\(request.average_rating)
+        if request.country_ids.isEmpty == false {
+            url += "&country_ids=\(request.country_ids)"
+        }
+        
+        if request.price_min != 0 {
+            url += "&price_min=\(request.price_min)"
+        }
+        
+        if request.price_max != 0 {
+            url += "&price_max=\(request.price_max)"
+        }
+        
+        if request.sort_by.isEmpty == false {
+            url += "&sort_by=\(request.sort_by)"
+        }
+        
+        if request.sort_order.isEmpty == false {
+            url += "&sort_order=\(request.sort_order)"
+        }
+        
+        if request.lat != 0 {
+            url += "&lat=\(request.lat)"
+        }
+        
+        if request.long != 0 {
+            url += "&long=\(request.long)"
+        }
+        
+        if request.average_rating != 0 {
+            url += "&average_rating=\(request.average_rating)"
+        }
+        
         APIManager.shared.callGetAPI(serverURL: url, headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
@@ -873,6 +907,43 @@ struct APIServices {
                 if let data = response.data {
                     let createRegoinsResponse = try JSONDecoder().decode(CreateRegoinsResponse.self, from: data)
                     success(createRegoinsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //Chats Api
+    func callChatApi(success: @escaping (_ result: CreateChatsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.chats, headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createChatsResponse = try JSONDecoder().decode(CreateChatsResponse.self, from: data)
+                    success(createChatsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    //Chats Api
+    func callChatApi(participantID: Int, success: @escaping (_ result: CreateChatsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.chats+"/\(participantID)", headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createChatsResponse = try JSONDecoder().decode(CreateChatsResponse.self, from: data)
+                    success(createChatsResponse)
                 }
             } catch {
                 failure(FailureMessage(error.localizedDescription))

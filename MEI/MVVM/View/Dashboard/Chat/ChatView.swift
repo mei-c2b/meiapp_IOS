@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ChatView: View {
     @Environment(\.dismiss) var dismiss
+    @StateObject private var viewModel = ChatViewModel()
     @State private var textMessage: String = ""
     @State var geometrySize: CGSize = CGSizeZero
     @State var listSize: CGSize = CGSizeZero
@@ -16,14 +17,25 @@ struct ChatView: View {
     @State private var scrollToBottom: Bool = false
     @State var demoData: [String] = []
     private let endId: String = "3456"
+    @State var participant: ChatModel?
     
     var body: some View {
-        VStack(spacing: 0) {
-            chatHeader
-            chatList
-            chatBottomView
+        ZStack {
+            VStack(spacing: 0) {
+                chatHeader
+                if participant == nil {
+                    Spacer()
+                }  else {
+                    chatList
+                    chatBottomView
+                }
+            }
+            .navigationBarHidden(true)
+            
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var chatHeader: some View {
@@ -40,14 +52,34 @@ struct ChatView: View {
                 }
                 .frame(width: 20)
                 Spacer()
-                Text("John Doe")
+                Text(participant?.user_name ?? "")
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                 Spacer()
-                Image(.placeholderProfile)
-                    .resizable()
+                if let url: URL = URL(string: ServerURL.imageUrl+(participant?.profile_img ?? "")) {
+                    AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .failure:
+                        Image(.placeholderProfile)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                    default:
+                        ProgressView()
+                    }
+                }
                     .frame(width: 40, height: 40)
                     .clipShape(Circle())
+            } else {
+                Image(.placeholderProfile)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 40, height: 40)
+                    .clipShape(Circle())
+            }
                 
             }
             .frame(height: 60)
@@ -73,6 +105,8 @@ struct ChatView: View {
                 .onAppear {
                     // Scroll to the end on appear
                     scrollViewProxy = proxy
+                    viewModel.participantID = participant?.user_id
+                    viewModel.fetchChats { status in }
                 }
         }
     }

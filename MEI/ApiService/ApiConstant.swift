@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ServerURL {
+    static let socketURL = "https://meiapp-api.visionsdemo.com/"
     static let imageUrl = "https://meiapp-api.visionsdemo.com/"
     static let baseUrl = "https://meiapp-api.visionsdemo.com/api/"
 //    static let imageUrl = "http://192.168.25.44:8000/"
@@ -42,6 +43,7 @@ struct ServerURL {
     static let updateBooking = baseUrl+"update-booking"
     static let createReview = baseUrl+"create-reviews"
     static let regions = baseUrl+"regions"
+    static let chats = baseUrl+"chats"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -435,6 +437,13 @@ struct CreateReviewResponse: Codable {
 
 struct CreateRegoinsResponse: Codable {
     var data: [Region]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateChatsResponse: Codable {
+    var data: [ChatModel]?
     var message : String?
     var status : Bool?
     var statusCode : Int?

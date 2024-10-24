@@ -9,22 +9,34 @@ import Foundation
 
 
 class ChatListViewModel: ObservableObject {
-    @Published var actualChats: [Chat] = []
-    @Published var chats: [Chat] = []
+    @Published var actualChats: [ChatModel] = []
+    @Published var chats: [ChatModel] = []
     @Published var searchText: String = ""
+    @Published var errorMessage: String?
+    @Published var isLoading: Bool = false
+    @Published var selectedChat: ChatModel?
     
- 
-    func fetchChats() {
-        actualChats = [
-           Chat(id: "#544564564", image: "profile", chat_title: "Johny Mira", chat_message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", creation_date: "15 Jun 24  |  10:00"),
-           Chat(id: "#544564564", image: "profile", chat_title: "Johny Mira", chat_message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", creation_date: "15 Jun 24  |  10:00"),
-           Chat(id: "#544564564", image: "profile", chat_title: "Johny Mira", chat_message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", creation_date: "15 Jun 24  |  10:00"),
-           Chat(id: "#544564564", image: "profile", chat_title: "Johny Mira", chat_message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", creation_date: "15 Jun 24  |  10:00"),
-           Chat(id: "#544564564", image: "profile", chat_title: "Johny Mira", chat_message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", creation_date: "15 Jun 24  |  10:00"),
-           Chat(id: "#544564564", image: "profile", chat_title: "Johny Mira", chat_message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", creation_date: "15 Jun 24  |  10:00"),
-           Chat(id: "#544564564", image: "profile", chat_title: "Johny Mira", chat_message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", creation_date: "15 Jun 24  |  10:00"),
-           Chat(id: "#544564564", image: "profile", chat_title: "Johny Mira", chat_message: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", creation_date: "15 Jun 24  |  10:00")
-        ]
-        chats = actualChats
+    func fetchChats(compilation: @escaping (_ status: Bool)  -> Void) {
+        self.isLoading = true
+        Task {
+            APIServices.shared.callChatApi() { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self?.actualChats = response?.data ?? []
+                        self?.chats = response?.data ?? []
+                    }
+                }
+                compilation(response?.statusCode == 200)
+            } failure: { error in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                }
+                compilation(false)
+            }
+        }
     }
+    
 }

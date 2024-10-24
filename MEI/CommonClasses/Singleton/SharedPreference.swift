@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import GooglePlaces
 
 class Prefs
 {
@@ -277,6 +278,22 @@ class Prefs
             }
         }
     }
+    
+//    var sortbySupplierse: GMSPlace {
+//        set {
+//            if let data = encodeToJSON(newValue) {
+//                defaults.setValue(data, forKey: supplierSortby)
+//                defaults.synchronize()
+//            }
+//        }
+//        get {
+//            if let data = defaults.data(forKey: supplierSortby), let place: GMSPlace = decodeFromJSON(data) {
+//                return place
+//            } else {
+//                return SortBySuppliers(sortBy: nil, sortOrder: nil)
+//            }
+//        }
+//    }
   
     class var shared: Prefs {
         struct Static {

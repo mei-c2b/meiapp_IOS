@@ -149,6 +149,10 @@
 		2AD4C24A2C50D2A600E91ED7 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD4C2492C50D2A600E91ED7 /* SettingsViewModel.swift */; };
 		2AD4C24C2C50D32700E91ED7 /* SettingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AD4C24B2C50D32700E91ED7 /* SettingsModel.swift */; };
 		2ADA34682C90695F005AAB83 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADA34672C90695F005AAB83 /* AppState.swift */; };
+		2ADD930F2CCA070A00DB188B /* SocketManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADD930E2CCA070A00DB188B /* SocketManager.swift */; };
+		2ADD93112CCA072500DB188B /* SocketIO in Frameworks */ = {isa = PBXBuildFile; productRef = 2ADD93102CCA072500DB188B /* SocketIO */; };
+		2ADD93132CCA2F1F00DB188B /* SocketHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADD93122CCA2F1F00DB188B /* SocketHelper.swift */; };
+		2ADD93152CCA4DED00DB188B /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADD93142CCA4DED00DB188B /* ChatViewModel.swift */; };
 		2ADDEC572C5760A3009495C2 /* customeSlide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADDEC562C5760A2009495C2 /* customeSlide.swift */; };
 		2ADDEC5A2C576FF2009495C2 /* ChooseServiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADDEC592C576FF2009495C2 /* ChooseServiceView.swift */; };
 		2ADDEC5D2C578E06009495C2 /* AdditionalDeliveryFeePopUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADDEC5C2C578E06009495C2 /* AdditionalDeliveryFeePopUpView.swift */; };
@@ -356,6 +360,9 @@
 		2AD4C2492C50D2A600E91ED7 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
 		2AD4C24B2C50D32700E91ED7 /* SettingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModel.swift; sourceTree = "<group>"; };
 		2ADA34672C90695F005AAB83 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		2ADD930E2CCA070A00DB188B /* SocketManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocketManager.swift; sourceTree = "<group>"; };
+		2ADD93122CCA2F1F00DB188B /* SocketHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocketHelper.swift; sourceTree = "<group>"; };
+		2ADD93142CCA4DED00DB188B /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
 		2ADDEC562C5760A2009495C2 /* customeSlide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = customeSlide.swift; sourceTree = "<group>"; };
 		2ADDEC592C576FF2009495C2 /* ChooseServiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseServiceView.swift; sourceTree = "<group>"; };
 		2ADDEC5C2C578E06009495C2 /* AdditionalDeliveryFeePopUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdditionalDeliveryFeePopUpView.swift; sourceTree = "<group>"; };
@@ -414,6 +421,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2A4F4E222C5CA69C001BF261 /* SwiftUITooltip in Frameworks */,
+				2ADD93112CCA072500DB188B /* SocketIO in Frameworks */,
 				55392930707845B5038C8A13 /* Pods_MEI.framework in Frameworks */,
 				2A86FB702CAC25D00062DED6 /* SwiftyCrop in Frameworks */,
 			);
@@ -974,6 +982,7 @@
 		2AC55AC32C365A4E0066EB0C /* MEI */ = {
 			isa = PBXGroup;
 			children = (
+				2ADD930D2CCA06FC00DB188B /* Socket */,
 				2AE7ED502C9D3C56004ADE72 /* ApiService */,
 				2A27DF082C36B6FC00BF3006 /* Info.plist */,
 				2AC55AC42C365A4E0066EB0C /* MEIApp.swift */,
@@ -1097,6 +1106,7 @@
 				2A9489D22C6C71540077DAF8 /* ServiceSupplierFilterViewModel.swift */,
 				2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */,
 				2ABD600D2CBE99B200E6AAC4 /* BookingViewModel.swift */,
+				2ADD93142CCA4DED00DB188B /* ChatViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -1118,6 +1128,15 @@
 				2ADA34672C90695F005AAB83 /* AppState.swift */,
 			);
 			path = AppState;
+			sourceTree = "<group>";
+		};
+		2ADD930D2CCA06FC00DB188B /* Socket */ = {
+			isa = PBXGroup;
+			children = (
+				2ADD930E2CCA070A00DB188B /* SocketManager.swift */,
+				2ADD93122CCA2F1F00DB188B /* SocketHelper.swift */,
+			);
+			path = Socket;
 			sourceTree = "<group>";
 		};
 		2ADDEC582C576FDC009495C2 /* ChooseService */ = {
@@ -1300,6 +1319,7 @@
 			packageProductDependencies = (
 				2A4F4E212C5CA69C001BF261 /* SwiftUITooltip */,
 				2A86FB6F2CAC25D00062DED6 /* SwiftyCrop */,
+				2ADD93102CCA072500DB188B /* SocketIO */,
 			);
 			productName = MEI;
 			productReference = 2AC55AC12C365A4E0066EB0C /* MEI.app */;
@@ -1385,6 +1405,7 @@
 			packageReferences = (
 				2A4F4E202C5CA69C001BF261 /* XCRemoteSwiftPackageReference "SwiftUI-Tooltip" */,
 				2A86FB6E2CAC25CF0062DED6 /* XCRemoteSwiftPackageReference "SwiftyCrop" */,
+				2ADD930C2CCA06D200DB188B /* XCRemoteSwiftPackageReference "socket" */,
 			);
 			productRefGroup = 2AC55AC22C365A4E0066EB0C /* Products */;
 			projectDirPath = "";
@@ -1580,6 +1601,7 @@
 				2A6289832C3E5A0B00717869 /* SignupView.swift in Sources */,
 				2A084BF22C58B3450037D12B /* DropServiceAddressView.swift in Sources */,
 				2A27DF072C36AB0300BF3006 /* Fonts.swift in Sources */,
+				2ADD93132CCA2F1F00DB188B /* SocketHelper.swift in Sources */,
 				2AA65F2E2C6234FB000C2D81 /* OrderFilterView.swift in Sources */,
 				2AB964232C4A2B3E00102DB4 /* SupplierAddInformationView.swift in Sources */,
 				2AC22A842C37B0E400F8C929 /* SplashView.swift in Sources */,
@@ -1678,6 +1700,7 @@
 				2AA65F252C61E48B000C2D81 /* DisputeView.swift in Sources */,
 				2AC3B15E2CB6689A0052D01A /* WebView.swift in Sources */,
 				2AE7ED532C9D3C56004ADE72 /* APIServices.swift in Sources */,
+				2ADD930F2CCA070A00DB188B /* SocketManager.swift in Sources */,
 				2AFD19CE2C52152D0056DE09 /* BankDetailModel.swift in Sources */,
 				2AD4C24A2C50D2A600E91ED7 /* SettingsViewModel.swift in Sources */,
 				2AE859032C48F431009767A5 /* PaddingLabelHtmlStringView.swift in Sources */,
@@ -1702,6 +1725,7 @@
 				2AE8700F2C4E66E400E436AC /* String+Extensions.swift in Sources */,
 				2AC22A982C3821DE00F8C929 /* SelectAppLanguageViewModel.swift in Sources */,
 				2A6E72712CA176CB0024CDBE /* LoginModel.swift in Sources */,
+				2ADD93152CCA4DED00DB188B /* ChatViewModel.swift in Sources */,
 				2AE859082C49383F009767A5 /* MyPortfolioViewModel.swift in Sources */,
 				2A62898B2C3E88B500717869 /* ForgotPasswordViewModel.swift in Sources */,
 				2AE7ED512C9D3C56004ADE72 /* ApiConstant.swift in Sources */,
@@ -2103,6 +2127,14 @@
 				kind = branch;
 			};
 		};
+		2ADD930C2CCA06D200DB188B /* XCRemoteSwiftPackageReference "socket" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/socketio/socket.io-client-swift";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -2115,6 +2147,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2A86FB6E2CAC25CF0062DED6 /* XCRemoteSwiftPackageReference "SwiftyCrop" */;
 			productName = SwiftyCrop;
+		};
+		2ADD93102CCA072500DB188B /* SocketIO */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2ADD930C2CCA06D200DB188B /* XCRemoteSwiftPackageReference "socket" */;
+			productName = SocketIO;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

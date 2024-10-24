@@ -10,7 +10,7 @@ import SwiftUI
 struct ChatListView: View {
 //    @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appRootManager: AppRootManager
-    @ObservedObject var viewModel = ChatListViewModel()
+    @StateObject var viewModel = ChatListViewModel()
 //    @State private var isActiveLoginView: Bool = false
     @State private var isActiveChatView: Bool = false
 //    @State var colorScheme: ColorScheme = .light
@@ -18,29 +18,43 @@ struct ChatListView: View {
     
     //MARK: View
     var body: some View {
+        ZStack {
         VStack(spacing: 0) {
             if (Prefs.shared.isAccessToken.isEmpty == true) {
-//                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
-//                    EmptyView()
-//                }
+                //                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
+                //                    EmptyView()
+                //                }
                 guestUserChatView
             } else {
-                NavigationLink(destination: ChatView(), isActive: $isActiveChatView){
+                NavigationLink(destination: ChatView(participant: viewModel.selectedChat), isActive: $isActiveChatView){
                     EmptyView()
                 }
                 chatHeaderView
                 chatsList
             }
         }
-       // .environment(\.colorScheme, .dark)
+        // .environment(\.colorScheme, .dark)
         .background(.white)
-//        .preferredColorScheme(colorScheme)
+        //        .preferredColorScheme(colorScheme)
+        //        .onAppear{
+        //            colorScheme = .dark
+        //        }
+        //        .onDisappear{
+        //            colorScheme = .light
+        //        }
 //        .onAppear{
-//            colorScheme = .dark
+//            SocketHelper.shared.connectSocket { isConnected in
+//                print("connectSocket is connected: \(isConnected)")
+//            }
 //        }
 //        .onDisappear{
-//            colorScheme = .light
+//            print("Socket disconnect by chat view")
+//            SocketHelper.shared.disconnectSocket()
 //        }
+            if viewModel.isLoading {
+                SpinnerView()
+            }
+    }
     }
     
     var guestUserChatView: some View {
@@ -143,13 +157,18 @@ struct ChatListView: View {
                     }
                     .padding(.all, 20)
                 }
-                .onAppear() {
-                    viewModel.fetchChats()
+                .onAppear {
+                    viewModel.fetchChats { status in }
+                }
+                .overlay{
+                    if viewModel.chats.isEmpty && !viewModel.isLoading {
+                            NoDataFoundView()
+                    }
                 }
             }
     }
     
-    func chat(_ index: Int,_ chat: Chat) -> some View {
+    func chat(_ index: Int,_ chat: ChatModel) -> some View {
         return HStack(spacing: 0) {
             ZStack {
                 VStack(spacing: 0) {
@@ -157,21 +176,33 @@ struct ChatListView: View {
                     Divider()
                 }
                 HStack(alignment: .top, spacing: 14.0) {
-                    Image(.placeholderProfile)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+chat.profile_img)) { phase in
+                        switch phase {
+                        case .failure:
+                            Image(.placeholderProfile)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        default:
+                            ProgressView()
+                        }
+                    }
+                        
                         .frame(width: 45, height: 45)
                         .clipShape(Circle())
                         .shadow(color: MeiColor.black.opacity(0.25), radius: 4, x: 0, y: 1)
                     VStack(spacing:5.0) {
                         HStack {
-                            Text(chat.chat_title)
+                            Text(chat.user_name)
                                 .font(MeiFontMontserrat.semiBold(size: 15))
                                 .lineLimit(1)
                             Spacer()
                         }
                         HStack(spacing:2) {
-                            Text(chat.chat_message)
+                            Text(chat.last_message?.body ?? "")
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.gray)
                                 .lineLimit(2)
@@ -179,7 +210,7 @@ struct ChatListView: View {
                         }
                         HStack(alignment:.top,spacing:2) {
                             Spacer()
-                            Text(chat.creation_date)
+                            Text(chat.created_at.formattedChatDate)
                                     .font(MeiFontMontserrat.medium(size: 11))
                                     .foregroundStyle(MeiColor.midLightGray)
                                     .lineLimit(1)
@@ -191,7 +222,8 @@ struct ChatListView: View {
                 .padding(.bottom, 6)
             }
             .onTapGesture {
-                print("test")
+                debugPrint("chat list: open chat")
+                viewModel.selectedChat = chat
                 self.isActiveChatView = true
             }
         }
@@ -200,13 +232,13 @@ struct ChatListView: View {
     //MARK: Action
     //this function called when serach icon button on tapped.
     func actionSearchButton() {
-        
+        debugPrint("chat list: action search")
     }
     
     //this function called when login button on tapped.
     func actionLoginButton() {
         //navigate to Login screen
-        debugPrint("action Login")
+        debugPrint("chat list: action Login")
 //        self.isActiveLoginView = true
         appRootManager.currentRoot = .authentication
 //        dismiss()

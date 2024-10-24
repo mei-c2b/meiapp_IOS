@@ -7,6 +7,7 @@
 
 import Foundation
 import AVFoundation
+import GooglePlaces
 
 class Utility {
     
@@ -193,6 +194,13 @@ public func preciseRound(
     case .hundredths:
         return round(value * 100) / 100.0
     }
+}
+
+public func getCountryName(_ gmsPlace: GMSPlace?) -> String {
+    guard let place: GMSPlace = gmsPlace else {
+        return ""
+    }
+    return place.addressComponents?[3].name ?? ""
 }
 
 

@@ -39,7 +39,7 @@ struct ServiceSupplierView: View {
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
-                NavigationLink(destination: ServiceSupplierFilterView(setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.region), callbackApply: { averageRating,minPrice,maxPrice,organization,region in
+                NavigationLink(destination: ServiceSupplierFilterView(selectedAddressCountryName: getCountryName(selectedPlace), setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.region), callbackApply: { averageRating,minPrice,maxPrice,organization,region in
                     print("service supplier: callback apply received")
                     
                     Prefs.shared.filterSuppliers = FilterSuppliers(rating: averageRating, minPrice: minPrice, maxPrice: maxPrice, organization: organization, region: region)
