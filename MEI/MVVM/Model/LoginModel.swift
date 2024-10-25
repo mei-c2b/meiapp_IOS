@@ -13,4 +13,5 @@ struct LoginModel: Codable {
     var send_push_notification: Bool?
     var first_name: String?
     var last_name: String?
+    var user_id: Int
 }

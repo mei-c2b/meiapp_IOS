@@ -11,17 +11,27 @@ struct DisputeView: View {
     //MARK: Property
     @Environment(\.dismiss) var dismiss
     @State private var isActiveDisputeConversationView: Bool = false
+    @StateObject private var viewModel = DisputeViewModel()
+    @State private var selectedDispute: DisputeChatList?
     
     //MARK: View
     var body: some View {
-        VStack(spacing:0) {
-            NavigationLink(destination: DisputeConversationView(), isActive: $isActiveDisputeConversationView) {
-                EmptyView()
+        ZStack {
+            VStack(spacing:0) {
+                NavigationLink(destination: DisputeConversationView(dispute:selectedDispute), isActive: $isActiveDisputeConversationView) {
+                    EmptyView()
+                }
+                disputeHeader
+                disputeList
             }
-            disputeHeader
-            disputeList
+            .task {
+                viewModel.fetchDisputies { status in }
+            }
+            .navigationBarHidden(true)
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var disputeHeader: some View {
@@ -48,17 +58,22 @@ struct DisputeView: View {
     var disputeList: some View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.flexible())], spacing:20) {
-                ForEach(0...5, id: \.self) { index in
-                    self.dispute(index, index)
+                ForEach(Array(viewModel.disputies.enumerated()), id: \.offset) { index, dispute in
+                    self.dispute(index, dispute)
                 }
             }
             .padding(.horizontal,20)
             .padding(.top,10)
             .padding(.bottom,20)
         }
+        .overlay {
+            if !viewModel.isLoading  && viewModel.disputies.isEmpty {
+                NoDataFoundView()
+            }
+        }
     }
     
-    func dispute(_ index: Int,_ dispute: Int) -> some View {
+    func dispute(_ index: Int,_ dispute: DisputeChatList) -> some View {
         VStack(alignment:.leading,spacing:10) {
             HStack {
                 Text(LocalizedText.order_number_colon.localized())
@@ -67,7 +82,7 @@ struct DisputeView: View {
                     .lineLimit(1)
                     .padding(.bottom,10)
                 Spacer()
-                Text("#307-002-123")
+                Text(dispute.order_number)
                     .font(MeiFontMontserrat.medium(size: 13.0))
                     .foregroundColor(MeiColor.gray)
                     .lineLimit(1)
@@ -76,7 +91,7 @@ struct DisputeView: View {
                 .font(MeiFontMontserrat.bold(size: 13.0))
                 .foregroundColor(MeiColor.black)
                 .lineLimit(1)
-            Text("Lorem ipsum dolor sit amet, consectetur adipisci amt. Lorem ipsum dolor sit amet, consectetur cin  ipsum.")
+            Text(dispute.dispute_reason)
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.gray)
         }
@@ -99,9 +114,10 @@ struct DisputeView: View {
         self.dismiss()
     }
     
-    func actionDisputeViewTapGesture(_ index: Int,_ dispute: Int) {
+    func actionDisputeViewTapGesture(_ index: Int,_ dispute: DisputeChatList) {
         //navigate to DisputeConversation screen
         debugPrint("action DisputeViewTap")
+        selectedDispute = dispute
         self.isActiveDisputeConversationView = true
     }
     

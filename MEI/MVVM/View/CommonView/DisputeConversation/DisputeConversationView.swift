@@ -10,22 +10,34 @@ import SwiftUI
 struct DisputeConversationView: View {
     //MARK: Property
     @Environment(\.dismiss) var dismiss
+    @StateObject private var viewModel = DisputeConversationViewModel()
     @State private var textMessage: String = ""
     @State var scrollViewProxy: ScrollViewProxy?
     @State private var scrollToBottom: Bool = false
     @State var demoData: [String] = []
     private let endId: String = "3456"
+    @State var dispute: DisputeChatList?
     
     //MARK: View
     var body: some View {
-        VStack(spacing:0) {
-            disputeConversationHeader
-            disputeConversationInfomation
-            disputeConversationSubHeader
-            disputeConversationList
-            disputeConversationBottomView
+        ZStack {
+            VStack(spacing:0) {
+                disputeConversationHeader
+                disputeConversationInfomation
+                disputeConversationSubHeader
+                disputeConversationList
+                disputeConversationBottomView
+            }
+            .task {
+                if let id = dispute?.id {
+                    viewModel.fetchChats(disputeID: id) { status in }
+                }
+            }
+            .navigationBarHidden(true)
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var disputeConversationHeader: some View {
@@ -58,7 +70,7 @@ struct DisputeConversationView: View {
                     .lineLimit(1)
                     .padding(.bottom,10)
                 Spacer()
-                Text("#307-002-123")
+                Text(dispute?.order_number ?? "")
                     .font(MeiFontMontserrat.medium(size: 13.0))
                     .foregroundColor(MeiColor.gray)
                     .lineLimit(1)
@@ -67,7 +79,7 @@ struct DisputeConversationView: View {
                 .font(MeiFontMontserrat.bold(size: 13.0))
                 .foregroundColor(MeiColor.black)
                 .lineLimit(1)
-            Text("Lorem ipsum dolor sit amet, consectetur adipisci amt. Lorem ipsum dolor sit amet, consectetur cin  ipsum.")
+            Text(dispute?.dispute_reason ?? "")
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.gray)
         }
@@ -97,8 +109,9 @@ struct DisputeConversationView: View {
                     VStack(alignment: .leading, spacing: 20) {
                          Spacer()
             //        LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                        ForEach(Array(demoData.enumerated()), id: \.offset) { index, chat in
-                            self.chat(index, chat, isUser: index%2 == 0)
+//                        ForEach(Array(demoData.enumerated()), id: \.offset) { index, chat in
+                        ForEach(Array((viewModel.chats?.messages ?? []).enumerated()), id: \.offset) { index, chat in
+                            self.chat(index, chat, isUser: chat.sender_id == Prefs.shared.isUserID)
                         }
                         Spacer()
                         .id(endId)
@@ -113,21 +126,52 @@ struct DisputeConversationView: View {
         }
     }
     
-    func chat(_ index: Int,_ chat: String, isUser:Bool) -> some View {
+    func chat(_ index: Int,_ chat: Chat, isUser:Bool) -> some View {
         
         HStack {
             VStack(spacing: 14) {
-                HStack {
-                    Text("Lorem ipsum dolor sit amet, consectetur adipiscing.")
-                        .font(MeiFontMontserrat.medium(size: 14))
-                        .foregroundColor(MeiColor.black)
-                    Spacer()
+                VStack {
+                    if !chat.attach_doc.isEmpty {
+                        let side = (((UIScreen.main.bounds.width-40)*65)/100) - 48
+                        if let url: URL = URL(string: (ServerURL.imageUrl+chat.attach_doc).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "") {
+                                AsyncImage(url: URL(string: ServerURL.imageUrl+chat.attach_doc)) { phase in
+                                    switch phase {
+                                    case .failure:
+                                        Image(systemName: "photo.on.rectangle.angled")
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fit)
+                                    case .success(let image):
+                                        image
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fit)
+                                    default:
+                                        ProgressView()
+                                    }
+                                }
+                                .frame(width: side,height: side)
+                            .cornerRadius(7)
+                        } else {
+                            Image(systemName: "photo.on.rectangle.angled")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: side,height: side)
+                                .cornerRadius(7)
+                        }
+                    }
+                    if !chat.body.isEmpty {
+                        HStack {
+                            Text(chat.body)
+                                .font(MeiFontMontserrat.medium(size: 14))
+                                .foregroundColor(MeiColor.black)
+                            Spacer()
+                        }
+                    }
                 }
                 .padding(.horizontal, 14)
                 .padding(.top, 14)
                 HStack {
                     Spacer()
-                    Text("10:50")
+                    Text(chat.created_at.formattedChatDate)
                         .font(MeiFontMontserrat.medium(size: 12))
                         .foregroundColor(MeiColor.gray)
                 }

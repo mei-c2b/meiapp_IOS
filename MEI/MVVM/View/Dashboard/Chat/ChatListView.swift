@@ -168,7 +168,7 @@ struct ChatListView: View {
             }
     }
     
-    func chat(_ index: Int,_ chat: ChatModel) -> some View {
+    func chat(_ index: Int,_ chat: ChatList) -> some View {
         return HStack(spacing: 0) {
             ZStack {
                 VStack(spacing: 0) {

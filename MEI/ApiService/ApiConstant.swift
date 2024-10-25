@@ -44,6 +44,9 @@ struct ServerURL {
     static let createReview = baseUrl+"create-reviews"
     static let regions = baseUrl+"regions"
     static let chats = baseUrl+"chats"
+    static let sendMessage = baseUrl+"send-message"
+    static let getDisputedBookings = baseUrl+"get-disputed_bookings"
+    static let chatsBookingDispute = baseUrl+"chats/booking-dispute"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -181,6 +184,12 @@ struct CreateBookingRequest: Codable {
     let sort_by: String?
     let sort_order: String?
     let search: String?
+}
+
+struct CreateSendMessageRequest: Codable {
+    let conversation_id: Int
+    let body: String
+    let attach_doc: String
 }
 
 //MARK: Response
@@ -442,10 +451,33 @@ struct CreateRegoinsResponse: Codable {
     var statusCode : Int?
 }
 
-struct CreateChatsResponse: Codable {
-    var data: [ChatModel]?
+struct CreateChatListResponse: Codable {
+    var data: [ChatList]?
     var message : String?
     var status : Bool?
     var statusCode : Int?
 }
 
+struct CreateChatsResponse: Codable {
+    var data: ChatModel?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateDesputeListResponse: Codable {
+    var data: [DisputeChatList]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+    var total : Int?
+    var page : Int?
+    var per_page : Int?
+}
+
+struct CreateDisputeChatsResponse: Codable {
+    var data: DisputeChatModel?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}

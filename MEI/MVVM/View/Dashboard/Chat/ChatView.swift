@@ -6,18 +6,22 @@
 //
 
 import SwiftUI
+import SocketIO
 
 struct ChatView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = ChatViewModel()
-    @State private var textMessage: String = ""
     @State var geometrySize: CGSize = CGSizeZero
     @State var listSize: CGSize = CGSizeZero
     @State var scrollViewProxy: ScrollViewProxy?
     @State private var scrollToBottom: Bool = false
     @State var demoData: [String] = []
     private let endId: String = "3456"
-    @State var participant: ChatModel?
+    @State var participant: ChatList?
+    
+    @State private var showPhotoPickerOption = false
+    @State private var showPhotoLibrary = false
+    @State private var showCamera = false
     
     var body: some View {
         ZStack {
@@ -30,12 +34,34 @@ struct ChatView: View {
                     chatBottomView
                 }
             }
+            .onAppear{
+                SocketHelper.shared.connectSocket { isConnected in
+                    print("connectSocket is connected: \(isConnected)")
+                    SocketHelper.Events.newMessage.listen { data in
+                        print("socketio listner data to socket received new message: \(data)")
+                    }
+                    SocketHelper.shared.socket.onAny { event in
+                        print("socketio all description \(event.description)")
+                        print("socketio all event \(event.event)")
+                        print("socketio all  \(event)")
+                    }
+                    SocketHelper.shared.socket.emit("new_message")
+                    SocketHelper.shared.socket.on("new_message") { (response, emitter) in
+                        print("socketio response: \(response)")
+                    }
+                }
+            }
+            .onDisappear{
+                print("Socket disconnect by chat view")
+                SocketHelper.shared.disconnectSocket()
+            }
             .navigationBarHidden(true)
             
             if viewModel.isLoading {
                 SpinnerView()
             }
         }
+        
     }
     
     var chatHeader: some View {
@@ -93,8 +119,8 @@ struct ChatView: View {
                     VStack(alignment: .leading, spacing: 20) {
                          Spacer()
             //        LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                        ForEach(Array(demoData.enumerated()), id: \.offset) { index, chat in
-                            self.chat(index, chat, isUser: index%2 == 0)
+                        ForEach(Array((viewModel.chats?.messages ?? []).enumerated()), id: \.offset) { index, chat in
+                            self.chat(index, chat, isUser: chat.sender_id == Prefs.shared.isUserID)
                         }
                         Spacer()
                         .id(endId)
@@ -111,21 +137,52 @@ struct ChatView: View {
         }
     }
     
-    func chat(_ index: Int,_ chat: String, isUser:Bool) -> some View {
+    func chat(_ index: Int,_ chat: Chat, isUser:Bool) -> some View {
         
         HStack {
             VStack(spacing: 14) {
-                HStack {
-                    Text("Lorem ipsum dolor sit amet, consectetur adipiscing.")
-                        .font(MeiFontMontserrat.medium(size: 14))
-                        .foregroundColor(MeiColor.black)
-                    Spacer()
+                VStack {
+                    if !chat.attach_doc.isEmpty {
+                        let side = (((UIScreen.main.bounds.width-40)*65)/100) - 48
+                        if let url: URL = URL(string: (ServerURL.imageUrl+chat.attach_doc).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "") {
+                                AsyncImage(url: URL(string: ServerURL.imageUrl+chat.attach_doc)) { phase in
+                                    switch phase {
+                                    case .failure:
+                                        Image(systemName: "photo.on.rectangle.angled")
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fit)
+                                    case .success(let image):
+                                        image
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fit)
+                                    default:
+                                        ProgressView()
+                                    }
+                                }
+                                .frame(width: side,height: side)
+                            .cornerRadius(7)
+                        } else {
+                            Image(systemName: "photo.on.rectangle.angled")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: side,height: side)
+                                .cornerRadius(7)
+                        }
+                    }
+                    if !chat.body.isEmpty {
+                        HStack {
+                            Text(chat.body)
+                                .font(MeiFontMontserrat.medium(size: 14))
+                                .foregroundColor(MeiColor.black)
+                            Spacer()
+                        }
+                    }
                 }
                 .padding(.horizontal, 14)
                 .padding(.top, 14)
                 HStack {
                     Spacer()
-                    Text("10:50")
+                    Text(chat.created_at.formattedChatDate)
                         .font(MeiFontMontserrat.medium(size: 12))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -147,7 +204,7 @@ struct ChatView: View {
     var chatBottomView: some View {
         VStack {
             HStack {
-                TextField(LocalizedText.type_your_message_here___.localized(), text: $textMessage, onEditingChanged: { (editingChanged) in
+                TextField(LocalizedText.type_your_message_here___.localized(), text: $viewModel.textMessage, onEditingChanged: { (editingChanged) in
                 })
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
@@ -158,6 +215,30 @@ struct ChatView: View {
                         .frame(width: 20, height: 20)
                 }
                 .padding(.trailing,13)
+                .sheet(isPresented: $showPhotoLibrary) {
+                    ImagePicker(sourceType: .photoLibrary, selectedImage: self.$viewModel.attachDocument)
+                }
+                .sheet(isPresented: $showCamera) {
+                    ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.attachDocument)
+                }
+                .alert("MEI App", isPresented: $showPhotoPickerOption) {
+                    Button("Photo Library", role: .destructive) {
+                        self.showPhotoLibrary = true
+                    }
+                    Button("Camera", role: .destructive) {
+                        if Utility().isCameraAvailable() == true {
+                            self.showCamera = true
+                        } else {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                self.viewModel.errorMessage = "Camera is not available."
+                                self.viewModel.showAlert = true
+                            }
+                        }
+                    }
+                    Button(LocalizedText.cancel.localized(), role: .cancel) {}
+                } message: {
+                    Text("Choose Photo By")
+                }
                 Button(action: { actionSendMessageButton() }) {
                     Image(.iconSend)
                         .aspectRatio(contentMode: .fit)
@@ -183,19 +264,19 @@ struct ChatView: View {
     //this function called when back button on tapped
     func actionBackButton() {
         //navigate to previous open screen
-        debugPrint("action back button")
+        debugPrint("chat: action back")
         self.dismiss()
     }
     
     func actionAttachmentButton() {
-       
+        debugPrint("chat: action attachment")
+        showPhotoPickerOption.toggle()
     }
     
     func actionSendMessageButton() {
-        self.demoData.append("cdscnb")
+        debugPrint("chat: action send message")
         self.scrollToBottom = true
         withAnimation {
-//            scrollViewProxy?.scrollTo(demoData.count)
             scrollViewProxy?.scrollTo(endId)
         }
     }

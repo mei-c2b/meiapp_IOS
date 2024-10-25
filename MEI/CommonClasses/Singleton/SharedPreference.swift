@@ -33,7 +33,17 @@ class Prefs
     private let placedOrdersSortBy = "placed_orders_sortby"
     private let supplierFilter = "supplier_filter"
     private let supplierSortby = "supplier_sortby"
+    private let userID = "user_id"
         
+    var isUserID: Int {
+        set {
+            defaults.setValue(newValue, forKey: userID)
+        }
+        get {
+            return defaults.integer(forKey: userID)
+        }
+    }
+    
     var isOpenFirstTime: Bool {
         set {
             defaults.setValue(newValue, forKey: openFirstTime)

@@ -62,12 +62,15 @@ class LoginViewModel: ObservableObject {
                     self.isLoading = false
                     self.errorMessage = response?.message
                     if response?.statusCode == 200 {
-                        Prefs.shared.isEmail = self.email.lowercased()
-                        Prefs.shared.isFirstName = response?.data?.first_name ?? ""
-                        Prefs.shared.isLastName = response?.data?.last_name ?? ""
-                        Prefs.shared.isAccessToken = response?.data?.access_token ?? ""
-                        Prefs.shared.isAccessTokenType = response?.data?.token_type ?? ""
-                        Prefs.shared.isSendPushNotification = response?.data?.send_push_notification ?? false
+                        if let data = response?.data {
+                            Prefs.shared.isEmail = self.email.lowercased()
+                            Prefs.shared.isUserID = data.user_id
+                            Prefs.shared.isFirstName = data.first_name ?? ""
+                            Prefs.shared.isLastName = data.last_name ?? ""
+                            Prefs.shared.isAccessToken = data.access_token
+                            Prefs.shared.isAccessTokenType = data.token_type
+                            Prefs.shared.isSendPushNotification = data.send_push_notification ?? false
+                        }
                     }
                 }
                 compilation(response?.statusCode == 200)

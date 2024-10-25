@@ -9,12 +9,12 @@ import Foundation
 
 
 class ChatListViewModel: ObservableObject {
-    @Published var actualChats: [ChatModel] = []
-    @Published var chats: [ChatModel] = []
+    @Published var actualChats: [ChatList] = []
+    @Published var chats: [ChatList] = []
     @Published var searchText: String = ""
     @Published var errorMessage: String?
     @Published var isLoading: Bool = false
-    @Published var selectedChat: ChatModel?
+    @Published var selectedChat: ChatList?
     
     func fetchChats(compilation: @escaping (_ status: Bool)  -> Void) {
         self.isLoading = true

@@ -917,15 +917,15 @@ struct APIServices {
     }
     
     //Chats Api
-    func callChatApi(success: @escaping (_ result: CreateChatsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callChatApi(success: @escaping (_ result: CreateChatListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         APIManager.shared.callGetAPI(serverURL: ServerURL.chats, headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
-                    let createChatsResponse = try JSONDecoder().decode(CreateChatsResponse.self, from: data)
-                    success(createChatsResponse)
+                    let createChatListResponse = try JSONDecoder().decode(CreateChatListResponse.self, from: data)
+                    success(createChatListResponse)
                 }
             } catch {
                 failure(FailureMessage(error.localizedDescription))
@@ -944,6 +944,63 @@ struct APIServices {
                 if let data = response.data {
                     let createChatsResponse = try JSONDecoder().decode(CreateChatsResponse.self, from: data)
                     success(createChatsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //GetDisputedBookings Api
+    func callGetDisputedBookingsApi(success: @escaping (_ result: CreateDesputeListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.getDisputedBookings, headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createDesputeListResponse = try JSONDecoder().decode(CreateDesputeListResponse.self, from: data)
+                    success(createDesputeListResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //SendMessage Api
+    func callSendMessageApi(request: CreateSendMessageRequest, success: @escaping (_ result: CreateChatsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callPostAPI(serverURL: ServerURL.sendMessage+"/\(request.conversation_id)", headers: headers, parameters: ["body": request.body], success: { response in
+            do {
+                if let data = response.data {
+                    let createChatsResponse = try JSONDecoder().decode(CreateChatsResponse.self, from: data)
+                    success(createChatsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //ChatsBookingDispute Api
+    func callChatsBookingDisputeApi(disputeID: Int, success: @escaping (_ result: CreateDisputeChatsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.chatsBookingDispute+"/\(disputeID)", headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createDisputeChatsResponse = try JSONDecoder().decode(CreateDisputeChatsResponse.self, from: data)
+                    success(createDisputeChatsResponse)
                 }
             } catch {
                 failure(FailureMessage(error.localizedDescription))
