@@ -6,9 +6,9 @@
 //
 
 import SwiftUI
-import SocketIO
 
 struct ChatView: View {
+    @ObservedObject var socketManager = SocketManagerHelper.shared
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = ChatViewModel()
     @State var geometrySize: CGSize = CGSizeZero
@@ -17,11 +17,13 @@ struct ChatView: View {
     @State private var scrollToBottom: Bool = false
     @State var demoData: [String] = []
     private let endId: String = "3456"
-    @State var participant: ChatList?
+    @Binding var participant: ChatList?
     
     @State private var showPhotoPickerOption = false
     @State private var showPhotoLibrary = false
     @State private var showCamera = false
+//    @FocusState private var isMessageFocused: Bool
+    @FocusState private var focusedField: Field?
     
     var body: some View {
         ZStack {
@@ -34,32 +36,20 @@ struct ChatView: View {
                     chatBottomView
                 }
             }
-            .onAppear{
-                SocketHelper.shared.connectSocket { isConnected in
-                    print("connectSocket is connected: \(isConnected)")
-                    SocketHelper.Events.newMessage.listen { data in
-                        print("socketio listner data to socket received new message: \(data)")
-                    }
-                    SocketHelper.shared.socket.onAny { event in
-                        print("socketio all description \(event.description)")
-                        print("socketio all event \(event.event)")
-                        print("socketio all  \(event)")
-                    }
-                    SocketHelper.shared.socket.emit("new_message")
-                    SocketHelper.shared.socket.on("new_message") { (response, emitter) in
-                        print("socketio response: \(response)")
-                    }
-                }
-            }
-            .onDisappear{
-                print("Socket disconnect by chat view")
-                SocketHelper.shared.disconnectSocket()
-            }
             .navigationBarHidden(true)
-            
             if viewModel.isLoading {
                 SpinnerView()
             }
+        }
+        .onAppear {
+            socketManager.connect()
+            socketManager.joinRoom()
+        }
+        .onChange(of: socketManager.receivedMessages, perform: { messageData in
+            viewModel.addNewMessage(messageData: messageData)
+        })
+        .onDisappear {
+            socketManager.disconnect()
         }
         
     }
@@ -138,59 +128,50 @@ struct ChatView: View {
     }
     
     func chat(_ index: Int,_ chat: Chat, isUser:Bool) -> some View {
-        
-        HStack {
-            VStack(spacing: 14) {
-                VStack {
-                    if !chat.attach_doc.isEmpty {
-                        let side = (((UIScreen.main.bounds.width-40)*65)/100) - 48
-                        if let url: URL = URL(string: (ServerURL.imageUrl+chat.attach_doc).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "") {
-                                AsyncImage(url: URL(string: ServerURL.imageUrl+chat.attach_doc)) { phase in
-                                    switch phase {
-                                    case .failure:
-                                        Image(systemName: "photo.on.rectangle.angled")
-                                            .resizable()
-                                            .aspectRatio(contentMode: .fit)
-                                    case .success(let image):
-                                        image
-                                            .resizable()
-                                            .aspectRatio(contentMode: .fit)
-                                    default:
-                                        ProgressView()
-                                    }
-                                }
-                                .frame(width: side,height: side)
+        HStack(spacing: 0) {
+            if isUser {Spacer()}
+            VStack(alignment: isUser ? .trailing : .leading, spacing: 14) {
+                if !chat.attach_doc.isEmpty {
+                    let side = (((UIScreen.main.bounds.width-40)*65)/100) - 48
+                    if let url: URL = URL(string: (ServerURL.imageUrl+chat.attach_doc).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "") {
+                        AsyncImage(url: url) { phase in
+                            switch phase {
+                            case .failure:
+                                Image(systemName: "photo.on.rectangle.angled")
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                            case .success(let image):
+                                image
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                            default:
+                                ProgressView()
+                            }
+                        }
+                        .frame(width: side,height: side)
+                        .cornerRadius(7)
+                    } else {
+                        Image(systemName: "photo.on.rectangle.angled")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: side,height: side)
                             .cornerRadius(7)
-                        } else {
-                            Image(systemName: "photo.on.rectangle.angled")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: side,height: side)
-                                .cornerRadius(7)
-                        }
-                    }
-                    if !chat.body.isEmpty {
-                        HStack {
-                            Text(chat.body)
-                                .font(MeiFontMontserrat.medium(size: 14))
-                                .foregroundColor(MeiColor.black)
-                            Spacer()
-                        }
                     }
                 }
-                .padding(.horizontal, 14)
-                .padding(.top, 14)
-                HStack {
-                    Spacer()
-                    Text(chat.created_at.formattedChatDate)
-                        .font(MeiFontMontserrat.medium(size: 12))
-                        .foregroundColor(MeiColor.gray)
+                if !chat.body.isEmpty {
+                    Text(chat.body)
+                        .font(MeiFontMontserrat.medium(size: 14))
+                        .foregroundColor(MeiColor.black)
                 }
-                .padding(.horizontal, 14)
-                .padding(.bottom, 14)
+                Text(chat.created_at.formattedChatDate)
+                    .font(MeiFontMontserrat.medium(size: 12))
+                    .foregroundColor(MeiColor.gray)
             }
+            .padding(.vertical, 14.0)
+            .padding(.horizontal, 14.0)
             .background(isUser ? MeiColor.lightPink2 : MeiColor.lightGray)
             .cornerRadius(7)
+            if isUser == false {Spacer()}
         }
         .padding(.leading, isUser ? (((UIScreen.main.bounds.width-40)*35)/100) + 20 : 20)
         .padding(.trailing, !isUser ? (((UIScreen.main.bounds.width-40)*35)/100) + 20 : 20)
@@ -200,12 +181,12 @@ struct ChatView: View {
         }
     }
     
-    
     var chatBottomView: some View {
         VStack {
             HStack {
                 TextField(LocalizedText.type_your_message_here___.localized(), text: $viewModel.textMessage, onEditingChanged: { (editingChanged) in
                 })
+                .focused($focusedField, equals: .messageField)
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
                 .padding(.horizontal,15)
@@ -256,6 +237,16 @@ struct ChatView: View {
             }
         }
         .padding(.all, 20)
+        .onChange(of: viewModel.attachDocument) { image in
+            focusedField = nil
+            viewModel.createMessageWithFile(file: image) { status, fileUrl  in
+                if status {
+                    if fileUrl.isEmpty == false {
+                        sendMessageWithSocket(message: viewModel.textMessage, fileURL: fileUrl)
+                    }
+                }
+            }
+        }
     }
     //MARK: Function
     
@@ -270,6 +261,7 @@ struct ChatView: View {
     
     func actionAttachmentButton() {
         debugPrint("chat: action attachment")
+        focusedField = nil
         showPhotoPickerOption.toggle()
     }
     
@@ -279,9 +271,31 @@ struct ChatView: View {
         withAnimation {
             scrollViewProxy?.scrollTo(endId)
         }
+        if viewModel.textMessage.isEmpty == false {
+            sendMessageWithSocket(message: viewModel.textMessage, fileURL: "")
+        }
+    }
+    
+    func sendMessageWithSocket(message: String, fileURL: String) {
+        if socketManager.isSocketConnected {
+            if let chat = viewModel.chats {
+                let messageData: [String:Any] = [
+                    "sender_id" : chat.sender_id,
+                    "booking_id" : chat.booking_id,
+                    "conversation_id" : chat.conversation_id,
+                    "participants_list" : chat.participants,
+                    "attach_doc" : fileURL,//attach_doc
+                    "body" : message
+                ]
+                debugPrint("sendMessage: ",messageData)
+                socketManager.sendMessage(messageData: messageData)
+                viewModel.addSendMessage(chat: Chat(attach_doc: "", body: message, conversation_id: chat.conversation_id, created_at: dateToString(Date(), formate: "yyyy-MM-dd'T'HH:mm:ss"), id: -1, message_status: "", sender_id: chat.sender_id))
+                viewModel.textMessage = ""
+            }
+        }
     }
 }
-
-#Preview {
-    ChatView()
-}
+//
+//#Preview {
+//    ChatView(participant: .constant(ChatList(conversation_id: -1, status: "", created_at: "", user_name: "", profile_img: "", user_id: -1, last_message: nil)))
+//}

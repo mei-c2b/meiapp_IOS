@@ -44,16 +44,6 @@ class ChatViewModel : ObservableObject {
     }
     
     func createMessage(compilation: @escaping (_ status: Bool)  -> Void) {
-        //        val messageData = JSONObject()
-        //        val participants = JSONArray(listOf(participant_id))
-        //        messageData.put("sender_id", SharedPreferenceHelper.getint(Constants.userId))  // userId
-        //        messageData.put("booking_id", bookinId)
-        //        messageData.put("conversation_id", conversation_id)  // send from chat history detail api
-        //        messageData.put("participants_list", participants)  // supplierId
-        //        messageData.put("attach_doc", attach_doc)
-        //        messageData.put("body", message)
-        
-        
         guard let chats = chats else { return self.isLoading = false }
         var createMessage: [String:Any] = [:]
         createMessage["sender_id"] = chats.sender_id
@@ -87,6 +77,69 @@ class ChatViewModel : ObservableObject {
 //            }
 //        }
     }
+    func createMessageWithFile(file: UIImage, compilation: @escaping (_ status: Bool,_ fileUrl: String)  -> Void) {
+        self.isLoading = true
+        Task {
+            APIServices.shared.callChatUploadFile(uploadFile: file) { result in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = result?.message
+                    compilation((result?.statusCode == 200),result?.data?.path ?? "")
+                }
+            } failure: { failureMsg in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = failureMsg
+                }
+                compilation(false,"")
+            }
+        }
+
+//        Task {
+//            APIServices.shared.callChatUploadFile(uploadFile: file) { response in
+//                DispatchQueue.main.async { [weak self] in
+//                    self?.isLoading = false
+//                    self?.errorMessage = response?.message
+//                    if response?.statusCode == 200 {
+//                        self?.actualChats = response?.data
+//                        self?.chats = response?.data
+//                    }
+//                }
+//                compilation(response?.statusCode == 200)
+//            } failure: { error in
+//                DispatchQueue.main.async { [weak self] in
+//                    self?.isLoading = false
+//                    self?.errorMessage = error
+//                }
+//                compilation(false)
+//            }
+//        }
+    }
     
+    
+    
+    func addNewMessage(messageData: NSDictionary) {
+        guard let conversation_id = messageData["conversation_id"] as? Int else { return }
+        guard let sender_id = messageData["sender_id"] as? Int else { return }
+        DispatchQueue.main.async {
+            let body = messageData["body"] as? String ?? ""
+            let attach_doc = messageData["attach_doc"] as? String ?? ""
+            let participants_list = messageData["participants_list"] as? [Int] ?? []
+            let receivedDate = dateToString(Date(), formate: "yyyy-MM-dd'T'HH:mm:ss")
+            if self.chats?.messages.isEmpty == false {
+                let id = self.chats!.messages.last!.id + 1
+                let message_status = self.chats!.messages.last!.message_status
+                let chat = Chat(attach_doc: attach_doc, body: body, conversation_id: conversation_id, created_at: receivedDate, id: id, message_status: message_status, sender_id: sender_id)
+                self.chats?.messages.append(chat)
+            } else {
+                let chat = Chat(attach_doc: attach_doc, body: body, conversation_id: conversation_id, created_at: receivedDate, id: -1, message_status: "", sender_id: sender_id)
+                self.chats?.messages.append(chat)
+            }
+        }
+    }
+    
+    func addSendMessage(chat :Chat) {
+        self.chats?.messages.append(chat)
+    }
     
 }

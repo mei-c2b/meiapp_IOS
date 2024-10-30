@@ -127,59 +127,50 @@ struct DisputeConversationView: View {
     }
     
     func chat(_ index: Int,_ chat: Chat, isUser:Bool) -> some View {
-        
-        HStack {
-            VStack(spacing: 14) {
-                VStack {
-                    if !chat.attach_doc.isEmpty {
-                        let side = (((UIScreen.main.bounds.width-40)*65)/100) - 48
-                        if let url: URL = URL(string: (ServerURL.imageUrl+chat.attach_doc).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "") {
-                                AsyncImage(url: URL(string: ServerURL.imageUrl+chat.attach_doc)) { phase in
-                                    switch phase {
-                                    case .failure:
-                                        Image(systemName: "photo.on.rectangle.angled")
-                                            .resizable()
-                                            .aspectRatio(contentMode: .fit)
-                                    case .success(let image):
-                                        image
-                                            .resizable()
-                                            .aspectRatio(contentMode: .fit)
-                                    default:
-                                        ProgressView()
-                                    }
-                                }
-                                .frame(width: side,height: side)
+        HStack(spacing: 0) {
+            if isUser {Spacer()}
+            VStack(alignment: isUser ? .trailing : .leading, spacing: 14) {
+                if !chat.attach_doc.isEmpty {
+                    let side = (((UIScreen.main.bounds.width-40)*65)/100) - 48
+                    if let url: URL = URL(string: (ServerURL.imageUrl+chat.attach_doc).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "") {
+                        AsyncImage(url: url) { phase in
+                            switch phase {
+                            case .failure:
+                                Image(systemName: "photo.on.rectangle.angled")
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                            case .success(let image):
+                                image
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                            default:
+                                ProgressView()
+                            }
+                        }
+                        .frame(width: side,height: side)
+                        .cornerRadius(7)
+                    } else {
+                        Image(systemName: "photo.on.rectangle.angled")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: side,height: side)
                             .cornerRadius(7)
-                        } else {
-                            Image(systemName: "photo.on.rectangle.angled")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: side,height: side)
-                                .cornerRadius(7)
-                        }
-                    }
-                    if !chat.body.isEmpty {
-                        HStack {
-                            Text(chat.body)
-                                .font(MeiFontMontserrat.medium(size: 14))
-                                .foregroundColor(MeiColor.black)
-                            Spacer()
-                        }
                     }
                 }
-                .padding(.horizontal, 14)
-                .padding(.top, 14)
-                HStack {
-                    Spacer()
-                    Text(chat.created_at.formattedChatDate)
-                        .font(MeiFontMontserrat.medium(size: 12))
-                        .foregroundColor(MeiColor.gray)
+                if !chat.body.isEmpty {
+                    Text(chat.body)
+                        .font(MeiFontMontserrat.medium(size: 14))
+                        .foregroundColor(MeiColor.black)
                 }
-                .padding(.horizontal, 14)
-                .padding(.bottom, 14)
+                Text(chat.created_at.formattedChatDate)
+                    .font(MeiFontMontserrat.medium(size: 12))
+                    .foregroundColor(MeiColor.gray)
             }
+            .padding(.vertical, 14.0)
+            .padding(.horizontal, 14.0)
             .background(isUser ? MeiColor.lightPink2 : MeiColor.lightGray)
             .cornerRadius(7)
+            if isUser == false {Spacer()}
         }
         .padding(.leading, isUser ? (((UIScreen.main.bounds.width-40)*35)/100) + 20 : 20)
         .padding(.trailing, !isUser ? (((UIScreen.main.bounds.width-40)*35)/100) + 20 : 20)

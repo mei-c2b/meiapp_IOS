@@ -38,7 +38,7 @@ struct ChatModel: Codable {
     let user_name: String?
     let user_profile_image: String?
     let participants: [Int]
-    let messages: [Chat]
+    var messages: [Chat]
 }
 
 
@@ -74,4 +74,8 @@ struct DisputeChatList: Codable {
     let dispute_reason: String
     let dispute_status: String
     let created_by: Int
+}
+
+struct ChatUploadFile: Codable {
+    let path: String
 }

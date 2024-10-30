@@ -170,8 +170,7 @@ public class APIManager {
         }
         
 //        multipartFormData.append(image!.jpegData(compressionQuality: 0.5)!, withName: "upload_data" , fileName: "file.jpeg", mimeType: "image/jpeg")
-        
-        
+
         AF.upload(multipartFormData: { multipartFormData in
                 
             for (key, value) in (parameters ?? [:]) {
@@ -201,8 +200,10 @@ public class APIManager {
                         if let imageData = image.jpegData(compressionQuality: 0.5) {
                             if key == "profile_img" {
                                 multipartFormData.append(imageData, withName: "profile_img", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+                            } else if key == "chat_file" {
+                                multipartFormData.append(imageData, withName: "chat_file", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
                             } else {
-                                multipartFormData.append(imageData, withName: "file", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+                                multipartFormData.append(imageData, withName: key, fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
                             }
                         }
                     }

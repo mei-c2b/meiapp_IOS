@@ -494,6 +494,7 @@ enum Field: Hashable {
     case additionalInformationField
     case genderField
     case quantityField
+    case messageField
 }
 
 enum FocusedView: Hashable {

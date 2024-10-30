@@ -83,11 +83,37 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
             compilation(status)
         }
     }
+
+//    func callCountriesApi(compilation: @escaping (_ status: Bool) -> Void) { //used before for nationality drop down
+//        self.isLoading = true
+//        Task {
+//            APIServices.shared.callCountriesApi(parameters: nil) { response in
+//                DispatchQueue.main.async {
+//                    self.isLoading = false
+//                    self.errorMessage = response?.message
+//                    self.alertMessage = response?.message
+//                    if response?.statusCode == 200 {
+//                        self.selectionNationality = response?.data ?? []
+//                        self.selectionNationalityString = self.selectionNationality.map({ $0.country_name ?? ""})
+//                        print("selectionNationalityString: \(self.selectionNationalityString)")
+//                    }
+//                }
+//                compilation(response?.statusCode == 200)
+//            } failure: { error in
+//                DispatchQueue.main.async {
+//                    self.isLoading = false
+//                    self.errorMessage = error
+//                    self.alertMessage = error
+//                }
+//                compilation(false)
+//            }
+//        }
+//    }
     
-    func callCountriesApi(compilation: @escaping (_ status: Bool) -> Void) {
+    func callNationalitiesApi(compilation: @escaping (_ status: Bool) -> Void) {
         self.isLoading = true
         Task {
-            APIServices.shared.callCountriesApi(parameters: nil) { response in
+            APIServices.shared.callNationalitiesApi(parameters: nil) { response in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = response?.message
@@ -110,10 +136,44 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         }
     }
     
+//    func callOrganizationsApi(previousSelectedID: Int? = nil, compilation: @escaping (_ status: Bool)  -> Void) {
+//        self.isLoading = true
+//        Task {
+//            APIServices.shared.callOrganizationsApi(country_id: (nationalityIndex != nil) ? (selectionNationality[nationalityIndex!].id ?? -1) : -1, parameters: nil) { response in
+//                DispatchQueue.main.async { [weak self] in
+//                    self?.isLoading = false
+//                    self?.errorMessage = response?.message
+//                    self?.alertMessage = response?.message
+//                    if response?.statusCode == 200 {
+//                        self?.selectionOrganization = response?.data ?? []
+//                        self?.selectionOrganizationString = (self?.selectionOrganization ?? []).map({ $0.org_name ?? ""})
+//                        if let index = self?.nationalityIndex {
+////                            if (self?.selectionOrganization ?? []).count > index {
+////                                self?.updateOrganization(id: (self?.selectionOrganization ?? [])[index].id ?? -1)
+////                            }
+//                            if let id = previousSelectedID {
+//                                self?.updateOrganization(id: id)
+//                            }
+//                        }
+//                        print("selectionOrganizationString: \(self?.selectionOrganizationString)")
+//                    }
+//                }
+//                compilation(response?.statusCode == 200)
+//            } failure: { error in
+//                DispatchQueue.main.async { [weak self] in
+//                    self?.isLoading = false
+//                    self?.errorMessage = error
+//                    self?.alertMessage = error
+//                }
+//                compilation(false)
+//            }
+//        }
+//    }
+    
     func callOrganizationsApi(previousSelectedID: Int? = nil, compilation: @escaping (_ status: Bool)  -> Void) {
         self.isLoading = true
         Task {
-            APIServices.shared.callOrganizationsApi(country_id: (nationalityIndex != nil) ? (selectionNationality[nationalityIndex!].id ?? -1) : -1, parameters: nil) { response in
+            APIServices.shared.callOrganizationsApi(country_name: (nationalityIndex != nil) ? (selectionNationality[nationalityIndex!].country_name ?? "").lowercased() : "", parameters: nil) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message

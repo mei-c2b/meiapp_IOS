@@ -49,7 +49,8 @@ struct SupplierAddBusinessInformationView: View {
                 supplierNextBottomButton
             }
             .task {
-                viewModel.callCountriesApi { status in
+//                viewModel.callCountriesApi { status in
+                viewModel.callNationalitiesApi { status in
                     showingAlert = !status
                     viewModel.callDocumentTypeApi { status in
                         showingAlert = !status

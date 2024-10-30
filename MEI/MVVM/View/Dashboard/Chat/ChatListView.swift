@@ -26,7 +26,7 @@ struct ChatListView: View {
                 //                }
                 guestUserChatView
             } else {
-                NavigationLink(destination: ChatView(participant: viewModel.selectedChat), isActive: $isActiveChatView){
+                NavigationLink(destination: ChatView(participant: $viewModel.selectedChat), isActive: $isActiveChatView){
                     EmptyView()
                 }
                 chatHeaderView

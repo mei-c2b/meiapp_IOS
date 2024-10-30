@@ -51,7 +51,7 @@ struct SupplierDetailsView: View {
             NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
                 EmptyView()
             }
-            NavigationLink(destination: ChatView(), isActive: $isActiveChatView){
+            NavigationLink(destination: ChatView(participant: .constant(ChatList(conversation_id: -1, status: "", created_at: "", user_name: "", profile_img: "", user_id: supplierID, last_message: nil))), isActive: $isActiveChatView){
                 EmptyView()
             }
             VStack(spacing: 0) {

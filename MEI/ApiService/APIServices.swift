@@ -32,7 +32,7 @@ struct APIServices {
             failure(FailureMessage(error))
         })
     }
-   
+    
     //Signup
     func callCreateSignup(parameters: Parameters? = nil, success: @escaping (_ result: CreateSignupResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
@@ -253,12 +253,31 @@ struct APIServices {
         })
     }
     
+//    //Organizations Api before use this function for get organnization
+//    func callOrganizationsApi(country_id: Int, parameters: Parameters? = nil, success: @escaping (_ result: CreateOrganizationsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+//        var headers = HTTPHeaders()
+//        headers["Content-Type"] = "application/json"
+//        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+//        APIManager.shared.callGetAPI(serverURL: ServerURL.organizations + "?country_id=\(country_id)", headers: headers, parameters: parameters, success: { response in
+//            do {
+//                if let data = response.data {
+//                    let createOrganizationsResponse = try JSONDecoder().decode(CreateOrganizationsResponse.self, from: data)
+//                    success(createOrganizationsResponse)
+//                }
+//            } catch {
+//                failure(FailureMessage(error.localizedDescription))
+//            }
+//        }, failure: { error in
+//            failure(FailureMessage(error))
+//        })
+//    } 
+    
     //Organizations Api
-    func callOrganizationsApi(country_id: Int, parameters: Parameters? = nil, success: @escaping (_ result: CreateOrganizationsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callOrganizationsApi(country_name: String, parameters: Parameters? = nil, success: @escaping (_ result: CreateOrganizationsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        APIManager.shared.callGetAPI(serverURL: ServerURL.organizations + "?country_id=\(country_id)", headers: headers, parameters: parameters, success: { response in
+        APIManager.shared.callGetAPI(serverURL: ServerURL.organizations + "?country_name=\(country_name)", headers: headers, parameters: parameters, success: { response in
             do {
                 if let data = response.data {
                     let createOrganizationsResponse = try JSONDecoder().decode(CreateOrganizationsResponse.self, from: data)
@@ -1009,6 +1028,46 @@ struct APIServices {
             failure(FailureMessage(error))
         })
     }
+    
+    //Chat Upload file
+    func callChatUploadFile(uploadFile: UIImage, success: @escaping (_ result: CreateChatUploadFileResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callMultipartFormDataPostAPI(serverURL: ServerURL.chatUploadFile, headers: headers, parameters: nil, files: ["chat_file":uploadFile], success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createChatUploadFileResponse = try JSONDecoder().decode(CreateChatUploadFileResponse.self, from: data)
+                    success(createChatUploadFileResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //nationalities Api
+    func callNationalitiesApi(parameters: Parameters? = nil, success: @escaping (_ result: CreateNationalitiesResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.nationalities, headers: headers, parameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                    let createNationalitiesResponse = try JSONDecoder().decode(CreateNationalitiesResponse.self, from: data)
+                    success(createNationalitiesResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+   
 }
 
 extension APIServices {

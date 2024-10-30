@@ -33,7 +33,7 @@ struct PlacedOrderDetailsView: View {
     var body: some View {
         ZStack {
             VStack(spacing:0) {
-                NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
+                NavigationLink(destination: ChatView(participant: .constant(ChatList(conversation_id: -1, status: "", created_at: "", user_name: "", profile_img: "", user_id: viewModel.orderDetails.supplier_id, last_message: nil))), isActive: $isActiveChatView) {
                     EmptyView()
                 }
                 NavigationLink(destination: RaiseDisputeView(onSubmit: {

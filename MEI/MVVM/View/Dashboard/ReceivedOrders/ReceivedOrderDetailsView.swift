@@ -31,7 +31,7 @@ struct ReceivedOrderDetailsView: View {
     var body: some View {
         ZStack {
             VStack(spacing:0) {
-                NavigationLink(destination: ChatView(), isActive: $isActiveChatView) {
+                NavigationLink(destination: ChatView(participant: .constant(ChatList(conversation_id: -1, status: "", created_at: "", user_name: "", profile_img: "", user_id: viewModel.orderDetails.user_id, last_message: nil))), isActive: $isActiveChatView) {
                     EmptyView()
                 }
                 NavigationLink(destination: RatingView(isSupplier: true, orderID: $orderID, onAddReview: { isReview in
