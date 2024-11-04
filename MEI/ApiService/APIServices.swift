@@ -508,6 +508,24 @@ struct APIServices {
         })
       }
     
+    func callUserInfo(supplier_id: Int, success: @escaping (_ result: CreateUserInfoResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.userInfo+"?supplier_id=\(supplier_id)", headers: headers, parameters: nil, success: { response in
+          do {
+            if let data = response.data {
+              let createUserInfoResponse = try JSONDecoder().decode(CreateUserInfoResponse.self, from: data)
+              success(createUserInfoResponse)
+            }
+          } catch {
+            failure(FailureMessage(error.localizedDescription))
+          }
+        }, failure: { error in
+          failure(FailureMessage(error))
+        })
+      }
+    
       func postScheduleApi(parameters: Parameters, success: @escaping (_ result: GetScheculesResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"

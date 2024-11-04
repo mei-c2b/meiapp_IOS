@@ -118,6 +118,7 @@ struct LoginView: View {
                                             TextField(LocalizedText.enterEmailAddress___.localized(), text: $viewModel.email, onEditingChanged: { (editingChanged) in
                                                 
                                             })
+                                            .textContentType(.emailAddress)
                                             .font(MeiFontMontserrat.medium(size: 13.0))
                                             .keyboardType(.emailAddress)
                                             .focused($focusedField, equals: .emailField)
@@ -265,20 +266,20 @@ struct LoginView: View {
     func validate() -> Bool {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
-            focusedField = .emailField
+//            focusedField = .emailField
 //            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
             alertMessage = "Please enter your email address".localized()
         } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
-            focusedField = .emailField
+//            focusedField = .emailField
 //            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
             alertMessage = "Please check your email address".localized()
         } else if viewModel.password.isEmpty {
-            focusedField = .passwordField
+//            focusedField = .passwordField
 //            alertMessage = LocalizedAlertText.please_enter_your_password.localized()
             alertMessage = "Please enter your password".localized()
 //        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
         } else if (viewModel.password.count <= 7) {
-            focusedField = .passwordField
+//            focusedField = .passwordField
             alertMessage = LocalizedAlertText.password_validation.localized()
         } else {
             isValid = true
@@ -297,6 +298,8 @@ struct LoginView: View {
 //        } else {
 //            self.isActiveDashboardView = true
 //        }
+        viewModel.email = ""
+        viewModel.password = ""
         appRootManager.currentRoot = .dashboard
     }
     //this function called when signup button onTapGesture call
@@ -314,6 +317,8 @@ struct LoginView: View {
                 DispatchQueue.main.async {
                     if status {
     //                    isActiveDashboardView = true
+                        viewModel.email = ""
+                        viewModel.password = ""
                         appRootManager.currentRoot = .dashboard
                     } else {
                         alertMessage = viewModel.errorMessage ?? ""

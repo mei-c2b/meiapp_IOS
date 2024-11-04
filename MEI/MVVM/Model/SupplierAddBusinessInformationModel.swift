@@ -12,13 +12,14 @@ struct Region: Codable {
     let id: Int?
     let region_name: String?
     let description: String?
-    let countries: [Country]?
+    let nationalities: [Country]?
     
     init(id: Int?, region_name: String?, description: String?, countries: [Country]?) {
         self.id = id
         self.region_name = region_name
         self.description = description
-        self.countries = countries
+//        self.countries = countries
+        self.nationalities = countries
     }
 }
 

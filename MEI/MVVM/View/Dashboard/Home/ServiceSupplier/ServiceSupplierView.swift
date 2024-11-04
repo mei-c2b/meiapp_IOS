@@ -10,6 +10,7 @@ import GooglePlaces
 
 struct ServiceSupplierView: View {
     @Environment(\.dismiss) var dismiss
+    @StateObject private var locationManager = LocationManager()
     @StateObject private var viewModel = ServiceSupplierViewModel()
     @State var searchText: String = ""
     @State var isActiveSortbyView: Bool = false
@@ -39,7 +40,7 @@ struct ServiceSupplierView: View {
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
-                NavigationLink(destination: ServiceSupplierFilterView(selectedAddressCountryName: getCountryName(selectedPlace), setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.region), callbackApply: { averageRating,minPrice,maxPrice,organization,region in
+                NavigationLink(destination: ServiceSupplierFilterView(selectedAddressCountryName: viewModel.countryName, setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.region), callbackApply: { averageRating,minPrice,maxPrice,organization,region in
                     print("service supplier: callback apply received")
                     
                     Prefs.shared.filterSuppliers = FilterSuppliers(rating: averageRating, minPrice: minPrice, maxPrice: maxPrice, organization: organization, region: region)
@@ -90,6 +91,7 @@ struct ServiceSupplierView: View {
                 }
             }
             .onAppear{
+                updateCountryAndCordinates()
                 let sortby = Prefs.shared.sortbySuppliers
                 viewModel.sortBy = SortBy(rawValue: sortby.sortBy ?? "")
                 viewModel.sortOrder = SortOrder(rawValue: sortby.sortOrder ?? "")
@@ -205,6 +207,8 @@ struct ServiceSupplierView: View {
                         viewModel.address = place.formattedAddress
                         viewModel.latitude = place.coordinate.latitude
                         viewModel.longitude = place.coordinate.longitude
+                        updateCountryAndCordinates()
+                        viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
                     }
                 }
             }
@@ -287,6 +291,9 @@ struct ServiceSupplierView: View {
                 }
                 .onAppear() {
                    
+                }
+                .refreshable {
+                    viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
                 }
             }
             .overlay {
@@ -399,6 +406,25 @@ struct ServiceSupplierView: View {
     }
     
   
+        //MARK: Functions
+    private func updateCountryAndCordinates() {
+        if selectedPlace != nil {
+            if let location = selectedPlace?.coordinate {
+                viewModel.latitude =  location.latitude
+                viewModel.longitude =  location.longitude
+                LocationInfo().getCityAndCountryLocation(latitude: location.latitude, longitude: location.longitude, completion: { city, country in
+                    viewModel.countryName = country ?? ""
+                })
+            }
+        } else {
+            if let location = locationManager.location {
+                viewModel.latitude =  location.latitude
+                viewModel.longitude =  location.longitude
+                viewModel.countryName =  locationManager.countryName ?? ""
+            }
+        }
+    }
+    
     
     //MARK: Action
     //this function called when back button on tapped
@@ -406,6 +432,9 @@ struct ServiceSupplierView: View {
         //navigate to previous open screen
         debugPrint("supplier list: action back button")
         self.dismiss()
+        print("location: ",viewModel.latitude ?? 0.0, viewModel.longitude ?? 0.0)
+        print("country: ",viewModel.countryName)
+        print("authorizationStatus: ",locationManager.authorizationStatus?.rawValue)
     }
     
     func actionSortByButton() {
@@ -424,12 +453,15 @@ struct ServiceSupplierView: View {
         viewModel.address = nil
         viewModel.latitude = nil
         viewModel.longitude = nil
+        updateCountryAndCordinates()
     }
     
     func actionFilterButton() {
         debugPrint("supplier list: action filter button")
+        updateCountryAndCordinates()
         self.isActiveServiceSupplierFilterView = true
     }
+    
     
 }
 

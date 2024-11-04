@@ -37,6 +37,9 @@ struct SupplierSlotsScheduleView: View {
                         getDaysDataMainView
                     }
                 }
+                .refreshable {
+                    viewModel.getSchedulesApiHit()
+                }
                 supplierSlotScheduleNextBottomButton
             }.task {
                 viewModel.getSchedulesApiHit()

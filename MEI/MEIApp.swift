@@ -12,7 +12,7 @@ import GooglePlaces
 struct MEIApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @StateObject private var appRootManager = AppRootManager()
-    //    @StateObject var networkMonitor = NetworkMonitor()
+    @StateObject var networkMonitor = NetworkMonitor()
     //    @StateObject private var localizationManager = LocalizationManager()
     //    @StateObject private var languageManager = LanguageManager()
     
@@ -45,6 +45,7 @@ struct MEIApp: App {
                     }
                 }
             }
+            .environmentObject(networkMonitor)
             .environmentObject(appRootManager)
         }
     }

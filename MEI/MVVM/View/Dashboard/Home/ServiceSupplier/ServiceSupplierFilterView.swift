@@ -51,8 +51,8 @@ struct ServiceSupplierFilterView: View {
                             if region.id == filter.4?.id {
                                 debugPrint("set old nationality values")
                                 viewModel.selectedRegion = region
-                                viewModel.countries = region.countries ?? []
-                                viewModel.selectedCountry = filter.4?.countries ?? []
+                                viewModel.countries = region.nationalities ?? []
+                                viewModel.selectedCountry = filter.4?.nationalities ?? []
                                 refreshNationality.toggle()
                                 break;
                             }

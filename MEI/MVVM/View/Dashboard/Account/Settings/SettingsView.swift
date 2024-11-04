@@ -22,6 +22,7 @@ struct SettingsView: View {
     @State private var showDeleteAccountAlert: Bool = false
     @State private var showLogoutAlert: Bool = false
     @State var email = Prefs.shared.isEmail.isEmpty ? "john@dummymail.com" : Prefs.shared.isEmail
+    @State var openLinkViewTitle = "OpenLink Title"
     
     var body: some View {
         ZStack {
@@ -41,7 +42,7 @@ struct SettingsView: View {
                 NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
                     EmptyView()
                 }
-                            NavigationLink(destination: OpenLinkView(), isActive: $isActiveOpenLinkView) {
+                            NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle), isActive: $isActiveOpenLinkView) {
                                 EmptyView()
                             }
                 settingsHeader
@@ -245,12 +246,15 @@ struct SettingsView: View {
             self.isActiveDisputeView = true
         case LocalizedText.faqs.localized():
             print("-- faqs --")
+            self.openLinkViewTitle = LocalizedText.faqs.localized()
             self.isActiveOpenLinkView = true
         case LocalizedText.privacy_policy.localized():
             print("-- privacy policy --")
+            self.openLinkViewTitle = LocalizedText.privacy_policy.localized()
             self.isActiveOpenLinkView = true
         case LocalizedText.terms_and_conditions.localized():
             print("-- terms and conditions --")
+            self.openLinkViewTitle = LocalizedText.terms_and_conditions.localized()
             self.isActiveOpenLinkView = true
         case LocalizedText.logout.localized():
             print("-- logout --")

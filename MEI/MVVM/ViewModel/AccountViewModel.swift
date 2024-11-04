@@ -50,10 +50,35 @@ class AccountViewModel: ObservableObject {
         return param
     }
     
-    func callUserInfoApi(compilation: @escaping (_ status: Bool) -> Void) {
+    func fetchUserInfoApi(compilation: @escaping (_ status: Bool) -> Void) {
         Task {
             isLoading = true
             APIServices.shared.callUserInfo { response in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = response?.message
+                    if response?.statusCode == 200 {
+                        self.userInfo = response?.data
+                        Prefs.shared.isSupplierAccount = response?.data?.is_supplier ?? false
+                    }
+                    self.showAlert = !(response?.statusCode == 200)
+                }
+                compilation(response?.statusCode == 200)
+            } failure: { error in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.errorMessage = error
+                    self.showAlert = true
+                }
+                compilation(false)
+            }
+        }
+    }
+    
+    func fetchSupplierInfoApi(compilation: @escaping (_ status: Bool) -> Void) {
+        Task {
+            isLoading = true
+            APIServices.shared.callUserInfo(supplier_id: Prefs.shared.isUserID) { response in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = response?.message

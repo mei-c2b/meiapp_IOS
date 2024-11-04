@@ -113,9 +113,10 @@ struct ReviewsView: View {
                     .padding(EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20))
                 }
                 .onAppear() {
-                    viewModel.callSupplierReview(isSupplier: !isCustomerReviews) { status in
-                        
-                    }
+                    viewModel.callSupplierReview(isSupplier: !isCustomerReviews) { status in }
+                }
+                .refreshable {
+                    viewModel.callSupplierReview(isSupplier: !isCustomerReviews) { status in }
                 }
             }
     }

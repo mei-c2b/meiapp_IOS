@@ -44,7 +44,8 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var selectionDocumentTypeString: [String] = []
     @Published var selectionDocumentType: [DocumentTypeNew] = []
 
-    @Published var documentStatus: Bool = false
+    @Published var documentStatus: String = ""
+    private var userPersonalizeInfo: PersonalizeInfo?
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -77,6 +78,25 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         }
         return isValid
     }
+    
+//    private func userPersonalizeInfoChanged() -> Bool {
+//        var isChanged: Bool = true
+//        if (userPersonalizeInfo?.information ?? "") != information {
+//            
+//        } else if (userPersonalizeInfo?.documentNumber ?? "") != documentNumber {
+//            
+//        } else if (userPersonalizeInfo?.organizationDocumentNumber ?? "") != organizationDocNumber {
+//            
+//        }
+//        self?.updateNationality(id: responseData.countryID)
+//        self?.updateDocument(id: responseData.documentTypeID)
+//        self?.updateDocument(endUrl: responseData.documentImg)
+//        self?.updateOrganization(id: responseData.organizationID)
+//        self?.updateOrganizationDocument(endUrl: responseData.organizationDocumentImg)
+//        self?.documentStatus = !(responseData.status == "Incomplete")
+//        
+//        return isChanged
+//    }
     
     func callSupplierAddInformationApi(compilation: @escaping (_ status: Bool) -> Void) {
         callPersonalizeInfoApi { status in
@@ -318,7 +338,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                             self?.updateOrganization(id: responseData.organizationID)
                             self?.organizationDocNumber = responseData.organizationDocumentNumber
                             self?.updateOrganizationDocument(endUrl: responseData.organizationDocumentImg)
-                            self?.documentStatus = !(responseData.status == "Incomplete")
+                            self?.documentStatus = responseData.status
                         }
                     }
                 }
@@ -335,10 +355,12 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     }
     
     func getDocumentStatus() -> String {
-        if documentStatus == false {
+        if documentStatus == PersonalizeDocumentStatus.incomplete.rawValue {
             LocalizedText.documents_approval_pending.localized()
-        } else {
+        } else if documentStatus == PersonalizeDocumentStatus.complete.rawValue  {
             LocalizedText.documents_approved.localized()
+        } else {
+           "Document"
         }
     }
     

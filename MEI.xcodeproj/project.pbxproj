@@ -14,6 +14,7 @@
 		2A084BF52C58BA420037D12B /* PickServiceAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF42C58BA420037D12B /* PickServiceAddressView.swift */; };
 		2A084BF82C59069D0037D12B /* CongratulationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF72C59069D0037D12B /* CongratulationsView.swift */; };
 		2A1249312CBE37FC001C9A15 /* DropDownMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */; };
+		2A1BEF262CD249CD00DE2657 /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1BEF252CD249CD00DE2657 /* IAPManager.swift */; };
 		2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD52C59F1C000118486 /* RatingView.swift */; };
 		2A1E7DD82C5A1C0300118486 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD72C5A1C0300118486 /* ChatView.swift */; };
 		2A24FC672CBD244F00852316 /* ChooseServiceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */; };
@@ -42,6 +43,8 @@
 		2A3109932C60DA86009B2BBA /* DropDownPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3109922C60DA86009B2BBA /* DropDownPicker.swift */; };
 		2A32BF082CB90D3D007799B3 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A32BF072CB90D3D007799B3 /* Notifications.swift */; };
 		2A32BF0A2CB957F2007799B3 /* SupplierModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A32BF092CB957F2007799B3 /* SupplierModel.swift */; };
+		2A3817342CD89010004DD5D3 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3817332CD89010004DD5D3 /* LocationManager.swift */; };
+		2A3817362CD899DE004DD5D3 /* LocationInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3817352CD899DE004DD5D3 /* LocationInfo.swift */; };
 		2A3982522C3FAE2D009B98DD /* Extension_View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982512C3FAE2D009B98DD /* Extension_View.swift */; };
 		2A3982552C3FC0EB009B98DD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982542C3FC0EB009B98DD /* HomeView.swift */; };
 		2A3982572C3FECE8009B98DD /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982562C3FECE8009B98DD /* HomeViewModel.swift */; };
@@ -223,6 +226,7 @@
 		2A084BF42C58BA420037D12B /* PickServiceAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickServiceAddressView.swift; sourceTree = "<group>"; };
 		2A084BF72C59069D0037D12B /* CongratulationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsView.swift; sourceTree = "<group>"; };
 		2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropDownMenu.swift; sourceTree = "<group>"; };
+		2A1BEF252CD249CD00DE2657 /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		2A1E7DD52C59F1C000118486 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		2A1E7DD72C5A1C0300118486 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
 		2A24FC662CBD244F00852316 /* ChooseServiceViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseServiceViewModel.swift; sourceTree = "<group>"; };
@@ -252,6 +256,8 @@
 		2A3109922C60DA86009B2BBA /* DropDownPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropDownPicker.swift; sourceTree = "<group>"; };
 		2A32BF072CB90D3D007799B3 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
 		2A32BF092CB957F2007799B3 /* SupplierModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplierModel.swift; sourceTree = "<group>"; };
+		2A3817332CD89010004DD5D3 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		2A3817352CD899DE004DD5D3 /* LocationInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationInfo.swift; sourceTree = "<group>"; };
 		2A3982512C3FAE2D009B98DD /* Extension_View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extension_View.swift; sourceTree = "<group>"; };
 		2A3982542C3FC0EB009B98DD /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		2A3982562C3FECE8009B98DD /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
@@ -480,6 +486,14 @@
 			path = DropDownMenu;
 			sourceTree = "<group>";
 		};
+		2A1BEF242CD249BA00DE2657 /* InAppPurchase */ = {
+			isa = PBXGroup;
+			children = (
+				2A1BEF252CD249CD00DE2657 /* IAPManager.swift */,
+			);
+			path = InAppPurchase;
+			sourceTree = "<group>";
+		};
 		2A1E7DD42C59F1A100118486 /* Rating */ = {
 			isa = PBXGroup;
 			children = (
@@ -625,6 +639,15 @@
 				2A3109922C60DA86009B2BBA /* DropDownPicker.swift */,
 			);
 			path = DropDown;
+			sourceTree = "<group>";
+		};
+		2A3817322CD89007004DD5D3 /* LocationManager */ = {
+			isa = PBXGroup;
+			children = (
+				2A3817332CD89010004DD5D3 /* LocationManager.swift */,
+				2A3817352CD899DE004DD5D3 /* LocationInfo.swift */,
+			);
+			path = LocationManager;
 			sourceTree = "<group>";
 		};
 		2A3982532C3FC0CA009B98DD /* Home */ = {
@@ -984,6 +1007,8 @@
 		2AC55AC32C365A4E0066EB0C /* MEI */ = {
 			isa = PBXGroup;
 			children = (
+				2A3817322CD89007004DD5D3 /* LocationManager */,
+				2A1BEF242CD249BA00DE2657 /* InAppPurchase */,
 				2ADD930D2CCA06FC00DB188B /* Socket */,
 				2AE7ED502C9D3C56004ADE72 /* ApiService */,
 				2A27DF082C36B6FC00BF3006 /* Info.plist */,
@@ -1643,6 +1668,7 @@
 				2A27DEDE2C36789E00BF3006 /* APIEndpoint.swift in Sources */,
 				2A27DEDC2C36789E00BF3006 /* APIClient.swift in Sources */,
 				2AFD19CA2C5213B30056DE09 /* BankDetailsView.swift in Sources */,
+				2A1BEF262CD249CD00DE2657 /* IAPManager.swift in Sources */,
 				2A4F4E2E2C5CB0F1001BF261 /* TooltipDirection.swift in Sources */,
 				2AFD19D62C52356D0056DE09 /* ImagePicker.swift in Sources */,
 				2AE870012C4E1E6200E436AC /* SupplierPortfolioView.swift in Sources */,
@@ -1729,6 +1755,7 @@
 				2AE8700F2C4E66E400E436AC /* String+Extensions.swift in Sources */,
 				2AC22A982C3821DE00F8C929 /* SelectAppLanguageViewModel.swift in Sources */,
 				2A6E72712CA176CB0024CDBE /* LoginModel.swift in Sources */,
+				2A3817342CD89010004DD5D3 /* LocationManager.swift in Sources */,
 				2ADD93152CCA4DED00DB188B /* ChatViewModel.swift in Sources */,
 				2AE859082C49383F009767A5 /* MyPortfolioViewModel.swift in Sources */,
 				2A62898B2C3E88B500717869 /* ForgotPasswordViewModel.swift in Sources */,
@@ -1737,6 +1764,7 @@
 				2A4F4E302C5CB0F1001BF261 /* SnapshotView.swift in Sources */,
 				2AE870032C4E1EEF00E436AC /* SupplierPortfolioViewModel.swift in Sources */,
 				2A4F4E3A2C5CB21D001BF261 /* PlacedOrderDetailsViewModel.swift in Sources */,
+				2A3817362CD899DE004DD5D3 /* LocationInfo.swift in Sources */,
 				2AFD19D92C5253AB0056DE09 /* ServiceSupplierView.swift in Sources */,
 				2AC3B1602CB669440052D01A /* OpenLinkView.swift in Sources */,
 				2A24FC6A2CBD2D4200852316 /* DavDatePickerView.swift in Sources */,
@@ -1929,6 +1957,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"MEI/Preview Content\"";
@@ -1936,10 +1965,15 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MEI/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "MEI App need access camera to take Photo.";
+				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "MEI App need your location to find nearby places.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MEI App need your location to find nearby places.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MEI App need access photo library to take Photo.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1948,6 +1982,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.MEI;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -1964,6 +1999,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"MEI/Preview Content\"";
@@ -1971,10 +2007,15 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MEI/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "MEI App need access camera to take Photo.";
+				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "MEI App need your location to find nearby places.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MEI App need your location to find nearby places.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MEI App need access photo library to take Photo.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1983,6 +2024,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.MEI;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;

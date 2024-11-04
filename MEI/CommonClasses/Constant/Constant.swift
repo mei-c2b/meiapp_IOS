@@ -9,7 +9,7 @@ import SwiftUI
 
 struct Constant {
     static let currencySymbol = "BRL"
-    static let supplierListFilterMinPrice: Double = 0.0
+    static let supplierListFilterMinPrice: Double = 1.0
     static let supplierListFilterMaxPrice: Double = 2000.0
     static let supplierListMinRange: Double = 1.0
     static let supplierListMaxRange: Double = 10.0
@@ -880,6 +880,11 @@ struct DateFormate {
     static let dd_MMM_yy_Line_HHColonmm = "dd MMM yy | HH:mm"
     static let dd_MMM_yy_HHColonmm = "dd MMM yy HH:mm"
     static let dd_MMM_yy = "dd MMM yy"
+}
+
+enum PersonalizeDocumentStatus: String {
+    case incomplete = "Incomplete"
+    case complete = "Complete"
 }
 
 

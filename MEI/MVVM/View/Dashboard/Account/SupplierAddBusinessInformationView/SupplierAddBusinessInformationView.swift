@@ -45,7 +45,9 @@ struct SupplierAddBusinessInformationView: View {
             VStack {
                 supplierAddInfoView
                 supplierAddInfoTextFields
-                supplierDocumentStatus
+                if viewModel.documentStatus.isEmpty == false {
+                    supplierDocumentStatus
+                }
                 supplierNextBottomButton
             }
             .task {

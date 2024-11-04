@@ -86,7 +86,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
     }
     
     func updateCountryList() {
-        countries = selectedRegion?.countries ?? []
+        countries = selectedRegion?.nationalities ?? []
         selectedCountry = []
         selectAll = false
     }

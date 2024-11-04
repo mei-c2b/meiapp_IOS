@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct PlacedOrdersView: View {
+    @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var appRootManager: AppRootManager
 //    @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = PlacedOrdersViewModel()
@@ -22,6 +23,14 @@ struct PlacedOrdersView: View {
     
     //MARK: View
     var body: some View {
+        if networkMonitor.isConnected {
+            mainView
+        } else {
+            NoNetworkView()
+        }
+    }
+    
+    var mainView: some View {
         ZStack {
             VStack(spacing: 0) {
                 if (Prefs.shared.isAccessToken.isEmpty == true) {
@@ -293,6 +302,9 @@ struct PlacedOrdersView: View {
                     if viewModel.orders.isEmpty && !viewModel.isLoading {
                             NoDataFoundView()
                     }
+                }
+                .refreshable {
+                    viewModel.callBookingsApi { status in }
                 }
             }
     }

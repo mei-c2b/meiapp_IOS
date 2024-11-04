@@ -106,6 +106,7 @@ struct SignupView: View {
                                             TextField(LocalizedText.enterEmailAddress___.localized(), text: $viewModel.email, onEditingChanged: { (editingChanged) in
                                                 
                                             })
+                                            .textContentType(.emailAddress)
                                             .font(MeiFontMontserrat.medium(size: 13.0))
                                             .keyboardType(.emailAddress)
                                             .focused($focusedField, equals: .emailField)
@@ -234,17 +235,17 @@ struct SignupView: View {
     func validate() -> Bool {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
-            focusedField = .emailField
+//            focusedField = .emailField
             alertMessage = LocalizedAlertText.please_enter_your_email_address
         } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
-            focusedField = .emailField
+//            focusedField = .emailField
             alertMessage = LocalizedAlertText.please_check_your_email_address
         } else if viewModel.password.isEmpty {
-            focusedField = .passwordField
+//            focusedField = .passwordField
             alertMessage = LocalizedAlertText.please_enter_your_password
 //        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
         } else if (viewModel.password.count <= 7) {
-            focusedField = .passwordField
+//            focusedField = .passwordField
             alertMessage = LocalizedAlertText.password_validation
         } else {
             isValid = true
@@ -259,6 +260,8 @@ struct SignupView: View {
         //navigate to Main screen
         debugPrint("action skip")
 //        self.isActiveDashboardView = true
+        viewModel.email = ""
+        viewModel.password = ""
         appRootManager.currentRoot = .dashboard
     }
     //this function called when login button onTapGesture call.
@@ -278,6 +281,10 @@ struct SignupView: View {
         debugPrint("action signup button")
         if (validate() == true) {
             viewModel.callSignupApi { status, msg  in
+                if status {
+                    viewModel.email = ""
+                    viewModel.password = ""
+                }
                 isSuccess = status
                 alertMessage = msg
                 self.showingAlert = true

@@ -10,6 +10,7 @@ import SwiftUI
 struct AccountView: View {
     
 //    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var appRootManager: AppRootManager
     @ObservedObject var viewModel = AccountViewModel()
     @State private var selectedTimeSlotIndex: Int?
@@ -31,6 +32,14 @@ struct AccountView: View {
 
     //MARK: View
     var body: some View {
+        if networkMonitor.isConnected {
+            mainView
+        } else {
+            NoNetworkView()
+        }
+    }
+    
+    var mainView: some View {
         ZStack {
             if (Prefs.shared.isAccessToken.isEmpty == true) {
 //                NavigationLink(destination: LoginView(isComingFrom: .ChatListView), isActive: $isActiveLoginView){
@@ -94,7 +103,11 @@ struct AccountView: View {
         }
         .task {
             if (Prefs.shared.isAccessToken.isEmpty == false) {
-                viewModel.callUserInfoApi { status in }
+                if Prefs.shared.isSupplierAccount {
+                    viewModel.fetchSupplierInfoApi { status in }
+                } else {
+                    viewModel.fetchUserInfoApi { status in }
+                }
             }
         }
         .alert(isPresented: $viewModel.showAlert) {

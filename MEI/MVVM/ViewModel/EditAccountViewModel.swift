@@ -30,7 +30,7 @@ class EditAccountViewModel: ObservableObject {
     
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
-    
+    private var userInfo: User?
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -64,9 +64,32 @@ class EditAccountViewModel: ObservableObject {
         return isValid
     }
     
+    private func userInfoChanged() -> Bool {
+        var isChanged: Bool = true
+        if UIImage(named: "placeholder_profile")! != image {
+        } else if (userInfo?.first_name ?? Prefs.shared.isFirstName) != firstName {
+        } else if (userInfo?.last_name ?? Prefs.shared.isLastName) != lastName {
+        } else if Int(userInfo?.gender ?? "") != genderIndex {
+//            gender = getGenderByTag(genderIndex)
+        } else if (userInfo?.company_name ?? "") != companyName {
+        } else if (userInfo?.address ?? "") != address {
+        } else if (userInfo?.apartment_zone ?? "") != apartmentzone {
+        } else if (userInfo?.additional_direction ?? "") != additionalDirection {
+        } else if Double(userInfo?.latitude ?? "") ?? 0.0 != latitude {
+        } else if (userInfo?.city ?? "") != city {
+        } else {
+            isChanged = false
+        }
+        return isChanged
+    }
+    
     func callEditAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
-        callUpdateUserApi { status in
-            compilation(status)
+        if userInfoChanged() {
+            callUpdateUserApi { status in
+                compilation(status)
+            }
+        } else {
+            compilation(true)
         }
     }
 
@@ -116,6 +139,7 @@ class EditAccountViewModel: ObservableObject {
         APIServices().callProfile() { response in
             DispatchQueue.main.async { [self] in
                 isLoading = false
+                userInfo = response?.data
                 errorMessage = response?.message ?? ""
                 alertMessage = response?.message ?? ""
                 firstName = response?.data?.first_name ?? Prefs.shared.isFirstName

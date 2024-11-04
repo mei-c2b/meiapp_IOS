@@ -118,6 +118,9 @@ struct SupplierPortfolioView: View {
                     }
                     .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
                 }
+                .refreshable {
+                    viewModel.callPortfolioItemsApi { status in }
+                }
             }
             .overlay {
                 VStack {

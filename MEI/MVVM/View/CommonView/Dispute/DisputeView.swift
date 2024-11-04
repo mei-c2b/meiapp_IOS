@@ -71,6 +71,9 @@ struct DisputeView: View {
                 NoDataFoundView()
             }
         }
+        .refreshable {
+            viewModel.fetchDisputies { status in }
+        }
     }
     
     func dispute(_ index: Int,_ dispute: DisputeChatList) -> some View {

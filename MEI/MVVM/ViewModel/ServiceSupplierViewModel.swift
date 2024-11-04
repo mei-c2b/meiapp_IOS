@@ -16,6 +16,7 @@ class ServiceSupplierViewModel: ObservableObject {
     private var limit: Int = 10
     private var page: Int = 0
   
+    @Published var countryName: String = ""
     @Published var address: String?
     @Published var organization: Organization?
     @Published var region: Region?
@@ -36,12 +37,12 @@ class ServiceSupplierViewModel: ObservableObject {
             return accumulator.isEmpty ? accumulator + category : accumulator + ",\(category)"
         }
         
-        let countriesIds: String = (region?.countries ?? []).reduce("") { (accumulator, country) in
+        let countriesIds: String = (region?.nationalities ?? []).reduce("") { (accumulator, country) in
             let id: String = country.id != nil ? "\(country.id!)" : ""
             return accumulator.isEmpty ? id : accumulator + ",\(id)"
         }
        
-        let requestDict = CreateSupplierListRequest(limit: limit, page: page, category_ids: categories, organization_ids: organization?.id != nil ? "\(organization!.id)" : "", country_ids: countriesIds, price_min: price_min, price_max: price_max, average_rating: average_rating, sort_by: sortBy?.rawValue ?? "", sort_order: sortOrder?.sortOrderText ?? "", lat: latitude ?? 0.0, long: longitude ?? 0.0, range: Double(Int(range)))
+        let requestDict = CreateSupplierListRequest(limit: limit, page: page, category_ids: categories, organization_ids: organization?.id != nil ? "\(organization!.id!)" : "", country_ids: countriesIds, price_min: price_min, price_max: price_max, average_rating: average_rating, sort_by: sortBy?.rawValue ?? "", sort_order: sortOrder?.sortOrderText ?? "", lat: latitude ?? 0.0, long: longitude ?? 0.0, range: Double(Int(range)))
         
         Task {
             APIServices.shared.callSupplierListApi(request: requestDict) { response in

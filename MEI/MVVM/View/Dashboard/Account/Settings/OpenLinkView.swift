@@ -9,16 +9,20 @@ import SwiftUI
 
 struct OpenLinkView: View {
     @Environment(\.dismiss) var dismiss
-    private var titleString: String = "OpenLink Title"
+//    @StateObject var store = Store()
+    var titleString: String = "OpenLink Title"
     var body: some View {
 //          NavigationView { // use it if needed
                 VStack(spacing: 0){
                         VStack(spacing:0) {
                             HStack(spacing:0) {
                                 Button(action: { dismiss() }) {
-                                    Image(.iconBack)
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 6,height: 11)
+                                    ZStack {
+                                        Image(.iconBack)
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: 6,height: 11)
+                                    }
+                                    .frame(width: 20,height: 20)
                                 }
                                 .frame(width: 20,height: 20)
                                 Text(titleString)
@@ -44,6 +48,11 @@ struct OpenLinkView: View {
               }
               .background(.white)
               .navigationBarHidden(true)
+//              .onAppear{
+//                  Task {
+//                     await store.requestProducts()
+//                  }
+//              }
       }
 
 }

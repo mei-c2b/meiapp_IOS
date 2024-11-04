@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ReceivedOrdersView: View {
 //    @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var appRootManager: AppRootManager
     @StateObject var viewModel = ReceivedOrdersViewModel()
     @State var searchText: String = ""
@@ -24,6 +25,15 @@ struct ReceivedOrdersView: View {
     
     //MARK: View
     var body: some View {
+        if networkMonitor.isConnected {
+            mainView
+        } else {
+            NoNetworkView()
+        }
+    }
+    
+    
+    var mainView: some View {
         ZStack {
             VStack(spacing: 0) {
                 if (Prefs.shared.isAccessToken.isEmpty == true) {
@@ -297,6 +307,9 @@ struct ReceivedOrdersView: View {
                     if viewModel.orders.isEmpty && !viewModel.isLoading {
                             NoDataFoundView()
                     }
+                }
+                .refreshable {
+                    viewModel.callBookingsApi { status in }
                 }
             }
     }

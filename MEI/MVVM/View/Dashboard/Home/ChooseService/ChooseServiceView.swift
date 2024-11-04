@@ -201,6 +201,9 @@ struct ChooseServiceView: View {
                 }
             }
         }
+        .refreshable {
+            viewModel.callSupplierServicesApi(supplierID: supplierID) { status in }
+        }
     }
                         
     

@@ -10,6 +10,7 @@ import SwiftUI
 struct HomeView: View {
 //    @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = HomeViewModel()
+    @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var appRootManager: AppRootManager
 //    @State private var isActiveLoginView: Bool = false
     @State var isActiveServiceSupplierView: Bool = false
@@ -17,19 +18,24 @@ struct HomeView: View {
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
     @State var categoriesIds: [String] = []
+    
         
     //MARK: View
     var body: some View {
-        if #available(iOS 16.0, *) {
-            mainView
-                .navigationDestination(isPresented: $isActiveServiceSupplierView) {
-                    ServiceSupplierView(categoriesIds: categoriesIds)
+        if networkMonitor.isConnected {
+            if #available(iOS 16.0, *) {
+                mainView
+                    .navigationDestination(isPresented: $isActiveServiceSupplierView) {
+                        ServiceSupplierView(categoriesIds: categoriesIds)
+                    }
+            } else {
+                NavigationLink(destination: ServiceSupplierView(categoriesIds:categoriesIds), isActive: $isActiveServiceSupplierView) {
+                    EmptyView()
                 }
-        } else {
-            NavigationLink(destination: ServiceSupplierView(categoriesIds:categoriesIds), isActive: $isActiveServiceSupplierView) {
-                EmptyView()
+                mainView
             }
-            mainView
+        } else {
+            NoNetworkView()
         }
     }
         
@@ -206,6 +212,9 @@ struct HomeView: View {
                     .padding(.horizontal,20)
                     .padding(.bottom,20)
                     .frame(height: scrollContainerGeometryReader.size.height)
+                    .refreshable {
+                        viewModel.callCategoriesApi { status in }
+                    }
                 }
             
             
@@ -255,6 +264,7 @@ struct HomeView: View {
     func actionNextButton() {
         if  viewModel.selectedCategoriesIds.count > 0 {
             DispatchQueue.main.async {
+            self.categoriesIds.removeAll()
             for i in viewModel.selectedCategoriesIds {
                 if let index: Int = Int(i) {
                     if let category = viewModel.categories[index] as? Category {
