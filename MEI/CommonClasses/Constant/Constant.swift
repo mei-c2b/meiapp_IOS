@@ -9,7 +9,7 @@ import SwiftUI
 
 struct Constant {
     static let currencySymbol = "BRL"
-    static let supplierListFilterMinPrice: Double = 1.0
+    static let supplierListFilterMinPrice: Double = 1000.0
     static let supplierListFilterMaxPrice: Double = 2000.0
     static let supplierListMinRange: Double = 1.0
     static let supplierListMaxRange: Double = 10.0

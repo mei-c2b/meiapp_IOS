@@ -12,7 +12,10 @@ struct NoDataFoundView: View {
         GeometryReader { geometryReader in
             ZStack {
                 Text("No data found")
-                    .font(MeiFontMontserrat.regular(size: 14.0))
+                    .font(MeiFontMontserrat.medium(size: 14))
+                    .foregroundColor(MeiColor.black)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal,20)
             }
             .frame(width: geometryReader.size.width, height: geometryReader.size.height)
         }

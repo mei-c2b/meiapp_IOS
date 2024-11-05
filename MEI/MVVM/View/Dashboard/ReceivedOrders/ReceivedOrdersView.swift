@@ -169,7 +169,7 @@ struct ReceivedOrdersView: View {
                     .padding(.top,20)
                 VStack {
                     Spacer()
-                    Image(.placeholderOrders)
+                    Image("placeholder_received_orders")
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                         .frame(height: 85)

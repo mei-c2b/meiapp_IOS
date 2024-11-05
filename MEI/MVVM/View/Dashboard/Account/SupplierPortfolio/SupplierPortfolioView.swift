@@ -148,11 +148,24 @@ struct SupplierPortfolioView: View {
         return VStack {
             VStack(spacing: 8.0, content: {
                 HStack(spacing: 14.0) {
-                    VStack(alignment: .center) {
-                        Image(.iconAirplane)
-                            .frame(width: 82,height: 82)
-                            .aspectRatio(contentMode: .fit)
-                            .clipShape(Circle())
+                    ZStack {
+                        AsyncImage(url: URL(string: ServerURL.imageUrl+(supplierService.categories?.first?.category_icon ?? ""))) { phase in
+                            switch phase {
+                            case .failure:
+                                Image(.placeholderPortfolio)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .clipShape(Circle())
+                            case .success(let image):
+                                image
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .clipShape(Circle())
+                            default:
+                                ProgressView()
+                            }
+                        }
+                        .frame(width: 82,height: 82)
                     }
                     .frame(width: 102, height: 102)
                     .overlay {

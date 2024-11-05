@@ -103,7 +103,7 @@ struct MyPortfolioView: View {
                         AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.categories?.first?.category_icon ?? ""))) { phase in
                             switch phase {
                             case .failure:
-                                Image("placeholder_image")
+                                Image(.placeholderPortfolio)
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                             case .success(let image):

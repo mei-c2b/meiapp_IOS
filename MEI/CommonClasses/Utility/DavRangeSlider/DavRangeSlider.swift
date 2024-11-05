@@ -45,9 +45,14 @@ struct DavRangeSlider: View {
                     .zIndex(0)
             
             activeTrack
-            knobLeft
+//                .padding(.leading, leftKnobWidth/2)
+         
+                knobLeft
+//                .padding(.leading, -(leftKnobWidth/2))
                     .zIndex(1)
-            knobRight
+                knobRight
+//                .padding(.trailing, (leftKnobWidth/2))
+           
                 
             
         }
@@ -55,58 +60,66 @@ struct DavRangeSlider: View {
             self.trackWidth = size.width
         }
         .onAppear{
-            //left
-            let lowerValuePercentage : Double = (lowerRange * 100)/rangeValue.upperBound
-            let leftKnobXOffset = (lowerValuePercentage * (trackWidth-(leftKnobWidth + rightKnobWidth)))/100
-            
-            self.leftKnobXOffset = leftKnobXOffset
-            
+//            //left
+//            let lowerValuePercentage : Double = ((lowerRange-rangeValue.lowerBound) * 100)/(rangeValue.upperBound-rangeValue.lowerBound)
+//            let leftKnobXOffset = (lowerValuePercentage * (trackWidth-(leftKnobWidth + rightKnobWidth)))/100
+////            let leftKnobXOffset = (lowerValuePercentage * (trackWidth-(leftKnobWidth)))/100
+//            
+//            self.leftKnobXOffset = leftKnobXOffset
+//            
             //right
-            let upperValuePercentage : Double = (upperRange * 100)/rangeValue.upperBound
+            let upperValuePercentage : Double = ((upperRange-rangeValue.lowerBound) * 100)/(rangeValue.upperBound-rangeValue.lowerBound)
             let rightKnobXOffset = (upperValuePercentage * (trackWidth-(leftKnobWidth + rightKnobWidth)))/100
+//            let rightKnobXOffset = (upperValuePercentage * (trackWidth-(rightKnobWidth)))/100
             
             self.rightKnobXOffset = rightKnobXOffset
         }
     }
     
-    private func lowerRange(_ valueLocationX: Double) {
-        let actualTrackWidth = trackWidth - (leftKnobWidth + rightKnobWidth)
-        if valueLocationX <= actualTrackWidth && valueLocationX >= 0 && valueLocationX <= rightKnobXOffset {
-            let leftKnobXOffsetPercentage = (valueLocationX*100)/actualTrackWidth
-            let lowerRange = (leftKnobXOffsetPercentage*rangeValue.upperBound)/100
-            self.lowerRange = lowerRange
-        } else if valueLocationX < rangeValue.lowerBound {
-            self.lowerRange = rangeValue.lowerBound
-//        } else if valueLocationX > rangeValue.lowerBound {
-//            self.lowerRange = rangeValue.upperBound
-        } else if valueLocationX > rangeValue.lowerBound {
-            self.lowerRange = self.upperRange
-        }
-        
-        let lowerValuePercentage : Double = (self.lowerRange * 100)/rangeValue.upperBound
-        let leftKnobXOffset = (lowerValuePercentage * actualTrackWidth)/100
-        
-        self.leftKnobXOffset = leftKnobXOffset
-    }
+//    private func lowerRange(_ valueLocationX: Double) {
+////        let actualTrackWidth = trackWidth - (leftKnobWidth + rightKnobWidth)
+//        let actualTrackWidth = trackWidth - (leftKnobWidth)
+//        if valueLocationX <= actualTrackWidth && valueLocationX >= 0 && valueLocationX <= rightKnobXOffset {
+//            let leftKnobXOffsetPercentage = (valueLocationX*100)/actualTrackWidth
+//            let lowerRange = (leftKnobXOffsetPercentage*rangeValue.upperBound)/100
+//            self.lowerRange = lowerRange
+//        } else if valueLocationX < actualTrackWidth {
+//            self.lowerRange = rangeValue.lowerBound
+////        } else if valueLocationX > rangeValue.lowerBound {
+////            self.lowerRange = rangeValue.upperBound
+//        } else if valueLocationX > actualTrackWidth {
+//            self.lowerRange = self.upperRange
+//        }
+//        
+//        let lowerValuePercentage : Double = ((self.lowerRange-rangeValue.lowerBound) * 100)/rangeValue.upperBound
+//        let leftKnobXOffset = (lowerValuePercentage * actualTrackWidth)/100
+//        
+//        self.leftKnobXOffset = leftKnobXOffset
+//    }
     
     private func upperRange(_ valueLocationX: Double) {
-        let actualTrackWidth = trackWidth - (leftKnobWidth + rightKnobWidth)
+//        let actualTrackWidth = trackWidth - (leftKnobWidth + rightKnobWidth)
+        let actualTrackWidth = trackWidth - (rightKnobWidth)
         if valueLocationX <= actualTrackWidth && valueLocationX >= 0 && valueLocationX >= leftKnobXOffset {
             let rightKnobXOffsetPercentage = (valueLocationX*100)/actualTrackWidth
             let upperRange = (rightKnobXOffsetPercentage*rangeValue.upperBound)/100
             self.upperRange = upperRange
-        } else if valueLocationX > rangeValue.upperBound {
+        } else  if valueLocationX <= actualTrackWidth && valueLocationX >= 0 && valueLocationX <= leftKnobXOffset {
+//            let rightKnobXOffsetPercentage = (valueLocationX*100)/actualTrackWidth
+//            let upperRange = (rightKnobXOffsetPercentage*rangeValue.upperBound)/100
+            self.upperRange = self.lowerRange
+        } else if valueLocationX > actualTrackWidth {
             self.upperRange = rangeValue.upperBound
 //        } else if valueLocationX < rangeValue.upperBound {
 //            self.upperRange = rangeValue.lowerBound
-        } else if valueLocationX < rangeValue.upperBound {
+        } else if valueLocationX < actualTrackWidth {
             self.upperRange = self.lowerRange
         }
         
-        let upperValuePercentage : Double = (upperRange * 100)/rangeValue.upperBound
+        let upperValuePercentage : Double = ((upperRange-rangeValue.lowerBound) * 100)/rangeValue.upperBound
         let rightKnobXOffset = (upperValuePercentage * actualTrackWidth)/100
         
-        self.rightKnobXOffset = rightKnobXOffset + (leftKnobWidth > rightKnobWidth ? leftKnobWidth : rightKnobWidth)
+        self.rightKnobXOffset = rightKnobXOffset // + (leftKnobWidth > rightKnobWidth ? leftKnobWidth : rightKnobWidth)
     }
     
     var track: some View {
@@ -135,7 +148,7 @@ struct DavRangeSlider: View {
             }
             .gesture(
                 DragGesture().onChanged({ value in
-                    self.lowerRange(value.location.x)
+//                    self.lowerRange(value.location.x)
                 })
             )
             .shadow(color:thumbShadowColor, radius: 4, x:0, y:0)
