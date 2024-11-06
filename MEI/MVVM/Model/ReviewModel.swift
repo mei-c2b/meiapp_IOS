@@ -15,5 +15,8 @@ struct Review: Codable {
     let last_name: String?
     let profile_img: String?
     let rating_value: Double?
+    
+    let created_at: String?
 }
+
 

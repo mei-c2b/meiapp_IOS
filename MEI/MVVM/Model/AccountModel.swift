@@ -32,4 +32,56 @@ struct UserInfoModel: Codable {
     let min_price: Double?
     let max_price: Double?
     let supplier_nationality_flag: String?
+    
+    let currency_code: String?
+    let currency_id: Int?
+    let currency_symbol: String?
+    let customer_image: String?
+    let customer_nationality_flag: String?
+    let latitude: Double?
+    let longitude: Double?
+    let supplier_user_id: Int?
+    let supplier_user_status: String?
+    let supplier_user_status_reason: String?
+    
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.first_name = try container.decodeIfPresent(String.self, forKey: .first_name)
+        self.last_name = try container.decodeIfPresent(String.self, forKey: .last_name)
+        self.about = try container.decodeIfPresent(String.self, forKey: .about)
+        self.supplier_status = try container.decodeIfPresent(String.self, forKey: .supplier_status)
+        self.is_supplier = try container.decodeIfPresent(Bool.self, forKey: .is_supplier)
+        self.total_items = try container.decodeIfPresent(Int.self, forKey: .total_items)
+        self.total_review_as_customer = try container.decodeIfPresent(Int.self, forKey: .total_review_as_customer)
+        self.total_review_as_supplier = try container.decodeIfPresent(Int.self, forKey: .total_review_as_supplier)
+        self.portfolio_items = try container.decodeIfPresent([PortfolioItem].self, forKey: .portfolio_items)
+        self.review_as_supplier = try container.decodeIfPresent([Review].self, forKey: .review_as_supplier)
+        self.review_as_customer = try container.decodeIfPresent([Review].self, forKey: .review_as_customer)
+        self.supplier_schedules = try container.decodeIfPresent([SchedulesDataModel].self, forKey: .supplier_schedules)
+        self.user_status = try container.decodeIfPresent(String.self, forKey: .user_status)
+        self.status_reason = try container.decodeIfPresent(String.self, forKey: .status_reason)
+        self.address = try container.decodeIfPresent(String.self, forKey: .address)
+        self.city = try container.decodeIfPresent(String.self, forKey: .city)
+        self.apartment_zone = try container.decodeIfPresent(String.self, forKey: .apartment_zone)
+        self.additional_direction = try container.decodeIfPresent(String.self, forKey: .additional_direction)
+        self.supplier_image = try container.decodeIfPresent(String.self, forKey: .supplier_image)
+        self.is_customer_profile_completed = try container.decodeIfPresent(Bool.self, forKey: .is_customer_profile_completed)
+        self.total_average_reviews = try container.decodeIfPresent(Double.self, forKey: .total_average_reviews)
+//        self.min_price = try container.decodeIfPresent(Double.self, forKey: .min_price)
+//        self.max_price = try container.decodeIfPresent(Double.self, forKey: .max_price)
+        self.min_price = try Double(container.decodeIfPresent(String.self, forKey: .min_price) ?? "")
+        self.max_price = try Double(container.decodeIfPresent(String.self, forKey: .max_price) ?? "")
+        self.supplier_nationality_flag = try container.decodeIfPresent(String.self, forKey: .supplier_nationality_flag)
+        
+        self.currency_code = try container.decodeIfPresent(String.self, forKey: .currency_code)
+        self.currency_id = try container.decodeIfPresent(Int.self, forKey: .currency_id)
+        self.currency_symbol = try container.decodeIfPresent(String.self, forKey: .currency_symbol)
+        self.customer_image = try container.decodeIfPresent(String.self, forKey: .customer_image)
+        self.customer_nationality_flag = try container.decodeIfPresent(String.self, forKey: .customer_nationality_flag)
+        self.latitude = try Double(container.decodeIfPresent(String.self, forKey: .latitude) ?? "")
+        self.longitude = try Double(container.decodeIfPresent(String.self, forKey: .longitude) ?? "")
+        self.supplier_user_id = try container.decodeIfPresent(Int.self, forKey: .supplier_user_id)
+        self.supplier_user_status = try container.decodeIfPresent(String.self, forKey: .supplier_user_status)
+        self.supplier_user_status_reason = try container.decodeIfPresent(String.self, forKey: .supplier_user_status_reason)
+    }
 }

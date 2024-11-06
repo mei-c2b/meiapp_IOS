@@ -30,6 +30,8 @@ struct DavSlider: View {
     
     var knobImage: Image = Image(systemName: "circle.dashed.inset.filled")
     var thumbShadowColor: Color = Color.clear
+    
+    var onRangeSubmit: ((Double)->Void)?
 
     var body: some View {
         ZStack(alignment: .leading) {
@@ -99,6 +101,8 @@ struct DavSlider: View {
             .gesture(
                 DragGesture().onChanged({ value in
                     self.slideValues(value.location.x)
+                }).onEnded({ value in
+                    onRangeSubmit?(slideValue)
                 })
             )
             .shadow(color:thumbShadowColor, radius: 4, x:0, y:0)

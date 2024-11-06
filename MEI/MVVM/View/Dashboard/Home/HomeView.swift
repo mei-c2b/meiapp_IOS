@@ -26,10 +26,10 @@ struct HomeView: View {
             if #available(iOS 16.0, *) {
                 mainView
                     .navigationDestination(isPresented: $isActiveServiceSupplierView) {
-                        ServiceSupplierView(categoriesIds: categoriesIds)
+                        ServiceSupplierView(categoriesIds: $categoriesIds)
                     }
             } else {
-                NavigationLink(destination: ServiceSupplierView(categoriesIds:categoriesIds), isActive: $isActiveServiceSupplierView) {
+                NavigationLink(destination: ServiceSupplierView(categoriesIds:$categoriesIds), isActive: $isActiveServiceSupplierView) {
                     EmptyView()
                 }
                 mainView

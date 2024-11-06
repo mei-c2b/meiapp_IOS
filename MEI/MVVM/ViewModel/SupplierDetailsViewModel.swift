@@ -17,21 +17,21 @@ class SupplierDetailsViewModel: ObservableObject {
         Task {
             isLoading = true
             APIServices.shared.callSupplierInfo(supplierID: supplierID) { response in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = response?.message
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
                     if response?.statusCode == 200 {
-                        self.supplierInfo = response?.data
+                        self?.supplierInfo = response?.data
                         Prefs.shared.isSupplierAccount = response?.data?.is_supplier ?? false
                     }
-                    self.showAlert = !(response?.statusCode == 200)
+                    self?.showAlert = !(response?.statusCode == 200)
                 }
                 compilation(response?.statusCode == 200)
             } failure: { error in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = error
-                    self.showAlert = true
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                    self?.showAlert = true
                 }
                 compilation(false)
             }

@@ -226,6 +226,7 @@ struct ChooseServiceView: View {
                         }
                     }
                     .frame(width: 102, height: 102)
+                    .clipShape(Circle())
                     .overlay {
                         Circle()
                             .stroke(MeiColor.red, lineWidth: 1.3)

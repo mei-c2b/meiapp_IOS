@@ -12,6 +12,11 @@ public class APIManager {
   public static let shared = APIManager()
     
     
+    enum ApiErrors: String {
+        case invalidToken = "Invalid token"
+    }
+    
+    
 //    func formDataApiHit() {
 //        
 //        AF.upload.
@@ -84,14 +89,22 @@ public class APIManager {
       // Network request
         AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
         .responseJSON { response in
-            print("callGetAPI is \(response)")
-
-          switch response.result {
-          case .success:
-            success(response)
-          case let .failure(error):
-            failure(error.localizedDescription)
-          }
+            print("Get Api response: \(response)")
+//            guard let data = response.data else { 
+//            let responseUTF  = String(data: response.data!, encoding: .utf8)!
+//            print()
+            
+//            if responseUTF == ApiErrors.invalidToken.rawValue {
+//                failure(responseUTF)
+//            } else {
+                
+                switch response.result {
+                case .success:
+                    success(response)
+                case let .failure(error):
+                    failure(error.localizedDescription)
+                }
+//            }
         }
     }
     
@@ -109,7 +122,7 @@ public class APIManager {
       // Network request
         AF.request(url, method: .put, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
         .responseJSON { response in
-            print("callGetAPI is \(response)")
+            print("Put Api response: \(response)")
 
           switch response.result {
           case .success:
@@ -130,8 +143,7 @@ public class APIManager {
       // Network request
         AF.request(url, method: .delete, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
         .responseJSON { response in
-            print("callGetAPI is \(response)")
-
+            print("Delete api response: \(response)")
           switch response.result {
           case .success:
             success(response)

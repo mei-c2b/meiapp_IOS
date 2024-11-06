@@ -720,7 +720,7 @@ struct APIServices {
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         
-        var url: String = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&category_ids=\(request.category_ids)"
+        var url: String = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&category_ids=\(request.category_ids)&address_country=\(request.address_country)&range=\(request.range)&price_min=\(request.price_min)&price_max=\(request.price_max)"
         
         if request.organization_ids.isEmpty == false {
             url += "&organization_ids=\(request.organization_ids)"
@@ -730,13 +730,13 @@ struct APIServices {
             url += "&country_ids=\(request.country_ids)"
         }
         
-        if request.price_min != 0 {
-            url += "&price_min=\(request.price_min)"
-        }
+//        if request.price_min != 0 {
+//            url += "&price_min=\(request.price_min)"
+//        }
         
-        if request.price_max != 0 {
-            url += "&price_max=\(request.price_max)"
-        }
+//        if request.price_max != 0 {
+//            url += "&price_max=\(request.price_max)"
+//        }
         
         if request.sort_by.isEmpty == false {
             url += "&sort_by=\(request.sort_by)"

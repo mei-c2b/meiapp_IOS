@@ -115,8 +115,13 @@ class Prefs
     
     var isAccessTokenType: String {
         set {
-            defaults.setValue(newValue, forKey: accessTokenType)
+            if newValue.lowercased() == AccessTokenType.bearer.rawValue.lowercased() {
+                defaults.setValue(newValue, forKey: AccessTokenType.bearer.rawValue)
+            } else {
+                defaults.setValue(newValue, forKey: accessTokenType)
+            }
             defaults.synchronize()
+                
         }
         get {
             return defaults.string(forKey: accessTokenType) ?? ""

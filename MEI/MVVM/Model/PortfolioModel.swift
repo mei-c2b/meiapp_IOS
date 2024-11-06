@@ -33,7 +33,8 @@ struct PortfolioItem: Codable {
         self.item_name = try container.decodeIfPresent(String.self, forKey: .item_name)
         self.item_unit = try container.decodeIfPresent(String.self, forKey: .item_unit)
         self.item_quantity = try container.decodeIfPresent(Int.self, forKey: .item_quantity)
-        self.item_price = try container.decodeIfPresent(Double.self, forKey: .item_price)
+//        self.item_price = try container.decodeIfPresent(Double.self, forKey: .item_price)
+        self.item_price = try Double(container.decodeIfPresent(String.self, forKey: .item_price) ?? "")
         self.status = try container.decodeIfPresent(String.self, forKey: .status)
         self.categories = try container.decodeIfPresent([PortfolioItemCategories].self, forKey: .categories)
         //custom keys to control dropdown for choose service

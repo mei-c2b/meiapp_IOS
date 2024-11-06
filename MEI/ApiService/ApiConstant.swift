@@ -159,6 +159,7 @@ struct CreateSupplierListRequest: Codable {
     let lat: Double
     let long: Double
     let range: Double
+    let address_country: String
 }
 
 struct CreateUpdateBookingAdditionalFeeRequest: Codable {

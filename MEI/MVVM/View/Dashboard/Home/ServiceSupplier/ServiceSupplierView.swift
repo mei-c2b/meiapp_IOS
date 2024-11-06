@@ -11,12 +11,13 @@ import GooglePlaces
 struct ServiceSupplierView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var locationManager = LocationManager()
+    @StateObject private var locationInfo = LocationInfo()
     @StateObject private var viewModel = ServiceSupplierViewModel()
     @State var searchText: String = ""
     @State var isActiveSortbyView: Bool = false
     @State var isActiveServiceSupplierFilterView: Bool = false
     @State var isActiveSupplierDetailsView: Bool = false
-    @State var selectedRange: Double = 1.0
+    @State var selectedRange: Double = Constant.supplierListMaxRange
     @State var minRange: Double = Constant.supplierListMinRange
     @State var maxRange: Double = Constant.supplierListMaxRange
     
@@ -24,17 +25,17 @@ struct ServiceSupplierView: View {
     @State var safeAreaInsets: EdgeInsets = EdgeInsets()
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
-    @State var categoriesIds: [String]
+    @Binding var categoriesIds: [String]
     @State private var supplierID: Int = -1
     @State private var selectedPlace: GMSPlace? = nil
+    @State private var currentLocation: LocationInformation? = nil
     @State private var showingPlacePicker = false
     
 //    init() {
 //        let thumbImage = UIImage(named: "icon_slider_thumb")
 //        UISlider.appearance().setThumbImage(thumbImage, for: .normal)
 //    }
-    @State var rangeTimeRemaining: Int = 0
-    @State var timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+   
     
     //MARK: View
     var body: some View {
@@ -68,7 +69,7 @@ struct ServiceSupplierView: View {
             .sheet(isPresented: $isActiveSortbyView) {
                 if #available(iOS 16.4, *) {
                     ServiceSupplierSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackServiceSupplierSort: { sortBy, sortOrder in
-                        print("callback placed orders sortby")
+                        print("supplier list: callback placed orders sortby")
                         Prefs.shared.sortbySuppliers = SortBySuppliers(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
                         viewModel.sortBy = sortBy
                         viewModel.sortOrder = sortOrder
@@ -80,7 +81,7 @@ struct ServiceSupplierView: View {
                 } else {
                     // Fallback on earlier versions
                     ServiceSupplierSortbyView(isSelectedSortBy: viewModel.sortBy, isSelectedItemID: viewModel.sortOrder?.text, callbackServiceSupplierSort: { sortBy, sortOrder in
-                        print("callback placed orders sortby")
+                        print("supplier list: callback placed orders sortby")
                         Prefs.shared.sortbySuppliers = SortBySuppliers(sortBy: sortBy?.rawValue, sortOrder: sortOrder?.rawValue)
                         viewModel.sortBy = sortBy
                         viewModel.sortOrder = sortOrder
@@ -91,7 +92,6 @@ struct ServiceSupplierView: View {
                 }
             }
             .onAppear{
-                updateCountryAndCordinates()
                 let sortby = Prefs.shared.sortbySuppliers
                 viewModel.sortBy = SortBy(rawValue: sortby.sortBy ?? "")
                 viewModel.sortOrder = SortOrder(rawValue: sortby.sortOrder ?? "")
@@ -110,9 +110,6 @@ struct ServiceSupplierView: View {
 //                    
 //                })
 //            }
-            .task {
-                viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
-            }
             //        .background(.white)
             //        .preferredColorScheme(colorScheme)
 //                    .onAppear{
@@ -185,9 +182,12 @@ struct ServiceSupplierView: View {
                     Button {
                         actionRemoveLocationButton()
                     } label: {
-                        Image(.iconClose2)
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 6, height: 11)
+                        ZStack {
+                            Image(.iconClose2)
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 6, height: 11)
+                        }
+                        .frame(width: 20, height: 20)
                     }
                     .frame(width: 20, height: 20)
                 }
@@ -207,8 +207,9 @@ struct ServiceSupplierView: View {
                         viewModel.address = place.formattedAddress
                         viewModel.latitude = place.coordinate.latitude
                         viewModel.longitude = place.coordinate.longitude
-                        updateCountryAndCordinates()
-                        viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                        updateCountryAndCordinates { status in
+                            viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                        }
                     }
                 }
             }
@@ -234,24 +235,15 @@ struct ServiceSupplierView: View {
                         trackColor: MeiColor.midRed,
                         activeTrackColor: MeiColor.white,
                         trackHeight: 8.0,
-                        knobImage: Image(.iconSliderThumb)
+                        knobImage: Image(.iconSliderThumb),
+                        onRangeSubmit: { range in
+                            print("supplier list: onRangeSubmit")
+                            viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                        }
                     )
                     .onChange(of: selectedRange) { newValue in
-                        print("selectedRange changed")
+                        print("supplier list: selectedRange changed")
                         viewModel.range = newValue
-                        rangeTimeRemaining = 5
-                        timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-                    }
-                    .onReceive(timer) { _ in
-                        if rangeTimeRemaining > 0 {
-                            rangeTimeRemaining -= 1
-                        } else {
-                            timer.upstream.connect().cancel()
-                            print("call supplier list api")
-                        }
-                    }
-                    .onSubmit {
-                        print("onSubmit changed")
                     }
                     HStack {
                         Text("\(minRange) " + LocalizedText.km.localized())
@@ -293,7 +285,10 @@ struct ServiceSupplierView: View {
                    
                 }
                 .refreshable {
-                    viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                    print("supplier list: refreshable")
+                    updateCountryAndCordinates { status in
+                        viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                    }
                 }
             }
             .overlay {
@@ -320,6 +315,11 @@ struct ServiceSupplierView: View {
                     }
                 }
             }
+            .task {
+                updateCountryAndCordinates { status in
+                    viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+                }
+            }
     }
     
     func serviceSupplier(_ index: Int,_ serviceSupplier: SupplierModel) -> some View {
@@ -341,9 +341,10 @@ struct ServiceSupplierView: View {
                             ProgressView()
                         }
                     }
+                    .frame(width: 56,height: 56)
                         .background(MeiColor.white)
                         .clipShape(Circle())
-                        .frame(width: 56,height: 56)
+                        
 //                        .overlay {
 //                            Circle()
 //                                .stroke(MeiColor.white, lineWidth: 3.0)
@@ -364,7 +365,7 @@ struct ServiceSupplierView: View {
                         HStack {
                             HStack(spacing: 2, content: {
                                 RatingsView(value: serviceSupplier.average_review ?? 0.0, spacing: 2, starSize: 11) { value in
-                                    print("rating changed")
+                                    print("supplier list: rating changed")
                                 }
                                 .allowsHitTesting(false)
                             })
@@ -375,7 +376,7 @@ struct ServiceSupplierView: View {
                             Spacer()
                         }
                         HStack{
-                            Text("\(Constant.currencySymbol)\(serviceSupplier.min_price ?? 0.0, specifier: "%.2f") - $\(serviceSupplier.max_price ?? 0.0, specifier: "%.2f")")
+                            Text("\(serviceSupplier.currency_symbol)\(serviceSupplier.min_price ?? 0.0, specifier: "%.2f") - \(serviceSupplier.currency_symbol)\(serviceSupplier.max_price ?? 0.0, specifier: "%.2f")")
                                 .font(MeiFontMontserrat.semiBold(size: 13))
                                    .foregroundColor(MeiColor.red)
                                    .lineLimit(1)
@@ -406,21 +407,49 @@ struct ServiceSupplierView: View {
     }
     
   
-        //MARK: Functions
-    private func updateCountryAndCordinates() {
+    //MARK: Functions
+    private func updateCountryAndCordinates(compilation: @escaping ((_ status: Bool) -> Void)) {
         if selectedPlace != nil {
             if let location = selectedPlace?.coordinate {
                 viewModel.latitude =  location.latitude
                 viewModel.longitude =  location.longitude
-                LocationInfo().getCityAndCountryLocation(latitude: location.latitude, longitude: location.longitude, completion: { city, country in
+                locationInfo.getCityAndCountryLocation(latitude: location.latitude, longitude: location.longitude, completion: { city, country in
                     viewModel.countryName = country ?? ""
+                    compilation(true)
                 })
+            } else {
+                compilation(false)
             }
         } else {
             if let location = locationManager.location {
-                viewModel.latitude =  location.latitude
-                viewModel.longitude =  location.longitude
-                viewModel.countryName =  locationManager.countryName ?? ""
+                if currentLocation == nil {
+                    viewModel.latitude =  location.latitude
+                    viewModel.longitude =  location.longitude
+                }
+//                if let countryName = locationManager.countryName {
+//                    viewModel.countryName = countryName
+//                } else {
+//                    locationInfo.getCityAndCountryLocation(latitude: location.latitude, longitude: location.longitude) { cityName, countryName in
+//                        viewModel.countryName = countryName ?? ""
+//                    }
+//                }
+                locationInfo.getAddressLocation(latitude: location.latitude, longitude: location.longitude) { location in
+                    if let location = location {
+                        if currentLocation == nil {
+                            viewModel.latitude =  location.latitude
+                            viewModel.longitude =  location.longitude
+                            viewModel.address = location.formattedAddress
+                            viewModel.countryName = location.country
+                            currentLocation = location
+                        }
+                        compilation(true)
+                    } else {
+                        compilation(false)
+                    }
+                }
+                print(viewModel.countryName)
+            } else {
+                compilation(false)
             }
         }
     }
@@ -453,20 +482,23 @@ struct ServiceSupplierView: View {
         viewModel.address = nil
         viewModel.latitude = nil
         viewModel.longitude = nil
-        updateCountryAndCordinates()
+        updateCountryAndCordinates { status in
+            viewModel.callSupplierListApi(categoriesIds: categoriesIds) { status in }
+        }
     }
     
     func actionFilterButton() {
         debugPrint("supplier list: action filter button")
-        updateCountryAndCordinates()
-        self.isActiveServiceSupplierFilterView = true
+        updateCountryAndCordinates { status in
+            self.isActiveServiceSupplierFilterView = true
+        }
     }
     
     
 }
 
 #Preview {
-    ServiceSupplierView(categoriesIds: ["1"])
+    ServiceSupplierView(categoriesIds: .constant(["1"]))
 }
 
 
