@@ -8,7 +8,7 @@
 import Foundation
 
 class ReviewsViewModel: ObservableObject {
-    @Published var reviews: [Review] = []
+    @Published var reviewData: ReviewData?
     @Published var isLoading: Bool = true
     @Published var showAlert: Bool = true
     @Published var errorMessage: String?
@@ -16,25 +16,24 @@ class ReviewsViewModel: ObservableObject {
     private var limit: Int = 20
     private var page: Int = 0
     
-    func callSupplierReview(isSupplier: Bool, compilation: @escaping (_ status: Bool) -> Void) {
+    func callSupplierReview(supplierID: Int, isSupplier: Bool, compilation: @escaping (_ status: Bool) -> Void) {
         Task {
             isLoading = true
-            APIServices.shared.callSupplierReview(isSupplier: isSupplier, limit: limit, page: page, success: { response in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = response?.message
+            APIServices.shared.callSupplierReview(supplier_id: supplierID, isSupplier: isSupplier, limit: limit, page: page, success: { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
                     if response?.statusCode == 200 {
-                        self.reviews = response?.data ?? []
-                        self.reviews = self.reviews + self.reviews + self.reviews + self.reviews + self.reviews
+                        self?.reviewData = response?.data
                     }
-                    self.showAlert = !(response?.statusCode == 200)
+                    self?.showAlert = !(response?.statusCode == 200)
                 }
                 compilation(response?.statusCode == 200)
             }, failure: { error in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = error
-                    self.showAlert = true
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
+                    self?.showAlert = true
                 }
                 compilation(false)
             })
@@ -46,7 +45,7 @@ class ReviewsViewModel: ObservableObject {
         Task {
             DispatchQueue.main.async {
                 
-                self.reviews = self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews
+//                self.reviews = self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews + self.reviews
             }
         }
     }

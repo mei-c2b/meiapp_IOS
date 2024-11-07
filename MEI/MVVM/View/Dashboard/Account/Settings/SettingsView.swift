@@ -283,9 +283,10 @@ struct SettingsView: View {
         debugPrint("action delete button")
         viewModel.callDeleteAccountApi { status in
             if status {
-                Prefs.shared.isAccessToken = ""
-                Prefs.shared.isAccessTokenType = ""
+//                Prefs.shared.isAccessToken = ""
+//                Prefs.shared.isAccessTokenType = ""
 //                self.isActiveLoginView = true
+                Prefs.resetDefaults()
                 appRootManager.currentRoot = .authentication
                 
             }
@@ -298,9 +299,10 @@ struct SettingsView: View {
         debugPrint("action logout button")
 //        viewModel.callLogoutAccountApi { status in
 //            if status {
-                Prefs.shared.isAccessToken = ""
-                Prefs.shared.isAccessTokenType = ""
+//                Prefs.shared.isAccessToken = ""
+//                Prefs.shared.isAccessTokenType = ""
 //                self.isActiveLoginView = true
+                Prefs.resetDefaults()
                 appRootManager.currentRoot = .authentication
 //            }
 //        }

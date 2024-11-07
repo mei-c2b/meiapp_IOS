@@ -36,13 +36,13 @@ struct SupplierDetailsView: View {
             NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
                 EmptyView()
             }
-            NavigationLink(destination: MyPortfolioView(), isActive: $isActiveMyPortfolioView){
+            NavigationLink(destination: MyPortfolioView(placeholderCurrencySymbol: viewModel.supplierInfo?.currency_symbol ?? "", supplierID: $supplierID), isActive: $isActiveMyPortfolioView){
                 EmptyView()
             }
-            NavigationLink(destination: ReviewsView(isCustomerReviews: true), isActive: $isActiveCustomerReviewView){
+            NavigationLink(destination: ReviewsView(isCustomerReviews: true, supplierID: $supplierID), isActive: $isActiveCustomerReviewView){
                 EmptyView()
             }
-            NavigationLink(destination: ReviewsView(isCustomerReviews: false), isActive: $isActiveSupplierReviewView){
+            NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: $supplierID), isActive: $isActiveSupplierReviewView){
                 EmptyView()
             }
             NavigationLink(destination: SupplierAddInformationView(), isActive: $isActiveSupplierAddInformationView){
@@ -67,7 +67,9 @@ struct SupplierDetailsView: View {
                             availabilityList
                             portfolioList
 //                            customerReviewList
-                            supplierReviewList
+                            if (viewModel.supplierInfo?.total_review_as_supplier ?? 0) > 0 {
+                                supplierReviewList
+                            }
                         }
                         Spacer()
                     }
@@ -184,8 +186,20 @@ struct SupplierDetailsView: View {
                             .foregroundColor(MeiColor.black)
                             .padding(.horizontal, 20)
                             .frame(width: proxy.size.width-100)
-                        Image(.en)
-                            .resizable()
+                        AsyncImage(url: URL(string: ServerURL.imageUrl+(viewModel.supplierInfo?.supplier_nationality_flag ?? ""))) { phase in
+                            switch phase {
+                            case .failure:
+                                Image("placeholder_profile")
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fill)
+                            case .success(let image):
+                                image
+                                    .resizable()
+                                   .aspectRatio(contentMode: .fill)
+                            default:
+                                ProgressView()
+                            }
+                        }
                             .frame(width: 25,height: 25)
                             .clipShape(Circle())
                         Spacer()
@@ -205,7 +219,7 @@ struct SupplierDetailsView: View {
                     }
                     .frame(height: 17)
                     HStack{
-                        Text("\(Constant.currencySymbol)\((viewModel.supplierInfo?.min_price ?? 0.0), specifier: "%.2f") - $\((viewModel.supplierInfo?.max_price ?? 0.0), specifier: "%.2f")")
+                        Text("\(viewModel.supplierInfo?.currency_symbol ?? "")\((viewModel.supplierInfo?.min_price ?? 0.0), specifier: "%.2f") - \(viewModel.supplierInfo?.currency_symbol ?? "")\((viewModel.supplierInfo?.max_price ?? 0.0), specifier: "%.2f")")
                             .font(MeiFontMontserrat.semiBold(size: 13))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -417,7 +431,7 @@ struct SupplierDetailsView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text(Constant.currencySymbol+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
+                        Text((portfolio.currency_symbol ?? "")+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)

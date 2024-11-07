@@ -32,7 +32,8 @@ struct ServerURL {
     static let language = baseUrl+"user/language"
     static let notificationStatus = baseUrl+"user/notification-status"
     static let userInfo = baseUrl+"user-info" // this api use for get supplier and user info
-    static let supplierReviews = baseUrl+"supplier-reviews"
+//    static let supplierReviews = baseUrl+"supplier-reviews" //old url
+    static let reviews = baseUrl+"reviews"
     static let createConnectedAccount = baseUrl+"create-connected-account"
     static let createAccountLink = baseUrl+"create-account-link"
     static let stripeWebhook = baseUrl+"stripe_webhook"
@@ -195,6 +196,13 @@ struct CreateSendMessageRequest: Codable {
     let attach_doc: String
 }
 
+struct CreatePortfolioItemsRequest: Codable {
+    var supplier_id : Int
+    var limit : Int
+    var page : Int
+//    var per_page : Int
+}
+
 //MARK: Response
 struct CreateSignupResponse: Codable {
     let status: Bool?
@@ -346,13 +354,25 @@ struct CreateUserInfoResponse: Codable {
 }
 
 struct CreateSupplierReviewResponse: Codable {
-    var data: [Review]?
+    var data: ReviewData?
     var message : String?
     var status : Bool?
     var statusCode : Int?
     var total : Int?
     var page : Int?
     var per_page : Int?
+    
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let dataValue = try container.decodeIfPresent([ReviewData].self, forKey: .data)
+        self.data = dataValue != nil ? dataValue!.first : nil
+        self.message = try container.decodeIfPresent(String.self, forKey: .message)
+        self.status = try container.decodeIfPresent(Bool.self, forKey: .status)
+        self.statusCode = try container.decodeIfPresent(Int.self, forKey: .statusCode)
+        self.total = try container.decodeIfPresent(Int.self, forKey: .total)
+        self.page = try container.decodeIfPresent(Int.self, forKey: .page)
+        self.per_page = try container.decodeIfPresent(Int.self, forKey: .per_page)
+    }
 }
 
 struct CreateConnectedAccountResponse: Codable {

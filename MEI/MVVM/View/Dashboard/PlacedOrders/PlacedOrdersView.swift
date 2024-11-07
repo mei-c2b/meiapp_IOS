@@ -322,9 +322,20 @@ struct PlacedOrdersView: View {
                 }
                 .padding(.all, 1)
                 HStack(spacing: 14) {
-                    Image(.placeholderProfile)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+order.profile_img)) { phase in
+                        switch phase {
+                        case .failure:
+                            Image("placeholder_profile")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fill)
+                        default:
+                            ProgressView()
+                        }
+                    }
                         .frame(width: 70, height: 70)
                         .clipShape(Circle())
                         .shadow(color: MeiColor.black.opacity(0.25), radius: 4, x: 0, y: 1)
@@ -372,7 +383,7 @@ struct PlacedOrdersView: View {
                                 Spacer()
                             }
                         HStack() {
-                            Text("- \(Constant.currencySymbol)" + "\(order.total_price)")
+                            Text("- \(order.currency_symbol)" + "\(order.total_price)")
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.red)
                             Spacer()

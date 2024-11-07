@@ -116,7 +116,7 @@ class Prefs
     var isAccessTokenType: String {
         set {
             if newValue.lowercased() == AccessTokenType.bearer.rawValue.lowercased() {
-                defaults.setValue(newValue, forKey: AccessTokenType.bearer.rawValue)
+                defaults.setValue(AccessTokenType.bearer.rawValue, forKey: accessTokenType)
             } else {
                 defaults.setValue(newValue, forKey: accessTokenType)
             }
@@ -309,6 +309,16 @@ class Prefs
 //            }
 //        }
 //    }
+    
+    static func resetDefaults() {
+        let lang = Prefs.shared.isSelectedAppLanguage
+        if let bundleID = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: bundleID)
+        }
+        Prefs.shared.isSelectedAppLanguage = lang
+        Prefs.shared.isLanguageScreen = true
+        Prefs.shared.isOnboardingScreen = true
+    }
   
     class var shared: Prefs {
         struct Static {
@@ -318,7 +328,6 @@ class Prefs
         return Static.instance
     }
 }
-
 
 struct FilterOrders: Codable {
     let orderStatus: OrderStatus.RawValue?

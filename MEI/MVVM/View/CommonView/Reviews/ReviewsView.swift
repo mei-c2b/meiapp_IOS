@@ -12,6 +12,7 @@ struct ReviewsView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = ReviewsViewModel()
     @State var isCustomerReviews: Bool = false
+    @Binding var supplierID: Int
 
     //MARK: View
     
@@ -57,9 +58,20 @@ struct ReviewsView: View {
     var reviewSubHeaderView: some View {
         VStack(spacing: 0) {
             HStack(spacing: 14.0) {
-                Image(.placeholderProfile)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
+                AsyncImage(url: URL(string: ServerURL.imageUrl+(viewModel.reviewData?.image ?? ""))) { phase in
+                    switch phase {
+                    case .failure:
+                        Image("placeholder_profile")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                    default:
+                        ProgressView()
+                    }
+                }
                     .background(MeiColor.white)
                     .clipShape(Circle())
                     .frame(width: 74,height: 74)
@@ -68,7 +80,7 @@ struct ReviewsView: View {
                             .stroke(MeiColor.red, lineWidth: 2)
                     }
                 VStack(alignment: .leading, spacing:2) {
-                    Text("John Doe")
+                    Text(viewModel.reviewData?.name ?? "")
                            .font(MeiFontMontserrat.bold(size: 15.0))
                            .foregroundColor(MeiColor.black)
                            .lineLimit(1)
@@ -83,11 +95,10 @@ struct ReviewsView: View {
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 11,height: 11)
-                    Text("4.5")
+                    Text("\((viewModel.reviewData?.total_avg_reviews ?? 0.0), specifier: "%.1f")")
                            .font(MeiFontMontserrat.medium(size: 13.0))
                            .foregroundColor(MeiColor.gray)
                            .lineLimit(1)
-                    
                 }
             }
             .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
@@ -99,24 +110,24 @@ struct ReviewsView: View {
             VStack(spacing:0) {
                 ScrollView(showsIndicators: false) {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                        ForEach(Array(viewModel.reviews.enumerated()), id: \.offset) { index, review in
+                        ForEach(Array((viewModel.reviewData?.reviews ?? []).enumerated()), id: \.offset) { index, review in
                             self.review(index, review)
                         }
                         //Loading indicator
-                         if viewModel.reviews.isEmpty == false {
-                             ProgressView()
-                                 .onAppear {
-                                     viewModel.loadMoreItems()
-                                 }
-                         }
+//                         if viewModel.reviews.isEmpty == false {
+//                             ProgressView()
+//                                 .onAppear {
+//                                     viewModel.loadMoreItems()
+//                                 }
+//                         }
                     }
                     .padding(EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20))
                 }
                 .onAppear() {
-                    viewModel.callSupplierReview(isSupplier: !isCustomerReviews) { status in }
+                    viewModel.callSupplierReview(supplierID: supplierID, isSupplier: !isCustomerReviews) { status in }
                 }
                 .refreshable {
-                    viewModel.callSupplierReview(isSupplier: !isCustomerReviews) { status in }
+                    viewModel.callSupplierReview(supplierID: supplierID, isSupplier: !isCustomerReviews) { status in }
                 }
             }
     }
@@ -125,12 +136,24 @@ struct ReviewsView: View {
         return VStack {
             VStack(alignment: .leading, spacing: 8.0, content: {
                 HStack(spacing: 14.0, content: {
-                    Image(.placeholderProfile)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+(viewModel.reviewData?.image ?? ""))) { phase in
+                        switch phase {
+                        case .failure:
+                            Image("placeholder_profile")
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fill)
+                        default:
+                            ProgressView()
+                        }
+                    }
                         .background(MeiColor.white)
                         .clipShape(Circle())
                         .frame(width: 56,height: 56)
+                    
 //                        .overlay {
 //                            Circle()
 //                                .stroke(MeiColor.white, lineWidth: 3.0)
@@ -143,22 +166,18 @@ struct ReviewsView: View {
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)
                             Spacer()
-                            Text("15 Jan 24")
+                            Text((review.created_at ?? "").formattedReviewDate)
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)
                                    .padding(.bottom,20)
                         }
                         HStack {
-                            HStack(spacing: 2, content: {
-                                ForEach(0..<5) { item in
-                                    Image(.iconFilledStar)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 11,height: 11)
-                                }
-                            })
-                            Text("5.0")
+                            RatingsView(value: review.rating_value ?? 0.0, spacing: 2, starSize: 11) { value in
+                                print("rating changed")
+                            }
+                            .allowsHitTesting(false)
+                            Text("\((review.rating_value ?? 0.0), specifier: "%.1f")")
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                    .foregroundColor(MeiColor.gray)
                                    .lineLimit(1)
@@ -166,7 +185,7 @@ struct ReviewsView: View {
                         }
                     })
                 })
-                Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et ligula.")
+                Text(review.review_text ?? "")
                     .font(MeiFontMontserrat.medium(size: 13.0))
                        .foregroundColor(MeiColor.gray)
             })
@@ -193,5 +212,5 @@ struct ReviewsView: View {
 }
 
 #Preview {
-    ReviewsView()
+    ReviewsView(supplierID: .constant(0))
 }

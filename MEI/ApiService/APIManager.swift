@@ -14,6 +14,7 @@ public class APIManager {
     
     enum ApiErrors: String {
         case invalidToken = "Invalid token"
+        case notAuthenticated = "Not authenticated"
     }
     
     
@@ -91,8 +92,8 @@ public class APIManager {
         .responseJSON { response in
             print("Get Api response: \(response)")
 //            guard let data = response.data else { 
-//            let responseUTF  = String(data: response.data!, encoding: .utf8)!
-//            print()
+            let responseUTF  = String(data: response.data!, encoding: .utf8)!
+            print(responseUTF)
             
 //            if responseUTF == ApiErrors.invalidToken.rawValue {
 //                failure(responseUTF)

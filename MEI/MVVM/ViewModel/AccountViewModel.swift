@@ -78,7 +78,7 @@ class AccountViewModel: ObservableObject {
     func fetchSupplierInfoApi(compilation: @escaping (_ status: Bool) -> Void) {
         Task {
             isLoading = true
-            APIServices.shared.callUserInfo(supplier_id: Prefs.shared.isUserID) { response in
+            APIServices.shared.callUserInfo(supplier_id: 0) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message

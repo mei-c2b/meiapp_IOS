@@ -386,6 +386,24 @@ struct APIServices {
         })
     }
     
+    func getItemsApi(request: CreatePortfolioItemsRequest, success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.items+"?supplier_id=\(request.supplier_id)&limit=\(request.limit)&page=\(request.page)", headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createItemsResponse = try JSONDecoder().decode(CreateItemsResponse.self, from: data)
+                    success(createItemsResponse)
+                }
+            } catch {
+                failure(FailureMessage(error.localizedDescription))
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
     //Items Api : portfolio service by id
     func getItemsApi(itemID: Int, success: @escaping (_ result: CreateItemIDResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
@@ -587,12 +605,14 @@ struct APIServices {
     }
     
     // get review
-    func callSupplierReview(isSupplier: Bool, limit: Int, page:Int, success: @escaping (_ result: CreateSupplierReviewResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callSupplierReview(supplier_id: Int, isSupplier: Bool, limit: Int, page:Int, success: @escaping (_ result: CreateSupplierReviewResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         let reviewType: String = isSupplier ? "supplier" : "customer"
-        APIManager.shared.callGetAPI(serverURL: ServerURL.supplierReviews+"?review_type=\(reviewType)&limit=\(limit)&page=\(page)", headers: headers, parameters: nil, success: { response in
+        
+        // old url ServerURL.supplierReviews
+        APIManager.shared.callGetAPI(serverURL: ServerURL.reviews+"?review_type=\(reviewType)&limit=\(limit)&page=\(page)&supplier_id=\(supplier_id)", headers: headers, parameters: nil, success: { response in
             print("response---- \(response)")
             do {
                 if let data = response.data {

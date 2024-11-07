@@ -183,7 +183,7 @@ struct HomeView: View {
                                                 ProgressView()
                                             }
                                         }
-                                            .padding(.all)
+//                                            .padding(.all)
                                             .frame(width: 64, height: 64)
                                             .clipShape(Circle())
                                             .overlay {

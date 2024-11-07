@@ -7,6 +7,18 @@
 
 import Foundation
 
+//"booking_date_time" = "2024-10-29T17:16:00";
+//"currency_code" = INR;
+//"currency_symbol" = "\U20b9";
+//"customer_name" = "janaina almeida";
+//id = 9;
+//"order_date_time" = "2024-10-29T14:18:40";
+//"order_number" = "#001-009";
+//"profile_img" = "static/users/profile_25a4b3eb-6e6d-4b6b-a1b0-f2893bfd9597.jpg";
+//status = accepted;
+//"supplier_name" = "Abhishek Soni";
+//"total_price" = "391.49";
+
 struct OrderModel: Codable {
     let id: Int
     let order_number: String
@@ -16,6 +28,26 @@ struct OrderModel: Codable {
     let order_date_time: String
     let supplier_name: String
     let status: String
+    
+    let currency_code: String
+    let currency_symbol: String
+    let profile_img: String
+    
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.decode(Int.self, forKey: .id)
+        self.order_number = try container.decode(String.self, forKey: .order_number)
+        self.booking_date_time = try container.decode(String?.self, forKey: .booking_date_time) ?? "" //null issue fixed with optional value
+        self.customer_name = try container.decode(String.self, forKey: .customer_name)
+        self.total_price = try Double(container.decode(String.self, forKey: .total_price) ?? "") ?? 0.0
+        self.order_date_time = try container.decode(String.self, forKey: .order_date_time)
+        self.supplier_name = try container.decode(String.self, forKey: .supplier_name)
+        self.status = try container.decode(String.self, forKey: .status)
+        
+        self.currency_code = try container.decode(String.self, forKey: .currency_code)
+        self.currency_symbol = try container.decode(String.self, forKey: .currency_symbol)
+        self.profile_img = try container.decode(String.self, forKey: .profile_img)
+    }
     
 }
 

@@ -17,6 +17,11 @@ struct PortfolioItem: Codable {
     let item_price: Double?
     let status: String?
     let categories: [PortfolioItemCategories]?
+    
+    let currency_code: String?
+    let currency_symbol: String?
+    let item_image: String?
+    
     var selectedItem: String = ""
     var showItemDropDown: Bool = false
     var selectedItemIndex: Int?
@@ -37,6 +42,9 @@ struct PortfolioItem: Codable {
         self.item_price = try Double(container.decodeIfPresent(String.self, forKey: .item_price) ?? "")
         self.status = try container.decodeIfPresent(String.self, forKey: .status)
         self.categories = try container.decodeIfPresent([PortfolioItemCategories].self, forKey: .categories)
+        self.currency_code = try container.decodeIfPresent(String.self, forKey: .currency_code)
+        self.currency_symbol = try container.decodeIfPresent(String.self, forKey: .currency_symbol)
+        self.item_image = try container.decodeIfPresent(String.self, forKey: .item_image)
         //custom keys to control dropdown for choose service
         self.selectedItem = ""
         self.showItemDropDown = false
@@ -54,8 +62,4 @@ struct PortfolioItemCategories: Codable {
     let sub_category_id: Int?
     let sub_category_name: String?
 }
-
-
-//supplier user-info api adding new parameters in response supplier_image, is_customer_profile_completed, total_average_reviews, min_price, max_price and supplier_nationality_flag
-
 

@@ -12,7 +12,7 @@ struct AccountView: View {
 //    @Environment(\.dismiss) var dismiss
     @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var appRootManager: AppRootManager
-    @ObservedObject var viewModel = AccountViewModel()
+    @StateObject var viewModel = AccountViewModel()
     @State private var selectedTimeSlotIndex: Int?
     @State private var isActiveMyPortfolioView: Bool = false
     @State private var isActiveCustomerReviewView: Bool = false
@@ -50,13 +50,13 @@ struct AccountView: View {
                 NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
                     EmptyView()
                 }
-                NavigationLink(destination: MyPortfolioView(), isActive: $isActiveMyPortfolioView){
+                NavigationLink(destination: MyPortfolioView(placeholderCurrencySymbol: viewModel.userInfo?.currency_symbol ?? "", supplierID: .constant(Prefs.shared.isUserID)), isActive: $isActiveMyPortfolioView){
                     EmptyView()
                 }
-                NavigationLink(destination: ReviewsView(isCustomerReviews: true), isActive: $isActiveCustomerReviewView){
+                NavigationLink(destination: ReviewsView(isCustomerReviews: true, supplierID: .constant(0)), isActive: $isActiveCustomerReviewView){
                     EmptyView()
                 }
-                NavigationLink(destination: ReviewsView(isCustomerReviews: false), isActive: $isActiveSupplierReviewView){
+                NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: .constant(0)), isActive: $isActiveSupplierReviewView){
                     EmptyView()
                 }
                 NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: isPersonalInfoFlow), isActive: $isActiveSupplierAddInformationView){
@@ -75,13 +75,19 @@ struct AccountView: View {
                         VStack(spacing: 20) {
                             if isCustomerAccount {
                                 aboutView
-                                myReviewList
+                                if (viewModel.userInfo?.total_review_as_customer ?? 0) > 0 {
+                                    myReviewList
+                                }
                             } else {
                                 aboutView
                                 availabilityList
                                 portfolioList
-                                customerReviewList
-                                supplierReviewList
+                                if (viewModel.userInfo?.total_review_as_customer ?? 0) > 0 {
+                                    customerReviewList
+                                }
+                                if (viewModel.userInfo?.total_review_as_supplier ?? 0) > 0 {
+                                    supplierReviewList
+                                }
                             }
                         }
                     }
@@ -246,7 +252,7 @@ struct AccountView: View {
                         .background(ignoresSafeAreaEdges: .top)
                     }
                     .frame(height: 44)
-                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "John Doe" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
+                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "|" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
                         .font(MeiFontMontserrat.bold(size: 20.0))
                         .foregroundColor(MeiColor.black)
                         .padding(.horizontal, 20)
@@ -495,7 +501,7 @@ struct AccountView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text(Constant.currencySymbol+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
+                        Text((viewModel.userInfo?.currency_symbol ?? "")+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
