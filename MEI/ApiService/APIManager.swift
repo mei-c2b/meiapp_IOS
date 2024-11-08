@@ -92,8 +92,8 @@ public class APIManager {
         .responseJSON { response in
             print("Get Api response: \(response)")
 //            guard let data = response.data else { 
-            let responseUTF  = String(data: response.data!, encoding: .utf8)!
-            print(responseUTF)
+//            let responseUTF  = String(data: response.data!, encoding: .utf8)!
+//            print(responseUTF)
             
 //            if responseUTF == ApiErrors.invalidToken.rawValue {
 //                failure(responseUTF)
@@ -245,6 +245,9 @@ public class APIManager {
             failure("Invalid URL")
             return
         }
+        print("url is: \(endUrl)")
+        print("headers: \(headers)")
+        print("parameters are: \(parameters ?? [:])")
         
 //        multipartFormData.append(image!.jpegData(compressionQuality: 0.5)!, withName: "upload_data" , fileName: "file.jpeg", mimeType: "image/jpeg")
         

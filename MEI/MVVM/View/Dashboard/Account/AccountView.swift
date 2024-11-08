@@ -205,115 +205,114 @@ struct AccountView: View {
     
     var accountProfileView: some View {
         VStack(spacing: 0) {
-            GeometryReader { proxy in
-                VStack(spacing: 0) {
-                    VStack(spacing: 0){
-                        ZStack {
-                            AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
-                                switch phase {
-                                case .failure:
-                                    Image(.placeholderProfile)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                case .success(let image):
-                                    image
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                default:
-                                    ProgressView()
-                                }
-                            }
-                            .frame(width: 103, height: 103)
-                                .background(MeiColor.white)
-                                .clipShape(Circle())
-                                .overlay {
-                                    Circle()
-                                        .stroke(MeiColor.white, lineWidth: 3.0)
-                                }
-                                .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
-                            Button {
-                                actionShareButton()
-                            } label: {
-                                VStack {
-                                    Image(.iconShare)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 14.4, height: 16)
-                                }
-                                .frame(width: 29, height: 29)
-                                .background(MeiColor.white)
-                                .clipShape(Circle())
-                                .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
-                            }
-                            .position(x: 85, y: 85)
-                        }
-                        .frame(width: 103, height: 103)
-                        .position(x: proxy.size.width/2, y: -16)
-                        .background(ignoresSafeAreaEdges: .top)
-                    }
-                    .frame(height: 44)
-                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "|" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
-                        .font(MeiFontMontserrat.bold(size: 20.0))
-                        .foregroundColor(MeiColor.black)
-                        .padding(.horizontal, 20)
-                    Spacer()
-                        .frame(height: 11)
-                    GeometryReader { hstackGR in
-                        HStack(spacing: 0) {
-                            HStack {
-                                Button {
-                                    if isCustomerAccount {
-                                        actionBecomeASupplierButton()
-                                    } else {
-                                        actionBusinessInfoButton()
-                                    }
-                                } label: {
-                                    HStack(spacing: 6) {
-                                        VStack {
-                                            Image(isCustomerAccount ? .iconEdit : .iconBusinessSupplier)
-                                                .resizable()
-                                                .aspectRatio(contentMode: .fit)
-                                                .frame(width: isCustomerAccount ? 9 : 12, height: isCustomerAccount ? 9 : 12 )
-                                        }
-                                        .frame(width: 22, height: 22)
-                                        .background(MeiColor.red)
-                                        .cornerRadius(5)
-                                        Text((isCustomerAccount ? LocalizedText.become_a_supplier.localized() : LocalizedText.business_info.localized()).underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
-                                            .lineLimit(1)
-                                    }
-                                }
-                                Spacer()
-                            }
-                            .frame(width: hstackGR.size.width/2)
-                            HStack {
-                                Spacer()
-                                Button {
-                                    actionPersonalInfoButton()
-                                } label: {
-                                    HStack(spacing: 6) {
-                                        VStack {
-                                            Image(.iconEdit)
-                                                .resizable()
-                                                .aspectRatio(contentMode: .fit)
-                                                .frame(width: 9, height: 9)
-                                        }
-                                        .frame(width: 22, height: 22)
-                                        .background(MeiColor.red)
-                                        .cornerRadius(5)
-                                        Text(LocalizedText.personal_info.localized().underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
-                                            .lineLimit(1)
-                                    }
-                                }
-                            }
-                            .frame(width: hstackGR.size.width/2)
+            VStack(spacing: 0){
+                ZStack {
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
+                        switch phase {
+                        case .failure:
+                            Image(.placeholderProfile)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                        default:
+                            ProgressView()
                         }
                     }
-                    .padding(.horizontal, 20)
+                    .frame(width: 103, height: 103)
+                    .background(MeiColor.white)
+                    .clipShape(Circle())
+                    .overlay {
+                        Circle()
+                            .stroke(MeiColor.white, lineWidth: 3.0)
+                    }
+                    .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
+                    Button {
+                        actionShareButton()
+                    } label: {
+                        VStack {
+                            Image(.iconShare)
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 14.4, height: 16)
+                        }
+                        .frame(width: 29, height: 29)
+                        .background(MeiColor.white)
+                        .clipShape(Circle())
+                        .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
+                    }
+                    .position(x: 85, y: 85)
                 }
-                
+                .frame(width: 103, height: 103)
             }
+            .position(x: ((UIScreen.main.bounds.size.width)/2), y: -0)
+            .frame(height: 52)
+            Spacer().frame(height: 8)
+            Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "|" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
+                .font(MeiFontMontserrat.bold(size: 20.0))
+                .foregroundColor(MeiColor.black)
+                .padding(.horizontal, 20)
+            if let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.user_status ?? "")), userStatus != nil  {
+                Spacer().frame(height: 11)
+                Text(userStatus!.textMessage)
+                    .font(MeiFontMontserrat.medium(size: 12.0))
+                    .foregroundColor(userStatus!.color)
+                    .padding(.horizontal, 20)
+            }
+            Spacer().frame(height: 11)
+            HStack(spacing: 0) {
+                HStack {
+                    Button {
+                        if isCustomerAccount {
+                            actionBecomeASupplierButton()
+                        } else {
+                            actionBusinessInfoButton()
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            VStack {
+                                Image(isCustomerAccount ? .iconEdit : .iconBusinessSupplier)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: isCustomerAccount ? 9 : 12, height: isCustomerAccount ? 9 : 12 )
+                            }
+                            .frame(width: 22, height: 22)
+                            .background(MeiColor.red)
+                            .cornerRadius(5)
+                            Text((isCustomerAccount ? LocalizedText.become_a_supplier.localized() : LocalizedText.business_info.localized()).underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
+                                .lineLimit(1)
+                        }
+                    }
+                    Spacer()
+                }
+                .frame(width: (UIScreen.main.bounds.size.width-40)/2)
+                HStack {
+                    Spacer()
+                    Button {
+                        actionPersonalInfoButton()
+                    } label: {
+                        HStack(spacing: 6) {
+                            VStack {
+                                Image(.iconEdit)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 9, height: 9)
+                            }
+                            .frame(width: 22, height: 22)
+                            .background(MeiColor.red)
+                            .cornerRadius(5)
+                            Text(LocalizedText.personal_info.localized().underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
+                                .lineLimit(1)
+                        }
+                    }
+                }
+                .frame(width: (UIScreen.main.bounds.size.width-40)/2)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
         }
-        .frame(height: 122)
     }
     
     var aboutView: some View {

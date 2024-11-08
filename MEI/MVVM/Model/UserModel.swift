@@ -20,4 +20,13 @@ struct User: Codable {
     let profile_img: String?
     let latitude: String?
     let longitude: String?
+    let address_country: String?
+    let currency: Currency?
 }
+
+struct Currency: Codable {
+    let id: Int?
+    let code: String?
+    let symbol: String?
+}
+

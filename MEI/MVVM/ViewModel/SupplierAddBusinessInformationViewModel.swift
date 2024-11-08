@@ -45,7 +45,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var selectionDocumentType: [DocumentTypeNew] = []
 
     @Published var documentStatus: String = ""
-    private var userPersonalizeInfo: PersonalizeInfo?
+    @Published var userPersonalizeInfo: PersonalizeInfo?
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -64,15 +64,15 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         } else if document.isEmpty {
             focusedField = .documentField
             alertMessage = LocalizedAlertText.please_upload_your_document
-        } else if (organization ?? "").isEmpty {
-            focusedField = .organizationField
-            alertMessage = LocalizedAlertText.please_select_your_organization
-        } else if organizationDocNumber.isEmpty {
-            focusedField = .organizationDocNumberField
-            alertMessage = LocalizedAlertText.please_enter_your_organization_doc_number
-        } else if organizationDocument.isEmpty {
-            focusedField = .organizationDocumentField
-            alertMessage = LocalizedAlertText.please_upload_your_organization_document
+//        } else if (organization ?? "").isEmpty {
+//            focusedField = .organizationField
+//            alertMessage = LocalizedAlertText.please_select_your_organization
+//        } else if organizationDocNumber.isEmpty {
+//            focusedField = .organizationDocNumberField
+//            alertMessage = LocalizedAlertText.please_enter_your_organization_doc_number
+//        } else if organizationDocument.isEmpty {
+//            focusedField = .organizationDocumentField
+//            alertMessage = LocalizedAlertText.please_upload_your_organization_document
         } else {
             isValid = true
         }
@@ -190,10 +190,10 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
 //        }
 //    }
     
-    func callOrganizationsApi(previousSelectedID: Int? = nil, compilation: @escaping (_ status: Bool)  -> Void) {
+    func callOrganizationsApi(countryName: String, previousSelectedID: Int? = nil, compilation: @escaping (_ status: Bool)  -> Void) {
         self.isLoading = true
         Task {
-            APIServices.shared.callOrganizationsApi(country_name: (nationalityIndex != nil) ? (selectionNationality[nationalityIndex!].country_name ?? "").lowercased() : "", parameters: nil) { response in
+            APIServices.shared.callOrganizationsApi(country_name: countryName, parameters: nil) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message
@@ -283,7 +283,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         if let index = organizationIndex {
             organizationID = selectionOrganization[index].id ?? 0
         }
-        let requestDict = personalizeInfoParams(request: CreatePersonalizeInfoRequest(information: self.information, country_id: nationalityID, document_type_id: documentTypeID, document_number: documentNumber, organization_id: organizationID, organization_document_number: organizationDocNumber))
+        let requestDict = personalizeInfoParams(request: CreatePersonalizeInfoRequest(information: self.information, nationality_id: nationalityID, document_type_id: documentTypeID, document_number: documentNumber, organization_id: organizationID, organization_document_number: organizationDocNumber, remove_org_doc: organizationDocument.isEmpty))
         let docFiles: [String: Any] = docfiles()
         
         Task {
@@ -311,11 +311,12 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     private func personalizeInfoParams(request: CreatePersonalizeInfoRequest) -> [String:Any] {
         var param: [String:Any] = [:]
         param["information"] = request.information
-        param["country_id"] = request.country_id
+        param["nationality_id"] = request.nationality_id
         param["document_type_id"] = request.document_type_id
         param["document_number"] = request.document_number
         param["organization_id"] = "\(request.organization_id)"
         param["organization_document_number"] = request.organization_document_number
+        param["remove_org_doc"] = request.remove_org_doc
         return param
     }
     
@@ -329,20 +330,28 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                     self?.errorMessage = response?.message
                     self?.alertMessage = response?.message
                     if response?.statusCode == 200 {
+                        self?.userPersonalizeInfo = response?.data
                         if let responseData = response?.data {
                             self?.information = responseData.information ?? ""
-                            self?.updateNationality(id: responseData.countryID)
+                            if let nationalityID = responseData.nationalityID {
+                                self?.updateNationality(id: nationalityID)
+                            }
                             self?.updateDocument(id: responseData.documentTypeID)
                             self?.documentNumber = responseData.documentNumber
                             self?.updateDocument(endUrl: responseData.documentImg)
-                            self?.updateOrganization(id: responseData.organizationID)
-                            self?.organizationDocNumber = responseData.organizationDocumentNumber
+                            if let organizationID = responseData.organizationID {
+                                self?.updateOrganization(id: organizationID)
+                            }
+                            if let organizationDocumentNumber = responseData.organizationDocumentNumber {
+                                self?.organizationDocNumber = organizationDocumentNumber
+                            }
                             self?.updateOrganizationDocument(endUrl: responseData.organizationDocumentImg)
                             self?.documentStatus = responseData.status
                         }
                     }
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
+               
             } failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false

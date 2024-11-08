@@ -60,6 +60,7 @@ class AccountViewModel: ObservableObject {
                     if response?.statusCode == 200 {
                         self?.userInfo = response?.data
                         Prefs.shared.isSupplierAccount = response?.data?.is_supplier ?? false
+                        Prefs.shared.isProfileImage = response?.data?.customer_image ?? ""
                     }
                     self?.showAlert = !(response?.statusCode == 200)
                 }

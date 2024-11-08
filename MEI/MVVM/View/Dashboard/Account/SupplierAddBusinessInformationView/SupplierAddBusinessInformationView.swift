@@ -32,6 +32,7 @@ struct SupplierAddBusinessInformationView: View {
     @State private var scrollViewProxy:ScrollViewProxy?
     
     @State var isPersonalInfoFlow: Bool = false
+    @State var countryName: String = ""
     
     //MARK: View
     var body: some View {
@@ -58,7 +59,7 @@ struct SupplierAddBusinessInformationView: View {
                         showingAlert = !status
                         viewModel.callPersonalizeUserInfoApi { status in
                             showingAlert = !status
-                            viewModel.callOrganizationsApi(previousSelectedID: viewModel.organizationId) { status in
+                            viewModel.callOrganizationsApi(countryName: countryName, previousSelectedID: viewModel.organizationId) { status in
                                 showingAlert = !status
                             }
                         }
@@ -138,7 +139,7 @@ struct SupplierAddBusinessInformationView: View {
                         .id(Field.nationalityField)
                         .onChange(of: viewModel.nationality) { newValue in
                             viewModel.clearOrganization()
-                            viewModel.callOrganizationsApi { status in
+                            viewModel.callOrganizationsApi(countryName: countryName) { status in
                                 showingAlert = !status
                             }
                         }
@@ -152,8 +153,24 @@ struct SupplierAddBusinessInformationView: View {
                         
                         
                         //organization
-                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
-                        
+                        HStack(spacing: 10.0) {
+                            TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
+                            if viewModel.organization != nil {
+                                VStack(spacing: 0.0) {
+                                    Spacer()
+                                    Button {
+                                     actionRemoveOrganizationButton()
+                                    } label: {
+                                        Image("icon_close2")
+                                            .frame(width: 44, height: 44)
+                                            .aspectRatio(contentMode: .fit)
+                                    }
+                                    .frame(width: 44,height: 44)
+                                    .background(LinearGradient.buttonGradient)
+                                    .clipShape(RoundedRectangle(cornerRadius: 7.0))
+                                }
+                            }
+                        }
 //                        //organization
 //                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex, callbackSelectionOptionEmpty: {
 //                            viewModel.callOrganizationsApi(compilation: { status, model in
@@ -305,43 +322,52 @@ struct SupplierAddBusinessInformationView: View {
                     .font(MeiFontMontserrat.bold(size: 14.0))
                 Spacer()
             }
-            HStack(spacing: 14.0) {
+            HStack(spacing: 10.0) {
+                HStack(spacing: 14.0) {
+                    if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
+                        Text(viewModel.organizationDocument)
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        Text(LocalizedText.upload_photo___.localized())
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .foregroundStyle(Color(uiColor: .placeholderText))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                .onTapGesture { isOrganizationDocumentFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocumentField); showOrgannizationImagePicker.toggle(); hideKeyboard() }
+                .sheet(isPresented: $showOrgannizationImagePicker) {
+                    //                CustomCropPickerView(selectedImage: $viewModel.selectedOrganizationDocument)
+                    
+                    FixImageCropPicker(image: $viewModel.selectedOrganizationDocument, cropSize: CGSize(width: 300, height: 300)) { croppedImage in
+                        if let croppedImage = croppedImage {
+                            self.viewModel.selectedOrganizationDocument = croppedImage
+                            self.viewModel.organizationDocument = croppedImage.description
+                        }
+                    }.id(viewModel.selectedOrganizationDocument)
+                }
                 if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
-                    Text(viewModel.organizationDocument)
-                        .font(MeiFontMontserrat.medium(size: 13.0))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                } else {
-                    Text(LocalizedText.upload_photo___.localized())
-                        .font(MeiFontMontserrat.medium(size: 13.0))
-                        .foregroundStyle(Color(uiColor: .placeholderText))
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Button {
+                        actionRemoveOrganizationDocumentButton()
+                    } label: {
+                        Image("icon_close2")
+                            .frame(width: 44, height: 44)
+                            .aspectRatio(contentMode: .fit)
+                    }
+                    .frame(width: 44,height: 44)
+                    .background(LinearGradient.buttonGradient)
+                    .clipShape(RoundedRectangle(cornerRadius: 7.0))
                 }
             }
-            .padding(.horizontal, 14.0)
-            .frame(height: 48.0)
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
-                    .padding(.all, 1)
-            )
-            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
-            .onTapGesture { isOrganizationDocumentFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocumentField); showOrgannizationImagePicker.toggle(); hideKeyboard() }
-            .sheet(isPresented: $showOrgannizationImagePicker) {
-//                CustomCropPickerView(selectedImage: $viewModel.selectedOrganizationDocument)
-                
-                FixImageCropPicker(image: $viewModel.selectedOrganizationDocument, cropSize: CGSize(width: 300, height: 300)) { croppedImage in
-                    if let croppedImage = croppedImage {
-                        self.viewModel.selectedOrganizationDocument = croppedImage
-                        self.viewModel.organizationDocument = croppedImage.description
-                    }
-                }.id(viewModel.selectedOrganizationDocument)
-                
-             
-                
-                
-                
-                
-            }
+           
         }
         .padding(0)
         .id(Field.organizationDocumentField)
@@ -419,6 +445,19 @@ struct SupplierAddBusinessInformationView: View {
         } else {
             showingAlert = true
         }
+    }
+    
+    func actionRemoveOrganizationDocumentButton() {
+        debugPrint("supplier add business information: action remove organization document")
+        viewModel.selectedOrganizationDocument = nil
+        viewModel.organizationDocument = ""
+        viewModel.selectedOrganizationDocumentURL = nil
+    }
+    
+    func actionRemoveOrganizationButton() {
+        debugPrint("supplier add business information: action remove organization")
+        viewModel.organizationIndex = nil
+        viewModel.organization = nil
     }
     
 }

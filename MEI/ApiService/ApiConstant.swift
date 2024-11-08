@@ -131,11 +131,12 @@ struct CreateUpdateUserRequest: Codable {
 }
 struct CreatePersonalizeInfoRequest: Codable {
     var information : String
-    var country_id : Int
+    var nationality_id : Int
     var document_type_id : Int
     var document_number : String
     var organization_id : Int
     var organization_document_number : String
+    var remove_org_doc : Bool
 }
 
 struct CreateItemsRequest: Codable {

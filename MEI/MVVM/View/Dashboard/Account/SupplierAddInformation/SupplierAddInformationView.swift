@@ -51,7 +51,7 @@ struct SupplierAddInformationView: View {
                 //            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierAddBusinessInformationView) {
                 //                EmptyView()
                 //            }
-                NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow), isActive: $isActiveSupplierAddBusinessInformationView){
+                NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: viewModel.userInfo?.address_country ?? ""), isActive: $isActiveSupplierAddBusinessInformationView){
                     EmptyView()
                 }
                 supplierAddInfoView

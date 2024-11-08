@@ -30,7 +30,7 @@ class SupplierAddInformationViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
-    private var userInfo: User?
+    @Published var userInfo: User?
     
     func validate() -> Bool {
         var isValid: Bool = false

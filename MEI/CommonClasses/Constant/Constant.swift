@@ -890,3 +890,26 @@ enum PersonalizeDocumentStatus: String {
 enum AccessTokenType: String {
     case bearer = "Bearer"
 }
+
+enum UserStatus: String {
+    case approved = "Approved"
+    case incomplete = "Incomplete"
+    
+    var textMessage: String {
+        switch self {
+        case .approved:
+            LocalizedText.documents_approved.localized()
+        case .incomplete:
+            LocalizedText.incomplete_document_approval.localized()
+        }
+    }
+    
+    var color: Color {
+        switch self {
+        case .approved:
+            MeiColor.green
+        case .incomplete:
+            MeiColor.yellow
+        }
+    }
+}

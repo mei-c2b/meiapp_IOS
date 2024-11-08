@@ -45,12 +45,13 @@ struct PersonalizeInfo: Codable {
     let countryID, documentTypeID: Int
     let documentNumber: String
     let documentImg: String?
-    let organizationID: Int
-    let organizationDocumentNumber: String
+    let organizationID: Int?
+    let organizationDocumentNumber: String?
     let organizationDocumentImg: String?
 //    let latitude: Double
 //    let longitude: Double
     let status: String
+    let nationalityID: Int?
 
     enum CodingKeys: String, CodingKey {
         case information
@@ -64,5 +65,25 @@ struct PersonalizeInfo: Codable {
 //        case latitude = "latitude"
 //        case longitude = "longitude"
         case status
+        case nationalityID = "nationality_id"
+    }
+    
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.information = try container.decodeIfPresent(String.self, forKey: .information)
+        self.countryID = try container.decode(Int.self, forKey: .countryID)
+        self.documentTypeID = try container.decode(Int.self, forKey: .documentTypeID)
+        self.documentNumber = try container.decode(String.self, forKey: .documentNumber)
+        self.documentImg = try container.decodeIfPresent(String.self, forKey: .documentImg)
+        self.organizationID = try container.decode(Int?.self, forKey: .organizationID)
+        self.organizationDocumentNumber = try container.decode(String.self, forKey: .organizationDocumentNumber)
+        self.organizationDocumentImg = try container.decodeIfPresent(String.self, forKey: .organizationDocumentImg)
+        self.status = try container.decode(String.self, forKey: .status)
+        if container.contains(.nationalityID) {
+            self.nationalityID = try container.decode(Int.self, forKey: .nationalityID)
+        } else {
+            self.nationalityID = nil
+        }
     }
 }
+

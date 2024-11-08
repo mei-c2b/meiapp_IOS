@@ -44,31 +44,33 @@ struct TextFieldDropDownView: View {
                 }
             }
             if selectionOption.count == 0 {
-                HStack(spacing: 14.0) {
-                    Text("\(selectedOption ?? placeholderText)")
-                        .font(MeiFontMontserrat.medium(size: 13.0))
-                        .foregroundColor(selectedOption != nil ? Color.black : Color.gray)
-                        .lineLimit(1)
-                    Spacer()
-                    Image(.iconDown)
-                        .renderingMode(.template)
-                        .aspectRatio(contentMode: .fit)
-                        .tint(Color.gray)
-                        .frame(width: 9, height: 4)
-                        .rotationEffect(Angle(degrees: showingDropDown ? 180 : 0))
-                }
-                .padding(.horizontal, 14.0)
-                .frame(height: 48.0)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
-                        .padding(.all, 1)
-                )
-                .background(MeiColor.white)
-                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
-                .onTapGesture {
-                    callbackSelectionOptionEmpty?()
-                }
+               
+                    HStack(spacing: 14.0) {
+                        Text("\(selectedOption ?? placeholderText)")
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .foregroundColor(selectedOption != nil ? Color.black : Color.gray)
+                            .lineLimit(1)
+                        Spacer()
+                        Image(.iconDown)
+                            .renderingMode(.template)
+                            .aspectRatio(contentMode: .fit)
+                            .tint(Color.gray)
+                            .frame(width: 9, height: 4)
+                            .rotationEffect(Angle(degrees: showingDropDown ? 180 : 0))
+                    }
+                    .padding(.horizontal, 14.0)
+                    .frame(height: 48.0)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                            .padding(.all, 1)
+                    )
+                    .background(MeiColor.white)
+                    .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                    .onTapGesture {
+                        callbackSelectionOptionEmpty?()
+                    }
+                
             }
             
             else {
