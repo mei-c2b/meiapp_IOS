@@ -13,10 +13,21 @@ struct Constant {
     static let supplierListFilterMaxPrice: Double = 2000.0
     static let supplierListMinRange: Double = 1.0
     static let supplierListMaxRange: Double = 10.0
+    
+}
+
+struct WebViewCallbackKey {
+    static let stripeReturn =  "stripe_return"
 }
 
 struct LocalizedText {
-    
+    static let bank_details_are_not_verified_or_added = "Bank details are not verified or added"
+    static let subscription = "Subscription"
+    static let search_by_location = "Search by location"
+    static let allow_the_app_to_use_your_position_or_choose_a_location_from_the_location_icon_above = "Allow the app to use your position or choose a location from the location icon above"
+    static let unavailabel = "Unavailabel"
+    static let login_required = "Login required"
+    static let payment_mode_colon = "Payment Mode:"
     static let male = "Male"
     static let female = "Female"
     static let gender = "Gender"
@@ -427,6 +438,8 @@ struct LocalizedAlertText {
     
     static let At_least_one_time_schedule_required_in_the_available_day = "At least one time schedule required in the available day"
     static let start_time_must_be_before_end_time = "start time must be before end time"
+    static let please_select_at_least_one_item_before_proceeding = "Please select at least one item before proceeding"
+    static let please_select_the_booking_date = "Please select the booking date"
     
     //----
     static let please_select_your_nationality = "Please select your nationality"
@@ -873,7 +886,8 @@ func convertToOrderStatus(_ localizedString: String) -> OrderStatus? {
 
 
 //let provideAPIKey = "AIzaSyBFvxU1iHzA1HWiE22TP91oLvPn0ULGzfo"
-let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"
+//let provideAPIKey = "AIzaSyDUNVuF-PmeUPmSgfJUF9t2ljuLjEhDUfs"
+let provideAPIKey = "AIzaSyBXkJ86bMlH9870Aezua_HPJztAtFJIkwU"
 
 
 struct DateFormate {
@@ -910,6 +924,34 @@ enum UserStatus: String {
             MeiColor.green
         case .incomplete:
             MeiColor.yellow
+        }
+    }
+}
+
+enum BankAccountStatus: String {
+    case pending = "pending"
+    case complete = "complete"
+    
+    var textMessage: String {
+        switch self {
+        case .pending:
+            LocalizedText.pending.localized()
+        case .complete:
+            LocalizedText.verified.localized()
+        }
+    }
+}
+
+enum BankDetailsVerifiedStatus: String {
+    case unverified = "unverified"
+    case verified = "verified"
+    
+    var textMessage: String {
+        switch self {
+        case .unverified:
+            LocalizedText.bank_details_are_not_verified_or_added.localized()
+        case .verified:
+            LocalizedText.bank_details_are_verified.localized()
         }
     }
 }

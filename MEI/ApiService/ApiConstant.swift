@@ -7,19 +7,51 @@
 
 import SwiftUI
 
+enum AppURL: String {
+    case local = "http://192.168.25.44:8000/api/"
+    case live = "https://meiapp-api.visionsdemo.com/api/"
+    
+    var base: String {
+        switch self {
+        case .local:
+            "http://192.168.25.44:8000/api/"
+        case .live:
+            "https://meiapp-api.visionsdemo.com/api/"
+        }
+    }
+    
+    var image: String {
+        switch self {
+        case .local:
+            "http://192.168.25.44:8000/"
+        case .live:
+            "https://meiapp-api.visionsdemo.com/"
+        }
+    }
+    
+    var socket: String {
+        switch self {
+        case .local:
+            "http://192.168.25.44:8000"
+        case .live:
+            "https://meiapp-api.visionsdemo.com"
+        }
+    }
+    
+}
+
 struct ServerURL {
-    static let socketURL = "https://meiapp-api.visionsdemo.com"
-    static let imageUrl = "https://meiapp-api.visionsdemo.com/"
-    static let baseUrl = "https://meiapp-api.visionsdemo.com/api/"
-//    static let imageUrl = "http://192.168.25.44:8000/"
-//    static let baseUrl = "http://192.168.25.44:8000/api/"
+    static private var serverBaseURL: AppURL = .live
+    static let imageUrl = serverBaseURL.image
+    static let baseUrl = serverBaseURL.base
+    static let socketURL = serverBaseURL.socket
     static let languages = baseUrl+"languages"
     static let login = baseUrl+"auth/login"
     static let forgotPassword = baseUrl+"auth/forgot_password"
     static let signup = baseUrl+"auth/signup"
     static let profile = baseUrl+"auth/profile"
     static let logout = baseUrl+"auth/logout"
-    //    static let updateUser = baseUrl+"auth/update-user" //old url
+//    static let updateUser = baseUrl+"auth/update-user" //old url
     static let updateUser = baseUrl+"user/update-user"
     static let categories = baseUrl+"categories"
     static let countries = baseUrl+"countries"
@@ -50,6 +82,8 @@ struct ServerURL {
     static let chatsBookingDispute = baseUrl+"chats/booking-dispute"
     static let chatUploadFile = baseUrl+"chat/upload-file"
     static let nationalities = baseUrl+"nationalities"
+    static let deleteAccount = baseUrl+"auth/delete-account"
+    static let bankAccountDetails = baseUrl+"bank-account-details"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -143,7 +177,7 @@ struct CreateItemsRequest: Codable {
     let item_name : String?
     let item_unit : String?
     let item_quantity : Int?
-    let item_price : Int?
+    let item_price : Double?
     let category_sub_category : [PortfolioItemCategories]?
 }
 
@@ -377,7 +411,8 @@ struct CreateSupplierReviewResponse: Codable {
 }
 
 struct CreateConnectedAccountResponse: Codable {
-    var account_id: String?
+//    var account_id: String? //before use
+    var account_link: String?
     var message : String?
     var status : Bool?
     var statusCode : Int?
@@ -515,6 +550,19 @@ struct CreateChatUploadFileResponse: Codable {
 
 struct CreateNationalitiesResponse: Codable {
     var data: [Country]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateDeleteAccountResponse: Codable {
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateBankAccountDetailsResponse: Codable {
+    var data : BankAccountDetails?
     var message : String?
     var status : Bool?
     var statusCode : Int?

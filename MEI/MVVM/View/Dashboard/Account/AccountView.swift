@@ -50,7 +50,7 @@ struct AccountView: View {
                 NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
                     EmptyView()
                 }
-                NavigationLink(destination: MyPortfolioView(placeholderCurrencySymbol: viewModel.userInfo?.currency_symbol ?? "", supplierID: .constant(Prefs.shared.isUserID)), isActive: $isActiveMyPortfolioView){
+                NavigationLink(destination: MyPortfolioView(placeholderCurrencySymbol: viewModel.userInfo?.currency_symbol ?? "", supplierID: .constant(Prefs.shared.isUserID), isComingFrom: .AccountView), isActive: $isActiveMyPortfolioView){
                     EmptyView()
                 }
                 NavigationLink(destination: ReviewsView(isCustomerReviews: true, supplierID: .constant(0)), isActive: $isActiveCustomerReviewView){
@@ -110,9 +110,19 @@ struct AccountView: View {
         .task {
             if (Prefs.shared.isAccessToken.isEmpty == false) {
                 if Prefs.shared.isSupplierAccount {
-                    viewModel.fetchSupplierInfoApi { status in }
+                    viewModel.fetchSupplierInfoApi { status in
+                        isCustomerAccount = !Prefs.shared.isSupplierAccount
+                        if isCustomerAccount == true {
+                            viewModel.fetchUserInfoApi { status in }
+                        }
+                    }
                 } else {
-                    viewModel.fetchUserInfoApi { status in }
+                    viewModel.fetchUserInfoApi { status in
+                        isCustomerAccount = !Prefs.shared.isSupplierAccount
+                        if isCustomerAccount == false {
+                            viewModel.fetchSupplierInfoApi { status in }
+                        }
+                    }
                 }
             }
         }
@@ -151,7 +161,8 @@ struct AccountView: View {
                 ZStack {
                     
                     VStack(spacing: 20.0) {
-                        Text(LocalizedText.access_waits_before_logging_in.localized())
+//                        Text(LocalizedText.access_waits_before_logging_in.localized()) // before use message
+                        Text(LocalizedText.login_required.localized())
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)
@@ -250,16 +261,24 @@ struct AccountView: View {
             .position(x: ((UIScreen.main.bounds.size.width)/2), y: -0)
             .frame(height: 52)
             Spacer().frame(height: 8)
-            Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "|" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
+            Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
                 .font(MeiFontMontserrat.bold(size: 20.0))
                 .foregroundColor(MeiColor.black)
                 .padding(.horizontal, 20)
-            if let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.user_status ?? "")), userStatus != nil  {
+            if let status_reason = viewModel.userInfo?.status_reason, status_reason.isEmpty == false {
+                Spacer().frame(height: 11)
+                Text(status_reason)
+                    .font(MeiFontMontserrat.medium(size: 12.0))
+                    .foregroundColor(MeiColor.red)
+                    .padding(.horizontal, 20)
+                    .multilineTextAlignment(.center)
+            } else if let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.user_status ?? "")), userStatus != nil  {
                 Spacer().frame(height: 11)
                 Text(userStatus!.textMessage)
                     .font(MeiFontMontserrat.medium(size: 12.0))
                     .foregroundColor(userStatus!.color)
                     .padding(.horizontal, 20)
+                    .multilineTextAlignment(.center)
             }
             Spacer().frame(height: 11)
             HStack(spacing: 0) {
@@ -372,7 +391,8 @@ struct AccountView: View {
                 Spacer().frame(height: 7)
               
                 if availability.day_on == false {
-                    Text(LocalizedText.day_off.localized())
+//                    Text(LocalizedText.day_off.localized()) // before use message
+                    Text(LocalizedText.unavailabel.localized())
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.gray)
                 } else {
@@ -459,7 +479,7 @@ struct AccountView: View {
             ScrollView(.horizontal,showsIndicators: false) {
                 LazyHStack(alignment: .top, spacing: 20) {
                     ForEach(Array((viewModel.userInfo?.portfolio_items ?? []).enumerated()), id: \.offset) { index, portfolio in
-                        self.portfolio(1, portfolio)
+                        self.portfolio(index, portfolio)
                     }
                 }
                 .padding(.trailing, 20)
@@ -473,10 +493,11 @@ struct AccountView: View {
         return VStack {
             VStack(spacing: 8.0, content: {
                 HStack(spacing: 14.0, content: {
-                    AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.categories?.first?.category_icon ?? ""))) { phase in
+//                    AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.categories?.first?.category_icon ?? ""))) { phase in // before use
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.item_image ?? ""))) { phase in
                         switch phase {
                         case .failure:
-                            Image("placeholder_image")
+                            Image("placeholder_portfolio")
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                         case .success(let image):

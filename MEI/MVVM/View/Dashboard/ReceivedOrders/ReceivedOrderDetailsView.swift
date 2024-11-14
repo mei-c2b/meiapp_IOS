@@ -55,6 +55,7 @@ struct ReceivedOrderDetailsView: View {
                                 receivedOrderPriceAdjustments
                             }
                             receivedOrderDelivery
+                            receivedOrderPaymentMode
                             receivedOrderAdditionalInformation
                             if  viewModel.orderDetails.payment_mode == PaymentMode.offline.text && orderStatus == .pending {
                                 receivedOrderTextFields
@@ -207,7 +208,7 @@ struct ReceivedOrderDetailsView: View {
     }
     
     var receivedOrderAmount: some View {
-        Text("+ \(Constant.currencySymbol)\(viewModel.orderDetails.total_price, specifier: "%.2f")")
+        Text("+\(viewModel.orderDetails.currency_symbol)\(viewModel.orderDetails.total_price, specifier: "%.2f")")
             .font(MeiFontMontserrat.semiBold(size: 24))
             .foregroundColor(MeiColor.red)
             .padding(.horizontal, 20)
@@ -236,20 +237,20 @@ struct ReceivedOrderDetailsView: View {
                             .foregroundColor(MeiColor.gray)
                     }
                 }
-                HStack(alignment:.top,spacing:10){
+                VStack(alignment:.leading,spacing:10){
                     Text(LocalizedText.customer_name_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Spacer()
+//                    Spacer()
                     Text("\(viewModel.orderDetails.customer_name)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
-                HStack(alignment:.top,spacing:10){
+                VStack(alignment:.leading,spacing:10){
                     Text(LocalizedText.email_address_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Spacer()
+//                    Spacer()
                     Text("\(viewModel.orderDetails.customer_email)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
@@ -293,20 +294,20 @@ struct ReceivedOrderDetailsView: View {
                         .foregroundColor(MeiColor.black)
                     Spacer()
                 }
-                HStack(alignment:.top,spacing:10){
+                VStack(alignment:.leading,spacing:10){
                     Text(LocalizedText.order_number_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Spacer()
+//                    Spacer()
                     Text("\(viewModel.orderDetails.order_number)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
-                HStack(alignment:.top,spacing:10){
+                VStack(alignment:.leading,spacing:10){
                     Text(LocalizedText.order_status_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Spacer()
+//                    Spacer()
                     HStack(spacing:4) {
                         Rectangle()
                             .fill(OrderStatus(rawValue: viewModel.orderDetails.status)?.color ?? .clear)
@@ -316,20 +317,20 @@ struct ReceivedOrderDetailsView: View {
                             .foregroundColor(MeiColor.gray)
                     }
                 }
-                HStack(alignment:.top,spacing:10){
+                VStack(alignment:.leading,spacing:10){
                     Text(LocalizedText.order_date_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Spacer()
+//                    Spacer()
                     Text("\(viewModel.orderDetails.order_date_time.formattedOrderDate)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
-                HStack(alignment:.top,spacing:10){
+                VStack(alignment:.leading,spacing:10){
                     Text(LocalizedText.booking_date_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Spacer()
+//                    Spacer()
                     Text("\(viewModel.orderDetails.booking_date_time.formattedBookingDate)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
@@ -360,10 +361,20 @@ struct ReceivedOrderDetailsView: View {
     
     private func order(_ index:Int,_ order: OrderItem) -> some View {
         HStack{
-            Image(.demoIconCar)
-//            .renderingMode(.template)
-//            .foregroundColor(MeiColor.red)
-            .aspectRatio(contentMode: .fit)
+            AsyncImage(url: URL(string: ServerURL.imageUrl+order.item_image)) { phase in
+                switch phase {
+                case .failure:
+                    Image("placeholder_portfolio")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                case .success(let image):
+                    image
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                default:
+                    ProgressView()
+                }
+            }
             .frame(width: 29, height: 29)
             .clipShape(Circle())
             .overlay {
@@ -380,7 +391,7 @@ struct ReceivedOrderDetailsView: View {
                     .foregroundColor(MeiColor.gray)
             }
             Spacer()
-            Text("\(Constant.currencySymbol)\(order.item_price, specifier: "%.2f")")
+            Text("\(order.currency_symbol)\(order.item_price, specifier: "%.2f")")
                 .font(MeiFontMontserrat.semiBold(size: 13))
                 .foregroundColor(MeiColor.red)
         }
@@ -427,6 +438,21 @@ struct ReceivedOrderDetailsView: View {
         .padding(.vertical, 10)
         .padding(.horizontal, 20)
         
+    }
+    
+    var receivedOrderPaymentMode: some View {
+        HStack(spacing:0){
+            Text(LocalizedText.payment_mode_colon.localized())
+                .font(MeiFontMontserrat.semiBold(size: 15))
+                .foregroundColor(MeiColor.black)
+            Spacer()
+            Text(viewModel.orderDetails.payment_mode)
+                .font(MeiFontMontserrat.medium(size: 13))
+                .foregroundColor(MeiColor.gray)
+                .padding(.leading,4)
+        }
+        .padding(.vertical, 10)
+        .padding(.horizontal, 20)
     }
     
     var receivedOrderAdditionalInformation: some View {
@@ -494,7 +520,7 @@ struct ReceivedOrderDetailsView: View {
         VStack(spacing: 4) {
             HStack {
                 HStack(spacing: 0) {
-                    Image(.iconDiscount)
+                    Image("discount2")
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 16.31, height: 17)
                     Spacer()
@@ -555,21 +581,28 @@ struct ReceivedOrderDetailsView: View {
     var receivedOrderRequestOnlinePayment: some View {
         VStack {
             HStack(alignment: .top, spacing:10) {
-                VStack(alignment:.leading,spacing:10){
-                    Text(LocalizedText.request_online_payment.localized())
+                if viewModel.orderDetails.bank_details_verified == BankDetailsVerifiedStatus.verified.rawValue {
+                    VStack(alignment:.leading,spacing:10){
+                        Text(LocalizedText.request_online_payment.localized())
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.black)
+                        Text(BankDetailsVerifiedStatus.verified.textMessage)
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.green)
+                    }
+                    Spacer()
+                    Button(action: {
+                        self.showingAlertRequestOnlinePayment.toggle()
+                    }) {
+                        Image(self.isRequestOnlinePayment ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 15,height: 15)
+                    }
+                } else {
+                    Text(BankDetailsVerifiedStatus.unverified.textMessage)
                         .font(MeiFontMontserrat.medium(size: 13))
-                        .foregroundColor(MeiColor.black)
-                    Text(LocalizedText.bank_details_are_verified.localized())
-                        .font(MeiFontMontserrat.medium(size: 13))
-                        .foregroundColor(MeiColor.green)
-                }
-                Spacer()
-                Button(action: {
-                    self.showingAlertRequestOnlinePayment.toggle()
-                }) {
-                    Image(self.isRequestOnlinePayment ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 15,height: 15)
+                        .foregroundColor(MeiColor.red)
+                    Spacer()
                 }
             }
             .padding(.all, 20)
@@ -678,7 +711,7 @@ struct ReceivedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("+\(Constant.currencySymbol)\(viewModel.orderDetails.additional_fee, specifier: "%.2f")")
+                        Text("+\(viewModel.orderDetails.currency_symbol)\(viewModel.orderDetails.additional_fee, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }
@@ -689,7 +722,7 @@ struct ReceivedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("-\(Constant.currencySymbol)\(viewModel.orderDetails.discount, specifier: "%.2f")")
+                        Text("-\(viewModel.orderDetails.currency_symbol)\(viewModel.orderDetails.discount, specifier: "%.2f")")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                     }

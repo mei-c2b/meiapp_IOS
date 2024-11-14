@@ -21,13 +21,9 @@ struct SupplierAddServiceView: View {
     @State var itemWith: CGFloat = 50
 //    @State var data: [String] = ["Afds","Art","Art","Afds","Art","Art", "d","njdksncjdks","cdscdsjk"]
     @State var categoryHeight: CGFloat = 60
-    @State var updateItemId: Int?
-    
+    @Binding var updateItemId: Int?
     @State private var itemAddOrUpdate = false
-    
     @State private var scrollViewProxy: ScrollViewProxy?
-    
-  
     
     private let menuItems = ContextMenu {
         Button {
@@ -42,6 +38,10 @@ struct SupplierAddServiceView: View {
         }
     }
     @State private var shouldShowMenu = true
+    
+    @State private var showPhotoPickerOption = false
+    @State private var showPhotoLibrary = false
+    @State private var showCamera = false
     
     var body: some View {
         ZStack {
@@ -110,11 +110,96 @@ struct SupplierAddServiceView: View {
             ScrollViewReader { reader in
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 29, content: {
+//                        HStack(content: {
+//                            Image(.placeholderAddSupplierService)
+//                                .aspectRatio(contentMode: .fit)
+//                                .frame(width: 82, height: 82)
+//                        })
+                        
+                        
                         HStack(content: {
-                            Image(.placeholderAddSupplierService)
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 82, height: 82)
+                            HStack{
+                                if viewModel.placeholderItem != viewModel.image {
+                                    ZStack {
+                                        Image(uiImage: viewModel.image)
+                                            .resizable()
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: 82, height: 82)
+                                    }
+                                } else {
+                                    AsyncImage(url: URL(string: ServerURL.imageUrl+(viewModel.portfolioItem?.item_image ?? ""))) { phase in
+                                        switch phase {
+                                        case .failure:
+                                            ZStack {
+                                                Image("placeholder_add_ supplier_service2")
+                                                    .resizable()
+                                                    .aspectRatio(contentMode: .fit)
+                                                    .frame(width: 82, height: 82)
+                                            }
+                                        case .success(let image):
+                                            image
+                                                .resizable()
+                                                .aspectRatio(contentMode: .fit)
+                                        default:
+                                            ProgressView()
+                                        }
+                                    }
+                                }
+                            }
+                            .frame(width: 103, height: 103)
+                            .background(MeiColor.white)
+                            .clipShape(Circle())
+                            .overlay {
+                                Circle()
+                                    .stroke(MeiColor.red, lineWidth: 3.0)
+                                    .overlay {
+                                        VStack{
+                                            Spacer()
+                                            HStack{
+                                                Spacer()
+                                                Button {
+                                                    actionEditItemPhotoButton()
+                                                } label: {
+                                                    Image(.iconEdit)
+                                                        .resizable()
+                                                        .aspectRatio(contentMode: .fit)
+                                                        .frame(width: 15,height: 15)
+                                                }
+                                                .frame(width: 36,height: 36)
+                                                .background(MeiColor.red)
+                                                .clipShape(Circle())
+                                            }
+                                        }
+                                    }
+                            }
+                            .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
+                            .sheet(isPresented: $showPhotoLibrary) {
+                                ImagePicker(sourceType: .photoLibrary, selectedImage: self.$viewModel.image)
+                            }
+                            .sheet(isPresented: $showCamera) {
+                                ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.image)
+                            }
+                            .alert("MEI App", isPresented: $showPhotoPickerOption) {
+                                Button("Photo Library", role: .destructive) {
+                                    self.showPhotoLibrary = true
+                                }
+                                Button("Camera", role: .destructive) {
+                                    if Utility().isCameraAvailable() == true {
+                                        self.showCamera = true
+                                    } else {
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                            self.viewModel.alertMessage = "Camera is not available."
+                                            self.showingAlert = true
+                                        }
+                                    }
+                                }
+                                Button(LocalizedText.cancel.localized(), role: .cancel) {}
+                            } message: {
+                                Text("Choose Photo By")
+                            }
+                            
                         })
+                        
                         
                         //service
                         TextFieldWithIconButtons(
@@ -226,52 +311,52 @@ struct SupplierAddServiceView: View {
                             .onChange(of: viewModel.selectedUnityMeasureIndex) { newValue in
                                 viewModel.unityMeasureID =  viewModel.selectedUnityMeasureIndex
                             }
-                        
-                        //quantity Textfield
-                        VStack(spacing: 6.0) {
-                            HStack {
-                                Image(.iconQuantity)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(width: 16.0, height: 18.0)
-                                Text(LocalizedText.quantity.localized().uppercased())
-                                    .font(MeiFontMontserrat.bold(size: 14.0))
-                                Spacer()
-                            }
-                            HStack(spacing: 14.0) {
-                                TextField(LocalizedText.enter_quantity___.localized(), text: $viewModel.quantity, onEditingChanged: { (editingChanged) in
-                                    
-                                })
-                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                .keyboardType(.numberPad)
-                                .focused($isQuantityFocused)
-                                .toolbar {
-                                    if isQuantityFocused {
-                                        ToolbarItemGroup(placement: .keyboard) {
-//                                            HStack{
+                        if viewModel.unityMeasureID == UnityMeasure.quantity.rawValue {
+                            //quantity Textfield
+                            VStack(spacing: 6.0) {
+                                HStack {
+                                    Image(.iconQuantity)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                        .frame(width: 16.0, height: 18.0)
+                                    Text(LocalizedText.quantity.localized().uppercased())
+                                        .font(MeiFontMontserrat.bold(size: 14.0))
+                                    Spacer()
+                                }
+                                HStack(spacing: 14.0) {
+                                    TextField(LocalizedText.enter_quantity___.localized(), text: $viewModel.quantity, onEditingChanged: { (editingChanged) in
+                                        
+                                    })
+                                    .font(MeiFontMontserrat.medium(size: 13.0))
+                                    .keyboardType(.numberPad)
+                                    .focused($isQuantityFocused)
+                                    .toolbar {
+                                        if isQuantityFocused {
+                                            ToolbarItemGroup(placement: .keyboard) {
+                                                //                                            HStack{
                                                 Spacer()
                                                 Button("Done") {
                                                     isQuantityFocused = false
                                                 }
-//                                            }
-//                                            .padding()
+                                                //                                            }
+                                                //                                            .padding()
+                                            }
                                         }
                                     }
                                 }
+                                .padding(.horizontal, 14.0)
+                                .frame(height: 48.0)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 8)
+                                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                                        .padding(.all, 1)
+                                )
+                                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
                             }
-                            .padding(.horizontal, 14.0)
-                            .frame(height: 48.0)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 8)
-                                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
-                                    .padding(.all, 1)
-                            )
-                            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                            .padding(0)
+                            .id(Field.quantityField)
+                            .onTapGesture { isQuantityFocused = true; scrollViewProxy?.scrollTo(Field.quantityField)}
                         }
-                        .padding(0)
-                        .id(Field.quantityField)
-                        .onTapGesture { isQuantityFocused = true; scrollViewProxy?.scrollTo(Field.quantityField)}
-                        
                         //price
                         VStack(spacing: 6.0) {
                             HStack {
@@ -365,13 +450,16 @@ struct SupplierAddServiceView: View {
     //this function called when back button on tapped
     func actionBackButton() {
         //navigate to previous open screen
-        debugPrint("action back button")
+        debugPrint("supplier add service: action back button")
         self.dismiss()
     }
     //this function called when next button on tapped.
     func actionAddItemButton() {
-        debugPrint("action add item button")
+        debugPrint("supplier add service: action add item button")
         hideKeyboard()
+        if viewModel.unityMeasureID == UnityMeasure.hourly.rawValue {
+            viewModel.quantity = "0"
+        }
         if viewModel.validate() {
             if let itemID = updateItemId {
                 viewModel.callPostUpdateItemsApi(itemID: itemID) { status in
@@ -391,7 +479,7 @@ struct SupplierAddServiceView: View {
     
     //this function called when add icon button on tapped.
     func actionAddIconButton() {
-        debugPrint("action add icon button")
+        debugPrint("supplier add service: action add icon button")
         hideKeyboard()
         if viewModel.validateAddCategories() {
             viewModel.appendSelectedCategory()
@@ -402,10 +490,17 @@ struct SupplierAddServiceView: View {
     }
     //this function called when cross icon button on tapped.
     func actionCrossIconButton() {
-        debugPrint("action cross icon button")
+        debugPrint("supplier add service: action cross icon button")
+    }
+    
+    //this function called when icon edit button on tapped
+    func actionEditItemPhotoButton() {
+        //show photo picker alert
+        debugPrint("supplier add service: action edit item photo")
+        self.showPhotoPickerOption = true
     }
 }
 
 #Preview {
-    SupplierAddServiceView()
+    SupplierAddServiceView(updateItemId: .constant(nil))
 }

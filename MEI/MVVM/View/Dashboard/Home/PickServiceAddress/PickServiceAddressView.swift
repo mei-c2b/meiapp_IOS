@@ -132,6 +132,8 @@ struct PickServiceAddressView: View {
     func actionBooKForButton() {
         //navigate to
         print("action book for")
+        chooseService.bookingAddress = supplierInfo.address
+        chooseService.bookingAddressAdditionalDirection = supplierInfo.additional_direction
         viewModel.callCreateBookingsApi(chooseService: chooseService) { status in
             self.isActiveCongratulationsView = status
         }

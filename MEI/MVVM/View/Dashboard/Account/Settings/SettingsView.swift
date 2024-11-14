@@ -110,10 +110,10 @@ struct SettingsView: View {
                     .clipShape(Circle())
                     .overlay {
                         Circle()
-                            .stroke(MeiColor.red, lineWidth: 4)
+                            .stroke(MeiColor.red, lineWidth: 2)
                     }
                 VStack(alignment: .leading, spacing:2) {
-                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "John Doe" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
+                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "|" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
                            .font(MeiFontMontserrat.bold(size: 15.0))
                            .foregroundColor(MeiColor.black)
                            .lineLimit(1)
@@ -134,7 +134,12 @@ struct SettingsView: View {
         ScrollView(showsIndicators: false) {
             LazyVStack(spacing:20){
                 ForEach(Array(viewModel.settings.enumerated()), id: \.offset) { index, setting in
-                    self.setting(setting)
+                    if Prefs.shared.isSupplierAccount == false && LocalizedText.bank_account_details.localized() == setting.title {
+                    } else if Prefs.shared.isSupplierAccount == false && LocalizedText.subscription.localized() == setting.title {
+                        
+                    } else {
+                        self.setting(setting)
+                    }
                 }
             }
             .padding(.all, 20)
@@ -281,7 +286,7 @@ struct SettingsView: View {
     func actionDeteleButton() {
         //navigate to logout screen
         debugPrint("action delete button")
-        viewModel.callDeleteAccountApi { status in
+        viewModel.callDeleteAccountApi { status, message in
             if status {
 //                Prefs.shared.isAccessToken = ""
 //                Prefs.shared.isAccessTokenType = ""
@@ -297,7 +302,7 @@ struct SettingsView: View {
     func actionLoginButton() {
         //navigate to login screen
         debugPrint("action logout button")
-//        viewModel.callLogoutAccountApi { status in
+        viewModel.callLogoutAccountApi { status, message in
 //            if status {
 //                Prefs.shared.isAccessToken = ""
 //                Prefs.shared.isAccessTokenType = ""
@@ -305,7 +310,7 @@ struct SettingsView: View {
                 Prefs.resetDefaults()
                 appRootManager.currentRoot = .authentication
 //            }
-//        }
+        }
         
     }
     

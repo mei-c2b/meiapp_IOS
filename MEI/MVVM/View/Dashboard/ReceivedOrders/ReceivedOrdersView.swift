@@ -179,7 +179,8 @@ struct ReceivedOrdersView: View {
                 ZStack {
                     
                     VStack(spacing: 20.0) {
-                        Text(LocalizedText.access_waits_before_logging_in.localized())
+//                        Text(LocalizedText.access_waits_before_logging_in.localized()) //before use message
+                        Text(LocalizedText.login_required.localized())
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)
@@ -278,8 +279,6 @@ struct ReceivedOrdersView: View {
                                     .presentationDragIndicator(.visible)
                             }
                         }
-
-                        
                     }
                     .frame(height:40.0)
                     .padding(.bottom, 23.0)

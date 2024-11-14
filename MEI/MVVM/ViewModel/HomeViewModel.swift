@@ -25,14 +25,15 @@ class HomeViewModel: ObservableObject {
         return attributedString
     }
     
-    func callCategoriesApi(compilation: @escaping (_ status: Bool) -> Void) {
+    func callCategoriesApi(_ searchText: String = "", compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         Task {
-            APIServices.shared.getCategoryApi(parameters: nil) { response in
+            APIServices.shared.getCategoryApi(parameters: searchText.isEmpty ? nil : ["search_key":searchText]) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = response?.message ?? ""
                     self?.isLoading = false
                     if let responseData = response?.data {
+                        self?.selectedCategoriesIds = []
                         self?.actualCategories = responseData
                         self?.categories = responseData
                     }
@@ -59,9 +60,11 @@ class HomeViewModel: ObservableObject {
     private func filterCategory() {
         assert(searchText.isEmpty == false, "category search text is not found!")
         let text: String = searchText.removeWhitespaces()
-        let newCategories = actualCategories.compactMap({($0.name ?? "").contains(text) ? $0 : nil})
+        callCategoriesApi(text) { status in }
+       /* let newCategories = actualCategories.compactMap({($0.name ?? "").contains(text) ? $0 : nil})
         debugPrint(newCategories)
-        categories = newCategories
+        selectedCategoriesIds = []
+        categories = newCategories*/ //before use filter
     }
     
     func isSelected(_ id: String) -> Bool {

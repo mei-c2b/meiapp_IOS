@@ -54,7 +54,7 @@ struct HomeView: View {
                                                      ?
                                                      LocalizedText.hey.localized()
                                                      :
-                                                        LocalizedText.hey.localized() + ", " + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "John Doe" : Prefs.shared.isFirstName + " " + Prefs.shared.isLastName)
+                                                        LocalizedText.hey.localized() + ", " + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "" : Prefs.shared.isFirstName + " " + Prefs.shared.isLastName)
                                                 )
                                                     .font(MeiFontMontserrat.bold(size: 22.0))
                                                     .foregroundColor(MeiColor.white)

@@ -63,8 +63,8 @@ class AccountViewModel: ObservableObject {
                         Prefs.shared.isProfileImage = response?.data?.customer_image ?? ""
                     }
                     self?.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
@@ -88,8 +88,8 @@ class AccountViewModel: ObservableObject {
                         Prefs.shared.isSupplierAccount = response?.data?.is_supplier ?? false
                     }
                     self?.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false

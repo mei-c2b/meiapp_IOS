@@ -12,34 +12,60 @@ struct BankDetailsView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = BankDetailsViewModel()
     @State private var blockAddAccount: Bool = false
-    @State private var accountLinkUrl: URL?
+    @State var isNavigatedBack: Bool = false
     
     var body: some View {
         ZStack {
-            
-            if accountLinkUrl != nil {
-                WebView(url: accountLinkUrl!.absoluteString,
-                              onPageFinished: {
-                                  print("Page finished loading!")
-                              },
-                              onPageFailed: { error in
-                                  print("Failed to load page: \(error.localizedDescription)")
-                              },onBackButtonPressed: {
-                                   print("Back button pressed!")
-                                   // Call your custom function here
-                              })
+            if viewModel.accountLinkUrl != nil {
+                VStack(spacing:0) {
+                    bankDetailsHeader
+//                    WebView(url: viewModel.accountLinkUrl!.absoluteString,
+//                            onPageFinished: {
+//                        print("Page finished loading!")
+//                    },
+//                            onPageFailed: { error in
+//                        print("Failed to load page: \(error.localizedDescription)")
+//                        viewModel.accountLinkUrl = nil
+//                    },onBackButtonPressed: {
+//                        print("Back button pressed!")
+//                        viewModel.accountLinkUrl = nil
+//                        // Call your custom function here
+//                    })
+                    WebViewe(url: viewModel.accountLinkUrl!, isNavigatedBack: $isNavigatedBack)
+                                       .onChange(of: isNavigatedBack) { newValue in
+                                           if newValue {
+                                               // Perform the action when navigated back
+                                               print("User navigated back!")
+                                               // Reset the flag
+                                               if newValue == true {
+                                                   isNavigatedBack = false
+                                                   viewModel.accountLinkUrl = nil
+                                               }
+                                           }
+                                       }
+                }
             } else {
                 
                 VStack(spacing:0) {
                     bankDetailsHeader
-                    //            bankDetailsList
-                    addBankDetail
-                    Spacer()
+                    if viewModel.bankAccountDetails?.status == BankAccountStatus.complete.rawValue {
+                        bankDetailsList
+                    } else {
+//                        addBankDetail
+                        addBankDetailView
+                        Spacer()
+                            .onAppear{
+//                                actionAddBankDetail()
+                            }
+                    }
                 }
                 .task {
-                    viewModel.callStripeWebhookApi { status in
+                    viewModel.callBankAccountDetailsApi { status in
                         
                     }
+//                    viewModel.callStripeWebhookApi { status in
+//                        
+//                    }
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .didReceiveURL)) { notification in
                     if let receivedURL = notification.object as? URL {
@@ -114,20 +140,21 @@ struct BankDetailsView: View {
             VStack(spacing:0) {
                 ScrollView(showsIndicators: false) {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                        ForEach(Array(viewModel.bankDetails.enumerated()), id: \.offset) { index, bankDetail in
+//                        ForEach(Array(viewModel.bankDetails.enumerated()), id: \.offset) { index, bankDetail in
+                        ForEach(Array((viewModel.bankAccountDetails?.bank_info ?? []).enumerated()), id: \.offset) { index, bankDetail in
                             self.bankDetail(index, bankDetail)
                         }
                     }
                     .padding(EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20))
                 }
                 .onAppear() {
-                    viewModel.fetchBankDetails()
+//                    viewModel.fetchBankDetails()
                 }
                 .padding(.top, 10)
             }
     }
     
-    func bankDetail(_ index: Int,_ bankDetail: BankDetail) -> some View {
+    func bankDetail(_ index: Int,_ bankDetail: BankInfo) -> some View {
         VStack {
             HStack{
                 Text(LocalizedText.bank_details.localized())
@@ -135,7 +162,7 @@ struct BankDetailsView: View {
                     .foregroundColor(MeiColor.black)
                 Spacer()
                 Button {
-                    
+                    actionAddBankDetail()
                 } label: {
                     Image(.iconEdit)
                         .aspectRatio(contentMode: .fit)
@@ -150,13 +177,13 @@ struct BankDetailsView: View {
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
                 Spacer()
-                Text(bankDetail.isVerified ? LocalizedText.verified.localized() : LocalizedText.pending.localized())
+                Text(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? LocalizedText.pending.localized() : LocalizedText.verified.localized())
                     .font(MeiFontMontserrat.medium(size: 13))
-                    .foregroundColor(bankDetail.isVerified ? MeiColor.green : MeiColor.red)
+                    .foregroundColor(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? MeiColor.red : MeiColor.green)
             }
             VStack {
                 Spacer()
-                Text(bankDetail.account_number)
+                Text("****-****-****-"+"\(bankDetail.last_four)")
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.gray)
             }
@@ -165,6 +192,47 @@ struct BankDetailsView: View {
         .padding(14)
         .background(MeiColor.pink)
         .clipShape(RoundedCorner(radius: 20))
+    }
+    
+    var addBankDetailView: some View {
+        VStack {
+            HStack{
+                Text(LocalizedText.bank_details.localized())
+                    .font(MeiFontMontserrat.semiBold(size: 15))
+                    .foregroundColor(MeiColor.black)
+                Spacer()
+                Button {
+                    actionAddBankDetail()
+                } label: {
+                    Image(.iconEdit)
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 15, height: 15)
+                }
+                .frame(width: 36, height: 36)
+                .background(MeiColor.red)
+                .clipShape(Circle())
+            }
+            HStack{
+                Text("")
+                    .font(MeiFontMontserrat.medium(size: 13))
+                    .foregroundColor(MeiColor.gray)
+                Spacer()
+                Text(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? LocalizedText.pending.localized() : LocalizedText.verified.localized())
+                    .font(MeiFontMontserrat.medium(size: 13))
+                    .foregroundColor(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? MeiColor.red : MeiColor.green)
+            }
+            VStack {
+                Spacer()
+                Text("")
+                    .font(MeiFontMontserrat.semiBold(size: 15))
+                    .foregroundColor(MeiColor.gray)
+            }
+        }
+        .frame(height: 105)
+        .padding(14)
+        .background(MeiColor.pink)
+        .clipShape(RoundedCorner(radius: 20))
+        .padding(20)
     }
     
     //MARK: Action
@@ -180,7 +248,7 @@ struct BankDetailsView: View {
         viewModel.callCreateConnectedAccountApi { status, accountLinkUrl  in
             blockAddAccount = false
             if let linkURL: URL = accountLinkUrl {
-                self.accountLinkUrl = linkURL
+                self.viewModel.accountLinkUrl = linkURL
 //                openURL(linkURL) { accepted in
 //                    print("accepted: \(accepted)")
 //                }

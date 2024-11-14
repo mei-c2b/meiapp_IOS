@@ -346,7 +346,7 @@ struct SupplierAddInformationView: View {
                     Text(place.formattedAddress ?? "Unkown")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .onAppear{
-                            viewModel.city = place.name ?? ""
+//                            viewModel.city = place.name ?? ""
                             viewModel.latitude = place.coordinate.latitude
                             viewModel.longitude = place.coordinate.longitude
                             viewModel.address = place.formattedAddress ?? ""
@@ -354,7 +354,7 @@ struct SupplierAddInformationView: View {
                         .onChange(of: selectedPlace) { newValue in
                             if let place = newValue {
                                 viewModel.address = place.formattedAddress ?? ""
-                                viewModel.city = place.name ?? ""
+//                                viewModel.city = place.name ?? ""
                                 viewModel.latitude = place.coordinate.latitude
                                 viewModel.longitude = place.coordinate.longitude
                             }

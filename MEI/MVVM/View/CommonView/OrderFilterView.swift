@@ -14,9 +14,16 @@ struct OrderFilterView: View {
     @State private var sortbyOrderStatus: [String] = [
         OrderStatus.all.text,
         OrderStatus.pending.text,
+        OrderStatus.cancelled.text,
+        OrderStatus.confirmed.text,
         OrderStatus.accpeted.text,
         OrderStatus.userCompleted.text,
-        OrderStatus.cancelled.text
+        OrderStatus.supplierCompleted.text,
+        OrderStatus.uncomplete.text,
+        OrderStatus.uncompleteClosed.text,
+        OrderStatus.dispute.text,
+        OrderStatus.completeClosed.text,
+        OrderStatus.paymentPending.text
     ]
     @State var categoryHeight: CGFloat = 60
     @State var orderNumber: String = ""

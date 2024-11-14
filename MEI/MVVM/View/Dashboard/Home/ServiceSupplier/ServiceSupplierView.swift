@@ -170,7 +170,7 @@ struct ServiceSupplierView: View {
                 .frame(width: 20, height: 20)
                 .offset(x:-6)
                 HStack(spacing: 0) {
-                    Text(viewModel.address ?? "") //"Avenida das Flores, 730 - Bom Jardim sector 47 dk"
+                    Text(viewModel.address ?? LocalizedText.search_by_location.localized()) //"Avenida das Flores, 730 - Bom Jardim sector 47 dk"
                         .font(MeiFontMontserrat.semiBold(size: 13.0))
                         .foregroundColor(MeiColor.white)
                         .lineLimit(1)
@@ -311,7 +311,17 @@ struct ServiceSupplierView: View {
                     }
                     .padding(.all, 20)
                     if viewModel.serviceSupplier.isEmpty && !viewModel.isLoading {
+                        if viewModel.address?.isEmpty == false {
                             NoDataFoundView()
+                        } else {
+                            ZStack {
+                                Text(LocalizedText.allow_the_app_to_use_your_position_or_choose_a_location_from_the_location_icon_above.localized())
+                                    .font(MeiFontMontserrat.medium(size: 14))
+                                    .foregroundColor(MeiColor.black)
+                                    .multilineTextAlignment(.center)
+                                    .padding(.horizontal,20)
+                            }
+                        }
                     }
                 }
             }

@@ -15,6 +15,7 @@ struct MyPortfolioView: View {
     @State private var moreDataStringArray: [String] = []
     @State var placeholderCurrencySymbol: String = ""
     @Binding var supplierID: Int
+    @State var isComingFrom: ViewIdentifier?
     
     //MARK: View
     var body: some View {
@@ -80,8 +81,14 @@ struct MyPortfolioView: View {
                     .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
                 }
                 .onAppear() {
-                    viewModel.callPortfolioItemsApi(supplierID: supplierID) { status in
-                        viewModel.showAlert = !status
+                    if isComingFrom == .AccountView {
+                        viewModel.callPortfolioItemsApi { status in
+                            viewModel.showAlert = !status
+                        }
+                    } else {
+                        viewModel.callPortfolioItemsApi(supplierID: supplierID) { status in
+                            viewModel.showAlert = !status
+                        }
                     }
                 }
             }
@@ -102,10 +109,11 @@ struct MyPortfolioView: View {
 ////                        .frame(width: 46,height: 33)
 //                    }
                     ZStack {
-                        AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.categories?.first?.category_icon ?? ""))) { phase in
+//                        AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.categories?.first?.category_icon ?? ""))) { phase in // before use
+                        AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.item_image ?? ""))) { phase in
                             switch phase {
                             case .failure:
-                                Image(.placeholderPortfolio)
+                                Image("placeholder_portfolio")
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                             case .success(let image):
@@ -128,6 +136,7 @@ struct MyPortfolioView: View {
                                .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
+                               .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 1.0)
                         Text((portfolio.currency_symbol ?? placeholderCurrencySymbol)+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))

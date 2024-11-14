@@ -37,6 +37,7 @@ struct ChooseServiceView: View {
     @State private var showMintues = false
     @State private var mintuesIndex: Int? = 0
     @State private var listMintuesIndex: Int?
+    @State private var selectedColor: Color = MeiColor.lightGray
     
     
     var body: some View {
@@ -80,11 +81,13 @@ struct ChooseServiceView: View {
                 if showingAlert == true {
                     AdditionalDeliveryFeePopUpView(actionYes: {
                         self.agreeWithAdditionalFee = true
+                        self.viewModel.isDeliveryAtYourAddress = self.agreeWithAdditionalFee
                         //                    viewModel.chooseService.
                         self.showingAlert = false
                         hideKeyboard()
                     }, actionNo: {
                         self.agreeWithAdditionalFee = false
+                        self.viewModel.isDeliveryAtYourAddress = self.agreeWithAdditionalFee
                         self.showingAlert = false
                         hideKeyboard()
                     })
@@ -377,8 +380,11 @@ struct ChooseServiceView: View {
             .frame(height: 133)
             .overlay(
                 RoundedRectangle(cornerRadius: 15)
-                    .stroke(MeiColor.lightGray, lineWidth: 1)
+                    .stroke(service.isSelected ? MeiColor.red : MeiColor.lightGray, lineWidth: 1)
                 )
+            .onTapGesture {
+                viewModel.services[index].isSelected.toggle()
+            }
         }
     }
     

@@ -303,7 +303,8 @@ struct SupplierDetailsView: View {
                 Spacer().frame(height: 7)
               
                 if availability.day_on == false {
-                    Text(LocalizedText.day_off.localized())
+//                    Text(LocalizedText.day_off.localized()) // before use message
+                    Text(LocalizedText.unavailabel.localized())
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.gray)
                 } else {
@@ -593,12 +594,22 @@ struct SupplierDetailsView: View {
     
     func actionChatButton() {
         //navigate to Chat
-        self.isActiveChatView = true
+        if (Prefs.shared.isAccessToken.isEmpty == true) {
+            viewModel.errorMessage = LocalizedText.login_required.localized()
+            viewModel.showAlert = true
+        } else {
+            self.isActiveChatView = true
+        }
     }
     
     func actionBuyButton() {
        //buy service
-        self.isActiveChooseServiceView = true
+        if (Prefs.shared.isAccessToken.isEmpty == true) {
+            viewModel.errorMessage = LocalizedText.login_required.localized()
+            viewModel.showAlert = true
+        } else {
+            self.isActiveChooseServiceView = true
+        }
     }
     
     func actionBusinessInfoButton() {

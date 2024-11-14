@@ -26,7 +26,7 @@ struct SupplierPortfolioView: View {
     var body: some View {
         ZStack{
             VStack(spacing: 0) {
-                NavigationLink(destination: SupplierAddServiceView(updateItemId: updateItemId), isActive: $isActiveSupplierAddServiceView) {
+                NavigationLink(destination: SupplierAddServiceView(updateItemId: $updateItemId), isActive: $isActiveSupplierAddServiceView) {
                     EmptyView()
                 }
                 NavigationLink(destination: SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow), isActive: $isActiveSupplierSlotsScheduleView) {
@@ -149,23 +149,26 @@ struct SupplierPortfolioView: View {
             VStack(spacing: 8.0, content: {
                 HStack(spacing: 14.0) {
                     ZStack {
-                        AsyncImage(url: URL(string: ServerURL.imageUrl+(supplierService.categories?.first?.category_icon ?? ""))) { phase in
+//                        AsyncImage(url: URL(string: ServerURL.imageUrl+(supplierService.categories?.first?.category_icon ?? ""))) { phase in // before use
+                        AsyncImage(url: URL(string: ServerURL.imageUrl+(supplierService.item_image ?? ""))) { phase in
                             switch phase {
                             case .failure:
                                 Image(.placeholderPortfolio)
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
-                                    .clipShape(Circle())
+//                                    .clipShape(Circle())
                             case .success(let image):
                                 image
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
-                                    .clipShape(Circle())
+//                                    .clipShape(Circle())
                             default:
                                 ProgressView()
                             }
                         }
-                        .frame(width: 82,height: 82)
+//                        .frame(width: 82,height: 82)
+                        .frame(width: 102,height: 102)
+                        .clipShape(Circle())
                     }
                     .frame(width: 102, height: 102)
                     .overlay {

@@ -15,6 +15,7 @@ class ChooseServiceViewModel: ObservableObject {
     @Published var chooseService = ChooseServiceModel()
     @Published var selectedServiceDate: Date?
     @Published var minimumPrice: Double = 0.0
+    @Published var isDeliveryAtYourAddress: Bool = false
     
     func callSupplierServicesApi(supplierID: Int, compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
@@ -24,7 +25,16 @@ class ChooseServiceViewModel: ObservableObject {
                     self?.isLoading = false
                     self?.errorMessage = response?.message
                     if response?.statusCode == 200 {
-                        self?.services = response?.data ?? []
+                        var tempData = response?.data ?? []
+                        for i in 0..<tempData.count {
+                            if tempData[i].item_unit == UnityMeasure.quantity.text {
+                                tempData[i].selectedQuantity = 1
+                            } else if tempData[i].item_unit == UnityMeasure.hourly.text {
+                                tempData[i].hours = 0
+                                tempData[i].mintues = 30
+                            }
+                        }
+                        self?.services = tempData
                     }
                 }
                 compilation(response?.statusCode == 200)
@@ -74,11 +84,11 @@ class ChooseServiceViewModel: ObservableObject {
         if chooseService.supplierID == nil {
             errorMessage = "suppler id is required"
         } else if chooseService.totalPrice == 0.0 {
-            errorMessage = "please select one item"
-        } else if chooseService.totalPrice < minimumPrice {
-            errorMessage = "minimum price \(minimumPrice) required"
-        } else if selectedServiceDate == nil {
-            errorMessage = LocalizedText.select_a_date.localized()
+            errorMessage = LocalizedAlertText.please_select_at_least_one_item_before_proceeding.localized()
+//        } else if chooseService.totalPrice < minimumPrice { // not in use discussion with abhishek soni
+//            errorMessage = "minimum price \(minimumPrice) required"
+        } else if isDeliveryAtYourAddress == true && selectedServiceDate == nil {
+            errorMessage = LocalizedAlertText.please_select_the_booking_date.localized()
         } else {
             status = true
         }
@@ -91,16 +101,18 @@ class ChooseServiceViewModel: ObservableObject {
         var bookingItems: [BookingItem] = []
         var totalPrice: Double = 0.0
         for i in 0..<services.count {
-            if services[i].selectedQuantity > 0 {
-                let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].selectedQuantity, hours: services[i].hours, minutes: services[i].mintues)
-                bookingItems.append(item)
-                totalPrice += (item.itemPrice * Double(item.quantity))
-            } else if services[i].hours > 0 || services[i].mintues > 0 {
-                let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].item_quantity!, hours: services[i].hours, minutes: services[i].mintues)
-                
-                totalPrice += (item.itemPrice * Double(item.hours))+((item.itemPrice/60) * 30)
-                
-                bookingItems.append(item)
+            if services[i].isSelected {
+                if services[i].selectedQuantity > 0 {
+                    let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].selectedQuantity, hours: services[i].hours, minutes: services[i].mintues)
+                    bookingItems.append(item)
+                    totalPrice += (item.itemPrice * Double(item.quantity))
+                } else if services[i].hours > 0 || services[i].mintues > 0 {
+                    let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].item_quantity!, hours: services[i].hours, minutes: services[i].mintues)
+                    
+                    totalPrice += (item.itemPrice * Double(item.hours))+((item.itemPrice/60) * 30)
+                    
+                    bookingItems.append(item)
+                }
             }
         }
         chooseService.totalPrice = totalPrice

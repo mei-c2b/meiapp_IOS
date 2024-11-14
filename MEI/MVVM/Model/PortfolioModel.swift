@@ -22,6 +22,7 @@ struct PortfolioItem: Codable {
     let currency_symbol: String?
     let item_image: String?
     
+    // Custom keys
     var selectedItem: String = ""
     var showItemDropDown: Bool = false
     var selectedItemIndex: Int?
@@ -29,6 +30,7 @@ struct PortfolioItem: Codable {
     var selectedQuantityString: String = ""
     var hours: Int = 0
     var mintues: Int = 0
+    var isSelected: Bool = false
     
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -51,6 +53,7 @@ struct PortfolioItem: Codable {
         self.selectedItemIndex = nil
         self.selectedItemIndex = 0
         self.selectedQuantityString = ""
+        self.isSelected = false
     }
     
 }

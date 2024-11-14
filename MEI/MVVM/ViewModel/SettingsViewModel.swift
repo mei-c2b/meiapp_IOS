@@ -24,26 +24,45 @@ class SettingsViewModel: ObservableObject {
             Setting(title: LocalizedText.faqs.localized(), subTitle: LocalizedText.frequently_asked_questions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.privacy_policy.localized(), subTitle: LocalizedText.view_privacy_policy.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.terms_and_conditions.localized(), subTitle: LocalizedText.view_terms_and_conditions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.subscription.localized(), subTitle: LocalizedText.view_terms_and_conditions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.logout.localized(), subTitle: LocalizedText.in_case_you_want_to_switch_account.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.delete_account.localized(), subTitle: LocalizedText.delete_your_account.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false)
         ]
     }
     
-    func callLogoutAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
-        Prefs.shared.isDeviceToken = ""
-        compilation(true)
-    }
-    
-    func callDeleteAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
-        Prefs.shared.isDeviceToken = ""
-        compilation(true)
-    }
-    
-    func callLogoutApi(compilation: @escaping (_ status: Bool,_ message: String) -> Void) {
+    func callLogoutAccountApi(compilation: @escaping (_ status: Bool,_ message: String) -> Void) {
         isLoading = true
         Task {
             let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             APIServices.shared.callCreateSignup(parameters: requestDict) { response in
+                DispatchQueue.main.async {
+                    self.errorMessage = response?.message
+                    self.isLoading = false
+                }
+                if let response = response {
+                    print(response)
+                    if response.statusCode == 200 {
+                        Prefs.shared.isAccessToken = ""
+                        Prefs.shared.isAccessTokenType = ""
+                    }
+                    compilation(response.statusCode == 200 ? true : false, response.message ?? "")
+                }
+            }
+            failure: { error in
+                print(error)
+                DispatchQueue.main.async {
+                    self.errorMessage = error
+                }
+                compilation(false, error)
+            }
+        }
+    }
+    
+    func callDeleteAccountApi(compilation: @escaping (_ status: Bool,_ message: String) -> Void) {
+        isLoading = true
+        Task {
+            
+            APIServices.shared.callDeleteAccountApi { response in
                 DispatchQueue.main.async {
                     self.errorMessage = response?.message
                     self.isLoading = false

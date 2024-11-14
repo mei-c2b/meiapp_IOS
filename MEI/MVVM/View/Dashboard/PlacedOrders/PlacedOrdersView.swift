@@ -112,7 +112,7 @@ struct PlacedOrdersView: View {
                     if #available(iOS 16.4, *) {
                         OrderFilterView(
                             isSelectedID: viewModel.orderStatus?.text,
-                            orderNumber: viewModel.orderStatus?.text ?? "",
+                            orderNumber: viewModel.orderNumber ?? "",
                             orderDate: viewModel.orderDate,
                             bookingDate: viewModel.bookingDate,
                             callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
@@ -175,7 +175,8 @@ struct PlacedOrdersView: View {
                 ZStack {
                     
                     VStack(spacing: 20.0) {
-                        Text(LocalizedText.access_waits_before_logging_in.localized())
+//                        Text(LocalizedText.access_waits_before_logging_in.localized()) // before use message
+                        Text(LocalizedText.login_required.localized())
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)

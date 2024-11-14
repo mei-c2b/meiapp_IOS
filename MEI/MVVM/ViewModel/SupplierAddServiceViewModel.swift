@@ -9,6 +9,8 @@ import Foundation
 import SwiftUI
 
 class SupplierAddServiceViewModel: ObservableObject {
+    @Published var image = UIImage(named: "placeholder_add_ supplier_service2")!
+    let placeholderItem: UIImage = UIImage(named: "placeholder_add_ supplier_service2")!
     @Published var service: String = ""
 //    @Published var category: String = ""
 //    @Published var subCategory: String = ""
@@ -46,6 +48,7 @@ class SupplierAddServiceViewModel: ObservableObject {
         LocalizedText.hourly.localized(),
         LocalizedText.quantity.localized()
        ]
+    @Published var portfolioItem: PortfolioItem?
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -64,7 +67,7 @@ class SupplierAddServiceViewModel: ObservableObject {
         } else if (selectedUnityMeasure ?? "").isEmpty {
 //            focusedField = .unityMeasureField
             alertMessage = LocalizedAlertText.please_enter_select_the_unit_of_measure
-        } else if quantity.isEmpty {
+        } else if (unityMeasureID == UnityMeasure.quantity.rawValue && quantity.isEmpty) {
 //            focusedField = .unityMeasureField
             alertMessage = LocalizedAlertText.please_enter_the_quantity
         } else if price.isEmpty {
@@ -121,6 +124,7 @@ class SupplierAddServiceViewModel: ObservableObject {
                     self?.errorMessage = response?.message ?? ""
                     if response?.statusCode == 200 {
                         if let data = response?.data {
+                            self?.portfolioItem = data
                             self?.service = data.item_name ?? ""
                             self?.unityMeasureID = Int(data.item_unit != nil ? "\(data.item_unit!)" : "")
                             if let itemUnitID = Int(data.item_unit ?? "") {
@@ -149,9 +153,10 @@ class SupplierAddServiceViewModel: ObservableObject {
     func callPostItemsApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         Task {
-            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Int(price) ?? 0, category_sub_category: arrSelectedCategories))
+            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Double(price) ?? 0, category_sub_category: arrSelectedCategories))
             
-            APIServices.shared.postItemsApi(parameters: params) { response in
+            APIServices.shared.postUpdateItemsApi(itemID: 0, itemImage: placeholderItem == image ? nil : image,parameters: params) { response in
+//            APIServices.shared.postItemsApi(parameters: params) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = response?.message ?? ""
                     self?.alertMessage = response?.message ?? ""
@@ -169,11 +174,33 @@ class SupplierAddServiceViewModel: ObservableObject {
         }
     } 
     
+//    func callPostUpdateItemsApi(itemID: Int,compilation: @escaping (_ status: Bool) -> Void) {
+//        isLoading = true
+//        Task {
+//            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Int(price) ?? 0, category_sub_category: arrSelectedCategories))
+//            APIServices.shared.postUpdateItemsApi(itemID: itemID,parameters: params) { response in
+//                DispatchQueue.main.async { [weak self] in
+//                    self?.errorMessage = response?.message ?? ""
+//                    self?.alertMessage = response?.message ?? ""
+//                    self?.isLoading = false
+//                }
+//                compilation(response?.statusCode == 200)
+//            } failure: { failureMsg in
+//                DispatchQueue.main.async { [weak self] in
+//                    self?.errorMessage = failureMsg
+//                    self?.alertMessage = failureMsg
+//                    self?.isLoading = false
+//                }
+//                compilation(false)
+//            }
+//        }
+//    }
+    
     func callPostUpdateItemsApi(itemID: Int,compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         Task {
-            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Int(price) ?? 0, category_sub_category: arrSelectedCategories))
-            APIServices.shared.postUpdateItemsApi(itemID: itemID,parameters: params) { response in
+            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Double(price) ?? 0, category_sub_category: arrSelectedCategories))
+            APIServices.shared.postUpdateItemsApi(itemID: itemID, itemImage: placeholderItem == image ? nil : image,parameters: params) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = response?.message ?? ""
                     self?.alertMessage = response?.message ?? ""
@@ -209,19 +236,29 @@ class SupplierAddServiceViewModel: ObservableObject {
             var tempArr = [[String:Any]]()
             for i in 0..<(request.category_sub_category ?? []).count {
                 var tempDict = [String:Any]()
-                tempDict["category_id"] = request.category_sub_category![i].category_id
-                tempDict["category_name"] = request.category_sub_category![i].category_name
-                tempDict["sub_category_id"] = request.category_sub_category![i].sub_category_id
-                tempDict["sub_category_name"] = request.category_sub_category![i].sub_category_name
+                tempDict["category_id"] = request.category_sub_category![i].category_id!
+                tempDict["catName"] = request.category_sub_category![i].category_name!
+                tempDict["sub_category_id"] = request.category_sub_category![i].sub_category_id!
+                tempDict["subCatName"] = request.category_sub_category![i].sub_category_name!
                 tempArr.append(tempDict)
             }
-            param["category_sub_category"] = tempArr
+            // Convert the array into JSON data
+            do {
+                let jsonData = try JSONSerialization.data(withJSONObject: tempArr, options: [])
+                
+                // Convert JSON data into a UTF-8 string
+                if let jsonString = String(data: jsonData, encoding: .utf8) {
+                    print("UTF-8 String: \(jsonString)")
+                    param["category_sub_category"] = jsonString
+                }
+            } catch {
+                print("Error serializing JSON: \(error)")
+            }
         }
         param["item_name"] = request.item_name ?? ""
         param["item_unit"] = request.item_unit ?? ""
         param["item_quantity"] = request.item_quantity ?? ""
-        param["item_price"] = request.item_price ?? ""
-            
+        param["item_price"] = "\(request.item_price ?? 0)"
         return param
     }
 }

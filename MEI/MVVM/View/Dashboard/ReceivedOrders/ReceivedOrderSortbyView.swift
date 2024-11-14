@@ -73,11 +73,11 @@ struct ReceivedOrdersSortbyView: View {
                         allSortBy
                     }
                 }
-                HStack(spacing: 20.0) {
-                    sortByResetBottomButton
-                    sortByApplyBottomButton
-                }
-                .padding(20.0)
+//                HStack(spacing: 20.0) { //before use
+//                    sortByResetBottomButton
+//                    sortByApplyBottomButton
+//                }
+//                .padding(20.0)
             }
         }
     }
@@ -118,6 +118,7 @@ struct ReceivedOrdersSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = SortBy.orderNumber
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -158,6 +159,7 @@ struct ReceivedOrdersSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = SortBy.orderStatus
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -197,6 +199,7 @@ struct ReceivedOrdersSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = SortBy.orderDate
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -236,6 +239,7 @@ struct ReceivedOrdersSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = SortBy.bookingDate
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -275,6 +279,7 @@ struct ReceivedOrdersSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = SortBy.customerName
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -314,6 +319,7 @@ struct ReceivedOrdersSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = SortBy.amount
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()

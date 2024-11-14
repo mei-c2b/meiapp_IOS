@@ -16,7 +16,7 @@ class ForgotPasswordViewModel: ObservableObject {
         Task {
             isLoading = true
 //            let params = CreateForgotPasswordRequest(email: email)
-            let requestDict = ["email": email]
+            let requestDict = ["email": email, "language_id": Prefs.shared.isSelectedAppLanguage.id]
             
             APIServices.shared.callCreateForgotPassword(parameters: requestDict) { response in
                 DispatchQueue.main.async {

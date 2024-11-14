@@ -15,3 +15,14 @@ struct LoginModel: Codable {
     var last_name: String?
     var user_id: Int
 }
+//"access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRhdmlkMkB5b3BtYWlsLmNvbSIsInN0YXR1cyI6IkFwcHJvdmVkIiwiZXhwIjoxNzMyMTA1OTI2fQ.puVgUtFYmntr1CSbOJWsifmhvBZyFbxDvKSBwL8UjrQ",
+// "token_type": "bearer",
+// "first_name": "Davinder",
+// "last_name": "Kumar",
+// "send_push_notification": true,
+// "user_id": 6,
+// "profile_img": "static/users/profile_ae2d15c2-e7f5-480e-95aa-0521e705b5da.png",
+// "currency_id": 18,
+// "currency_code": "INR",
+// "currency_symbol": "₹",
+// "address_country": "India"

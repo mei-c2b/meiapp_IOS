@@ -102,3 +102,58 @@ class WebViewDelegate: NSObject, WKNavigationDelegate {
         }
     }
 }
+
+
+import SwiftUI
+import WebKit
+
+struct WebViewe: UIViewRepresentable {
+    let url: URL
+    @Binding var isNavigatedBack: Bool // This will be used to detect the back navigation
+    
+    func makeUIView(context: Context) -> WKWebView {
+        let webView = WKWebView()
+        webView.navigationDelegate = context.coordinator
+        return webView
+    }
+
+    func updateUIView(_ uiView: WKWebView, context: Context) {
+        let request = URLRequest(url: url)
+        uiView.load(request)
+    }
+    
+    func makeCoordinator() -> Coordinator {
+        return Coordinator(isNavigatedBack: $isNavigatedBack)
+    }
+    
+    class Coordinator: NSObject, WKNavigationDelegate {
+        @Binding var isNavigatedBack: Bool
+
+        init(isNavigatedBack: Binding<Bool>) {
+            _isNavigatedBack = isNavigatedBack
+        }
+        
+        // Corrected method name
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            // This method is called when the web page finishes loading
+            print("Web page loaded successfully.")
+        }
+        
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            print("Failed to load page: \(error.localizedDescription)")
+        }
+
+        func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            print("Web view started loading...")
+        }
+
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            print("Web view started committed navigation.")
+            // Check if the web view is navigating back
+            if WebViewCallbackKey.stripeReturn == (webView.url?.absoluteString.suffix(WebViewCallbackKey.stripeReturn.count) ?? "") {
+                self.isNavigatedBack = true
+            }
+        }
+        
+    }
+}
