@@ -7,15 +7,16 @@
 
 import SwiftUI
 import Photos
-import UIKit
-
+    
 struct SupplierAddBusinessInformationView: View {
     
     //MARK: Property
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @StateObject var viewModel = SupplierAddBusinessInformationViewModel()
     @State private var showingAlert = false
     @State private var isActiveSupplierPortfolioView = false
+    @State private var isActiveSelectNationality = false
 //    @State private var selectedImage: UIImage? = nil
     @State private var showImagePicker = false
     @State private var showOrgannizationImagePicker = false
@@ -34,6 +35,13 @@ struct SupplierAddBusinessInformationView: View {
     @State var isPersonalInfoFlow: Bool = false
     @State var countryName: String = ""
     
+    @State var nationality: String?
+    @State var nationalityIndex: Int?
+    @State var selectionNationalityString: [String] = []
+    @State private var isLoaded: Bool = false
+    @State private var isSave: Bool = false
+    @State private var isNext: Bool = false
+    
     //MARK: View
     var body: some View {
         //ContentView
@@ -42,6 +50,9 @@ struct SupplierAddBusinessInformationView: View {
                 NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
                     EmptyView()
                 }
+            }
+            NavigationLink(destination: SelectNationality(selectionOption: $selectionNationalityString, selectedOption: $nationality, tag: $nationalityIndex), isActive: $isActiveSelectNationality) {
+                EmptyView()
             }
             VStack {
                 supplierAddInfoView
@@ -52,18 +63,36 @@ struct SupplierAddBusinessInformationView: View {
                 supplierNextBottomButton
             }
             .task {
-//                viewModel.callCountriesApi { status in
-                viewModel.callNationalitiesApi { status in
-                    showingAlert = !status
-                    viewModel.callDocumentTypeApi { status in
-                        showingAlert = !status
-                        viewModel.callPersonalizeUserInfoApi { status in
-                            showingAlert = !status
-                            viewModel.callOrganizationsApi(countryName: countryName, previousSelectedID: viewModel.organizationId) { status in
-                                showingAlert = !status
+                if isLoaded == false {
+                    isLoaded = true
+                    //                viewModel.callCountriesApi { status in
+                    viewModel.callNationalitiesApi { statusNationalities in
+                        //                    showingAlert = !statusNationalities
+                        DispatchQueue.main.async {
+                            selectionNationalityString = viewModel.selectionNationalityString
+                            nationality = viewModel.nationality
+                            nationalityIndex = viewModel.nationalityIndex
+                        }
+                        viewModel.callDocumentTypeApi { statusDocument in
+                            //                        showingAlert = !statusDocument
+                            viewModel.callPersonalizeUserInfoApi { statusPersonalizeUser in
+                                //                            showingAlert = !statusPersonalizeUser
+                                viewModel.callOrganizationsApi(countryName: countryName, previousSelectedID: viewModel.organizationId) { statusOrganizations in
+                                    //                                showingAlert = !statusOrganizations
+                                    if !statusOrganizations || !statusPersonalizeUser || !statusDocument || !statusNationalities {
+                                        showingAlert = true
+                                    }
+                                }
                             }
                         }
                     }
+                }
+            }
+            .onAppear{
+                if isLoaded {
+                    viewModel.selectionNationalityString = selectionNationalityString
+                    viewModel.nationality = nationality
+                    viewModel.nationalityIndex = nationalityIndex
                 }
             }
             .onTapGesture {
@@ -77,8 +106,7 @@ struct SupplierAddBusinessInformationView: View {
     }
     
     var supplierAddInfoView: some View {
-        VStack {
-            HStack(spacing: 20) {
+        HStack(spacing: 0.0) {
                 Button {
                     actionBackButton()
                 } label: {
@@ -89,21 +117,16 @@ struct SupplierAddBusinessInformationView: View {
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Spacer()
+              
                 Text(LocalizedText.add_information.localized())
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
-                    .padding(.horizontal, 20)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.trailing, 20)
                     .lineLimit(1)
-                Spacer()
-               Spacer()
-                    .frame(width: 20)
-                
             }
-            .frame(height: 21)
-            .padding(20)
-        }
-        .frame(height: 61)
+            .padding(.horizontal,20)
+            .frame(height: 61)
     }
     
     var supplierAddInfoTextFields: some View {
@@ -129,20 +152,14 @@ struct SupplierAddBusinessInformationView: View {
                                         title: LocalizedText.information.localized().uppercased(),
                                         text: $viewModel.information,
                                         placeholder: LocalizedText.add_something_about_you_and_your_experience.localized(),
-                                        isInputActive: _isInformationFocused
+                                        isInputActive: _isInformationFocused,
+                                        characterLimit: 250
                         )
                         .id(Field.informationField)
                         .frame(height: 108)
                         .onTapGesture { isInformationFocused = true; scrollViewProxy?.scrollTo(Field.informationField) }
                         //nationality
-                        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.localized().uppercased(),selectionOption: $viewModel.selectionNationalityString, selectedOption: $viewModel.nationality, tag: $viewModel.nationalityIndex)
-                        .id(Field.nationalityField)
-                        .onChange(of: viewModel.nationality) { newValue in
-                            viewModel.clearOrganization()
-                            viewModel.callOrganizationsApi(countryName: countryName) { status in
-                                showingAlert = !status
-                            }
-                        }
+                        nationalityTextField
                         //document_type
                         TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.localized().uppercased(),selectionOption: $viewModel.selectionDocumentTypeString, selectedOption: $viewModel.documentType, tag: $viewModel.documentTypeIndex)
                         .id(Field.documentTypeField)
@@ -153,21 +170,39 @@ struct SupplierAddBusinessInformationView: View {
                         
                         
                         //organization
-                        HStack(spacing: 10.0) {
-                            TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
+                        VStack {
+                            HStack(spacing: 10.0) {
+                                TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
+//                                if viewModel.organization != nil {
+//                                    VStack(spacing: 0.0) {
+//                                        Spacer()
+//                                        Button {
+//                                            actionRemoveOrganizationButton()
+//                                        } label: {
+//                                            Image("icon_close2")
+//                                                .frame(width: 44, height: 44)
+//                                                .aspectRatio(contentMode: .fit)
+//                                        }
+//                                        .frame(width: 44,height: 44)
+//                                        .background(LinearGradient.buttonGradient)
+//                                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+//                                    }
+//                                }
+                            }
                             if viewModel.organization != nil {
-                                VStack(spacing: 0.0) {
+                                HStack {
                                     Spacer()
                                     Button {
-                                     actionRemoveOrganizationButton()
+                                        actionRemoveOrganizationButton()
                                     } label: {
-                                        Image("icon_close2")
-                                            .frame(width: 44, height: 44)
-                                            .aspectRatio(contentMode: .fit)
+                                        ZStack {
+                                            Image("delete")
+                                                .tint(.white)
+                                                .frame(width: 20, height: 20)
+                                                .aspectRatio(contentMode: .fit)
+                                        }
+                                        .frame(width: 22,height: 22)
                                     }
-                                    .frame(width: 44,height: 44)
-                                    .background(LinearGradient.buttonGradient)
-                                    .clipShape(RoundedRectangle(cornerRadius: 7.0))
                                 }
                             }
                         }
@@ -203,6 +238,80 @@ struct SupplierAddBusinessInformationView: View {
         }
         
     }
+    
+    private var nationalityTextField: some View {   //Nationality Textfield
+        
+//        TextFieldDropDownView(titleIcon: Image(.iconNationality),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.nationality.localized().uppercased(),userIntrection: false, selectionOption: $viewModel.selectionNationalityString, selectedOption: $viewModel.nationality, tag: $viewModel.nationalityIndex)
+//            .onTapGesture {
+//                isActiveSelectNationality = true
+//            }
+//        .id(Field.nationalityField)
+//        .onChange(of: viewModel.nationality) { newValue in
+//            viewModel.clearOrganization()
+//            viewModel.callOrganizationsApi(countryName: countryName) { status in
+//                showingAlert = !status
+//            }
+//        }
+        
+        VStack(spacing: 6.0) {
+            HStack {
+                Image(.iconNationality)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16.0, height: 16.0)
+                Text(LocalizedText.nationality.localized().uppercased())
+                    .font(MeiFontMontserrat.bold(size: 14.0))
+                Spacer()
+            }
+            
+            HStack(spacing: 10.0) {
+                HStack(spacing: 14.0) {
+                    if viewModel.nationality?.isEmpty == false {
+                        Text(viewModel.nationality!)
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .lineLimit(1)
+                    } else {
+                        Text(LocalizedText.__Select__.localized())
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .foregroundStyle(Color(uiColor: .gray))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    Spacer()
+                    Image(.iconDown)
+                        .renderingMode(.template)
+                        .aspectRatio(contentMode: .fit)
+//                        .tint(Color.gray)
+                        .foregroundStyle(Color.gray)
+                        .frame(width: 9, height: 4)
+                        .rotationEffect(Angle(degrees: 0))
+                }
+                .padding(.horizontal, 14.0)
+                .frame(height: 48.0)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                        .padding(.all, 1)
+                )
+                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                .onTapGesture {
+                    isNationalityFocused = true
+                    scrollViewProxy?.scrollTo(Field.nationalityField);
+                    hideKeyboard()
+                    isActiveSelectNationality = true;
+                }
+//                .onChange(of: viewModel.nationality) { newValue in
+//                    viewModel.clearOrganization()
+//                    viewModel.callOrganizationsApi(countryName: countryName) { status in
+//                        showingAlert = !status
+//                    }
+//                }
+            }
+        }
+        .padding(0)
+        .id(Field.nationalityField)
+    }
+    
     private var documentTextField: some View {   //Document Textfield
         VStack(spacing: 6.0) {
             HStack {
@@ -219,6 +328,7 @@ struct SupplierAddBusinessInformationView: View {
                     Text(viewModel.document)
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .lineLimit(1)
                 } else {
                     Text(LocalizedText.upload_photo___.localized())
                         .font(MeiFontMontserrat.medium(size: 13.0))
@@ -322,52 +432,70 @@ struct SupplierAddBusinessInformationView: View {
                     .font(MeiFontMontserrat.bold(size: 14.0))
                 Spacer()
             }
-            HStack(spacing: 10.0) {
-                HStack(spacing: 14.0) {
-                    if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
-                        Text(viewModel.organizationDocument)
-                            .font(MeiFontMontserrat.medium(size: 13.0))
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    } else {
-                        Text(LocalizedText.upload_photo___.localized())
-                            .font(MeiFontMontserrat.medium(size: 13.0))
-                            .foregroundStyle(Color(uiColor: .placeholderText))
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                }
-                .padding(.horizontal, 14.0)
-                .frame(height: 48.0)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
-                        .padding(.all, 1)
-                )
-                .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
-                .onTapGesture { isOrganizationDocumentFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocumentField); showOrgannizationImagePicker.toggle(); hideKeyboard() }
-                .sheet(isPresented: $showOrgannizationImagePicker) {
-                    //                CustomCropPickerView(selectedImage: $viewModel.selectedOrganizationDocument)
-                    
-                    FixImageCropPicker(image: $viewModel.selectedOrganizationDocument, cropSize: CGSize(width: 300, height: 300)) { croppedImage in
-                        if let croppedImage = croppedImage {
-                            self.viewModel.selectedOrganizationDocument = croppedImage
-                            self.viewModel.organizationDocument = croppedImage.description
+            VStack{
+                HStack(spacing: 10.0) {
+                    HStack(spacing: 14.0) {
+                        if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
+                            Text(viewModel.organizationDocument)
+                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .lineLimit(1)
+                        } else {
+                            Text(LocalizedText.upload_photo___.localized())
+                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                .foregroundStyle(Color(uiColor: .placeholderText))
+                                .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                    }.id(viewModel.selectedOrganizationDocument)
+                    }
+                    .padding(.horizontal, 14.0)
+                    .frame(height: 48.0)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                            .padding(.all, 1)
+                    )
+                    .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                    .onTapGesture { isOrganizationDocumentFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocumentField); showOrgannizationImagePicker.toggle(); hideKeyboard() }
+                    .sheet(isPresented: $showOrgannizationImagePicker) {
+                        //                CustomCropPickerView(selectedImage: $viewModel.selectedOrganizationDocument)
+                        
+                        FixImageCropPicker(image: $viewModel.selectedOrganizationDocument, cropSize: CGSize(width: 300, height: 300)) { croppedImage in
+                            if let croppedImage = croppedImage {
+                                self.viewModel.selectedOrganizationDocument = croppedImage
+                                self.viewModel.organizationDocument = croppedImage.description
+                            }
+                        }.id(viewModel.selectedOrganizationDocument)
+                    }
+//                    if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
+//                        Button {
+//                            actionRemoveOrganizationDocumentButton()
+//                        } label: {
+//                            Image("icon_close2")
+//                                .frame(width: 44, height: 44)
+//                                .aspectRatio(contentMode: .fit)
+//                        }
+//                        .frame(width: 44,height: 44)
+//                        .background(LinearGradient.buttonGradient)
+//                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+//                    }
                 }
                 if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
-                    Button {
-                        actionRemoveOrganizationDocumentButton()
-                    } label: {
-                        Image("icon_close2")
-                            .frame(width: 44, height: 44)
-                            .aspectRatio(contentMode: .fit)
+                    HStack {
+                        Spacer()
+                        Button {
+                            actionRemoveOrganizationDocumentButton()
+                        } label: {
+                            ZStack {
+                                Image("delete")
+                                    .tint(.white)
+                                    .frame(width: 32, height: 32)
+                                    .aspectRatio(contentMode: .fit)
+                            }
+                            .frame(width: 22,height: 22)
+                        }
                     }
-                    .frame(width: 44,height: 44)
-                    .background(LinearGradient.buttonGradient)
-                    .clipShape(RoundedRectangle(cornerRadius: 7.0))
                 }
             }
-           
         }
         .padding(0)
         .id(Field.organizationDocumentField)
@@ -408,7 +536,19 @@ struct SupplierAddBusinessInformationView: View {
             .background(LinearGradient.buttonGradient)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
             .alert(isPresented: $showingAlert) {
-                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
+                    if isPersonalInfoFlow && isSave {
+                        if appRootManager.currentRoot == .dashboard {
+                            appRootManager.currentRoot = .showDashboard
+                        } else {
+                            appRootManager.currentRoot = .dashboard
+                        }
+                    } else if isNext {
+                        if isSave == false && isNext == true {
+                            self.isActiveSupplierPortfolioView = true
+                        }
+                    }
+                })
             }
             .padding(20.0)
     }
@@ -427,8 +567,17 @@ struct SupplierAddBusinessInformationView: View {
         hideKeyboard()
         if viewModel.validate() {
             viewModel.callSupplierAddInformationApi { status in
-                showingAlert = !status
-                self.isActiveSupplierPortfolioView = status
+                if status {
+                    isSave = false
+                    isNext = true
+                } else {
+                    isSave = false
+                    isNext = false
+                }
+                showingAlert = status
+//                if status {
+//                    self.isActiveSupplierPortfolioView = true
+//                }
             }
         } else {
             showingAlert = true
@@ -440,6 +589,13 @@ struct SupplierAddBusinessInformationView: View {
         hideKeyboard()
         if viewModel.validate() {
             viewModel.callSupplierAddInformationApi { status in
+                if status {
+                    isSave = true
+                    isNext = false
+                } else {
+                    isSave = false
+                    isNext = false
+                }
                 showingAlert = true
             }
         } else {

@@ -19,6 +19,7 @@ class EditAccountViewModel: ObservableObject {
     @Published var apartmentzone: String = ""
     @Published var additionalDirection: String = ""
     @Published var city: String = ""
+    @Published var addressCountry: String = ""
     
     @Published var latitude: Double = 0.0
     @Published var longitude: Double = 0.0
@@ -84,39 +85,53 @@ class EditAccountViewModel: ObservableObject {
     }
     
     func callEditAccountApi(compilation: @escaping (_ status: Bool) -> Void) {
-        if userInfoChanged() {
-            callUpdateUserApi { status in
-                compilation(status)
+        Task{
+            if userInfoChanged() {
+                callUpdateUserApi { status in
+                    DispatchQueue.main.async {
+                        compilation(status)
+                    }
+                }
+            } else {
+                DispatchQueue.main.async {
+                    compilation(true)
+                }
             }
-        } else {
-            compilation(true)
         }
     }
 
     private func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
-        isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: "\(latitude)", longitude: "\(longitude)")
-        let reqestDict = updateUserParams(request: params)
-        
-        let img = UIImage(named: "placeholder_profile")! == image ? nil : image
-        
-        APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: img) { response in
-//        APIServices().callUpdateUser(parameters: reqestDict) { response in
-            DispatchQueue.main.async { [self] in
-                isLoading = false
-                errorMessage = response?.message ?? ""
-                alertMessage = response?.message ?? ""
-            }
-            compilation(response?.statusCode == 200)
-        } failure: { error in
-            DispatchQueue.main.async { [self] in
-                isLoading = false
-                errorMessage = error
-                alertMessage = error
-            }
-            compilation(false)
+        DispatchQueue.main.async {
+            self.isLoading = true
         }
-    } 
+        Task {
+            let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: "\(latitude)", longitude: "\(longitude)", address_country: addressCountry)
+            let reqestDict = updateUserParams(request: params)
+            
+            let img = UIImage(named: "placeholder_profile")! == image ? nil : image
+            
+            APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: img) { response in
+                //        APIServices().callUpdateUser(parameters: reqestDict) { response in
+                DispatchQueue.main.async { [self] in
+                    isLoading = false
+                    errorMessage = response?.message ?? ""
+                    alertMessage = response?.message ?? ""
+                }
+                DispatchQueue.main.async {
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async { [self] in
+                    isLoading = false
+                    errorMessage = error
+                    alertMessage = error
+                }
+                DispatchQueue.main.async {
+                    compilation(false)
+                }
+            }
+        }
+    }
     
     //Request
      private func updateUserParams(request: CreateUpdateUserRequest) -> [String:Any] {
@@ -131,37 +146,44 @@ class EditAccountViewModel: ObservableObject {
          param["city"] = request.city
          param["latitude"] = request.latitude
          param["longitude"] = request.longitude
+         param["address_country"] = request.address_country
          return param
      }
     
     func callProfileApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        APIServices().callProfile() { response in
-            DispatchQueue.main.async { [self] in
-                isLoading = false
-                userInfo = response?.data
-                errorMessage = response?.message ?? ""
-                alertMessage = response?.message ?? ""
-                firstName = response?.data?.first_name ?? Prefs.shared.isFirstName
-                lastName = response?.data?.last_name ?? Prefs.shared.isLastName
-                genderIndex = Int("\(response?.data?.gender ?? "")")//getTagByGender(response?.data?.gender)
-                gender = getGenderByTag(genderIndex)
-                companyName = response?.data?.company_name ?? ""
-                address = response?.data?.address ?? ""
-                apartmentzone = response?.data?.apartment_zone ?? ""
-                additionalDirection = response?.data?.additional_direction ?? ""
-                latitude = Double(response?.data?.latitude ?? "") ?? 0.0
-                longitude = Double(response?.data?.longitude ?? "") ?? 0.0
-                city = response?.data?.city ?? ""
+        Task {
+            APIServices().callProfile() { response in
+                DispatchQueue.main.async { [self] in
+                    isLoading = false
+                    userInfo = response?.data
+                    errorMessage = response?.message ?? ""
+                    alertMessage = response?.message ?? ""
+                    firstName = response?.data?.first_name ?? Prefs.shared.isFirstName
+                    lastName = response?.data?.last_name ?? Prefs.shared.isLastName
+                    genderIndex = Int("\(response?.data?.gender ?? "")")//getTagByGender(response?.data?.gender)
+                    gender = getGenderByTag(genderIndex)
+                    companyName = response?.data?.company_name ?? ""
+                    address = response?.data?.address ?? ""
+                    apartmentzone = response?.data?.apartment_zone ?? ""
+                    additionalDirection = response?.data?.additional_direction ?? ""
+                    latitude = Double(response?.data?.latitude ?? "") ?? 0.0
+                    longitude = Double(response?.data?.longitude ?? "") ?? 0.0
+                    city = response?.data?.city ?? ""
+                }
+                DispatchQueue.main.async {
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { error in
+                DispatchQueue.main.async { [self] in
+                    isLoading = false
+                    errorMessage = error
+                    alertMessage = error
+                }
+                DispatchQueue.main.async {
+                    compilation(false)
+                }
             }
-            compilation(response?.statusCode == 200)
-        } failure: { error in
-            DispatchQueue.main.async { [self] in
-                isLoading = false
-                errorMessage = error
-                alertMessage = error
-            }
-            compilation(false)
         }
     }
     

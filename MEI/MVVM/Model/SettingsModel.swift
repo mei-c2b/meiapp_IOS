@@ -24,3 +24,17 @@ struct Setting {
     }
    
 }
+
+
+struct UpdateSupplierStripeModel : Codable {
+    let user_id: Int?
+    let status: String?
+    let stripe_account_id: String?
+    let stripe_verification_status: String?
+    var updated_at: String?
+    var rejection_reason: String?
+    var id: Int?
+    var stripe_bank_account_id: String?
+    var created_at: String?
+    var deleted_at: String?
+}

@@ -15,6 +15,11 @@ class SupplierPortfolioViewModel: ObservableObject {
     @Published var deleteItemIndex: Int?
     @Published var deleteItemID: Int?
     
+    deinit {
+           print("SupplierPortfolioViewModel has been deallocated")
+       }
+    
+    
     func callPortfolioItemsApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         Task {

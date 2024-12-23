@@ -39,6 +39,13 @@ class SupplierAddServiceViewModel: ObservableObject {
     @Published var selectionSubCategoriesString: [String] = []
     @Published var selectionSubCategories: [SubCategory] = []
     
+    
+    @Published var selectedMeasurmentUnit: String?
+    @Published var selectedMeasurmentUnitIndex: Int?
+    @Published var selectedMeasurmentUnitID: Int?
+    @Published var arrMeasurmentUnitsString: [String] = []
+    @Published var arrMeasurmentUnits: [MeasurementUnit] = []
+    
     @Published var categories: [Category] = []
     
     
@@ -54,10 +61,11 @@ class SupplierAddServiceViewModel: ObservableObject {
         var isValid: Bool = false
         if service.isEmpty {
 //            focusedField = .serviceField
-            alertMessage = LocalizedAlertText.please_enter_the_item_name
+            alertMessage = LocalizedAlertText.please_enter_the_item_name.localized()
         } else if arrSelectedCategories.count == 0 {
             //            focusedField = .categoryField
-            alertMessage = LocalizedAlertText.please_add_category_plus_icon_on_tapped
+            alertMessage = LocalizedAlertText.please_select_category
+//            alertMessage = LocalizedAlertText.please_add_category_plus_icon_on_tapped.localized()
 //        } else if category.isEmpty {
 ////            focusedField = .categoryField
 //            alertMessage = LocalizedAlertText.please_select_category
@@ -66,13 +74,16 @@ class SupplierAddServiceViewModel: ObservableObject {
 //            alertMessage = LocalizedAlertText.please_select_subcategory
         } else if (selectedUnityMeasure ?? "").isEmpty {
 //            focusedField = .unityMeasureField
-            alertMessage = LocalizedAlertText.please_enter_select_the_unit_of_measure
+            alertMessage = LocalizedAlertText.please_enter_select_the_unit_of_selling.localized()
         } else if (unityMeasureID == UnityMeasure.quantity.rawValue && quantity.isEmpty) {
 //            focusedField = .unityMeasureField
-            alertMessage = LocalizedAlertText.please_enter_the_quantity
+            alertMessage = LocalizedAlertText.please_enter_the_quantity.localized()
+        } else if (unityMeasureID == UnityMeasure.quantity.rawValue && selectedMeasurmentUnitID == nil) {
+//            focusedField = .unityMeasureField
+            alertMessage = LocalizedAlertText.please_enter_select_the_unit_of_measure.localized()
         } else if price.isEmpty {
 //            focusedField = .priceField
-            alertMessage = LocalizedAlertText.please_enter_the_price
+            alertMessage = LocalizedAlertText.please_enter_the_price.localized()
         } else {
             isValid = true
         }
@@ -94,7 +105,8 @@ class SupplierAddServiceViewModel: ObservableObject {
     func callCategoriesApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         Task {
-            APIServices.shared.getCategoryApi(parameters: nil) { response in
+            APIServices.shared.getCategoryApi(parameters: nil, requestId: "supplier add service category api") { response in
+//            APIServices.shared.getCategoryApi(parameters: nil) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = response?.message ?? ""
                     self?.alertMessage = response?.message ?? ""
@@ -135,6 +147,13 @@ class SupplierAddServiceViewModel: ObservableObject {
                             self?.price = data.item_price != nil ? "\(data.item_price!)" : ""
                             self?.arrSelectedCategories = data.categories ?? []
                             self?.arrSelectedCategoriesString = (data.categories ?? []).map({ ("\($0.category_name ?? "") | \($0.sub_category_name ?? "")") })
+                            
+                         
+                            
+                            if let itemMeasurementID = data.measurement_id {
+                                self?.selectedMeasurmentUnitID = itemMeasurementID
+                                self?.selectedMeasurmentUnit = data.measurement_title
+                            }
                         }
                     }
                 }
@@ -153,7 +172,7 @@ class SupplierAddServiceViewModel: ObservableObject {
     func callPostItemsApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         Task {
-            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Double(price) ?? 0, category_sub_category: arrSelectedCategories))
+            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Double(price) ?? 0, category_sub_category: arrSelectedCategories, measurement_id: selectedMeasurmentUnitID))
             
             APIServices.shared.postUpdateItemsApi(itemID: 0, itemImage: placeholderItem == image ? nil : image,parameters: params) { response in
 //            APIServices.shared.postItemsApi(parameters: params) { response in
@@ -199,7 +218,7 @@ class SupplierAddServiceViewModel: ObservableObject {
     func callPostUpdateItemsApi(itemID: Int,compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
         Task {
-            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Double(price) ?? 0, category_sub_category: arrSelectedCategories))
+            let params = itemsParams(request: CreateItemsRequest(item_name: service, item_unit: "\(unityMeasureID ?? 0)", item_quantity: Int(quantity), item_price: Double(price) ?? 0, category_sub_category: arrSelectedCategories, measurement_id: selectedMeasurmentUnitID))
             APIServices.shared.postUpdateItemsApi(itemID: itemID, itemImage: placeholderItem == image ? nil : image,parameters: params) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = response?.message ?? ""
@@ -214,6 +233,31 @@ class SupplierAddServiceViewModel: ObservableObject {
                     self?.isLoading = false
                 }
                 compilation(false)
+            }
+        }
+    }
+    
+    func getMeasurementUnit(compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
+        Task {
+            APIServices.shared.getMeasurementUnitsApi() { response in
+                DispatchQueue.main.async { [weak self] in
+                    self?.errorMessage = response?.message ?? ""
+                    self?.alertMessage = response?.message ?? ""
+                    self?.isLoading = false
+                    if let data = response?.data {
+                        self?.arrMeasurmentUnits = data
+                        self?.arrMeasurmentUnitsString = data.map({ ("\($0.title ?? "")") })
+                    }
+                    compilation(response?.statusCode == 200)
+                }
+            } failure: { failureMsg in
+                DispatchQueue.main.async { [weak self] in
+                    self?.errorMessage = failureMsg
+                    self?.alertMessage = failureMsg
+                    self?.isLoading = false
+                    compilation(false)
+                }
             }
         }
     }
@@ -259,8 +303,15 @@ class SupplierAddServiceViewModel: ObservableObject {
         param["item_unit"] = request.item_unit ?? ""
         param["item_quantity"] = request.item_quantity ?? ""
         param["item_price"] = "\(request.item_price ?? 0)"
+        param["measurement_id"] = request.measurement_id ?? 0
         return param
     }
+    
+    func cancelCategoryApi() {
+        APIManager.shared.cancelRequest(withRequestId: "supplier add service category api")
+    }
+    
+ 
 }
 
 extension SupplierAddServiceViewModel {
@@ -320,6 +371,13 @@ extension SupplierAddServiceViewModel {
                 selectionSubCategoriesString = selectionSubCategories.map({ $0.name ?? ""})
             }
         }
+    }
+    
+    private func updateMeasurementUnit() {
+//        if let subCategory: [SubCategory] = selectionCategories.compactMap({ $0.id == id ? $0.sub_categories : nil }).first {
+//            selectionSubCategories = subCategory
+//            selectionSubCategoriesString = selectionSubCategories.map({ $0.name ?? ""})
+//        }
     }
 }
 

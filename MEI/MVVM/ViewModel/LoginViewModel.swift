@@ -58,26 +58,27 @@ class LoginViewModel: ObservableObject {
 //            ["fcm_token": "testv", "username": "h@g.com", "password": "Testgshs", "time_zone": "asia/kolkata", "language_id": "1", "ip_address": "0.0.0.0", "device_type": "iOS"]
             
             APIServices.shared.callCreateLogin(parameters: requestDict) { response in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = response?.message
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = response?.message
                     if response?.statusCode == 200 {
                         if let data = response?.data {
-                            Prefs.shared.isEmail = self.email.lowercased()
+                            Prefs.shared.isEmail = self?.email.lowercased() ?? ""
                             Prefs.shared.isUserID = data.user_id
                             Prefs.shared.isFirstName = data.first_name ?? ""
                             Prefs.shared.isLastName = data.last_name ?? ""
                             Prefs.shared.isAccessToken = data.access_token
                             Prefs.shared.isAccessTokenType = data.token_type
                             Prefs.shared.isSendPushNotification = data.send_push_notification ?? false
+                            Prefs.shared.isCurrencySymbol = data.currency_symbol ?? ""
                         }
                     }
                 }
                 compilation(response?.statusCode == 200)
             } failure: { error in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = error
+                DispatchQueue.main.async { [weak self] in
+                    self?.isLoading = false
+                    self?.errorMessage = error
                 }
                 compilation(false)
             }

@@ -7,6 +7,8 @@
 
 import SwiftUI
 import SwiftUITooltip
+import Stripe
+import StripePaymentSheet
 
 struct PlacedOrderDetailsView: View {
     @Environment(\.dismiss) var dismiss
@@ -28,26 +30,52 @@ struct PlacedOrderDetailsView: View {
     @State var isShowDemo: Bool = true
     @Binding var orderID: Int
     
+    //Stripe property
+    @State private var paymentSheet: PaymentSheet? = nil
+    @State private var isPaymentSheetPresented: Bool = false
+    @State private var isPaymentComplete: Bool = false
+    //- alert stripe
+    @State private var alertOnlinePayment: Bool = false
+    @State private var isActiveOnlinePaymentPopUpView: Bool = false
+    @State private var alertCompleteOnlinePayment: Bool = false
+    
+    //reviews screen
+    @State private var isActiveSupplierReviewView: Bool = false
+    @State private var orderSupplierID: Int = -1
+    @State private var orderBookingID: Int = -1
+    @State private var orderBookingNo: String = ""
+    
+    @State var participant: ChatList?
+    
     var body: some View {
         ZStack {
             VStack(spacing:0) {
-                NavigationLink(destination: ChatView(participant: .constant(ChatList(conversation_id: -1, status: "", created_at: "", user_name: "", profile_img: "", user_id: viewModel.orderDetails.supplier_id, last_message: nil))), isActive: $isActiveChatView) {
+                // user_id or participate_id use for place order detail open chat = supplier_user_id
+                NavigationLink(destination: ChatView(participant: $participant), isActive: $isActiveChatView) {
                     EmptyView()
                 }
-                NavigationLink(destination: RaiseDisputeView(onSubmit: {
-//                    self.demoOrderStatus = 7
-//                    self.demoStatusUpdate()
-                }), isActive: $isActiveRaiseDisputeView) {
+                NavigationLink(destination: RaiseDisputeView(bookingID: $orderBookingID, orderBookingNo: $orderBookingNo)
+//                               (onSubmit: {
+//                    viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+//                })
+                               , isActive: $isActiveRaiseDisputeView) {
                     EmptyView()
                 }
-                NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, onAddReview: { isReview in
-                    if isReview == true {
-                        self.isReviewPosted = true
-//                        self.demoStatusUpdate()
+                NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, reviewAdded: $isReviewPosted), isActive: $isActiveRatingView) {
+//                NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, onAddReview: { isReview in
+//                    if isReview == true {
+//                        self.isReviewPosted = true
+////                        self.demoStatusUpdate()
+//                    }
+//                }), isActive: $isActiveRatingView) {
+                    EmptyView()
+                }
+                if orderSupplierID != -1 {
+                    NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: $orderSupplierID), isActive: $isActiveSupplierReviewView){
+                        EmptyView()
                     }
-                }), isActive: $isActiveRatingView) {
-                    EmptyView()
                 }
+                
                 placedOrderHeader
                 ScrollViewReader { proxy in
                     ScrollView {
@@ -59,37 +87,63 @@ struct PlacedOrderDetailsView: View {
                             placedOrderSummary
                             if viewModel.orderDetails.payment_mode != PaymentMode.offline.text || orderStatus == .cancelled {
                                 placedOrderPriceAdjustments
+                            } else
+                            if orderStatus != .pending {
+                                placedOrderPriceAdjustments
                             }
-                            placedOrderDelivery
-                            placedOrderPaymentMode
+                            VStack(spacing:0.0) {
+                                placedOrderDelivery
+                                placedOrderPaymentMode
+                            }
                             placedOrderAdditionalInformation
-                            VStack(spacing:20) {
-                              
-                                if orderStatus == .pending {
-                                    placedOrderCancelOrder
-                                } else if orderStatus == .paymentPending {
-                                    placedOrderPayOnlineOrder
-                                    placedOrderCancelOrder
-                                } else if orderStatus == .complete  {
-                                    
-                                } else if orderStatus == .confirmed || orderStatus == .accpeted || orderStatus == .supplierCompleted {
-                                    placedOrderCompleteThisOrder
-                                    placedOrderNotCompleted
-                                } else if orderStatus == .uncomplete {
-                                    if viewModel.orderDetails.is_review_posted {
-                                        placedOrderReviewPosted
-                                    } else {
-                                        placedOrderAddReview
-                                    }
-                                    placedOrderRaiseDispute
-                                } else if orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted || orderStatus == .dispute {
-                                    if viewModel.orderDetails.is_review_posted {
-                                        placedOrderReviewPosted
-                                    } else {
-                                        placedOrderAddReview
-                                    }
-                                }
-                            }.padding(.horizontal,20)
+                            if orderStatus == .confirmed || orderStatus == .supplierCompleted {
+                                onlinePaymentStatusInfo
+                            }
+//                            VStack(spacing:20) {
+//                                if orderStatus == .pending {
+//                                    placedOrderCancelOrder
+//                                } else if orderStatus == .cancelled {
+//                                    if viewModel.orderDetails.is_customer_review_posted {
+//                                        placedOrderReviewPosted
+//                                    } else {
+//                                        placedOrderAddReview
+//                                    }
+//                                } else if orderStatus == .accpeted && viewModel.orderDetails.is_cancel_active {
+//                                    placedOrderCancelOrder
+//                                } else if orderStatus == .supplierCompleted {
+//                                    placedOrderCompleteThisOrder
+//                                    placedOrderNotCompleted
+//                                } else if orderStatus == .userCompleted {
+//                                    if viewModel.orderDetails.is_customer_review_posted {
+//                                        placedOrderReviewPosted
+//                                    } else {
+//                                        placedOrderAddReview
+//                                    }
+//                                } else if orderStatus == .rejected {
+//
+//                                } else if orderStatus == .paymentPending {
+//                                    placedOrderPayOnlineOrder
+//                                    placedOrderCancelOrder
+//                                } else if orderStatus == .complete  {
+//
+//                                } else if orderStatus == .confirmed || orderStatus == .accpeted || orderStatus == .supplierCompleted {
+//                                    placedOrderCompleteThisOrder
+//                                    placedOrderNotCompleted
+//                                } else if orderStatus == .uncomplete {
+//                                    if viewModel.orderDetails.is_review_posted {
+//                                        placedOrderReviewPosted
+//                                    } else {
+//                                        placedOrderAddReview
+//                                    }
+//                                    placedOrderRaiseDispute
+//                                } else if orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted || orderStatus == .dispute {
+//                                    if viewModel.orderDetails.is_review_posted {
+//                                        placedOrderReviewPosted
+//                                    } else {
+//                                        placedOrderAddReview
+//                                    }
+//                                }
+//                            }.padding(.horizontal,20)
                             
                             Spacer()
 //                            VStack(spacing:20) {
@@ -125,100 +179,88 @@ struct PlacedOrderDetailsView: View {
 //                        self.demoStatusUpdate()
                     }
                 }
-//                VStack(spacing:20) {
-//                    if demoOrderStatus == 0 {
-//                        placedOrderCancelOrder
-//                    } else if demoOrderStatus == 1 {
-//                        if isRequestOnlinePayment {
-//                            placedOrderPayOnlineOrder
-//                        }
-//                        placedOrderCancelOrder
-//                    } else if demoOrderStatus == 2  {
-//                        placedOrderCompleteThisOrder
-//                        placedOrderNotCompleted
-//                    } else if demoOrderStatus == 6 {
-//                        if isReviewPosted {
-//                            placedOrderReviewPosted
-//                        } else {
-//                            placedOrderAddReview
-//                        }
-//                        placedOrderRaiseDispute
-//                    } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
-//                        if isReviewPosted {
-//                            placedOrderReviewPosted
-//                        } else {
-//                            placedOrderAddReview
-//                        }
-//                    }
-//                }.padding(.all,20)
+                VStack(spacing:20) {
+                    @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
+                    if orderStatus == .pending && viewModel.orderDetails.is_cancel_active {
+                        placedOrderCancelOrder
+                    } else if orderStatus == .cancelled {
+                        if viewModel.orderDetails.is_customer_review_posted {
+                            placedOrderReviewPosted
+                        } else {
+                            placedOrderAddReview
+                        }
+                    } else if orderStatus == .accpeted && viewModel.orderDetails.is_cancel_active {
+                        placedOrderCancelOrder
+                    } else if orderStatus == .supplierCompleted {
+                        placedOrderCompleteThisOrder
+                        placedOrderNotCompleted
+                    } else if orderStatus == .userCompleted {
+                        if viewModel.orderDetails.is_customer_review_posted {
+                            placedOrderReviewPosted
+                        } else {
+                            placedOrderAddReview
+                        }
+                    } else if orderStatus == .rejected {
+                        
+                    } else if orderStatus == .paymentPending {
+                        placedOrderPayOnlineOrder
+                        if viewModel.orderDetails.is_cancel_active {
+                            placedOrderCancelOrder
+                        }
+                    } else if orderStatus == .complete  {
+                        
+                    } else if orderStatus == .confirmed {
+                        placedOrderCancelOrder
+                    } else if orderStatus == .confirmed || orderStatus == .accpeted || orderStatus == .supplierCompleted {
+                        placedOrderCompleteThisOrder
+                        placedOrderNotCompleted
+                    } else if orderStatus == .dispute {
+                        
+                    } else if orderStatus == .uncomplete {
+                        if viewModel.orderDetails.is_review_posted {
+                            placedOrderReviewPosted
+                        } else {
+                            placedOrderAddReview
+                        }
+                        if viewModel.orderDetails.payment_mode.lowercased() == PaymentMode.online.rawValue.lowercased() {
+                            placedOrderRaiseDispute
+                        }
+                    } else if orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted {
+                        if viewModel.orderDetails.is_review_posted {
+                            placedOrderReviewPosted
+                        } else {
+                            placedOrderAddReview
+                        }
+                    }
+                }.padding(.horizontal,20)
+                .padding(.vertical,20)
             }
             .task {
-                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in
+                    print("order supplier id before update: \(orderSupplierID)")
+                    orderSupplierID = viewModel.orderDetails.supplier_id
+                    print("order supplier id after update: \(orderSupplierID)")
+                    print("order booking id before update: \(orderBookingID)")
+                    orderBookingID = viewModel.orderDetails.id
+                    print("order booking id after update: \(orderBookingID)")
+                    print("order booking no id before update: \(orderBookingNo)")
+                    orderBookingNo = viewModel.orderDetails.order_number
+                    print("order booking no id after update: \(orderBookingNo)")
+                }
             }
             .navigationBarHidden(true)
             .overlay {
+                if isActiveOnlinePaymentPopUpView == true {
+                    OnlinePaymentPopUpView {
+                        isActiveOnlinePaymentPopUpView = false
+                        fetchClientSecret()
+                    } actionNo: {
+                        isActiveOnlinePaymentPopUpView = false
+                    }
+                }
                 if showingAlertRequestOnlinePayment == true {
                     additionalDeliveryFeeAlert
                 }
-                //            demoPlacedOrder
-                //            if isShowDemo == true {
-                //                VStack {
-                //                    HStack {
-                //                        Spacer()
-                //                        VStack {
-                //                            Button(action: {
-                //                                if demoOrderStatus == 0 {
-                //                                    self.demoOrderStatus = 1
-                //                                    self.isRequestOnlinePayment = true
-                //                                    self.demoStatusUpdate()
-                //                                } else if demoOrderStatus == 1 {
-                //                                    self.demoOrderStatus = 2
-                //                                    self.demoStatusUpdate()
-                //                                }
-                //                            }) {
-                //                                if demoOrderStatus == 0 {
-                //                                    Text("Supplier: Accpet Order with online payment")
-                //                                } else {
-                //                                    Text("Supplier: completed this order")
-                //                                }
-                //                            }
-                //                            Button(action: {
-                //                                if demoOrderStatus == 0 {
-                //                                    self.demoOrderStatus = 1
-                //                                    self.demoStatusUpdate()
-                //                                    self.isShowDemo = false
-                //                                    self.isShowDemo = true
-                //                                } else if demoOrderStatus == 1 {
-                //                                    self.demoOrderStatus = 4
-                //                                    self.demoStatusUpdate()
-                //                                }
-                //                            }) {
-                //                                if demoOrderStatus == 0 {
-                //                                    Text("Supplier: Accpet Order")
-                //                                } else {
-                //                                    Text("Supplier: Cancel order")
-                //                                }
-                //                            }
-                //                            if demoOrderStatus == 0 {
-                //                                Button(action: {
-                //                                    self.demoOrderStatus = 3
-                //                                    self.demoStatusUpdate()
-                //                                }) {
-                //                                    Text("Supplier: Reject Order")
-                //                                }
-                //                            }
-                //                        }
-                //                    }
-                //                    Spacer()
-                //                }
-                //                .onAppear {
-                //                    DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
-                //                        self.isShowDemo = false
-                //                    }
-                //                }
-                //            } else {
-                //                EmptyView()
-                //            }
                 
                 if showingAlertRaiseDisputePopUpView {
                     RaiseDisputePopUpView(actionYes: {
@@ -286,13 +328,17 @@ struct PlacedOrderDetailsView: View {
                         .font(MeiFontMontserrat.bold(size: 14))
                         .foregroundColor(MeiColor.black)
                     Spacer()
-                    HStack(spacing:4){
-                        Image(.iconFilledStar)
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 11, height: 11)
-                        Text("\(viewModel.orderDetails.rating)".underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.gray))
-                            .font(MeiFontMontserrat.medium(size: 13))
-                            .foregroundColor(MeiColor.gray)
+                    Button(action: {
+                        isActiveSupplierReviewView.toggle()
+                    }) {
+                        HStack(spacing:4){
+                            Image(.iconFilledStar)
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 11, height: 11)
+                            Text("\(viewModel.orderDetails.rating)".underline(font: MeiFontMontserrat.medium(size: 13), underlineStyle: .single, color: MeiColor.gray))
+                                .font(MeiFontMontserrat.medium(size: 13))
+                                .foregroundColor(MeiColor.gray)
+                        }
                     }
                 }
                 VStack(alignment:.leading,spacing:10){
@@ -342,7 +388,7 @@ struct PlacedOrderDetailsView: View {
         VStack(alignment:.leading,spacing:0) {
             VStack(alignment:.leading,spacing:18) {
                 HStack(alignment:.top,spacing:10){
-                    Image(.iconDocument)
+                    Image("icon_order")
                         .renderingMode(.template)
                         .foregroundColor(MeiColor.red)
                         .aspectRatio(contentMode: .fit)
@@ -444,7 +490,8 @@ struct PlacedOrderDetailsView: View {
                 Text("\(order.item_name)")
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.black)
-                Text((order.item_unit == UnityMeasure.quantity.text) ? "\(LocalizedText.qty.localized()): \(order.quantity)" : "\(LocalizedText.service_time.localized()): \("\(order.hours):\(order.minutes)".formattedServiceTime) ")
+//                Text((order.item_unit == UnityMeasure.quantity.text) ? "\(LocalizedText.qty.localized()): \(order.quantity)" : "\(LocalizedText.service_time.localized()): \("\(order.hours):\(order.minutes)".formattedServiceTime) ") //in figma UI formate
+                Text((order.item_unit == UnityMeasure.quantity.text) ? "\(LocalizedText.ordered_quantity_colon.localized()) \(order.quantity)" : "\(LocalizedText.service_time.localized()): \(order.hours):\(order.minutes) \(LocalizedText.hourly.localized())") // android app formate
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
             }
@@ -477,13 +524,13 @@ struct PlacedOrderDetailsView: View {
                     
             }
             .tooltip(self.toolTipDeliveryInfo, config: viewModel.tooltipConfig) {
-                Text(LocalizedText.delivery_is_not_required_for_this_order.localized())
+                Text(viewModel.orderDetails.is_delivery ? LocalizedText.delivery_is_required_for_this_order.localized() : LocalizedText.delivery_is_not_required_for_this_order.localized())
                     .font(MeiFontMontserrat.medium(size: 8))
                     .foregroundColor(MeiColor.gray)
                     .frame(width: 80)
             }
             .offset(x:5)
-            Text(LocalizedText.no.localized())
+            Text(viewModel.orderDetails.is_delivery ? LocalizedText.yes.localized() : LocalizedText.no.localized())
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
                 .padding(.leading,4)
@@ -498,10 +545,15 @@ struct PlacedOrderDetailsView: View {
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
             Spacer()
-            Text(viewModel.orderDetails.payment_mode)
+            Text(PaymentMode(rawValue: viewModel.orderDetails.payment_mode)?.textMessage ?? "")
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
                 .padding(.leading,4)
+        }
+        .alert(isPresented: $alertCompleteOnlinePayment) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(LocalizedText.a_temporary_hold_has_been_placed_on_your_funds_you_have_4_days_to_contest_or_request_your_money_back.localized()), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+            })
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 20)
@@ -516,12 +568,30 @@ struct PlacedOrderDetailsView: View {
             Text(LocalizedText.additional_information_.localized())
                 .font(MeiFontMontserrat.bold(size: 15))
                 .foregroundColor(MeiColor.black)
-            Text(viewModel.orderDetails.booking_additional_information)
+            Text(viewModel.orderDetails.booking_additional_information.isEmpty ? "N/A" : viewModel.orderDetails.booking_additional_information)
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
         }
         .padding(.horizontal, 20)
     }
+    
+    var onlinePaymentStatusInfo: some View {
+        HStack(alignment: .top, spacing: 5.0) {
+            Image(.iconInfo2)
+                .resizable()
+                .renderingMode(.template)
+                .foregroundColor(MeiColor.red)
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 14, height: 14)
+                .padding(.top,5.0)
+            Text(LocalizedText.a_temporary_hold_has_been_placed_on_your_funds_on.localized() + "\(viewModel.orderDetails.order_date_time.formattedHoldDate) " + LocalizedText.you_have_four_days_from_this_date_to_contest_or_request_your_money_back.localized())
+                .font(MeiFontMontserrat.semiBold(size: 12))
+                .foregroundColor(MeiColor.red)
+            Spacer()
+        }
+        .padding(.horizontal,20.0)
+    }
+    
     var placedOrderReason: some View {
         VStack(alignment: .leading,spacing:10) {
             Rectangle()
@@ -588,6 +658,11 @@ struct PlacedOrderDetailsView: View {
                 .frame(maxWidth: .infinity)
                 .contentShape(Rectangle())
         }
+        .alert(isPresented: $alertOnlinePayment) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(LocalizedText.you_are_up_to_make_an_online_payment.localized()), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                isActiveOnlinePaymentPopUpView = true
+            })
+        }
         .frame(maxWidth: .infinity)
         .frame(height: 50)
         .background(LinearGradient.buttonGradient)
@@ -642,10 +717,10 @@ struct PlacedOrderDetailsView: View {
     
     var placedOrderPriceAdjustments: some View {
         VStack(alignment:.leading,spacing:10) {
-            Text(LocalizedText.price_adjustments.localized())
+            Text(LocalizedText.price_adjustments_colon.localized())
                 .font(MeiFontMontserrat.semiBold(size: 15))
                 .foregroundColor(MeiColor.black)
-                VStack(alignment:.leading,spacing:18) {
+                VStack(alignment:.leading,spacing:10) {
                     HStack(alignment:.top,spacing:10){
                         Text(LocalizedText.additional_fee_colon.localized())
                             .font(MeiFontMontserrat.medium(size: 13))
@@ -675,7 +750,7 @@ struct PlacedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("\(viewModel.orderDetails.additional_fee_reason)")
+                        Text("\(viewModel.orderDetails.additional_fee_reason.isEmpty ? "N/A" : viewModel.orderDetails.additional_fee_reason)")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                             .multilineTextAlignment(.trailing)
@@ -752,6 +827,108 @@ struct PlacedOrderDetailsView: View {
         })
     }
     
+    var testStripePaymeny: some View {
+        VStack {
+                   Text("Payment Example")
+                       .font(.largeTitle)
+                       .padding()
+
+                   Button("Pay Now") {
+                       // Step 1: Fetch client secret from your backend
+                       fetchClientSecret()
+                   }
+                   .padding()
+                   .disabled(paymentSheet != nil)
+
+                   if isPaymentComplete {
+                       Text("Payment Successful!")
+                           .foregroundColor(.green)
+                   }
+               }
+               .onAppear {
+                   // Stripe initialization
+                   StripeAPI.defaultPublishableKey = Constant.StripePublishingKey
+               }
+    }
+//
+    func fetchClientSecret() {
+
+        //--------- Use this if payment-intent coming from backend
+        DispatchQueue.main.async {
+            var configuration = PaymentSheet.Configuration()
+//            configuration.merchantDisplayName = "MEI test stripe Payment"
+            //Configure shipping details and address
+//            let address = PaymentSheet.Address(city: "San Francisco", country: "US", line1: "123 Main St", postalCode: "94105", state: "CA")
+//           let shippingDetails = PaymentSheet.ShippingDetails(
+//               name: "Jane Doe",
+//               address: address
+//           )
+//           configuration.shippingDetails = shippingDetails
+            self.paymentSheet = PaymentSheet(paymentIntentClientSecret: viewModel.orderDetails.payment_intent, configuration: configuration)
+            self.presentPaymentSheet()
+        }
+        //________
+
+        /* //-- other vise use this for payment-intent
+          let url = URL(string: "https://your-backend.com/create-payment-intent")!  // Replace with your backend URL
+          var request = URLRequest(url: url)
+          request.httpMethod = "POST"
+          request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+          let body: [String: Any] = ["amount": 5000]  // Example amount in cents (i.e. $50.00)
+          request.httpBody = try? JSONSerialization.data(withJSONObject: body)
+
+          let task = URLSession.shared.dataTask(with: request) { data, response, error in
+              guard let data = data, error == nil else {
+                  print("Failed to fetch client secret: \(error?.localizedDescription ?? "")")
+                  return
+              }
+
+              let decoder = JSONDecoder()
+              if let response = try? decoder.decode([String: String].self, from: data),
+                 let clientSecret = response["clientSecret"] {
+
+                  // Step 2: Initialize PaymentSheet with the fetched client secret
+                  DispatchQueue.main.async {
+                      var configuration = PaymentSheet.Configuration()
+                      configuration.merchantDisplayName = "MEI test stripe Payment"  // Customize with your company name
+                      configuration.shippingDetails = (name: "Jane Doe", address: Address(line1: "123 Main St", city: "San Francisco", state: "CA", postalCode: "94105", country: "US"))
+
+                      // Initialize PaymentSheet with clientSecret and configuration
+                      self.paymentSheet = PaymentSheet(paymentIntentClientSecret: clientSecret, configuration: configuration)
+                      self.presentPaymentSheet()
+                  }
+              } else {
+                  print("Invalid response from backend")
+              }
+          }
+          task.resume()
+        */
+      }
+
+      func presentPaymentSheet() {
+          // Step 3: Present PaymentSheet
+          paymentSheet?.present(from: UIApplication.shared.windows.first!.rootViewController!) { paymentResult in
+              switch paymentResult {
+              case .completed:
+                  // Payment succeeded
+                  self.isPaymentComplete = true
+                  print("Payment complete")
+                  viewModel.updateOrderDetail(orderID: orderID, status: .confirmed) { status in
+                      if status {
+                          alertCompleteOnlinePayment = true
+//                          viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+                      }
+                  }
+              case .failed(let error):
+                  // Payment failed
+                  print("Payment failed: \(error.localizedDescription)")
+              case .canceled:
+                  // Payment canceled
+                  print("Payment canceled")
+              }
+          }
+      }
+    
     //MARK: Action
     
     //this function called when back button on tapped
@@ -762,6 +939,7 @@ struct PlacedOrderDetailsView: View {
     }
     
     func actionChatButton() {
+        participant = ChatList(conversation_id: -1, created_at: "", last_message: nil, profile_img: "", status: "", user_id: viewModel.orderDetails.supplier_user_id, user_name: "")
         self.isActiveChatView = true
     }
     
@@ -769,30 +947,46 @@ struct PlacedOrderDetailsView: View {
 //        self.ispayedOnlinePayment = true
 //        self.demoStatusUpdate()
 //        self.isShowDemo = true
-        viewModel.updateOrderDetail(orderID: orderID, status: .complete) { status in }
+        alertOnlinePayment = true
     }
     
     func actionCompleteThisOrderButton() {
 //        self.demoOrderStatus = 8
 //        self.demoStatusUpdate()
-        viewModel.updateOrderDetail(orderID: orderID, status: .userCompleted) { status in }
+        viewModel.updateOrderDetail(orderID: orderID, status: .userCompleted) { status in
+            if status {
+                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+            }
+        }
     }
     
     func actionCancelOrderButton() {
 //        self.demoOrderStatus = 9
 //        self.demoStatusUpdate()
-        viewModel.updateOrderDetail(orderID: orderID, status: .cancelled) { status in }
+        viewModel.updateOrderDetail(orderID: orderID, status: .cancelled) { status in
+            if status {
+                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+            }
+        }
     }
     
     func actionOrderRaiseDisputeButton() {
-//        self.showingAlertRaiseDisputePopUpView = true
-        viewModel.updateOrderDetail(orderID: orderID, status: .dispute) { status in }
+        self.showingAlertRaiseDisputePopUpView = true
+//        viewModel.updateOrderDetail(orderID: orderID, status: .dispute) { status in
+//            if status {
+//                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+//            }
+//        }
     }
     
     func actionOrderNotCompletedButton() {
 //        self.demoOrderStatus = 6
 //        self.demoStatusUpdate()
-        viewModel.updateOrderDetail(orderID: orderID, status: .uncomplete) { status in }
+        viewModel.updateOrderDetail(orderID: orderID, status: .uncomplete) { status in
+            if status {
+                viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+            }
+        }
     }
     
     func actionAddReviewButton() {
@@ -803,3 +997,4 @@ struct PlacedOrderDetailsView: View {
 #Preview {
     PlacedOrderDetailsView(orderID: .constant(-1))
 }
+

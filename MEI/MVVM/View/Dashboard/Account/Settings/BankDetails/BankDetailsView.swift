@@ -48,11 +48,18 @@ struct BankDetailsView: View {
                 
                 VStack(spacing:0) {
                     bankDetailsHeader
-                    if viewModel.bankAccountDetails?.status == BankAccountStatus.complete.rawValue {
-                        bankDetailsList
+                    if viewModel.bankAccountDetails?.status.isEmpty == false {
+                        
+                        if let bankInfo: BankInfo = viewModel.bankAccountDetails?.bank_info.first {
+                            self.bankDetail(0, bankInfo)
+                                .padding(EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20))
+                        }
+                        Spacer()
+//                    if viewModel.bankAccountDetails?.status == BankAccountStatus.complete.rawValue {
+//                        bankDetailsList
                     } else {
 //                        addBankDetail
-                        addBankDetailView
+//                        addBankDetailView
                         Spacer()
                             .onAppear{
 //                                actionAddBankDetail()
@@ -179,11 +186,12 @@ struct BankDetailsView: View {
                 Spacer()
                 Text(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? LocalizedText.pending.localized() : LocalizedText.verified.localized())
                     .font(MeiFontMontserrat.medium(size: 13))
-                    .foregroundColor(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? MeiColor.red : MeiColor.green)
+//                    .foregroundColor(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? MeiColor.red : MeiColor.green)
+                    .foregroundColor(MeiColor.green)
             }
             VStack {
                 Spacer()
-                Text("****-****-****-"+"\(bankDetail.last_four)")
+                Text("**** **** "+"\(bankDetail.last_four)")
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.gray)
             }
@@ -219,7 +227,8 @@ struct BankDetailsView: View {
                 Spacer()
                 Text(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? LocalizedText.pending.localized() : LocalizedText.verified.localized())
                     .font(MeiFontMontserrat.medium(size: 13))
-                    .foregroundColor(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? MeiColor.red : MeiColor.green)
+//                    .foregroundColor(viewModel.bankAccountDetails?.status == BankAccountStatus.pending.rawValue ? MeiColor.red : MeiColor.green)
+                    .foregroundColor(MeiColor.green)
             }
             VStack {
                 Spacer()

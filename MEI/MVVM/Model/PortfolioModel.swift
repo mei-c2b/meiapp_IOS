@@ -21,6 +21,8 @@ struct PortfolioItem: Codable {
     let currency_code: String?
     let currency_symbol: String?
     let item_image: String?
+    let measurement_id: Int?
+    let measurement_title: String?
     
     // Custom keys
     var selectedItem: String = ""
@@ -47,6 +49,8 @@ struct PortfolioItem: Codable {
         self.currency_code = try container.decodeIfPresent(String.self, forKey: .currency_code)
         self.currency_symbol = try container.decodeIfPresent(String.self, forKey: .currency_symbol)
         self.item_image = try container.decodeIfPresent(String.self, forKey: .item_image)
+        self.measurement_id = try container.decodeIfPresent(Int.self, forKey: .measurement_id)
+        self.measurement_title = try container.decodeIfPresent(String.self, forKey: .measurement_title)
         //custom keys to control dropdown for choose service
         self.selectedItem = ""
         self.showItemDropDown = false
@@ -66,3 +70,7 @@ struct PortfolioItemCategories: Codable {
     let sub_category_name: String?
 }
 
+struct MeasurementUnit: Codable {
+    let id : Int?
+    let title : String?
+}

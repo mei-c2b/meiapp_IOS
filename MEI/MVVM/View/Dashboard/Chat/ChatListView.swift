@@ -19,11 +19,11 @@ struct ChatListView: View {
     
     //MARK: View
     var body: some View {
-        if networkMonitor.isConnected {
+//        if networkMonitor.isConnected {
             mainView
-        } else {
-            NoNetworkView()
-        }
+//        } else {
+//            NoNetworkView()
+//        }
     }
     
     var mainView: some View {
@@ -198,7 +198,8 @@ struct ChatListView: View {
                         case .success(let image):
                             image
                                 .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .scaledToFit()
+                                .aspectRatio(contentMode: .fill)
                         default:
                             ProgressView()
                         }
@@ -209,16 +210,26 @@ struct ChatListView: View {
                         .shadow(color: MeiColor.black.opacity(0.25), radius: 4, x: 0, y: 1)
                     VStack(spacing:5.0) {
                         HStack {
-                            Text(chat.user_name)
+                            Text(chat.user_name.isEmpty ? LocalizedText.anonymous_user : chat.user_name)
                                 .font(MeiFontMontserrat.semiBold(size: 15))
                                 .lineLimit(1)
                             Spacer()
                         }
                         HStack(spacing:2) {
-                            Text(chat.last_message?.body ?? "")
-                                .font(MeiFontMontserrat.medium(size: 13))
-                                .foregroundStyle(MeiColor.gray)
-                                .lineLimit(2)
+                            if chat.last_message?.body.isEmpty == false {
+                                
+                                Text(chat.last_message?.body ?? "") // before use
+                                //                            Text(chat.last_message)
+                                    .font(MeiFontMontserrat.medium(size: 13))
+                                    .foregroundStyle(MeiColor.gray)
+                                    .lineLimit(2)
+                            } else if chat.last_message?.attach_doc.isEmpty == false {
+                                Image("chat_doc_placeholder")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 20,height: 20)
+                            }
                             Spacer()
                         }
                         HStack(alignment:.top,spacing:2) {

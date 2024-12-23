@@ -83,13 +83,12 @@ class SelectAppLanguageViewModel: ObservableObject {
             }
         failure: { error in
 //            print(error)
-            DispatchQueue.main.async {
-                self.errorMessage = error
-                self.isLoading = false
+                DispatchQueue.main.async {
+                    self.errorMessage = error
+                    self.isLoading = false
+                    compilation(false)
+                }
             }
-
-            compilation(false)
-        }
         }
     }
     
@@ -105,21 +104,24 @@ class SelectAppLanguageViewModel: ObservableObject {
     }
     
     func callUpdateLanguageApi(languageID: Int, compilation: @escaping (_ status: Bool) -> Void) {
-        isLoading = true
+        DispatchQueue.main.async {
+            self.isLoading = true
+        }
         Task {
             APIServices.shared.callUpdateLanguage(languageID: languageID) { response in
                 DispatchQueue.main.async {
                     self.errorMessage = response?.message
                     self.isLoading = false
+                    compilation(response?.statusCode == 200 ? true : false)
                 }
-                compilation(response?.statusCode == 200 ? true : false)
             }
             failure: { error in
                 print(error)
                 DispatchQueue.main.async {
                     self.errorMessage = error
+                    self.isLoading = false
+                    compilation(false)
                 }
-                compilation(false)
             }
         }
     }  

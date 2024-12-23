@@ -43,6 +43,7 @@ struct UserInfoModel: Codable {
     let supplier_user_id: Int?
     let supplier_user_status: String?
     let supplier_user_status_reason: String?
+    let company_name: String?
     
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -83,5 +84,48 @@ struct UserInfoModel: Codable {
         self.supplier_user_id = try container.decodeIfPresent(Int.self, forKey: .supplier_user_id)
         self.supplier_user_status = try container.decodeIfPresent(String.self, forKey: .supplier_user_status)
         self.supplier_user_status_reason = try container.decodeIfPresent(String.self, forKey: .supplier_user_status_reason)
+        self.company_name = try container.decodeIfPresent(String?.self, forKey: .company_name) ?? ""
     }
+    
+    init() {
+        self.first_name = ""
+        self.last_name = ""
+        self.about = ""
+        self.supplier_status = ""
+        self.is_supplier = false
+        self.total_items = 0
+        self.total_review_as_customer = 0
+        self.total_review_as_supplier = 0
+        self.portfolio_items = []
+        self.review_as_supplier = []
+        self.review_as_customer = []
+        self.supplier_schedules = []
+        self.user_status = ""
+        self.status_reason = ""
+        self.address = ""
+        self.city = ""
+        self.apartment_zone = ""
+        self.additional_direction = ""
+        self.supplier_image = ""
+        self.is_customer_profile_completed = false
+        self.total_average_reviews = 0.0
+//        self.min_price = try container.decodeIfPresent(Double.self, forKey: .min_price)
+//        self.max_price = try container.decodeIfPresent(Double.self, forKey: .max_price)
+        self.min_price = 0.0
+        self.max_price = 0.0
+        self.supplier_nationality_flag = ""
+        
+        self.currency_code = ""
+        self.currency_id = 0
+        self.currency_symbol = ""
+        self.customer_image = ""
+        self.customer_nationality_flag = ""
+        self.latitude = 0.0
+        self.longitude = 0.0
+        self.supplier_user_id = 0
+        self.supplier_user_status = ""
+        self.supplier_user_status_reason = ""
+        self.company_name = ""
+    }
+    
 }

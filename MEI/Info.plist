@@ -12,6 +12,18 @@
 			</array>
 		</dict>
 	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>googlechromes</string>
+		<string>comgooglemaps</string>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSDocumentFolderUsageDescription</key>
+	<string>We need access to your documents for file picking.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Montserrat-SemiBold.ttf</string>
@@ -21,5 +33,14 @@
 		<string>Montserrat-Regular.ttf</string>
 		<string>Montserrat-ExtraBold.ttf</string>
 	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>NSDocumentsUsageDescription</key>
+	<string>This app requires access to your documents for reading and writing files.</string>
 </dict>
 </plist>

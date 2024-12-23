@@ -12,8 +12,9 @@ struct RatingView: View {
     @StateObject private var viewModel = RatingViewModel()
     @State var isSupplier: Bool
     @Binding var orderID: Int
+    @Binding var reviewAdded: Bool
     
-    var onAddReview: ((Bool) -> Void)?
+//    var onAddReview: ((Bool) -> Void)?
     
     var body: some View {
         ZStack {
@@ -34,9 +35,14 @@ struct RatingView: View {
                                 .foregroundColor(MeiColor.black)
                             Spacer().frame(height: 13)
                             HStack {
-                                RatingsView(value: viewModel.rating, spacing: 7, starSize: 24) { value in
-                                    viewModel.rating = value
-                                }
+//                                RatingsView(value: viewModel.rating, spacing: 7, starSize: 24) { value in
+//                                    DispatchQueue.main.async {
+//                                        viewModel.rating = value
+//                                    }
+//                                }
+                                TomRatingView(rating: $viewModel.rating, starSize: 24, starSpacing: 7)
+                                    .padding(.top, 20)
+                                
                             }.frame(height: 23)
                             Spacer().frame(height: 50)
                             TextEditorFieldView(text: $viewModel.textReview,placeholder: LocalizedText.your_review.localized())
@@ -132,7 +138,8 @@ struct RatingView: View {
         print("action post review button")
         if viewModel.validate() {
             viewModel.createReview(isSupplier: isSupplier, orderID: orderID) { status in
-                self.onAddReview?(status)
+//                self.onAddReview?(status)
+                self.reviewAdded = status
                 self.dismiss()
             }
         }

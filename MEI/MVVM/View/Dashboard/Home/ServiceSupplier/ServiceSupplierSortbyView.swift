@@ -58,11 +58,11 @@ struct ServiceSupplierSortbyView: View {
                         allSortBy
                     }
                 }
-                HStack(spacing: 20.0) {
-                    sortByResetBottomButton
-                    sortByApplyBottomButton
-                }
-                .padding(20.0)
+//                HStack(spacing: 20.0) {
+//                    sortByResetBottomButton
+//                    sortByApplyBottomButton
+//                }
+//                .padding(20.0)
             }
         }
     }
@@ -101,6 +101,7 @@ struct ServiceSupplierSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = .price
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -141,6 +142,7 @@ struct ServiceSupplierSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = .distance
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -180,6 +182,7 @@ struct ServiceSupplierSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = .rating
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -219,6 +222,7 @@ struct ServiceSupplierSortbyView: View {
                                 }.onTapGesture {
                                     isSelectedSortBy = .name
                                     isSelectedItemID = element
+                                    actionApplyButton()
                                 }
                         }
                         .fixedSize()
@@ -234,39 +238,39 @@ struct ServiceSupplierSortbyView: View {
         .frame(height: byNameHeight + 24)
     }
     
-    var sortByApplyBottomButton: some View {
-            Button {
-                actionApplyButton()
-            } label: {
-                Text(LocalizedText.apply.localized().uppercased())
-                    .font(MeiFontMontserrat.extraBold(size: 16.0))
-                    .foregroundColor(MeiColor.white)
-                    .frame(maxWidth: .infinity)
-                    .contentShape(Rectangle())
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 50)
-            .background(LinearGradient.buttonGradient)
-            .clipShape(RoundedRectangle(cornerRadius: 7.0))
-    }
+//    var sortByApplyBottomButton: some View {
+//            Button {
+//                actionApplyButton()
+//            } label: {
+//                Text(LocalizedText.apply.localized().uppercased())
+//                    .font(MeiFontMontserrat.extraBold(size: 16.0))
+//                    .foregroundColor(MeiColor.white)
+//                    .frame(maxWidth: .infinity)
+//                    .contentShape(Rectangle())
+//            }
+//            .frame(maxWidth: .infinity)
+//            .frame(height: 50)
+//            .background(LinearGradient.buttonGradient)
+//            .clipShape(RoundedRectangle(cornerRadius: 7.0))
+//    }
+//    
+//    var sortByResetBottomButton: some View {
+//        Button(action: {actionResetButton()}) {
+//            Text(LocalizedText.reset.localized().uppercased())
+//                .font(MeiFontMontserrat.extraBold(size: 16.0))
+//                .foregroundColor(MeiColor.black)
+//                .frame(maxWidth: .infinity)
+//                .contentShape(Rectangle())
+//        }
+//        .frame(maxWidth: .infinity)
+//        .frame(height: 50)
+//        .overlay {
+//            RoundedRectangle(cornerRadius: 7.0)
+//                .stroke(MeiColor.black,lineWidth: 1)
+//        }
+//    }
     
-    var sortByResetBottomButton: some View {
-        Button(action: {actionResetButton()}) {
-            Text(LocalizedText.reset.localized().uppercased())
-                .font(MeiFontMontserrat.extraBold(size: 16.0))
-                .foregroundColor(MeiColor.black)
-                .frame(maxWidth: .infinity)
-                .contentShape(Rectangle())
-        }
-        .frame(maxWidth: .infinity)
-        .frame(height: 50)
-        .overlay {
-            RoundedRectangle(cornerRadius: 7.0)
-                .stroke(MeiColor.black,lineWidth: 1)
-        }
-    }
-    
-    //MARK: Acition
+//    //MARK: Acition
     func actionApplyButton() {
         //apply
         debugPrint("service supplier sortby: action apply button")
@@ -275,13 +279,13 @@ struct ServiceSupplierSortbyView: View {
         callbackServiceSupplierSort?(sorby, sortorder)
         self.dismiss()
     }
-    
-    func actionResetButton() {
-        //apply
-        debugPrint("service supplier sortby: action reset button")
-        isSelectedSortBy = nil
-        isSelectedItemID = nil
-    }
+//    
+//    func actionResetButton() {
+//        //apply
+//        debugPrint("service supplier sortby: action reset button")
+//        isSelectedSortBy = nil
+//        isSelectedItemID = nil
+//    }
     
    
     

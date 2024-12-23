@@ -7,10 +7,13 @@
 
 import SwiftUI
 import GooglePlaces
+import UserNotifications
+import Stripe
 
 @main
 struct MEIApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @StateObject var sharedData = SharedData()
     @StateObject private var appRootManager = AppRootManager()
     @StateObject var networkMonitor = NetworkMonitor()
     //    @StateObject private var localizationManager = LocalizationManager()
@@ -19,6 +22,12 @@ struct MEIApp: App {
     init() {
         //actual Google Places API key.
         GMSPlacesClient.provideAPIKey(provideAPIKey)
+        // Request permission to show notifications when the app launches
+        requestNotificationPermission()
+        // Set up notification center delegate for handling notifications
+//        UNUserNotificationCenter.current().delegate = NotificationDelegate()
+//         Initialize Stripe with your publishable key
+        StripeAPI.defaultPublishableKey = Constant.StripePublishingKey
     }
     
     var body: some Scene {
@@ -47,7 +56,37 @@ struct MEIApp: App {
             }
             .environmentObject(networkMonitor)
             .environmentObject(appRootManager)
+            .environmentObject(sharedData)
         }
     }
+    
+    func requestNotificationPermission() {
+          let center = UNUserNotificationCenter.current()
+          
+          center.requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+              if granted {
+                  print("Permission granted for notifications")
+              } else {
+                  print("Permission denied for notifications")
+              }
+          }
+      }
 }
+
+//class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
+//    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+//        // Show notifications even when the app is in the foreground
+//        print("willPresent")
+//        if #available(iOS 14.0, *) {
+//            completionHandler([.banner, .sound])
+//        } else {
+//            completionHandler([.alert, .sound])
+//        }
+//    }
+//    
+//    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+//        print("didReceive")
+//    }
+//}
+
 

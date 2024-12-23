@@ -9,27 +9,48 @@ import SwiftUI
 
 struct RaiseDisputeView: View {
     @Environment(\.dismiss) var dismiss
-    var onSubmit: (() -> Void)?
+    @StateObject private var viewModel = RaiseDisputeViewModel()
+    @Binding var bookingID: Int
+    @Binding var orderBookingNo: String
+//    var onSubmit: (() -> Void)?
     
     @State private var selectedReason: String?
     @State private var selectedReasonIndex: Int?
-    @State var selectionReason = [
-           "order not received",
-           "order not matched with order product",
-           "some parts missing",
-           "damaged order product",
-           "other"
-       ]
+//    @State var selectionReason = [
+//           "order not received",
+//           "order not matched with order product",
+//           "some parts missing",
+//           "damaged order product",
+//           "other"
+//       ]
+    
+    @State private var isDismiss: Bool = false
     
     var body: some View {
-        VStack {
-            raiseDisputeHeader
-            raiseDisputeOrderNumber
-            raiseDisputeReason
-            Spacer()
-            submitBottomButton
+        ZStack {
+            VStack {
+                raiseDisputeHeader
+                raiseDisputeOrderNumber
+                raiseDisputeReason
+                if selectedReason != nil && selectedReasonIndex != nil { selectedReasonView }
+                Spacer()
+                submitBottomButton
+            }
+            .alert(isPresented: $viewModel.isShowAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                    if isDismiss {
+                        self.dismiss()
+                    }
+                })
+            }
+            .task {
+                viewModel.getBookingDisputeType()
+            }
+            .navigationBarHidden(true)
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var raiseDisputeHeader: some View {
@@ -59,7 +80,7 @@ struct RaiseDisputeView: View {
                 .font(MeiFontMontserrat.bold(size: 13.0))
                 .foregroundColor(MeiColor.black)
             Spacer()
-            Text("#307-002-123")
+            Text(orderBookingNo)
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .foregroundColor(MeiColor.gray)
         }
@@ -78,12 +99,22 @@ struct RaiseDisputeView: View {
 //            DropDownPicker(selection: $selectedReason, options: selectionReason, maxWidth: .infinity, maxHeight: 48)
 //            .frame(maxWidth: .infinity)
 //        }
-        TextFieldDropDownView(title: LocalizedText.reason.localized(),selectionOption: $selectionReason, selectedOption: $selectedReason, tag: $selectedReasonIndex)
+        TextFieldDropDownView(title: LocalizedText.reason.localized(),selectionOption: $viewModel.selectionReason, selectedOption: $selectedReason, tag: $selectedReasonIndex)
         .id(Field.reasonField)
         .padding(.horizontal, 20)
         .padding(.top, 20)
     }
     
+    var selectedReasonView: some View {
+        Text(selectedReason ?? "")
+            .font(MeiFontMontserrat.bold(size: 16.0))
+            .foregroundColor(MeiColor.black)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 20)
+            .padding(.top, 20)
+    }
+        
     var submitBottomButton: some View {
         Button { actionSubmitButton() } label: {
             Text(LocalizedText.submit.localized().uppercased())
@@ -111,13 +142,22 @@ struct RaiseDisputeView: View {
     func actionSubmitButton() {
         //navigate to previous open screen
         print("action submit button")
-        self.onSubmit?()
-        self.dismiss()
+        if selectedReasonIndex == nil {
+            viewModel.errorMessage = LocalizedText.please_select_a_reason_for_the_dispute.localized()
+            viewModel.isShowAlert = true
+        } else {
+            viewModel.postRaiseDispute(bookingID: bookingID, reasonID: viewModel.arrDisputeType[selectedReasonIndex!].id) { status in
+                isDismiss = true
+                if status {
+                    viewModel.isShowAlert = true
+                }
+            }
+        }
     }
 }
 
-#Preview {
-    RaiseDisputeView(onSubmit: {
-        
-    })
-}
+//#Preview {
+//    RaiseDisputeView(onSubmit: {
+//        
+//    })
+//}

@@ -16,6 +16,11 @@ class ReviewsViewModel: ObservableObject {
     private var limit: Int = 20
     private var page: Int = 0
     
+    deinit {
+           print("ReviewsViewModel has been deallocated")
+       }
+    
+    
     func callSupplierReview(supplierID: Int, isSupplier: Bool, compilation: @escaping (_ status: Bool) -> Void) {
         Task {
             isLoading = true

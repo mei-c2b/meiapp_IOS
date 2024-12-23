@@ -218,7 +218,6 @@ struct LoginView: View {
                                 HStack(spacing: 0) {
                                     Text(self.viewModel.signupAttributtedString)
                                         .onTapGesture {
-                                            isActiveSignupView = true
                                             actionSignup()
                                         }
                                 }
@@ -298,9 +297,11 @@ struct LoginView: View {
 //        } else {
 //            self.isActiveDashboardView = true
 //        }
-        viewModel.email = ""
-        viewModel.password = ""
-        appRootManager.currentRoot = .dashboard
+        DispatchQueue.main.async {
+            viewModel.email = ""
+            viewModel.password = ""
+            appRootManager.currentRoot = .dashboard
+        }
     }
     //this function called when signup button onTapGesture call
     func actionSignup() {
@@ -317,9 +318,11 @@ struct LoginView: View {
                 DispatchQueue.main.async {
                     if status {
     //                    isActiveDashboardView = true
-                        viewModel.email = ""
-                        viewModel.password = ""
-                        appRootManager.currentRoot = .dashboard
+                        DispatchQueue.main.async {
+                            viewModel.email = ""
+                            viewModel.password = ""
+                            appRootManager.currentRoot = .dashboard
+                        }
                     } else {
                         alertMessage = viewModel.errorMessage ?? ""
                         showingAlert = true

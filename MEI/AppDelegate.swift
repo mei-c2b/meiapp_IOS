@@ -32,15 +32,63 @@
 //    }
 //}
 
-import UIKit
+import UserNotifications
+import SwiftUI
+import StoreKit
 
-class AppDelegate: NSObject, UIApplicationDelegate {
+class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    
+    func applicationDidFinishLaunching(_ application: UIApplication) {
+//          SKPaymentQueue.default().add(IAPManager())
+      }
+
+      func applicationWillTerminate(_ application: UIApplication) {
+//          SKPaymentQueue.default().remove(IAPManager())
+      }
+    
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         // Handle the URL
         print("Received URL: \(url)")
-        NotificationCenter.default.post(name: .didReceiveURL, object: url)
+//        NotificationCenter.default.post(name: .didReceiveURL, object: url)
         return true
     }
+    
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+        return true
+    }
+    
+    // This method is called when the app is in the foreground and a notification is received
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        // Show alert, sound, or badge
+        return [.banner, .sound]
+    }
+    
+    // This method is called when the app is opened from a notification tap (foreground or background)
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        let userInfo = response.notification.request.content.userInfo
+        print("Notification tapped: \(userInfo)")
+        
+        // Handle the action when the notification is tapped
+        if response.notification.request.identifier == "localNotification" {
+            // Navigate or perform an action based on this notification
+        }
+        if let userInfo = response.notification.request.content.userInfo as? [String: Any] {
+            if let name = userInfo["name"] as? String, let email = userInfo["email"] as? String {
+                print("User tapped the notification!")
+                print("Name: \(name), Email: \(email)")
+            }
+        }
+    }
+
 }
 
-
+extension AppDelegate {
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
+        
+    }
+    
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any]) {
+        
+    }
+}

@@ -19,6 +19,7 @@ class SupplierAddInformationViewModel: ObservableObject {
     @Published var apartmentzone: String = ""
     @Published var additionalDirection: String = ""
     @Published var city: String = ""
+    @Published var addressCountry: String = ""
     
     @Published var latitude: Double = 0.0
     @Published var longitude: Double = 0.0
@@ -95,7 +96,7 @@ class SupplierAddInformationViewModel: ObservableObject {
     
     private func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: "\(latitude)", longitude: "\(longitude)")
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: "\(latitude)", longitude: "\(longitude)", address_country: addressCountry)
         let reqestDict = updateUserParams(request: params)
         
         let img = UIImage(named: "placeholder_profile")! == image ? nil : image
@@ -131,6 +132,7 @@ class SupplierAddInformationViewModel: ObservableObject {
          param["city"] = request.city
          param["latitude"] = "\(request.latitude)"
          param["longitude"] = "\(request.longitude)"
+         param["address_country"] = request.address_country
          return param
      }
     

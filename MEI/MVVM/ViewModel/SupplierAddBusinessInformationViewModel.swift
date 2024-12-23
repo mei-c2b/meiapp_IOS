@@ -23,9 +23,10 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var organizationIndex: Int?
     @Published var organizationId: Int?
     @Published var organizationDocNumber: String = ""
-    @Published var organizationDocument: String = ""
-    @Published var selectedOrganizationDocument: UIImage? = nil
-    @Published var selectedOrganizationDocumentURL: URL? = nil
+    // use for show selected organization document
+    @Published var organizationDocument: String = "" //organization document
+    @Published var selectedOrganizationDocument: UIImage? = nil //organization document
+    @Published var selectedOrganizationDocumentURL: URL? = nil //organization document
     
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
@@ -100,7 +101,9 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     
     func callSupplierAddInformationApi(compilation: @escaping (_ status: Bool) -> Void) {
         callPersonalizeInfoApi { status in
-            compilation(status)
+            DispatchQueue.main.async {
+                compilation(status)
+            }
         }
     }
 
@@ -295,15 +298,16 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                     if response?.statusCode == 200 {
 //                        self.selectionDocumentType = response?.data ?? []
                     }
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
+               
             } failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.alertMessage = error
                     self.errorMessage = error
+                    compilation(false)
                 }
-                compilation(false)
             }
         }
     }
@@ -357,19 +361,23 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                     self?.isLoading = false
                     self?.errorMessage = error
                     self?.alertMessage = error
+                    compilation(false)
                 }
-                compilation(false)
             }
         }
     }
     
     func getDocumentStatus() -> String {
         if documentStatus == PersonalizeDocumentStatus.incomplete.rawValue {
+            LocalizedText.incomplete_document_approval.localized()
+        } else if documentStatus == PersonalizeDocumentStatus.pending.rawValue  {
             LocalizedText.documents_approval_pending.localized()
-        } else if documentStatus == PersonalizeDocumentStatus.complete.rawValue  {
+//        } else if documentStatus == PersonalizeDocumentStatus.complete.rawValue  {
+//            LocalizedText.documents_approved.localized()
+        } else if documentStatus == PersonalizeDocumentStatus.approved.rawValue  {
             LocalizedText.documents_approved.localized()
         } else {
-           "Document"
+            LocalizedText.documents_approved.localized()
         }
     }
     
@@ -382,8 +390,8 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     
     private func updateDocument(endUrl: String? = nil) {
         
-        if let endUrl = endUrl {
-            selectedDocumentUrl = URL(string: ServerURL.imageUrl + endUrl)
+        if endUrl?.isEmpty == false {
+            selectedDocumentUrl = URL(string: ServerURL.imageUrl + endUrl!)
         }
         
         if let image = selectedDocument {
@@ -397,8 +405,8 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     
     private func updateOrganizationDocument(endUrl: String? = nil) {
         
-        if let endUrl = endUrl {
-            selectedOrganizationDocumentURL = URL(string: ServerURL.imageUrl + endUrl)
+        if endUrl?.isEmpty == false {
+            selectedOrganizationDocumentURL = URL(string: ServerURL.imageUrl + endUrl!)
         }
         
         if let image = selectedOrganizationDocument {

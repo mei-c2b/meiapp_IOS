@@ -32,8 +32,7 @@ struct DashboardView: View {
                     //                    .foregroundColor(selectedTab == 0 ? MeiColor.red : MeiColor.gray)
                         .onAppear {
                                     UIApplication.shared.setStatusBarStyle(.darkContent, animated: false)
-                                }
-                    
+                                }                    
                     ReceivedOrdersView()
                         .tag(1)
                         .tabItem {

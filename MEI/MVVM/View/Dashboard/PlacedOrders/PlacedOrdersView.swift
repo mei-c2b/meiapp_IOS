@@ -23,11 +23,11 @@ struct PlacedOrdersView: View {
     
     //MARK: View
     var body: some View {
-        if networkMonitor.isConnected {
+//        if networkMonitor.isConnected {
             mainView
-        } else {
-            NoNetworkView()
-        }
+//        } else {
+//            NoNetworkView()
+//        }
     }
     
     var mainView: some View {
@@ -43,9 +43,8 @@ struct PlacedOrdersView: View {
                         EmptyView()
                     }
                     topHeaderView
-                    ordersList
                         .onAppear{
-                            let sortby = Prefs.shared.sortbyReceivedOrders
+                            let sortby = Prefs.shared.sortbyPlacedOrders
                             viewModel.sortBy = SortBy(rawValue: sortby.sortBy ?? "")
                             viewModel.sortOrder = SortOrder(rawValue: sortby.sortOrder ?? "")
                             
@@ -55,6 +54,7 @@ struct PlacedOrdersView: View {
                             viewModel.orderDate = filter.orderDate
                             viewModel.bookingDate = filter.bookingDate
                         }
+                    ordersList
                 }
             }
             .onTapGesture {
@@ -332,6 +332,7 @@ struct PlacedOrdersView: View {
                         case .success(let image):
                             image
                                 .resizable()
+                                .scaledToFit()
                                 .aspectRatio(contentMode: .fill)
                         default:
                             ProgressView()
@@ -384,7 +385,7 @@ struct PlacedOrdersView: View {
                                 Spacer()
                             }
                         HStack() {
-                            Text("- \(order.currency_symbol)" + "\(order.total_price)")
+                            Text("-\(order.currency_symbol)" + String(format: "%.2f", (order.total_price)))
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.red)
                             Spacer()

@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import GooglePlaces
+//import GooglePlaces
 
 struct SupplierAddInformationView: View {
     
@@ -15,7 +15,8 @@ struct SupplierAddInformationView: View {
     @StateObject var viewModel = SupplierAddInformationViewModel()
     @State private var showingAlert = false
     @State private var isActiveSupplierAddBusinessInformationView = false
-    @State private var selectedPlace: GMSPlace? = nil
+//    @State private var selectedPlace: GMSPlace? = nil
+    @State private var autocompleteAddress: HereLookup?
     @State private var showingPlacePicker = false
     
     @FocusState var isFirstNameFocused:Bool
@@ -32,13 +33,15 @@ struct SupplierAddInformationView: View {
     @FocusState var isAdditionalDirectionFocused:Bool
     @FocusState var isCityFocused:Bool
     
-    @ObservedObject var keyboard: KeyboardObserver = KeyboardObserver()
+    @StateObject private var keyboardObserver = KeyboardObserver()
     @State private var scrollViewProxy: ScrollViewProxy?
     
     @State private var showPhotoPickerOption = false
     @State private var showPhotoLibrary = false
     @State private var showCamera = false
     @State var isPersonalInfoFlow: Bool = false
+    @State private var isActiveHereAddressAutoCompleteView: Bool = false
+    @State private var isLoaded: Bool = false
 
     //MARK: View
     var body: some View {
@@ -51,18 +54,31 @@ struct SupplierAddInformationView: View {
                 //            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierAddBusinessInformationView) {
                 //                EmptyView()
                 //            }
-                NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: viewModel.userInfo?.address_country ?? ""), isActive: $isActiveSupplierAddBusinessInformationView){
+                NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? ""), isActive: $isActiveSupplierAddBusinessInformationView){
                     EmptyView()
                 }
+                NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {
+                    EmptyView()
+                }
+                
                 supplierAddInfoView
                 supplierAddInfoTextFields
-                if keyboard.height <= 0 {
+                if keyboardObserver.isKeyboardVisible == false {
                     supplierNextBottomButton
                 }
             }
+            .onAppear{
+//                if let place = autocompleteAddress  {
+//                    viewModel.address = place.title
+//                    viewModel.city = place.address.city
+//                }
+            }
             .task {
-                viewModel.callProfileApi { status in
-                    showingAlert = !status
+                if isLoaded == false {
+                    isLoaded = true
+                    viewModel.callProfileApi { status in
+                        showingAlert = !status
+                    }
                 }
             }
             //        .ignoresSafeArea(.keyboard)
@@ -77,8 +93,7 @@ struct SupplierAddInformationView: View {
     }
     
     var supplierAddInfoView: some View {
-        VStack {
-            HStack(spacing: 20) {
+        HStack(alignment: .center, spacing: 0.0) {
                 Button {
                     actionBackButton()
                 } label: {
@@ -89,21 +104,15 @@ struct SupplierAddInformationView: View {
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Spacer()
                 Text(LocalizedText.add_information.localized())
                     .font(MeiFontMontserrat.bold(size: 15))
                     .foregroundColor(MeiColor.black)
-                    .padding(.horizontal, 20)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.trailing,20)
                     .lineLimit(1)
-                Spacer()
-               Spacer()
-                    .frame(width: 20)
-                
             }
-            .frame(height: 21)
-            .padding(20)
-        }
-        .frame(height: 61)
+        .padding(.horizontal,20)
+            .frame(height: 61)
     }
     
     var supplierAddInfoTextFields: some View {
@@ -127,7 +136,8 @@ struct SupplierAddInformationView: View {
                                         case .success(let image):
                                             image
                                                 .resizable()
-                                                .aspectRatio(contentMode: .fit)
+                                                .scaledToFit()
+                                                .aspectRatio(contentMode: .fill)
                                         default:
                                             ProgressView()
                                         }
@@ -209,12 +219,7 @@ struct SupplierAddInformationView: View {
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
                     .navigationBarHidden(true)
-//                    .onAppear{
-//                        self.keyboard.addObserver()
-//                    }.onDisappear {
-//                        self.keyboard.removeObserver()
-//                    }
-//                    .padding(.bottom, keyboard.height > 0 ? (keyboard.height - 90) : keyboard.height)
+                    .padding(.bottom, keyboardObserver.isKeyboardVisible ? 20 : 0)
                 }
                 .onAppear{
                     scrollViewProxy = reader
@@ -342,22 +347,33 @@ struct SupplierAddInformationView: View {
 //                .font(MeiFontMontserrat.medium(size: 13.0))
 //                .keyboardType(.asciiCapable)
 //                .focused($isAddressFocused)
-                if let place = selectedPlace {
-                    Text(place.formattedAddress ?? "Unkown")
+//                if let place = selectedPlace {
+//                    Text(place.formattedAddress ?? "Unkown")
+//                        .font(MeiFontMontserrat.medium(size: 13.0))
+//                        .onAppear{
+////                            viewModel.city = place.name ?? ""
+//                            viewModel.latitude = place.coordinate.latitude
+//                            viewModel.longitude = place.coordinate.longitude
+//                            viewModel.address = place.formattedAddress ?? ""
+//                        }
+//                        .onChange(of: selectedPlace) { newValue in
+//                            if let place = newValue {
+//                                viewModel.address = place.formattedAddress ?? ""
+////                                viewModel.city = place.name ?? ""
+//                                viewModel.latitude = place.coordinate.latitude
+//                                viewModel.longitude = place.coordinate.longitude
+//                            }
+//                        }
+//                        .frame(maxWidth: .infinity, alignment: .leading)  
+                if let place = autocompleteAddress {
+                    Text(place.title)
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .onAppear{
-//                            viewModel.city = place.name ?? ""
-                            viewModel.latitude = place.coordinate.latitude
-                            viewModel.longitude = place.coordinate.longitude
-                            viewModel.address = place.formattedAddress ?? ""
-                        }
-                        .onChange(of: selectedPlace) { newValue in
-                            if let place = newValue {
-                                viewModel.address = place.formattedAddress ?? ""
-//                                viewModel.city = place.name ?? ""
-                                viewModel.latitude = place.coordinate.latitude
-                                viewModel.longitude = place.coordinate.longitude
-                            }
+                            viewModel.city = place.address.city
+                            viewModel.latitude = place.position.lat
+                            viewModel.longitude = place.position.lng
+                            viewModel.address = place.title
+                            viewModel.addressCountry = place.address.countryName
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else if viewModel.address.isEmpty == false {
@@ -382,10 +398,10 @@ struct SupplierAddInformationView: View {
         }
         .padding(0)
         .id(Field.addressField)
-        .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField); showingPlacePicker.toggle() }
-        .sheet(isPresented: $showingPlacePicker) {
-            PlacePickerView(selectedPlace: $selectedPlace)
-        }
+        .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField); isActiveHereAddressAutoCompleteView.toggle() }
+//        .sheet(isPresented: $showingPlacePicker) {
+//            PlacePickerView(selectedPlace: $selectedPlace)
+//        }
     }
     private var apartmentzoneTextField: some View {   //Apartmentzone Textfield
         VStack(spacing: 6.0) {
@@ -474,6 +490,7 @@ struct SupplierAddInformationView: View {
                 .font(MeiFontMontserrat.medium(size: 13.0))
                 .keyboardType(.alphabet)
                 .focused($isCityFocused)
+               
             }
             .padding(.horizontal, 14.0)
             .frame(height: 48.0)
@@ -487,6 +504,7 @@ struct SupplierAddInformationView: View {
         .padding(0)
         .id(Field.cityField)
         .onTapGesture { isCityFocused = true; scrollViewProxy?.scrollTo(Field.cityField) }
+        .allowsHitTesting(false)
     }
     
     var supplierNextBottomButton: some View {

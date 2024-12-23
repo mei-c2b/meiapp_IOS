@@ -7,6 +7,19 @@
 
 import SwiftUI
 
+
+struct ReviewsViewT: View {
+    
+    @Environment(\.dismiss) var dismiss
+    @StateObject private var viewModel = ReviewsViewModel()
+    @State var isCustomerReviews: Bool = false
+    @Binding var supplierID: Int
+    
+    var body: some View {
+        Text("test case")
+    }
+}
+
 struct ReviewsView: View {
     //MARK: Property
     @Environment(\.dismiss) var dismiss
@@ -53,8 +66,7 @@ struct ReviewsView: View {
         }
         .frame(height: 60)
     }
-    
-    
+
     var reviewSubHeaderView: some View {
         VStack(spacing: 0) {
             HStack(spacing: 14.0) {
@@ -67,6 +79,7 @@ struct ReviewsView: View {
                     case .success(let image):
                         image
                             .resizable()
+                            .scaledToFit()
                             .aspectRatio(contentMode: .fill)
                     default:
                         ProgressView()
@@ -104,8 +117,7 @@ struct ReviewsView: View {
             .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
         }
     }
-    
-    
+
     var reviewsList: some View {
             VStack(spacing:0) {
                 ScrollView(showsIndicators: false) {
@@ -130,8 +142,13 @@ struct ReviewsView: View {
                     viewModel.callSupplierReview(supplierID: supplierID, isSupplier: !isCustomerReviews) { status in }
                 }
             }
+            .overlay {
+                if viewModel.reviewData?.reviews?.count == 0 {
+                    NoDataFoundView()
+                }
+            }
     }
-    
+  
     func review(_ index: Int,_ review: Review) -> some View {
         return VStack {
             VStack(alignment: .leading, spacing: 8.0, content: {
@@ -145,6 +162,7 @@ struct ReviewsView: View {
                         case .success(let image):
                             image
                                 .resizable()
+                                .scaledToFit()
                                 .aspectRatio(contentMode: .fill)
                         default:
                             ProgressView()
@@ -198,7 +216,6 @@ struct ReviewsView: View {
                 )
         }
     }
-    
     
     //MARK: Action
     

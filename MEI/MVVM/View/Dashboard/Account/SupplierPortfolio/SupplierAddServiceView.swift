@@ -61,9 +61,11 @@ struct SupplierAddServiceView: View {
             .task {
                 viewModel.callCategoriesApi { status in
                     showingAlert = !status
-                    if let id = updateItemId {
-                        viewModel.callPortfolioItemsApi(itemID: id) { status in
-                            showingAlert = !status
+                    viewModel.getMeasurementUnit { status in
+                        if let id = updateItemId {
+                            viewModel.callPortfolioItemsApi(itemID: id) { status in
+                                showingAlert = !status
+                            }
                         }
                     }
                 }
@@ -139,7 +141,8 @@ struct SupplierAddServiceView: View {
                                         case .success(let image):
                                             image
                                                 .resizable()
-                                                .aspectRatio(contentMode: .fit)
+                                                .scaledToFit()
+                                                .aspectRatio(contentMode: .fill)
                                         default:
                                             ProgressView()
                                         }
@@ -306,7 +309,7 @@ struct SupplierAddServiceView: View {
                         .cornerRadius(5.0)
                         
                         //unity_measure
-                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.localized().uppercased(),selectionOption: $viewModel.selectionUnityMeasure, selectedOption: $viewModel.selectedUnityMeasure, tag: $viewModel.selectedUnityMeasureIndex)
+                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_selling.localized().uppercased(),selectionOption: $viewModel.selectionUnityMeasure, selectedOption: $viewModel.selectedUnityMeasure, tag: $viewModel.selectedUnityMeasureIndex)
                             .id(Field.unityMeasureField)
                             .onChange(of: viewModel.selectedUnityMeasureIndex) { newValue in
                                 viewModel.unityMeasureID =  viewModel.selectedUnityMeasureIndex
@@ -356,6 +359,15 @@ struct SupplierAddServiceView: View {
                             .padding(0)
                             .id(Field.quantityField)
                             .onTapGesture { isQuantityFocused = true; scrollViewProxy?.scrollTo(Field.quantityField)}
+                            
+                            //quantity measurement unit
+                            TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.localized().uppercased(),selectionOption: $viewModel.arrMeasurmentUnitsString, selectedOption: $viewModel.selectedMeasurmentUnit, tag: $viewModel.selectedMeasurmentUnitIndex)
+                                .id(Field.unityMeasureField)
+                                .onChange(of: viewModel.selectedMeasurmentUnitIndex) { newValue in
+                                    if let idx = newValue {
+                                        viewModel.selectedMeasurmentUnitID = viewModel.arrMeasurmentUnits[idx].id
+                                    }
+                                }
                         }
                         //price
                         VStack(spacing: 6.0) {
@@ -364,7 +376,7 @@ struct SupplierAddServiceView: View {
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: 17.0, height: 17.0)
-                                Text(LocalizedText.price.localized().uppercased())
+                                Text(LocalizedText.price.localized().uppercased() + " (\(Prefs.shared.isCurrencySymbol))")
                                     .font(MeiFontMontserrat.bold(size: 14.0))
                                 Spacer()
                             }

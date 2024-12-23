@@ -10,8 +10,8 @@ import SwiftUI
 struct CongratulationsView: View {
     @EnvironmentObject var appRootManager: AppRootManager
     @State private var isActiveDashboardView: Bool = false
-    @State var orderNumber: String = ""
-    @State var orderId: String = ""
+    @Binding var orderNumber: String
+    @Binding var orderId: String
     
     var body: some View {
         VStack {
@@ -30,7 +30,8 @@ struct CongratulationsView: View {
                 .foregroundColor(MeiColor.black)
             Spacer().frame(height: 16)
 //            Text(LocalizedText.your_order_id_has_been_placed__.localized())
-            Text("Your order \(orderNumber) has been placed.".localized())
+//            Text("Your order \(orderNumber) has been placed.".localized())
+            Text("Your order \(orderNumber) has been booked".localized())
                 .font(MeiFontMontserrat.medium(size: 17))
                 .foregroundColor(MeiColor.gray)
             Spacer()
@@ -62,10 +63,14 @@ struct CongratulationsView: View {
         //navigate to
         print("action done button")
 //        self.isActiveDashboardView = true
-        appRootManager.currentRoot = .showDashboard
+        if  appRootManager.currentRoot == .showDashboard {
+            appRootManager.currentRoot = .dashboard
+        } else {
+            appRootManager.currentRoot = .showDashboard
+        }
     }
 }
 
 #Preview {
-    CongratulationsView()
+    CongratulationsView(orderNumber: .constant(""), orderId: .constant(""))
 }

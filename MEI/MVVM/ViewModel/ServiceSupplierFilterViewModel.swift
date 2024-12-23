@@ -10,22 +10,24 @@ import SwiftUI
 class ServiceSupplierFilterViewModel: ObservableObject {
     @Published var selectAll:Bool = false
     let rangeValue: ClosedRange<Double> = Constant.supplierListFilterMinPrice...Constant.supplierListFilterMaxPrice
-    @Published var minRange: Double = Constant.supplierListFilterMinPrice
-    @Published var maxRange: Double = Constant.supplierListFilterMaxPrice
+//    @Published var minRange: Double = Constant.supplierListFilterMinPrice
+//    @Published var maxRange: Double = Constant.supplierListFilterMaxPrice
+    @Published var doubleValue: [CGFloat] = [Constant.supplierListFilterMinPrice, Constant.supplierListFilterMaxPrice]
     @State var selectedOption: String?
     @Published var rating: Double = 0.0
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
+    
     @Published var organization: String?
     @Published var organizationIndex: Int?
     @Published var organizationId: Int?
     @Published var selectionOrganizationString: [String] = []
     @Published var selectionOrganization: [Organization] = []
-    @Published var selectedRegion: Region?
-    @Published var selectedCountry: [Country] = []
-    @Published var countries: [Country] = []
+    
     @Published var regions: [Region] = []
-     
+    @Published var selectedRegion: Region?
+    @Published var countries: [Country] = []
+    
     func fetchOrganizations(countryName: String, compilation: @escaping (_ status: Bool)  -> Void) {
         self.isLoading = true
         Task {
@@ -37,7 +39,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
                         self?.selectionOrganization = response?.data ?? []
                         self?.selectionOrganizationString = (self?.selectionOrganization ?? []).map({ $0.org_name ?? ""})
                         if let id = self?.organizationId {
-                                self?.updateOrganization(id: id)
+                            self?.updateOrganization(id: id)
                         }
                         print("selectionOrganizationString: \(self?.selectionOrganizationString)")
                     }
@@ -75,6 +77,11 @@ class ServiceSupplierFilterViewModel: ObservableObject {
         }
     }
     
+}
+
+//MARK: Function
+extension ServiceSupplierFilterViewModel {
+    
     func updateOrganization(id: Int) {
         organizationId = id
         if (organization ?? "").isEmpty && selectionOrganization.count > 0 {
@@ -85,81 +92,111 @@ class ServiceSupplierFilterViewModel: ObservableObject {
         }
     }
     
-    func updateCountryList() {
-        countries = selectedRegion?.nationalities ?? []
-        selectedCountry = []
-        selectAll = false
-    }
-    
-    func toggleCountry(_ item: Country) {
-        if isCountrySelected(item) {
-            removeItemCountry(item)
-        } else {
-            addItemCountry(item)
-        }
-    }
-    
-    private func removeItemCountry(_ item: Country) {
-        self.selectedCountry.removeAll { value in
-            value.id == item.id
-        }
-        self.updateSelectAllCountry()
-    }
-    
-    private func addItemCountry(_ item: Country) {
-        self.selectedCountry.append(item)
-        self.updateSelectAllCountry()
-    }
-    
-    private func updateSelectAllCountry() {
-        selectAll = selectedCountry.count == countries.count
-    }
-    
     func toggleSelectAll() {
-        if selectedCountry.count == countries.count {
-            selectedCountry.removeAll()
-        } else {
-            selectedCountry.removeAll()
-            for item in countries {
-                selectedCountry.append(item)
+                    if let region = selectedRegion {
+                        if let index: Int = regions.firstIndex(where: ({ $0.id == region.id })) {
+                            let isSelectedCount = (countries.compactMap({ $0.isSelected ? $0 : nil })).count
+                            if countries.count == isSelectedCount {
+                                countries = countries.map { var country = $0; country.isSelected = false; return country }
+                                selectAll = false
+                            } else {
+                                countries = countries.map { var country = $0; country.isSelected = true; return country }
+                                selectAll = true
+                            }
+                            regions[index].nationalities = countries
+                            regions[index].totalCountryCount = (countries.compactMap({ $0.isSelected ? $0 : nil })).count
+                            print("selected region index updated with total count: \(regions[index].totalCountryCount)")
+                        } else {
+                            print("selected region index not found")
+                        }
+                    } else {
+                        print("selected region not found")
+                    }
+                }
+    
+    func updateCountryDetail() {
+        if let region = selectedRegion {
+            if let index: Int = regions.firstIndex(where: ({ $0.id == region.id })) {
+                regions[index].nationalities = countries
+                regions[index].totalCountryCount = (countries.compactMap({ $0.isSelected ? $0 : nil })).count
+                print("selected region index updated with total count: \(regions[index].totalCountryCount)")
+                if regions[index].nationalities?.count == regions[index].totalCountryCount {
+                    selectAll = true
+                } else {
+                    selectAll = false
+                }
+            } else {
+                print("selected region index not found")
             }
+        } else {
+            print("selected region not found")
         }
-        self.updateSelectAllCountry()
     }
     
-    func isCountrySelected(_ item: Country) -> Bool {
-        var values: [Bool] = selectedCountry.compactMap({ value in
-            if value.id == item.id {
-                return true
-            } else {
-                return nil
+    func selectNationality(_ region: Region) {
+        selectedRegion = region
+        countries = region.nationalities ?? []
+        let selectedCountriesCount = countries.compactMap({ $0.isSelected ? $0 : nil }).count
+        selectAll = selectedCountriesCount == countries.count
+    }
+    
+    func loadPreviousFilterNationalitySelection(_ filter: [Region]) {
+        print("filter region count: \(filter.count)")
+        for selectedRegion in filter {
+            if let regionIndex: Int = regions.firstIndex(where: ({ $0.id == selectedRegion.id })) {
+                print("region match at regionIndex: \(regionIndex)")
+                var totalCount: Int = 0
+                for selectedCountry in (selectedRegion.nationalities ?? []) {
+                    if let countryIndex: Int = (regions[regionIndex].nationalities ?? []).firstIndex(where: ({ $0.id == selectedCountry.id })) {
+                        print("nationality match at countryIndex: \(countryIndex)")
+                        print("nationality selected: \(selectedCountry.isSelected)")
+//                        if selectedCountry.isSelected {
+                            regions[regionIndex].nationalities![countryIndex].isSelected = true
+                            totalCount += 1
+                            print("nationalities updated at region_index: \(regionIndex), county_index: \(countryIndex)")
+//                        }
+                    }
+                }
+                regions[regionIndex].totalCountryCount = totalCount
+                print("total value before region: \( regions[regionIndex].totalCountryCount)")
             }
-        })
-        return values.first ?? false
+        }
     }
     
     func reset() {
         selectAll = false
-        selectedCountry = []
         countries = []
-        selectedRegion = nil
-        minRange = Constant.supplierListFilterMinPrice
-        maxRange = Constant.supplierListFilterMaxPrice
+        rating = 0.0
+//        minRange = Constant.supplierListFilterMinPrice
+//        maxRange = Constant.supplierListFilterMaxPrice
+        doubleValue = [Constant.supplierListFilterMinPrice,Constant.supplierListFilterMaxPrice]
         organization = nil
-        
+        regions = []
+        selectedRegion = nil
+        Prefs.shared.filterSuppliers = FilterSuppliers(rating: 0.0, minPrice: 0.0, maxPrice: 2000.0, organization: nil, region: [])
     }
     
-    func appliedValues() -> (Double,Double,Double,Organization?,Region?) {
+    func appliedValues() -> (Double,Double,Double,Organization?,[Region]) {
         var organizationValue: Organization?
         if let index = organizationIndex, selectionOrganization.count > index {
             organizationValue = selectionOrganization[index]
         }
-        var regionValue: Region?
-        if let tempRegion = selectedRegion, selectedCountry.count > 0 {
-            regionValue = Region(id: tempRegion.id, region_name: tempRegion.region_name, description: tempRegion.description, countries: selectedCountry)
-        }
+//        let regionValue = arrSelectedRegion
+        let regionValue: [Region] = (regions.compactMap({ $0.totalCountryCount > 0 ? $0 : nil }))
         
-        return (preciseRound(rating, precision: .tenths), preciseRound(minRange, precision: .hundredths), preciseRound(maxRange, precision: .hundredths), organizationValue, regionValue)
+        var newRegionValue: [Region] = []
+        for index in 0..<regionValue.count {
+            var tempRegion = regionValue[index]
+            var tempNationalities: [Country] = []
+            if let nation = regionValue[index].nationalities {
+                tempNationalities = nation.compactMap({ $0.isSelected ? $0 : nil })
+            }
+            tempRegion.nationalities = tempNationalities
+            newRegionValue.append(tempRegion)
+        }
+        print(newRegionValue)
+   
+        return (preciseRound(rating, precision: .tenths), preciseRound(doubleValue[0], precision: .hundredths), preciseRound(doubleValue[1], precision: .hundredths), organizationValue, newRegionValue)
     }
     
 }

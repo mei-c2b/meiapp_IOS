@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 import UIKit
 import GooglePlaces
+import StoreKit
 
 class Prefs
 {
@@ -34,6 +35,8 @@ class Prefs
     private let supplierFilter = "supplier_filter"
     private let supplierSortby = "supplier_sortby"
     private let userID = "user_id"
+    private let currencySymbol = "currency_symbol"
+    private let purchaseSubcriptionPaymentDetail = "purchaseSubcriptionPaymentDetail"
         
     var isUserID: Int {
         set {
@@ -241,7 +244,7 @@ class Prefs
             if let data = defaults.data(forKey: receivedOrdersSortBy), let sortby: SortByOrders = decodeFromJSON(data) {
                 return sortby
             } else {
-                return SortByOrders(sortBy: nil, sortOrder: nil)
+                return SortByOrders(sortBy: SortBy.orderDate.rawValue, sortOrder: SortOrder.newestToOldest.rawValue)
             }
         }
     }
@@ -257,7 +260,7 @@ class Prefs
             if let data = defaults.data(forKey: placedOrdersSortBy), let sortby: SortByOrders = decodeFromJSON(data) {
                 return sortby
             } else {
-                return SortByOrders(sortBy: nil, sortOrder: nil)
+                return SortByOrders(sortBy: SortBy.orderDate.rawValue, sortOrder: SortOrder.newestToOldest.rawValue)
             }
         }
     }
@@ -265,15 +268,15 @@ class Prefs
     var filterSuppliers: FilterSuppliers {
         set {
             if let data = encodeToJSON(newValue) {
-                defaults.setValue(data, forKey: supplierFilter)
-                defaults.synchronize()
+                UserDefaults.standard.setValue(data, forKey: supplierFilter)
+                UserDefaults.standard.synchronize()
             }
         }
         get {
-            if let data = defaults.data(forKey: supplierFilter), let filter: FilterSuppliers = decodeFromJSON(data) {
+            if let data = UserDefaults.standard.data(forKey: supplierFilter), let filter: FilterSuppliers = decodeFromJSON(data) {
                 return filter
             } else {
-                return FilterSuppliers(rating: nil, minPrice: nil, maxPrice: nil, organization: nil, region: nil)
+                return FilterSuppliers(rating: nil, minPrice: nil, maxPrice: nil, organization: nil, region: [])
             }
         }
     }
@@ -310,6 +313,32 @@ class Prefs
 //        }
 //    }
     
+    var isCurrencySymbol: String {
+        set {
+            defaults.setValue(newValue, forKey: currencySymbol)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: currencySymbol) ?? ""
+        }
+    }
+    
+    var purchaseSubcriptionPayment: MeiPurchaseSubcriptionPayment {
+        set {
+            if let data = encodeToJSON(newValue) {
+                defaults.setValue(data, forKey: purchaseSubcriptionPaymentDetail)
+                defaults.synchronize()
+            }
+        }
+        get {
+            if let data = defaults.data(forKey: purchaseSubcriptionPaymentDetail), let meiPurchaseSubcriptionPayment: MeiPurchaseSubcriptionPayment = decodeFromJSON(data) {
+                return meiPurchaseSubcriptionPayment
+            } else {
+                return MeiPurchaseSubcriptionPayment(orderId: nil, productId: nil, purchaseTime: nil, purchaseState: nil, purchaseToken: nil, quantity: nil, autoRenewing: nil, acknowledged: nil, userID: nil, userEmail: nil, userDeviceRegion: nil, meiServerStatus: nil, sktransactionDate: nil, sktransactionIdentifier: nil, sktransactionStateRawValue: nil, sktransactionPaymentQuantity: nil, sktransactionPaymentProductIdentifier: nil)
+            }
+        }
+    }
+    
     static func resetDefaults() {
         let lang = Prefs.shared.isSelectedAppLanguage
         if let bundleID = Bundle.main.bundleIdentifier {
@@ -329,6 +358,28 @@ class Prefs
     }
 }
 
+struct MeiPurchaseSubcriptionPayment: Codable {
+    let orderId : String?
+    let productId : String?
+    let purchaseTime : Int?
+    let purchaseState : Int?
+    let purchaseToken : String?
+    let quantity : Int?
+    let autoRenewing : Bool?
+    let acknowledged : Bool?
+    let userID : Int?
+    let userEmail : String?
+    let userDeviceRegion: String?
+    
+    let meiServerStatus: Bool?
+    
+    let sktransactionDate: Date?
+    let sktransactionIdentifier: String?
+    let sktransactionStateRawValue: Int?
+    let sktransactionPaymentQuantity: Int?
+    let sktransactionPaymentProductIdentifier: String?
+}
+
 struct FilterOrders: Codable {
     let orderStatus: OrderStatus.RawValue?
     let orderNumber: String?
@@ -346,7 +397,7 @@ struct FilterSuppliers: Codable {
     let minPrice: Double?
     let maxPrice: Double?
     let organization: Organization?
-    let region: Region?
+    let region: [Region]
 }
 
 struct SortBySuppliers: Codable {

@@ -10,7 +10,7 @@ import SwiftUI
 class RatingViewModel: ObservableObject {
     @Published var isAnonymous: Bool = false
     @Published var textReview: String = ""
-    @Published var rating: Double = 0.0
+    @Published var rating: Double = 1.0
     @Published var isLoading: Bool = false
     @Published var showAlert: Bool = false
     @Published var errorMessage: String?

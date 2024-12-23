@@ -155,6 +155,7 @@ class SupplierSlotScheduleViewModel: ObservableObject {
                 }
             }
             print("schedule params: \(params)")
+            self.isLoading = true
             APIServices.shared.postScheduleApi(parameters: params as! [String : Any]) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.alertMessage = response?.message ?? ""

@@ -14,6 +14,10 @@ struct Constant {
     static let supplierListMinRange: Double = 1.0
     static let supplierListMaxRange: Double = 10.0
     
+    static let StripeSecretKey = "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
+    static let StripePublishingKey = "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
+    static let HereApiKey = "PwQRhHJyPjxWkau2GUJwjSo4gsOJrboepqLUW-ZTU04"
+    
 }
 
 struct WebViewCallbackKey {
@@ -21,6 +25,31 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let action_required = "Action Required"
+    static let unverified = "Unverified"
+    static let supplier_approval_rejected = "Supplier Approval rejected"
+    static let supplier_approval_pending = "Supplier Approval pending"
+    static let approved = "Approved"
+    static let unity_of_selling = "Unity of Selling"
+    static let closed = "Closed"
+    static let by_colon = "By:"
+    static let please_select_a_reason_for_the_dispute = "Please select a reason for the dispute"
+    static let a_temporary_hold_has_been_placed_on_your_funds_you_have_4_days_to_contest_or_request_your_money_back = "A temporary hold has been placed on your funds. You have 4 days to contest or request your money back"
+    static let you_are_up_to_make_an_online_payment = "You're up to make an online payment"
+    static let after_payment_you_will_have_four_days_to_dispute_the_completion_of_the_order_or_get_your_money_back = "After payment you will have 4 days to dispute the completion of the order or get your money back"
+    static let a_temporary_hold_has_been_placed_on_your_funds_on = "A temporary hold has been placed on your funds on "
+    static let you_have_four_days_from_this_date_to_contest_or_request_your_money_back = "You have 4 days from this date to contest or request your money back"
+    static let select_date_slash_Time = "Select Date/Time"
+    static let delivery_is_required_for_this_order = "Delivery is required for this order"
+    static let the_discount_price_must_be_less_than_the_total_order_price = "The discount price must be less than the total order price"
+    static let supplier_completed2 = "Supplier - Completed"
+    static let customer_completed2 = "Customer - Completed"
+    static let incomplete_closed = "Incomplete - Closed"
+    static let incomplete = "Incomplete"
+    static let offline = "Offline"
+    static let online = "Online"
+    static let ordered_quantity_colon = "Ordered Quantity:"
+    static let anonymous_user = "Anonymous User"
     static let bank_details_are_not_verified_or_added = "Bank details are not verified or added"
     static let subscription = "Subscription"
     static let search_by_location = "Search by location"
@@ -37,14 +66,14 @@ struct LocalizedText {
     static let order_number___ = "Order Number..."
     static let my_portfolio = "My Portfolio"
     static let documents_approved = "Documents Approved"
-    static let incomplete_document_approval = "Incomplete Document Approval"
+    static let incomplete_document_approval = "Incomplete Document Approval" 
     static let please_add_portfolio_items = "Please add portfolio items"
     static let delete_item = "Delete Item"
     static let update_item = "Update Item"
     static let not_availabel = "Not Availabel"
     static let day_off = "Day Off"
     static let select_a_date = "Select a Date"
-    static let complete_closed = "Complete Closed"
+    static let complete_closed = "Complete - Closed"
     static let in_complete_closed = "In Complete Closed"
     static let supplier_completed = "Supplier Completed"
     static let customer_completed = "Customer Completed"
@@ -375,7 +404,7 @@ struct LocalizedText {
     static let accept_order = "Accept Order"
     static let reject_order = "Reject Order"
     static let price_adjustments = "Price Adjustments"
-    static let price_adjustments_ = "Price Adjustments:"
+    static let price_adjustments_colon = "Price Adjustments:"
     static let complete_this_order = "Complete this order"
     static let cancel_order = "Cancel order"
     static let add_review = "Add Review"
@@ -391,7 +420,7 @@ struct LocalizedText {
     static let disputes = "Disputes"
     static let supplier_name = "Supplier Name"
     static let pay_online = "Pay online"
-    static let in_complete = "In Complete"
+    static let in_complete = "Incomplete"
     static let in_dispute = "In Dispute"
     static let are_you_sure_you_want_to_raise_the_dispute_ = "Are you sure you want to raise\nthe dispute?"
     static let submit = "Submit"
@@ -418,6 +447,7 @@ struct LocalizedText {
 
 struct LocalizedAlertText {
 //    self
+    static let please_enter_select_the_unit_of_selling = "Please select the unit of selling"
     static let please_select_your_document_type = "Please select your document type"
     static let please_enter_your_document_number = "Please enter your document number"
     static let please_upload_your_document = "Please upload your document"
@@ -535,6 +565,8 @@ enum ViewIdentifier: Hashable {
     case SupplierSlotsScheduleView
     case PaymentView
     case SettingsView
+    case DropServiceAddressView
+    case SupplierAddInformationView
 }
 
 enum Regex: String {
@@ -611,13 +643,13 @@ extension OrderStatus {
         case .confirmed:
             return LocalizedText.confirmed.localized()//"Confirmed"
         case .completeClosed:
-            return LocalizedText.complete_closed.localized()//"Complete Closed"
+            return LocalizedText.complete_closed.localized()//"Complete - Closed"
         case .uncomplete:
-            return LocalizedText.in_complete.localized()//"Completed"
+            return LocalizedText.incomplete.localized()//"Incomplete"
         case .uncompleteClosed:
-            return LocalizedText.in_complete_closed.localized()//"In Complete"
+            return LocalizedText.incomplete_closed.localized()//"Incomplete - Closed"
         case .supplierCompleted:
-            return LocalizedText.supplier_completed.localized()//"Supplier Completed"
+            return LocalizedText.supplier_completed2.localized()//"Supplier - Completed"
         case .userCompleted:
             return LocalizedText.completed.localized()//"Completed"
         case .rejected:
@@ -668,13 +700,13 @@ extension OrderStatus {
         case .accpeted:
             return MeiColor.yellow
         case .pending:
-            return MeiColor.orange
+            return MeiColor.yellow//MeiColor.orange
         case .cancelled:
             return MeiColor.red
         case .complete:
             return MeiColor.green
         case .paymentPending:
-            return MeiColor.orange
+            return MeiColor.yellow//MeiColor.orange
         case .confirmed:
             return MeiColor.yellow
         case .completeClosed:
@@ -720,6 +752,15 @@ enum PaymentMode: String {
     
     var text: String {
         return "\(self.rawValue)"
+    }
+    
+    var textMessage: String {
+        switch self {
+        case .offline:
+            return LocalizedText.offline.localized()
+        case .online:
+            return LocalizedText.online.localized()
+        }
     }
 }
 
@@ -803,21 +844,21 @@ enum SortOrder: String {
         case .hightToLowest:
             return "des"
         case .newestToOldest:
-            return "asc"
+            return "des"//"asc"
         case .oldestToNewest:
-            return "des"
+            return "asc"//"des"
         case .aToZ:
-            return "asc"
+            return "des"//"asc"
         case .zToA:
-            return "des"
+            return "asc"//"des"
         case .lowToHigh:
-            return "asc"
+            return "des"//"asc"
         case .highToLow:
-            return "des"
+            return "asc"//"des"
         case .closest_to_furthest:
-            return "asc"
+            return "des"//"asc"
         case .furthest_to_closest:
-            return "des"
+            return "asc"//"des"
         }
     }
 }
@@ -893,12 +934,16 @@ let provideAPIKey = "AIzaSyBXkJ86bMlH9870Aezua_HPJztAtFJIkwU"
 struct DateFormate {
     static let dd_MMM_yy_Line_HHColonmm = "dd MMM yy | HH:mm"
     static let dd_MMM_yy_HHColonmm = "dd MMM yy HH:mm"
+    static let bookingDateRequest = "dd/MM/yy HH:mm" // "29/11/24 16:32"
     static let dd_MMM_yy = "dd MMM yy"
+    static let dd_MMM_yy_HHColonmmColonss = "dd-MMM-yy-HH:mm:ss" //file time stamp
 }
 
 enum PersonalizeDocumentStatus: String {
     case incomplete = "Incomplete"
-    case complete = "Complete"
+    case pending = "Pending"
+//    case complete = "Complete"
+    case approved = "Approved"
 }
 
 enum AccessTokenType: String {
@@ -908,6 +953,10 @@ enum AccessTokenType: String {
 enum UserStatus: String {
     case approved = "Approved"
     case incomplete = "Incomplete"
+    case pending = "Pending"
+    case deleted = "Deleted"
+    case rejected = "Rejected"
+    case pendingApproval = "Pending Approval"
     
     var textMessage: String {
         switch self {
@@ -915,6 +964,14 @@ enum UserStatus: String {
             LocalizedText.documents_approved.localized()
         case .incomplete:
             LocalizedText.incomplete_document_approval.localized()
+        case .pending:
+            "Pending"//LocalizedText.incomplete_document_approval.localized()
+        case .deleted:
+            "Delete"//LocalizedText.incomplete_document_approval.localized()
+        case .rejected:
+            "Reject"//LocalizedText.incomplete_document_approval.localized()
+        case .pendingApproval:
+            "Pending Approval"
         }
     }
     
@@ -923,10 +980,19 @@ enum UserStatus: String {
         case .approved:
             MeiColor.green
         case .incomplete:
-            MeiColor.yellow
+            MeiColor.yellow//MeiColor.orange
+        case .pending:
+            MeiColor.red
+        case .deleted:
+            MeiColor.red
+        case .pendingApproval:
+            MeiColor.red
+        case .rejected:
+            MeiColor.red
         }
     }
 }
+
 
 enum BankAccountStatus: String {
     case pending = "pending"
@@ -945,6 +1011,7 @@ enum BankAccountStatus: String {
 enum BankDetailsVerifiedStatus: String {
     case unverified = "unverified"
     case verified = "verified"
+    case pending = "Pending"
     
     var textMessage: String {
         switch self {
@@ -952,6 +1019,10 @@ enum BankDetailsVerifiedStatus: String {
             LocalizedText.bank_details_are_not_verified_or_added.localized()
         case .verified:
             LocalizedText.bank_details_are_verified.localized()
+        case .pending:
+            LocalizedText.pending.localized()
         }
     }
 }
+
+

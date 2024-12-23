@@ -59,6 +59,10 @@ class TooltipView: UIView {
         hide()
     }
     
+    deinit{
+        hide()
+    }
+    
 }
 
 extension UIView {

@@ -14,28 +14,57 @@ struct HomeView: View {
     @EnvironmentObject var appRootManager: AppRootManager
 //    @State private var isActiveLoginView: Bool = false
     @State var isActiveServiceSupplierView: Bool = false
+    @State var isActiveChoosebyCategoryView: Bool = false
     
 //    @State var colorScheme: ColorScheme = .light
     @Environment(\.colorScheme) var colorScheme
     @State var categoriesIds: [String] = []
+    @State var subCategoriesIds: [String] = []
+    @State var selectedCategories: [Category] = []
+    @State var searchKeyword: String = ""
+    @State var isLoaded: Bool = false
+    @State var isActiveSettingsView: Bool = false
     
-        
     //MARK: View
     var body: some View {
-        if networkMonitor.isConnected {
-            if #available(iOS 16.0, *) {
-                mainView
-                    .navigationDestination(isPresented: $isActiveServiceSupplierView) {
-                        ServiceSupplierView(categoriesIds: $categoriesIds)
-                    }
-            } else {
-                NavigationLink(destination: ServiceSupplierView(categoriesIds:$categoriesIds), isActive: $isActiveServiceSupplierView) {
-                    EmptyView()
-                }
-                mainView
+        VStack {
+            NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
+                EmptyView()
             }
-        } else {
-            NoNetworkView()
+            NavigationLink(destination: ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword), isActive: $isActiveChoosebyCategoryView) {
+                EmptyView()
+            }
+            NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
+                EmptyView()
+            }
+            mainView
+//                .navigationDestination(isPresented: $isActiveServiceSupplierView) {
+//                    ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
+//                }
+//                .navigationDestination(isPresented: $isActiveChoosebyCategoryView) {
+//                    ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword)
+//                }
+//            if networkMonitor.isConnected {
+//                if #available(iOS 16.0, *) {
+//                    mainView
+//                                        .navigationDestination(isPresented: $isActiveServiceSupplierView) {
+//                                            ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
+//                                        }
+//                                        .navigationDestination(isPresented: $isActiveChoosebyCategoryView) {
+//                                            ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword)
+//                                        }
+//                } else {
+//                                    NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
+//                                        EmptyView()
+//                                    }
+//                                    NavigationLink(destination: ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword), isActive: $isActiveChoosebyCategoryView) {
+//                                        EmptyView()
+//                                    }
+//                    mainView
+//                }
+//            } else {
+//                NoNetworkView()
+//            }
         }
     }
         
@@ -54,7 +83,7 @@ struct HomeView: View {
                                                      ?
                                                      LocalizedText.hey.localized()
                                                      :
-                                                        LocalizedText.hey.localized() + ", " + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "" : Prefs.shared.isFirstName + " " + Prefs.shared.isLastName)
+                                                        LocalizedText.hey.localized() + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "" : ", " + Prefs.shared.isFirstName + " " + Prefs.shared.isLastName)
                                                 )
                                                     .font(MeiFontMontserrat.bold(size: 22.0))
                                                     .foregroundColor(MeiColor.white)
@@ -85,11 +114,10 @@ struct HomeView: View {
                                         .frame(height: 102)
                                     }
                                     HStack{
-                                        TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search_by_productservice.localized()).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
+                                        TextField("", text: $viewModel.categorySearchText, prompt: Text(LocalizedText.search_by_productservice.localized()).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
                                             .font(MeiFontMontserrat.medium(size: 12.0))
                                             .foregroundColor(MeiColor.white)
                                             .onSubmit {
-                                                
                                                 actionSearchButton()
                                             }
                                             .accentColor(.white)
@@ -137,14 +165,24 @@ struct HomeView: View {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
             }
             .task {
-                viewModel.callCategoriesApi { status in }
+                if isLoaded == false {
+                    viewModel.callCategoriesApi { status in
+                        isLoaded = status
+                    }
+                }
             }
            // .environment(\.colorScheme, .dark)
             .background(.white)
     //        .preferredColorScheme(colorScheme)
-    //        .onAppear{
-    //            colorScheme = .dark
-    //        }
+            .onAppear{
+//                colorScheme = .dark
+                if searchKeyword.isEmpty == false {
+                    categoriesIds.removeAll()
+                    subCategoriesIds.removeAll()
+                    subCategoriesIds.removeAll()
+                    viewModel.selectedCategoriesIds.removeAll()
+                }
+            }
     //        .onDisappear{
     //            colorScheme = .light
     //        }
@@ -172,7 +210,7 @@ struct HomeView: View {
                                         AsyncImage(url: URL(string: urlString)) { phase in
                                             switch phase {
                                             case .failure:
-                                                Image("placeholder_image")
+                                                Image("placeholder_category_icon")
                                                     .resizable()
                                                     .aspectRatio(contentMode: .fit)
                                             case .success(let image):
@@ -251,7 +289,35 @@ struct HomeView: View {
     // this function called when next search icon tapped
     func actionSearchButton() {
         //search text
-        viewModel.searchCategories()
+//        viewModel.searchCategories() // before use used for filter
+        if (viewModel.categorySearchText.isEmpty == false) {
+//            let text: String = viewModel.categorySearchText.removeWhitespaces()
+                DispatchQueue.main.async {
+                    self.viewModel.selectedCategoriesIds.removeAll()
+                self.categoriesIds.removeAll()
+                self.subCategoriesIds.removeAll()
+                self.selectedCategories.removeAll()
+                    self.subCategoriesIds.removeAll()
+                    self.searchKeyword = viewModel.categorySearchText
+//                    for category in viewModel.categories {
+//                        if (category.name ?? "").lowercased().contains(text.lowercased()) {
+//                            if let id = category.id {
+//                                self.categoriesIds.append("\(id)")
+//                                self.selectedCategories.append(category)
+//                            }
+//                        }
+//                    }
+//    //            if categoriesIds.count > 0 {
+//    //                self.isActiveServiceSupplierView = true
+//    //            }
+//                    if selectedCategories.count > 0 {
+//                        self.isActiveChoosebyCategoryView = true
+//                    }
+                    self.isActiveServiceSupplierView = true
+                }
+        } else {
+            
+        }
     }
     // this function called when login button onTapGesture call
     func actionLogin() {
@@ -262,22 +328,42 @@ struct HomeView: View {
     }
     // this function called when next arrow right icon tapped
     func actionNextButton() {
-        if  viewModel.selectedCategoriesIds.count > 0 {
+        if (viewModel.categorySearchText.isEmpty == false) {
             DispatchQueue.main.async {
-            self.categoriesIds.removeAll()
-            for i in viewModel.selectedCategoriesIds {
-                if let index: Int = Int(i) {
-                    if let category = viewModel.categories[index] as? Category {
-                        if let id = category.id as? Int {
-                            self.categoriesIds.append("\(id)")
-                        }
-                    }
-                }
-            }
-            
-            if categoriesIds.count > 0 {
+                self.categoriesIds.removeAll()
+                self.selectedCategories.removeAll()
+                self.subCategoriesIds.removeAll()
+                self.searchKeyword = viewModel.categorySearchText
                 self.isActiveServiceSupplierView = true
             }
+        } else {
+            if  viewModel.selectedCategoriesIds.count > 0 {
+                DispatchQueue.main.async {
+                    self.categoriesIds.removeAll()
+                    self.selectedCategories.removeAll()
+                    self.subCategoriesIds.removeAll()
+                    self.searchKeyword = ""
+                    for i in viewModel.selectedCategoriesIds {
+                        if let index: Int = Int(i) {
+//                            if let category = viewModel.categories[index] as? Category {
+//                                if category.id != nil {
+//                                    self.categoriesIds.append("\(category.id!)")
+//                                    self.selectedCategories.append(category)
+//                                }
+//                            }
+                            if viewModel.categories[index].id != nil {
+                                self.categoriesIds.append("\(viewModel.categories[index].id!)")
+                                self.selectedCategories.append(viewModel.categories[index])
+                            }
+                        }
+                    }
+                    //            if categoriesIds.count > 0 {
+                    //                self.isActiveServiceSupplierView = true
+                    //            }
+                    if selectedCategories.count > 0 {
+                        self.isActiveChoosebyCategoryView = true
+                    }
+                }
             }
         }
     }
@@ -286,3 +372,4 @@ struct HomeView: View {
 #Preview {
     HomeView()
 }
+

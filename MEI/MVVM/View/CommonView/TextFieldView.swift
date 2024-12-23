@@ -251,6 +251,9 @@ struct TextEditorField: View {
     
     @State private var titleIconSize: CGSize = CGSize(width: 20.0, height: 20.0)
     
+    @State private var oldText: String = ""
+    @State var characterLimit: Int = 0
+    
     var body: some View {
         VStack(spacing: 6.0) {
             HStack {
@@ -293,8 +296,16 @@ struct TextEditorField: View {
                         showPlaceholder = text.isEmpty
                     }
                     .onChange(of: text) { newValue in
+                        if characterLimit != 0 {
+                            if newValue.count <= characterLimit {
+                                oldText = newValue
+                            } else {
+                                text = oldText
+                            }
+                        }
                         showPlaceholder = newValue.isEmpty
                     }
+                
                
                 if showPlaceholder {
                     VStack {

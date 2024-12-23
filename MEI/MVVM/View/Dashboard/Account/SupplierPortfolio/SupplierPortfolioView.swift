@@ -123,22 +123,27 @@ struct SupplierPortfolioView: View {
                 }
             }
             .overlay {
-                VStack {
-                    Spacer()
-                    HStack {
+                ZStack{
+                    VStack {
                         Spacer()
-                        Button {
-                            //add supplier service action
-                            actionAddIconButton()
-                        } label: {
-                            Image(.iconAdd)
-                                .frame(width: 24, height: 24)
-                                .aspectRatio(contentMode: .fit)
+                        HStack {
+                            Spacer()
+                            Button {
+                                //add supplier service action
+                                actionAddIconButton()
+                            } label: {
+                                Image(.iconAdd)
+                                    .frame(width: 24, height: 24)
+                                    .aspectRatio(contentMode: .fit)
+                            }
+                            .frame(width: 50, height: 50)
+                            .background(MeiColor.red)
+                            .cornerRadius(7)
+                            .padding(.trailing, 20)
                         }
-                        .frame(width: 50, height: 50)
-                        .background(MeiColor.red)
-                        .cornerRadius(7)
-                        .padding(.trailing, 20)
+                    }
+                    if viewModel.supplierServices.count == 0 {
+                        NoDataFoundView()
                     }
                 }
             }
@@ -160,7 +165,8 @@ struct SupplierPortfolioView: View {
                             case .success(let image):
                                 image
                                     .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .scaledToFit()
+                                    .aspectRatio(contentMode: .fill)
 //                                    .clipShape(Circle())
                             default:
                                 ProgressView()
@@ -182,7 +188,8 @@ struct SupplierPortfolioView: View {
                                .lineLimit(1)
                                .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 1.0)
-                        Text(Constant.currencySymbol+"\(Double(supplierService.item_price ?? 0))"+" / "+((supplierService.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(supplierService.item_quantity ?? 0)"))
+                        let tempPrice = String(format: "%.2f", (Double(supplierService.item_price ?? 0.0)))
+                        Text((supplierService.currency_symbol ?? "")+tempPrice+" / "+((supplierService.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(supplierService.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -282,7 +289,12 @@ struct SupplierPortfolioView: View {
     //this function called when next button on tapped.
     func actionNextButton() {
         debugPrint("supplier portfolio: action next button")
-        self.isActiveSupplierSlotsScheduleView = true
+        if viewModel.supplierServices.count > 0 {
+            self.isActiveSupplierSlotsScheduleView = true
+        } else {
+            viewModel.errorMessage = LocalizedText.please_add_portfolio_items.localized()
+            viewModel.showAlert = true
+        }
     }
     
     func actionMoreButton(_ index: Int,_ supplierService: PortfolioItem) {

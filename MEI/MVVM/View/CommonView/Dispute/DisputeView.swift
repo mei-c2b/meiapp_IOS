@@ -18,7 +18,7 @@ struct DisputeView: View {
     var body: some View {
         ZStack {
             VStack(spacing:0) {
-                NavigationLink(destination: DisputeConversationView(dispute:selectedDispute), isActive: $isActiveDisputeConversationView) {
+                NavigationLink(destination: DisputeConversationView(dispute:$selectedDispute), isActive: $isActiveDisputeConversationView) {
                     EmptyView()
                 }
                 disputeHeader
@@ -78,6 +78,13 @@ struct DisputeView: View {
     
     func dispute(_ index: Int,_ dispute: DisputeChatList) -> some View {
         VStack(alignment:.leading,spacing:10) {
+//            HStack {
+//                Spacer()
+//                Text(dispute.dispute_status == "0" ? LocalizedText.pending.localized() :  LocalizedText.closed.localized())
+//                    .font(MeiFontMontserrat.medium(size: 13.0))
+//                    .foregroundColor(dispute.dispute_status == "0" ? MeiColor.yellow : MeiColor.green)
+//                    .lineLimit(1)
+//            }
             HStack {
                 Text(LocalizedText.order_number_colon.localized())
                     .font(MeiFontMontserrat.bold(size: 13.0))

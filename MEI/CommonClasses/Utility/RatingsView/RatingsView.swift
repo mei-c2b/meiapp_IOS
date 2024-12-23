@@ -38,12 +38,13 @@ struct RatingsBindingView: View {
               })
               .gesture(
                 DragGesture().onChanged({ value in
-                    if value.location.x >= 0 && value.location.x <= size.width + 1 {
+                    if value.location.x >= 0 && value.location.x <= size.width {
                         print(value.location.x)
                         
-                        let maxWidth = size.width
+                        let maxWidth = size.width //(spacing*4) + (starSize*5)
                         let dragWidth = value.location.x
                         let dragPercentage = (dragWidth * 100)/maxWidth
+                        debugPrint("dragPercentage: \(dragPercentage) dragWidth: \(dragWidth) maxWidth: \(maxWidth)")
                         
                         let ratingValue = (5 * dragPercentage)/100
                         self.value = ratingValue > 5 ? 5 : ratingValue
@@ -158,7 +159,7 @@ struct RatingsView: View {
                         
                         let ratingValue = (5 * dragPercentage)/100
                         self.value = ratingValue > 5 ? 5 : ratingValue
-                        self.onEditingChanged?(calculateTheRating())
+//                        self.onEditingChanged?(calculateTheRating())
                     }
                 })
               )

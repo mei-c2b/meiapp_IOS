@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import GooglePlaces
+//import GooglePlaces
 
 struct EditAccountView: View {
     
@@ -14,9 +14,24 @@ struct EditAccountView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = EditAccountViewModel()
     @State private var showingAlert = false
-    @State private var selectedPlace: GMSPlace? = nil
-    @State private var showingPlacePicker = false
- 
+//    @State private var selectedPlace: GMSPlace? = nil
+//    @State private var showingPlacePicker = false
+    @StateObject private var keyboardObserver = KeyboardObserver()
+    @State private var scrollViewProxy: ScrollViewProxy?
+    @State private var isDismiss = false
+    
+    @State var genderOption = [
+        "Male".localized(),
+        "Female".localized(),
+        "Non identified".localized()
+       ]
+    
+    //photo picker property
+    @State private var showPhotoPickerOption = false
+    @State private var showPhotoLibrary = false
+    @State private var showCamera = false
+    
+    //textfield focus property
     @FocusState var isFirstNameFocused:Bool
     @FocusState var isLastNameFocused:Bool
     @FocusState var isGenderFocused:Bool
@@ -26,47 +41,34 @@ struct EditAccountView: View {
     @FocusState var isAdditionalDirectionFocused:Bool
     @FocusState var isCityFocused:Bool
     
-    @State var genderOption = [
-        "Male".localized(),
-        "Female".localized(),
-        "Non identified".localized()
-       ]
-    @ObservedObject var keyboard: KeyboardObserver = KeyboardObserver()
+    @State private var autocompleteAddress: HereLookup?
+    @State private var isActiveHereAddressAutoCompleteView:Bool = false
     
-    //photo picker property
-   
-    @State private var showPhotoPickerOption = false
-    @State private var showPhotoLibrary = false
-    @State private var showCamera = false
-    @State private var scrollViewProxy: ScrollViewProxy?
-    
-
     //MARK: View
     var body: some View {
-        //ContentView
-        ZStack {
-            //        NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView) {
-            //            EmptyView()
-            //        }
+        ZStack{
+            NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {
+                EmptyView()
+            }
             VStack {
                 editAccountHeader
                 editAccountTextFields
-                if keyboard.height <= 0 {
+                if keyboardObserver.isKeyboardVisible == false {
                     editAccountNextBottomButton
                 }
             }
+            .navigationBarHidden(true)
             .task {
                 viewModel.callProfileApi { status in
                     showingAlert = !status
                 }
             }
-            //        .ignoresSafeArea(.keyboard)
-            .onTapGesture {
-                //hide keyboard outside on view tapped
-                //            hideKeyboard()
-            }
             .alert(isPresented: $showingAlert) {
-                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
+                    if isDismiss {
+                        actionBackButton()
+                    }
+                })
             }
             if viewModel.isLoading {
                 SpinnerView()
@@ -74,7 +76,7 @@ struct EditAccountView: View {
         }
     }
     
-    var editAccountHeader: some View {
+    private var editAccountHeader: some View {
         VStack {
             HStack(spacing: 20) {
                 Button {
@@ -103,7 +105,7 @@ struct EditAccountView: View {
         .frame(height: 61)
     }
     
-    var editAccountTextFields: some View {
+    private var editAccountTextFields: some View {
         ZStack {
             ScrollViewReader { scrollViewProxy in
                 ScrollView(showsIndicators: false) {
@@ -113,7 +115,8 @@ struct EditAccountView: View {
                                 if (UIImage(named: "placeholder_profile")!) != viewModel.image {
                                     Image(uiImage: viewModel.image)
                                         .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .scaledToFit()
+                                        .aspectRatio(contentMode: .fill)
                                 } else {
                                     AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
                                         switch phase {
@@ -124,7 +127,8 @@ struct EditAccountView: View {
                                         case .success(let image):
                                             image
                                                 .resizable()
-                                                .aspectRatio(contentMode: .fit)
+                                                .scaledToFit()
+                                                .aspectRatio(contentMode: .fill)
                                         default:
                                             ProgressView()
                                         }
@@ -182,7 +186,6 @@ struct EditAccountView: View {
                             } message: {
                                 Text("Choose Photo By")
                             }
-                            
                         })
                         //first_name
                         firstNameTextField
@@ -205,12 +208,7 @@ struct EditAccountView: View {
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
                     .navigationBarHidden(true)
-//                    .onAppear{
-//                        self.keyboard.addObserver()
-//                    }.onDisappear {
-//                        self.keyboard.removeObserver()
-//                    }
-//                    .padding(.bottom, keyboard.height > 0 ? (keyboard.height - 90) : keyboard.height)
+                    .padding(.bottom, keyboardObserver.isKeyboardVisible ? 20 : 0)
                 }
                 .onAppear{
                     self.scrollViewProxy = scrollViewProxy
@@ -220,6 +218,27 @@ struct EditAccountView: View {
         
     }
     
+    private var editAccountNextBottomButton: some View {
+            Button {
+                actionSaveButton()
+            } label: {
+                Text(LocalizedText.save.localized().uppercased())
+                    .font(MeiFontMontserrat.extraBold(size: 16.0))
+                    .foregroundColor(MeiColor.white)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 50)
+            .background(LinearGradient.buttonGradient)
+            .clipShape(RoundedRectangle(cornerRadius: 7.0))
+//            .alert(isPresented: $showingAlert) {
+//                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+//            }
+            .padding(20.0)
+    }
+    
+    //MARK: Function
     private var firstNameTextField: some View {   //FirstName Textfield
             VStack(spacing: 6.0) {
                 HStack {
@@ -334,22 +353,33 @@ struct EditAccountView: View {
                 //                            .font(MeiFontMontserrat.medium(size: 13.0))
                 //                            .keyboardType(.asciiCapable)
                 //                            .focused($isAddressFocused)
-                if let place = selectedPlace {
-                    Text(place.formattedAddress ?? "Unkown")
+//                if let place = selectedPlace {
+//                    Text(place.formattedAddress ?? "Unkown")
+//                        .font(MeiFontMontserrat.medium(size: 13.0))
+//                        .onAppear{
+////                            viewModel.city = place.name ?? ""
+//                            viewModel.latitude = place.coordinate.latitude
+//                            viewModel.longitude = place.coordinate.longitude
+//                            viewModel.address = place.formattedAddress ?? ""
+//                        }
+//                        .onChange(of: selectedPlace) { newValue in
+//                            if let place = newValue {
+//                                viewModel.address = place.formattedAddress ?? ""
+//                                viewModel.latitude = place.coordinate.latitude
+//                                viewModel.longitude = place.coordinate.longitude
+////                                viewModel.city = place.name ?? ""
+//                            }
+//                        }
+//                        .frame(maxWidth: .infinity, alignment: .leading)
+                if let place = autocompleteAddress {
+                    Text(place.title)
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .onAppear{
-//                            viewModel.city = place.name ?? ""
-                            viewModel.latitude = place.coordinate.latitude
-                            viewModel.longitude = place.coordinate.longitude
-                            viewModel.address = place.formattedAddress ?? ""
-                        }
-                        .onChange(of: selectedPlace) { newValue in
-                            if let place = newValue {
-                                viewModel.address = place.formattedAddress ?? ""
-                                viewModel.latitude = place.coordinate.latitude
-                                viewModel.longitude = place.coordinate.longitude
-//                                viewModel.city = place.name ?? ""
-                            }
+                            viewModel.city = place.address.city
+                            viewModel.latitude = place.position.lat
+                            viewModel.longitude = place.position.lng
+                            viewModel.address = place.title
+                            viewModel.addressCountry = place.address.countryName
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else if viewModel.address.isEmpty == false {
@@ -374,10 +404,10 @@ struct EditAccountView: View {
         }
         .padding(0)
         .id(Field.addressField)
-        .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField); showingPlacePicker.toggle() }
-        .sheet(isPresented: $showingPlacePicker) {
-            PlacePickerView(selectedPlace: $selectedPlace)
-        }
+        .onTapGesture { isAddressFocused = true; scrollViewProxy?.scrollTo(Field.addressField); isActiveHereAddressAutoCompleteView.toggle() }
+//        .sheet(isPresented: $showingPlacePicker) {
+//            PlacePickerView(selectedPlace: $selectedPlace)
+//        }
         
     }
     private var apartmentzoneTextField: some View {   //Apartmentzone Textfield
@@ -475,49 +505,32 @@ struct EditAccountView: View {
             .padding(0)
             .id(Field.cityField)
             .onTapGesture { isCityFocused = true; scrollViewProxy?.scrollTo(Field.cityField) }
+            .allowsHitTesting(false)
     }
     
-    var editAccountNextBottomButton: some View {
-            Button {
-                actionSaveButton()
-            } label: {
-                Text(LocalizedText.save.localized().uppercased())
-                    .font(MeiFontMontserrat.extraBold(size: 16.0))
-                    .foregroundColor(MeiColor.white)
-                    .frame(maxWidth: .infinity)
-                    .contentShape(Rectangle())
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 50)
-            .background(LinearGradient.buttonGradient)
-            .clipShape(RoundedRectangle(cornerRadius: 7.0))
-//            .alert(isPresented: $showingAlert) {
-//                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
-//            }
-            .padding(20.0)
-    }
-
     //MARK: Action
     
     //this function called when back button on tapped
-    func actionBackButton() {
+    private func actionBackButton() {
         //back to previous view
-        debugPrint("action back")
+        debugPrint("edit account: action back")
         self.dismiss()
     }
+    
     //this function called when icon edit button on tapped
-    func actionEditAccountPhotoButton() {
+    private func actionEditAccountPhotoButton() {
         //show photo picker alert
-        debugPrint("action edit account photo")
+        debugPrint("edit account: action edit account photo")
         self.showPhotoPickerOption = true
     }
     
     //this function called when save button on tapped.
-    func actionSaveButton() {
-        debugPrint("action save button")
+    private func actionSaveButton() {
+        debugPrint("edit account: action save button")
         hideKeyboard()
         if viewModel.validate() {
             viewModel.callEditAccountApi { status in
+                isDismiss = status
                 showingAlert = true
             }
         } else {
@@ -525,8 +538,4 @@ struct EditAccountView: View {
         }
     }
     
-}
-
-#Preview {
-    EditAccountView()
 }

@@ -119,7 +119,8 @@ struct MyPortfolioView: View {
                             case .success(let image):
                                 image
                                     .resizable()
-                                    .aspectRatio(contentMode: .fit)
+                                    .scaledToFit()
+                                    .aspectRatio(contentMode: .fill)
                             default:
                                 ProgressView()
                             }
@@ -138,7 +139,8 @@ struct MyPortfolioView: View {
                                .lineLimit(1)
                                .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 1.0)
-                        Text((portfolio.currency_symbol ?? placeholderCurrencySymbol)+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
+                        let tempPrice = String(format: "%.2f", (Double(portfolio.item_price ?? 0.0)))
+                        Text((portfolio.currency_symbol ?? placeholderCurrencySymbol)+tempPrice+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0) \(portfolio.measurement_title ?? "")"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)

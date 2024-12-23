@@ -6,15 +6,19 @@
 //
 
 import SwiftUI
+//import Stripe
 
 enum AppURL: String {
-    case local = "http://192.168.25.44:8000/api/"
+    case localSecond = "http://192.168.25.44:8000"
+    case local = "http://192.168.25.47:8000/api/"
     case live = "https://meiapp-api.visionsdemo.com/api/"
     
     var base: String {
         switch self {
-        case .local:
+        case .localSecond:
             "http://192.168.25.44:8000/api/"
+        case .local:
+            "http://192.168.25.47:8000/api/"
         case .live:
             "https://meiapp-api.visionsdemo.com/api/"
         }
@@ -22,8 +26,10 @@ enum AppURL: String {
     
     var image: String {
         switch self {
-        case .local:
+        case .localSecond:
             "http://192.168.25.44:8000/"
+        case .local:
+            "http://192.168.25.47:8000/"
         case .live:
             "https://meiapp-api.visionsdemo.com/"
         }
@@ -31,8 +37,10 @@ enum AppURL: String {
     
     var socket: String {
         switch self {
-        case .local:
+        case .localSecond:
             "http://192.168.25.44:8000"
+        case .local:
+            "http://192.168.25.47:8000"
         case .live:
             "https://meiapp-api.visionsdemo.com"
         }
@@ -84,6 +92,12 @@ struct ServerURL {
     static let nationalities = baseUrl+"nationalities"
     static let deleteAccount = baseUrl+"auth/delete-account"
     static let bankAccountDetails = baseUrl+"bank-account-details"
+    static let supplierSubscription = baseUrl+"supplier-subscription"
+    static let userDocumentApprovalStatus = baseUrl+"user/document-approval-status"
+    static let bookingDisputeTypes = baseUrl+"booking-dispute-types"
+    static let raiseDispute = baseUrl+"raise-dispute"
+    static let measurementUnits = baseUrl+"measurement-units"
+    static let updateSupplierStripe = baseUrl+"update_supplier_stripe"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -162,6 +176,7 @@ struct CreateUpdateUserRequest: Codable {
 //    var time_zone : String
     var latitude: String
     var longitude: String
+    var address_country: String
 }
 struct CreatePersonalizeInfoRequest: Codable {
     var information : String
@@ -179,6 +194,7 @@ struct CreateItemsRequest: Codable {
     let item_quantity : Int?
     let item_price : Double?
     let category_sub_category : [PortfolioItemCategories]?
+    let measurement_id: Int?
 }
 
 struct CreateSupplierListRequest: Codable {
@@ -196,6 +212,8 @@ struct CreateSupplierListRequest: Codable {
     let long: Double
     let range: Double
     let address_country: String
+    let category_search_keyword: String
+    let subcategory_ids: String
 }
 
 struct CreateUpdateBookingAdditionalFeeRequest: Codable {
@@ -236,6 +254,17 @@ struct CreatePortfolioItemsRequest: Codable {
     var limit : Int
     var page : Int
 //    var per_page : Int
+}
+
+struct CreateSupplierSubscriptionRequest: Codable {
+    let orderId: String
+    let productId: String
+    let purchaseTime: String
+    let purchaseState: Int
+    let purchaseToken: String
+    let quantity: Int
+    let autoRenewing: Bool
+    let acknowledged: Bool
 }
 
 //MARK: Response
@@ -488,13 +517,10 @@ struct CreateBookingResponse: Codable {
 }
 
 struct CreateUpdateBookingResponse: Codable {
-    var data: OrderDetails?
+//    var data: OrderDetails?
     var message : String?
     var status : Bool?
     var statusCode : Int?
-    var total : Int?
-    var page : Int?
-    var per_page : Int?
 }
 
 struct CreateReviewResponse: Codable {
@@ -567,3 +593,46 @@ struct CreateBankAccountDetailsResponse: Codable {
     var status : Bool?
     var statusCode : Int?
 }
+
+struct CreateSupplierSubscriptionResponse: Codable {
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateUserDocumentApprovalStatusResponse: Codable {
+    var data: UserDocumentApprovalStatus?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateBookingDisputeTyeResponse: Codable {
+    var data: [BookingDisputeType]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateRaiseDisputeResponse: Codable {
+//    var data: [BookingDisputeType]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateMeasurementUnitResponse: Codable {
+    var data: [MeasurementUnit]?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+struct CreateUpdateSupplierStripeResponse: Codable {
+    var data: UpdateSupplierStripeModel?
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}
+
+

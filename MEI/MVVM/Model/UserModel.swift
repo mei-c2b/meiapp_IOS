@@ -30,3 +30,13 @@ struct Currency: Codable {
     let symbol: String?
 }
 
+struct UserDocumentApprovalStatus: Codable {
+    let status: String
+    let status_reason: String
+    
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.status = try container.decode(String?.self, forKey: .status) ?? ""
+        self.status_reason = try container.decode(String?.self, forKey: .status_reason) ?? ""
+    }
+}

@@ -6,6 +6,7 @@
 //
 
 import Alamofire
+import Foundation
 public typealias FailureMessage = String
 
 public class APIManager {
@@ -16,6 +17,8 @@ public class APIManager {
         case invalidToken = "Invalid token"
         case notAuthenticated = "Not authenticated"
     }
+    // Store references to ongoing requests that you can cancel later
+        private var ongoingRequests: [String: Request] = [:]
     
     
 //    func formDataApiHit() {
@@ -53,7 +56,7 @@ public class APIManager {
 //
 //    }
   
-  func callPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+  func callPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
     
       guard let url = URLComponents(string: "\(serverURL)") else {
       failure("Invalid URL")
@@ -63,9 +66,14 @@ public class APIManager {
       print("headers: \(headers)")
       print("parameters are: \(parameters ?? [:])")
     // Network request
-      AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
-      .responseJSON { response in
-          print("callPostAPI is \(response)")
+//      AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
+//      .responseJSON { response in
+//          print("callPostAPI is \(response)")
+      let request = AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
+              ongoingRequests[requestId ?? UUID().uuidString] = request  // Store the request
+              
+        request.responseJSON { response in
+                  print("callPostAPI is \(response)")
         switch response.result {
         case .success:
           success(response)
@@ -73,9 +81,10 @@ public class APIManager {
           failure(error.localizedDescription)
         }
       }
+      
   }
     
-    func callGetAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callGetAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
         
       let escapedString = serverURL.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed )
         
@@ -88,10 +97,15 @@ public class APIManager {
         print("Parameters: \(parameters ?? [:])")
         
       // Network request
-        AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
-        .responseJSON { response in
-            print("Get Api response: \(response)")
-//            guard let data = response.data else { 
+//        AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
+//        .responseJSON { response in
+//            print("Get Api response: \(response)")
+        let request = AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
+               ongoingRequests[requestId ?? UUID().uuidString] = request
+               
+               request.responseJSON { response in
+                   print("Get Api response: \(response)")
+//            guard let data = response.data else {
 //            let responseUTF  = String(data: response.data!, encoding: .utf8)!
 //            print(responseUTF)
             
@@ -213,12 +227,23 @@ public class APIManager {
                         if let imageData = image.jpegData(compressionQuality: 0.5) {
                             if key == "profile_img" {
                                 multipartFormData.append(imageData, withName: "profile_img", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
-                            } else if key == "chat_file" {
-                                multipartFormData.append(imageData, withName: "chat_file", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
+//                            } else if key == "chat_file" {
+//                                multipartFormData.append(imageData, withName: "chat_file", fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
                             } else {
                                 multipartFormData.append(imageData, withName: key, fileName: "\(Date.init().timeIntervalSince1970).png", mimeType: "image/png")
                             }
                         }
+                    } else if let fileURL = value as? URL {
+                        do {
+                        let fileData: Data = try Data(contentsOf: fileURL)
+                        let ext = (fileURL.lastPathComponent).split(separator: ".").last ?? ""
+                        multipartFormData.append(fileData, withName: key, fileName: "\(Date.init().timeIntervalSince1970).\(ext)", mimeType: "application/\(ext)")
+                            fileURL.stopAccessingSecurityScopedResource()
+                        } catch {
+                            print("Error reading file: \(error.localizedDescription)")
+                            fileURL.stopAccessingSecurityScopedResource()
+                        }
+                        
                     }
                     
                 }
@@ -304,5 +329,24 @@ public class APIManager {
                 })
           
     }
+    
+    // Method to cancel all requests
+     func cancelAllRequests() {
+         for (_, request) in ongoingRequests {
+             request.cancel()
+         }
+         ongoingRequests.removeAll() // Clear all ongoing requests
+     }
+     
+     // Method to cancel a specific request by its ID
+     func cancelRequest(withRequestId requestId: String) {
+         if let request = ongoingRequests[requestId] {
+             request.cancel()
+             ongoingRequests.removeValue(forKey: requestId)
+             print("Request with ID \(requestId) has been cancelled.")
+         } else {
+             print("No request found with ID \(requestId) to cancel.")
+         }
+     }
 
 }

@@ -154,6 +154,10 @@ struct WebViewe: UIViewRepresentable {
                 self.isNavigatedBack = true
             }
         }
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
+            print("Web view started committed didFailProvisionalNavigation.")
+        }
+        
         
     }
 }

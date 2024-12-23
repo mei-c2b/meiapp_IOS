@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SupplierSlotsScheduleView: View {
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @StateObject var viewModel = SupplierSlotScheduleViewModel()
     @State private var showDatePicker1 = false
     @State var selectedDataIndex: Int?
@@ -50,7 +51,15 @@ struct SupplierSlotsScheduleView: View {
             .alert(isPresented: $viewModel.showingAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
                     if updateSchedule {
-                        isActivePaymentView = updateSchedule
+                            isActivePaymentView = updateSchedule
+                    } else {
+                        if isBusinessInfoFlow == true {
+                            if appRootManager.currentRoot == .dashboard {
+                                appRootManager.currentRoot = .showDashboard
+                            } else {
+                                appRootManager.currentRoot = .dashboard
+                            }
+                        }
                     }
                 })
             }
@@ -63,8 +72,7 @@ struct SupplierSlotsScheduleView: View {
     }
     
     var supplierSlotsScheduleHeaderView: some View {
-        VStack {
-            HStack(spacing: 20) {
+        HStack(spacing: 0.0) {
                 Button {
                     actionBackButton()
                 } label: {
@@ -74,20 +82,15 @@ struct SupplierSlotsScheduleView: View {
                         .frame(width: 6, height: 11)
                 }
                 .frame(width: 20)
-                Spacer()
                 Text(LocalizedText.form_your_schedule.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
-                    .padding(.horizontal, 20)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.trailing, 20)
                     .lineLimit(1)
-                Spacer()
-                Spacer()
-                    .frame(width: 20)
-                
             }
-            .frame(height: 21)
-            .padding(20)
-        }
+            .padding(.horizontal,20)
+            .frame(height: 61)
     }
     
     var supplierSlotsScheduleSubHeaderView: some View {
@@ -320,9 +323,9 @@ struct SupplierSlotsScheduleView: View {
     var supplierSlotScheduleNextBottomButton: some View {
         Button {
             if isBusinessInfoFlow {
-                actionNextButton()
-            } else {
                 actionSaveButton()
+            } else {
+                actionNextButton()
             }
         } label: {
             Text(isBusinessInfoFlow ? LocalizedText.save.localized().uppercased() : LocalizedText.next.localized().uppercased())

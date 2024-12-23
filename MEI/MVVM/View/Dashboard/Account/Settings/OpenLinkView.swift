@@ -11,6 +11,8 @@ struct OpenLinkView: View {
     @Environment(\.dismiss) var dismiss
 //    @StateObject var store = Store()
     var titleString: String = "OpenLink Title"
+    
+    @State var isNavigatedBack: Bool = false
     var body: some View {
 //          NavigationView { // use it if needed
                 VStack(spacing: 0){

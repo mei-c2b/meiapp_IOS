@@ -18,6 +18,7 @@ class PersonalDetailViewModel: ObservableObject {
     @Published var gender: String?
     @Published var genderIndex: Int?
     @Published var city: String = ""
+    @Published var addressCountry: String = ""
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @Published var alertMessage: String?
@@ -58,7 +59,7 @@ class PersonalDetailViewModel: ObservableObject {
     
     func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city,latitude: "\(latitude)", longitude: "\(latitude)")
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city,latitude: "\(latitude)", longitude: "\(latitude)", address_country: addressCountry)
         let reqestDict = updateUserParams(request: params)
         
 //        APIServices().callUpdateUser(parameters: reqestDict) { response in
@@ -89,6 +90,7 @@ class PersonalDetailViewModel: ObservableObject {
             param["apartment_zone"] = request.apartment_zone
             param["additional_direction"] = request.additional_direction
             param["city"] = request.city
+            param["address_country"] = request.address_country
             return param
         }
   

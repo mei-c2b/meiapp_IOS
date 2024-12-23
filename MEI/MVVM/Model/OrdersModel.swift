@@ -94,6 +94,9 @@ struct OrderDetails: Codable {
     let is_bank_detail_added: Bool
     let payment_intent: String
     let supplier_user_id: Int
+    let is_cancel_active: Bool
+    let is_customer_review_posted: Bool
+    let transaction_date: String
     
     init() {
         self.id = -1
@@ -132,6 +135,9 @@ struct OrderDetails: Codable {
         self.is_bank_detail_added = false
         self.payment_intent = ""
         self.supplier_user_id = -1
+        self.is_cancel_active = false
+        self.is_customer_review_posted = false
+        self.transaction_date = ""
     }
     
     init(from decoder: any Decoder) throws {
@@ -172,9 +178,11 @@ struct OrderDetails: Codable {
         self.is_bank_detail_added = try container.decode(Bool.self, forKey: .is_bank_detail_added)
         self.payment_intent = try container.decode(String.self, forKey: .payment_intent)
         self.supplier_user_id = try container.decode(Int.self, forKey: .supplier_user_id)
+        self.is_cancel_active = try container.decode(Bool.self, forKey: .is_cancel_active)
+        self.is_customer_review_posted = try container.decode(Bool.self, forKey: .is_customer_review_posted)
+        self.transaction_date = try container.decode(String?.self, forKey: .transaction_date) ?? ""
     }
-    
-    
+
 }
 
 struct OrderItem: Codable {

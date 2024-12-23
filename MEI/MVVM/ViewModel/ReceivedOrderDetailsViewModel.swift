@@ -10,7 +10,7 @@ import SwiftUITooltip
 
 class ReceivedOrderDetailsViewModel: ObservableObject {
     
-    @Published var actualOrderDetails: OrderDetails = OrderDetails()
+    private var actualOrderDetails: OrderDetails = OrderDetails()
     @Published var orderDetails:OrderDetails = OrderDetails()
     @Published var searchText: String = ""
     @Published var isLoading: Bool = false
@@ -24,31 +24,40 @@ class ReceivedOrderDetailsViewModel: ObservableObject {
         self.tooltipConfig.side = .left
     }
     
- 
-    func fetchPlaceOrderDetail(orderID: Int, compilation: @escaping (_ status: Bool) -> Void) {
+    func fetchReceivedOrderDetail(orderID: Int, compilation: @escaping (_ status: Bool) -> Void) {
         Task {
-            isLoading = true
-            APIServices.shared.getBooking(orderID: orderID, success: { response in
-                DispatchQueue.main.async { [weak self] in
-                    self?.isLoading = false
-                    self?.errorMessage = response?.message
-                    if response?.statusCode == 200 {
-                        if let data = response?.data {
-                            self?.actualOrderDetails = data
-                            self?.orderDetails = data
+            // Dispatch UI updates to main thread
+            await MainActor.run {
+                isLoading = true
+                
+                APIServices.shared.getBooking(orderID: orderID, success: { response in
+                    DispatchQueue.main.async { [weak self] in
+                        self?.isLoading = false
+                        self?.errorMessage = response?.message
+                        if response?.statusCode == 200 {
+                            if let data = response?.data {
+                                self?.actualOrderDetails = data
+                                self?.orderDetails = data
+                                
+                                let orderStatus = OrderStatus(rawValue: data.status) ?? OrderStatus.pending
+//                                orderStatus == .uncomplete && data.payment_mode == PaymentMode.offline.rawValue
+                                print("payment mode: \(data.payment_mode) and status: \(data.status)")
+                                print("payment mode: \(PaymentMode.offline.rawValue) and status: \(OrderStatus.uncomplete.rawValue)")
+                            }
                         }
+                        self?.showAlert = !(response?.statusCode == 200)
+                        compilation(response?.statusCode == 200)
                     }
-                    self?.showAlert = !(response?.statusCode == 200)
-                }
-                compilation(response?.statusCode == 200)
-            }, failure: { error in
-                DispatchQueue.main.async { [weak self] in
-                    self?.isLoading = false
-                    self?.errorMessage = error
-                    self?.showAlert = true
-                }
-                compilation(false)
-            })
+                    
+                }, failure: { error in
+                    DispatchQueue.main.async { [weak self] in
+                        self?.isLoading = false
+                        self?.errorMessage = error
+                        self?.showAlert = true
+                    }
+                    compilation(false)
+                })
+            }
         }
     } 
     
@@ -61,15 +70,16 @@ class ReceivedOrderDetailsViewModel: ObservableObject {
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message
-                    if response?.statusCode == 200 {
-                        if let data = response?.data {
-                            self?.actualOrderDetails = data
-                            self?.orderDetails = data
-                        }
-                    }
+//                    if response?.statusCode == 200 {
+//                        if let data = response?.data {
+//                            self!.actualOrderDetails = data
+//                            self!.orderDetails = data
+//                        }
+//                    }
                     self?.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
+               
             }, failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false

@@ -8,86 +8,85 @@
 import SwiftUI
 
 struct SettingsView: View {
+    
+    //MARK: Property
     @Environment(\.dismiss) var dismiss
-//    @Environment(\.openURL) var openURL
     @EnvironmentObject var appRootManager: AppRootManager
     @StateObject private var viewModel = SettingsViewModel()
-    @State private var isActiveEditAccountView: Bool = false
-    @State private var isActiveChangeLanguageView: Bool = false
-    @State private var isActiveBankDetailsView: Bool = false
-//    @State private var isActiveLoginView: Bool = false
-    @State private var isActiveOpenLinkView: Bool = false
-    @State private var isActiveDisputeView: Bool = false
+    @State var email = Prefs.shared.isEmail.isEmpty ? "" : Prefs.shared.isEmail
+    @State var openLinkViewTitle = "OpenLink Title"
     @State private var pushnotification: Bool = false
     @State private var showDeleteAccountAlert: Bool = false
     @State private var showLogoutAlert: Bool = false
-    @State var email = Prefs.shared.isEmail.isEmpty ? "john@dummymail.com" : Prefs.shared.isEmail
-    @State var openLinkViewTitle = "OpenLink Title"
+    @State private var isActiveEditAccountView: Bool = false
+    @State private var isActiveChangeLanguageView: Bool = false
+    @State private var isActiveBankDetailsView: Bool = false
+    @State private var isActiveDisputeView: Bool = false
+    @State private var isActiveOpenLinkView: Bool = false
+//    @State private var isActiveLoginView: Bool = false
+   
+    //MARK: View
     
     var body: some View {
-        ZStack {
+        NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
+            EmptyView()
+        }
+        NavigationLink(destination: BankDetailsView(), isActive: $isActiveBankDetailsView) {
+            EmptyView()
+        }
+        NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
+            EmptyView()
+        }
+//                    NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
+//                        EmptyView()
+//                    }
+        NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
+            EmptyView()
+        }
+        NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle), isActive:$isActiveOpenLinkView) {
+            EmptyView()
+        }
+        ZStack{
             VStack {
-                NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
-                    EmptyView()
-                }
-                NavigationLink(destination: BankDetailsView(), isActive: $isActiveBankDetailsView) {
-                    EmptyView()
-                }
-                NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
-                    EmptyView()
-                }
-                //            NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
-                //                EmptyView()
-                //            }
-                NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
-                    EmptyView()
-                }
-                            NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle), isActive: $isActiveOpenLinkView) {
-                                EmptyView()
-                            }
                 settingsHeader
                 settingsSubHeader
                 settingList
+            }
+            .onAppear {
+                pushnotification = Prefs.shared.isSendPushNotification
+                viewModel.fetchSettings()
             }
             .navigationBarHidden(true)
             if viewModel.isLoading {
                 SpinnerView()
             }
         }
+        .task {
+            if Prefs.shared.isSupplierAccount {
+                viewModel.getUpdateSupplierStripe { status in }
+            }
+        }
     }
     
     var settingsHeader: some View {
-        VStack{
-            HStack(spacing: 20) {
-                Button {
-                    actionBackButton()
-                } label: {
-                    Image(.iconBack)
-                        .renderingMode(.template)
-                        .tint(MeiColor.black)
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
-                }
-                .frame(width: 20, height: 20)
-                Spacer()
-                Group {
-                    Text(LocalizedText.settings.localized())
-                        .font(MeiFontMontserrat.bold(size: 15))
-                        .foregroundColor(MeiColor.black)
-                        .padding(.horizontal, 20)
-                        .disabled(true)
-                        .lineLimit(1)
-                }
-                    .allowsHitTesting(false)
-                Spacer()
-               Spacer()
-                    .frame(width: 20)
-                
+        HStack(spacing:0.0) {
+            Button {
+                actionBackButton()
+            } label: {
+                Image(.iconBack)
+                    .frame(width: 20,height: 20)
             }
-            .frame(height: 21)
-            .padding(20)
+            Spacer()
+            Text(LocalizedText.settings.localized())
+                .font(MeiFontMontserrat.bold(size: 15))
+                .foregroundColor(MeiColor.black)
+                .padding(.leading, 20)
+                .padding(.trailing,40)
+            Spacer()
         }
+        .padding(.all,20)
     }
+    
     var settingsSubHeader: some View {
         VStack(spacing: 0) {
             HStack(spacing: 14.0) {
@@ -100,29 +99,30 @@ struct SettingsView: View {
                     case .success(let image):
                         image
                             .resizable()
-                            .aspectRatio(contentMode: .fit)
+                            .scaledToFit()
+                            .aspectRatio(contentMode: .fill)
                     default:
                         ProgressView()
                     }
                 }
                 .frame(width: 78,height: 78)
-                    .background(MeiColor.white)
-                    .clipShape(Circle())
-                    .overlay {
-                        Circle()
-                            .stroke(MeiColor.red, lineWidth: 2)
-                    }
+                .background(MeiColor.white)
+                .clipShape(Circle())
+                .overlay {
+                    Circle()
+                        .stroke(MeiColor.red, lineWidth: 2)
+                }
                 VStack(alignment: .leading, spacing:2) {
                     Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "|" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
-                           .font(MeiFontMontserrat.bold(size: 15.0))
-                           .foregroundColor(MeiColor.black)
-                           .lineLimit(1)
+                        .font(MeiFontMontserrat.bold(size: 15.0))
+                        .foregroundColor(MeiColor.black)
+                        .lineLimit(1)
                     Text(email)
-                           .font(MeiFontMontserrat.medium(size: 13.0))
-                           .foregroundColor(MeiColor.gray)
-                           .tint(MeiColor.gray)
-                           .lineLimit(1)
-                           .allowsHitTesting(false)
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundColor(MeiColor.gray)
+                        .tint(MeiColor.gray)
+                        .lineLimit(1)
+                        .allowsHitTesting(false)
                 }
                 Spacer()
             }
@@ -132,21 +132,19 @@ struct SettingsView: View {
     
     var settingList: some View {
         ScrollView(showsIndicators: false) {
-            LazyVStack(spacing:20){
+            VStack(spacing:20){
                 ForEach(Array(viewModel.settings.enumerated()), id: \.offset) { index, setting in
                     if Prefs.shared.isSupplierAccount == false && LocalizedText.bank_account_details.localized() == setting.title {
+                        
                     } else if Prefs.shared.isSupplierAccount == false && LocalizedText.subscription.localized() == setting.title {
                         
                     } else {
                         self.setting(setting)
                     }
+                    
                 }
             }
             .padding(.all, 20)
-            .onAppear {
-                pushnotification = Prefs.shared.isSendPushNotification
-                viewModel.fetchSettings()
-            }
         }
     }
     
@@ -161,6 +159,13 @@ struct SettingsView: View {
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
                     .lineLimit(1)
+                if LocalizedText.bank_account_details.localized() == data.title {
+                    let stripeinfo = viewModel.getStipeStatusText()
+                    Text(stripeinfo.0)
+                        .font(MeiFontMontserrat.medium(size: 10))
+                        .foregroundColor(stripeinfo.1)
+                        .lineLimit(1)
+                }
             }
             Spacer()
             if data.showToggle == true {
@@ -182,15 +187,14 @@ struct SettingsView: View {
                         }
                 }
             } else {
-                Button {
-                    
-                } label: {
+                Button { } label: {
                     Image(.iconRightArrow3)
                         .renderingMode(.template)
                         .aspectRatio(contentMode: .fit)
                         .tint(MeiColor.red)
                         .frame(width: 4, height: 8)
                 }
+                .allowsHitTesting(false)
                 .frame(width: 19, height: 19)
                 .background(MeiColor.lightGray)
                 .clipShape(RoundedRectangle(cornerRadius: 5))
@@ -199,13 +203,14 @@ struct SettingsView: View {
         .padding(.all, 15)
         .background(.white)
         .clipShape(RoundedRectangle(cornerRadius: 8))
-        .onTapGesture {
-            tappedOnTitle(data.title)
-        }
         .overlay(
             RoundedRectangle(cornerRadius: 8)
                 .stroke(MeiColor.lightGray, lineWidth: 1)
         )
+        .onTapGesture {
+            debugPrint("setting: list item tapped.")
+            settingItemOnTapped(data.title)
+        }
         .alert(Text(LocalizedText.delete_account.localized()),isPresented: $showDeleteAccountAlert) {
             Button(role: .destructive) {
                 // Handle the deletion.
@@ -218,7 +223,7 @@ struct SettingsView: View {
         }
         .alert(Text(LocalizedText.logout.localized()),isPresented: $showLogoutAlert) {
             Button(role: .destructive) {
-                // Handle the deletion.
+                // Handle the logout.
                 actionLoginButton()
             } label: {
                 Text(LocalizedText.logout.localized())
@@ -229,63 +234,91 @@ struct SettingsView: View {
         .alert(isPresented: $viewModel.showAlert) {
             Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
         }
-
+        
     }
+    
     //MARK: Function
     
-    func tappedOnTitle(_ title: String) {
+    func settingItemOnTapped(_ title: String) {
         switch title {
         case LocalizedText.account.localized():
-            print("-- account --")
-            self.isActiveEditAccountView = true
+            debugPrint("-- account --")
+           // DispatchQueue.main.async {
+                self.isActiveEditAccountView = true
+//            }
+            break;
         case LocalizedText.change_language.localized():
-            print("-- change language --")
-            self.isActiveChangeLanguageView = true
+            debugPrint("-- change language --")
+            DispatchQueue.main.async {
+                self.isActiveChangeLanguageView = true
+            }
+            break;
         case LocalizedText.bank_account_details.localized():
-            print("-- bank account details --")
-            self.isActiveBankDetailsView = true
+            debugPrint("-- bank account details --")
+            DispatchQueue.main.async {
+                self.isActiveBankDetailsView = true
+            }
+            break;
         case LocalizedText.push_notifications.localized():
-            print("-- push notifications --")
+            debugPrint("-- push notifications --")
+            break;
         case LocalizedText.disputes.localized():
-            print("-- dispute --")
-            self.isActiveDisputeView = true
+            debugPrint("-- dispute --")
+            DispatchQueue.main.async {
+                self.isActiveDisputeView = true
+            }
+            break;
         case LocalizedText.faqs.localized():
-            print("-- faqs --")
+            debugPrint("-- faqs --")
             self.openLinkViewTitle = LocalizedText.faqs.localized()
-            self.isActiveOpenLinkView = true
+            DispatchQueue.main.async {
+                self.isActiveOpenLinkView = true
+            }
+            break;
         case LocalizedText.privacy_policy.localized():
-            print("-- privacy policy --")
-            self.openLinkViewTitle = LocalizedText.privacy_policy.localized()
-            self.isActiveOpenLinkView = true
+            debugPrint("-- privacy policy --")
+            DispatchQueue.main.async {
+                self.openLinkViewTitle = LocalizedText.privacy_policy.localized()
+                self.isActiveOpenLinkView = true
+            }
+            break;
         case LocalizedText.terms_and_conditions.localized():
-            print("-- terms and conditions --")
-            self.openLinkViewTitle = LocalizedText.terms_and_conditions.localized()
-            self.isActiveOpenLinkView = true
+            debugPrint("-- terms and conditions --")
+            DispatchQueue.main.async {
+                self.openLinkViewTitle = LocalizedText.terms_and_conditions.localized()
+                self.isActiveOpenLinkView = true
+            }
+            break;
         case LocalizedText.logout.localized():
-            print("-- logout --")
-            self.showLogoutAlert = true
+            debugPrint("-- logout --")
+            DispatchQueue.main.async {
+                self.showLogoutAlert = true
+            }
+            break;
         case LocalizedText.delete_account.localized():
-            print("-- delete account --")
-            self.showDeleteAccountAlert = true
+            debugPrint("-- delete account --")
+            DispatchQueue.main.async {
+                self.showDeleteAccountAlert = true
+            }
+            break;
         default:
-            print("some thing went wrong")
+            debugPrint("some thing went wrong")
         }
   
     }
-    
     
     //MARK: Action
     //this function called when back button on tapped
     func actionBackButton() {
         //navigate to previous open screen
-        debugPrint("action back button")
+        debugPrint("setting: action back button")
         self.dismiss()
     }
     
     //this function called when delete button on tapped from delete account alert
     func actionDeteleButton() {
         //navigate to logout screen
-        debugPrint("action delete button")
+        debugPrint("setting: action delete button")
         viewModel.callDeleteAccountApi { status, message in
             if status {
 //                Prefs.shared.isAccessToken = ""
@@ -293,7 +326,6 @@ struct SettingsView: View {
 //                self.isActiveLoginView = true
                 Prefs.resetDefaults()
                 appRootManager.currentRoot = .authentication
-                
             }
         }
     }
@@ -301,7 +333,7 @@ struct SettingsView: View {
     //this function called when logout button on tapped from logout account alert
     func actionLoginButton() {
         //navigate to login screen
-        debugPrint("action logout button")
+        debugPrint("setting: action logout button")
         viewModel.callLogoutAccountApi { status, message in
 //            if status {
 //                Prefs.shared.isAccessToken = ""
@@ -311,11 +343,6 @@ struct SettingsView: View {
                 appRootManager.currentRoot = .authentication
 //            }
         }
-        
     }
     
-}
-
-#Preview {
-    SettingsView()
 }

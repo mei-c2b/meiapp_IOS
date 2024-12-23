@@ -6,32 +6,39 @@
 //
 
 import SwiftUI
-import GooglePlaces
+//import GooglePlaces
 
 struct DropServiceAddressView: View {
     @StateObject private var viewModel = BookingViewModel()
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var sharedData : SharedData
     @State private var apartmentZoneNumber: String = ""
     @State private var additionalDirections: String = ""
     @State private var city: String = ""
     @State private var isActiveCongratulationsView: Bool = false
-    @State private var selectedPlace: GMSPlace? = nil
+    @State private var isActiveHereAddressAutoCompleteView: Bool = false
+//    @State private var selectedPlace: GMSPlace? = nil
     @State private var showingPlacePicker = false
     @State var address: String = ""
     @State var latitude: Double = 0.0
     @State var longitude: Double = 0.0
-    @State var errorMessage: String = ""
-    @State var showAlert: Bool = false
     @State var supplierInfo: UserInfoModel
     @State var chooseService: ChooseServiceModel
+    @State var autocompleteAddress: HereLookup?
+    @State private var isLoaded: Bool = false
 
-    
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: CongratulationsView(orderNumber: viewModel.bookingData.order_number, orderId:  "\(viewModel.bookingData.booking_id)"), isActive: $isActiveCongratulationsView) {
+                NavigationLink(destination: CongratulationsView(orderNumber: .constant(viewModel.bookingData.order_number), orderId:  .constant("\(viewModel.bookingData.booking_id)")), isActive: $isActiveCongratulationsView) {
                     EmptyView()
                 }
+                NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .DropServiceAddressView), isActive: $isActiveHereAddressAutoCompleteView) {
+                    EmptyView()
+                }
+//                NavigationLink(destination: LoginView(), isActive: $isActiveHereAddressAutoCompleteView) {
+//                    EmptyView()
+//                }
                 dropServiceAddressHeader
                 ScrollView {
                     chooseYourAddress
@@ -40,11 +47,22 @@ struct DropServiceAddressView: View {
                 bookForBottomButton
             }
             .alert(isPresented: $viewModel.showAlert) {
-                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
             }
             .navigationBarHidden(true)
             if viewModel.isLoading {
                 SpinnerView()
+            }
+        }
+        .onAppear{
+//            if isLoaded == false {
+//                sharedData.dropHereSelectedPlace = nil
+//                isLoaded = true
+//            }
+//            if let completeAddress = sharedData.dropHereSelectedPlace {
+//            autocompleteAddress = completeAddress
+            if let completeAddress = autocompleteAddress {
+                city = completeAddress.address.city
             }
         }
     }
@@ -80,11 +98,15 @@ struct DropServiceAddressView: View {
     
     var chooseYourAddress: some View {
         VStack {
-            HStack {                Text(LocalizedText.choose_your_address.localized())
+            HStack {                
+                Text(autocompleteAddress?.title ?? LocalizedText.choose_your_address.localized())
                     .font(MeiFontMontserrat.bold(size: 14))
                     .foregroundColor(MeiColor.black)
                 Spacer()
-                Button(action: { showingPlacePicker.toggle() }) {
+                Button(action: { 
+//                    showingPlacePicker.toggle()
+                    isActiveHereAddressAutoCompleteView = true
+                }) {
                     Image(.iconLocation)
                         .renderingMode(.template)
                         .aspectRatio(contentMode: .fit)
@@ -101,17 +123,17 @@ struct DropServiceAddressView: View {
             .cornerRadius(7)
         }
         .padding(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
-        .sheet(isPresented: $showingPlacePicker) {
-            PlacePickerView(selectedPlace: $selectedPlace)
-        }
-        .onChange(of: selectedPlace) { newValue in
-            if let place = newValue {
-                address = place.formattedAddress ?? ""
-                latitude = place.coordinate.latitude
-                longitude = place.coordinate.longitude
-                city = place.name ?? ""
-            }
-        }
+//        .sheet(isPresented: $showingPlacePicker) {
+//            PlacePickerView(selectedPlace: $selectedPlace)
+//        }
+//        .onChange(of: selectedPlace) { newValue in
+//            if let place = newValue {
+//                address = place.formattedAddress ?? ""
+//                latitude = place.coordinate.latitude
+//                longitude = place.coordinate.longitude
+//                city = place.name ?? ""
+//            }
+//        }
     }
     
     var dropServiceAddressTextFields: some View {
@@ -197,6 +219,7 @@ struct DropServiceAddressView: View {
             TextField(LocalizedText.enter_city.localized(), text: $city, onEditingChanged: { (editingChanged) in
                 debugPrint("City text editingChanged")
             })
+            .allowsHitTesting(false)
             .font(MeiFontMontserrat.medium(size: 13.0))
             .padding(.horizontal, 14.0)
             .frame(height: 48.0)
@@ -212,7 +235,7 @@ struct DropServiceAddressView: View {
         Button {
             actionBooKForButton()
         } label: {
-            Text("\(LocalizedText.book_for.localized().uppercased()) \(Constant.currencySymbol)\(chooseService.totalPrice, specifier: "%.2f")")
+            Text("\(LocalizedText.book_for.localized().uppercased()) \(supplierInfo.currency_symbol ?? "")\(chooseService.totalPrice, specifier: "%.2f")")
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)
@@ -237,19 +260,25 @@ struct DropServiceAddressView: View {
     func actionBooKForButton() {
         //navigate to
         print("action book for")
-        if selectedPlace == nil {
-            errorMessage = LocalizedText.choose_your_address.localized()
-            showAlert = true
-        } else if apartmentZoneNumber.isEmpty {
-            errorMessage = LocalizedAlertText.please_enter_your_apartmentzone_name.localized()
-            showAlert = true
-        } else if additionalDirections.isEmpty {
-            errorMessage = LocalizedAlertText.please_enter_your_additional_direction.localized()
-            showAlert = true
-        } else if city.isEmpty {
-            errorMessage = LocalizedAlertText.please_enter_your_city_name.localized()
-            showAlert = true
+//        if selectedPlace == nil {
+        if autocompleteAddress == nil {
+            viewModel.errorMessage = LocalizedText.choose_your_address.localized()
+            viewModel.showAlert = true
+//        } else if apartmentZoneNumber.isEmpty {
+//            viewModel.errorMessage = LocalizedAlertText.please_enter_your_apartmentzone_name.localized()
+//            viewModel.showAlert = true
+//        } else if additionalDirections.isEmpty {
+//            viewModel.errorMessage = LocalizedAlertText.please_enter_your_additional_direction.localized()
+//            viewModel.showAlert = true
+//        } else if city.isEmpty {
+//            viewModel.errorMessage = LocalizedAlertText.please_enter_your_city_name.localized()
+//            viewModel.showAlert = true
         } else {
+            chooseService.apartmentZone = apartmentZoneNumber
+            chooseService.bookingAddressAdditionalDirection = additionalDirections
+            chooseService.city = city
+            chooseService.bookingAddress = autocompleteAddress?.title ?? ""
+            chooseService.isDelivery = true
             viewModel.callCreateBookingsApi(chooseService: chooseService) { status in
                 self.isActiveCongratulationsView = status
             }

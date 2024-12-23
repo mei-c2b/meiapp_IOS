@@ -18,7 +18,7 @@ struct PickServiceAddressView: View {
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: CongratulationsView(orderNumber: viewModel.bookingData.order_number, orderId:  "\(viewModel.bookingData.booking_id)"), isActive: $isActiveCongratulationsView) {
+                NavigationLink(destination: CongratulationsView(orderNumber: .constant(viewModel.bookingData.order_number), orderId:  .constant("\(viewModel.bookingData.booking_id)")), isActive: $isActiveCongratulationsView) {
                     EmptyView()
                 }
                 pickSerivceAddressHeader
@@ -107,7 +107,7 @@ struct PickServiceAddressView: View {
         Button {
             actionBooKForButton()
         } label: {
-            Text("\(LocalizedText.book_for.localized().uppercased()) \(Constant.currencySymbol)\(chooseService.totalPrice, specifier: "%.2f")")
+            Text("\(LocalizedText.book_for.localized().uppercased()) \(supplierInfo.currency_symbol ?? "")\(chooseService.totalPrice, specifier: "%.2f")")
                 .font(MeiFontMontserrat.extraBold(size: 16.0))
                 .foregroundColor(MeiColor.white)
                 .frame(maxWidth: .infinity)

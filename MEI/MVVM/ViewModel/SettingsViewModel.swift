@@ -8,11 +8,12 @@
 import SwiftUI
 
 class SettingsViewModel: ObservableObject {
-    
+
     @Published var isLoading = false
     @Published var showAlert = false
-     @Published var errorMessage: String?
+    @Published var errorMessage: String?
     @Published var settings : [Setting] = []
+    private var stripeInfo: UpdateSupplierStripeModel?
     
     func fetchSettings() {
         settings = [
@@ -31,7 +32,9 @@ class SettingsViewModel: ObservableObject {
     }
     
     func callLogoutAccountApi(compilation: @escaping (_ status: Bool,_ message: String) -> Void) {
-        isLoading = true
+        DispatchQueue.main.async {
+            self.isLoading = true
+        }
         Task {
             let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             APIServices.shared.callCreateSignup(parameters: requestDict) { response in
@@ -59,7 +62,9 @@ class SettingsViewModel: ObservableObject {
     }
     
     func callDeleteAccountApi(compilation: @escaping (_ status: Bool,_ message: String) -> Void) {
-        isLoading = true
+        DispatchQueue.main.async {
+            self.isLoading = true
+        }
         Task {
             
             APIServices.shared.callDeleteAccountApi { response in
@@ -99,7 +104,9 @@ class SettingsViewModel: ObservableObject {
     }
     
     func callUpdatePushNotificationApi(toggle: Bool, compilation: @escaping (_ status: Bool) -> Void) {
-        isLoading = true
+        DispatchQueue.main.async {
+            self.isLoading = true
+        }
         Task {
             APIServices.shared.callUpdatePushNotification(status: toggle) { response in
                 DispatchQueue.main.async {
@@ -120,6 +127,44 @@ class SettingsViewModel: ObservableObject {
                 }
                 compilation(false)
             }
+        }
+    }
+       func getUpdateSupplierStripe(compilation: @escaping (_ status: Bool) -> Void) {
+        DispatchQueue.main.async {
+            self.isLoading = true
+        }
+        Task {
+            APIServices.shared.getUpdateSupplierStripe() { response in
+                DispatchQueue.main.async {
+                    self.errorMessage = response?.message
+                    self.isLoading = false
+                    self.stripeInfo = response?.data
+                    self.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200 ? true : false)
+                }
+            }
+            failure: { error in
+                print(error)
+                DispatchQueue.main.async {
+                    self.errorMessage = error
+                    self.showAlert = true
+                    compilation(false)
+                }
+            }
+        }
+    }
+    
+    func getStipeStatusText() -> (String, Color) {
+        if let stripeVerificationStatus = stripeInfo?.stripe_verification_status {
+            if stripeVerificationStatus == BankDetailsVerifiedStatus.unverified.rawValue {
+                return (LocalizedText.unverified.localized(), MeiColor.red)
+            } else if stripeVerificationStatus == BankDetailsVerifiedStatus.verified.rawValue {
+                return (LocalizedText.verified.localized(), MeiColor.green)
+            } else {
+                return (LocalizedText.pending.localized(), MeiColor.yellow)
+            }
+        } else {
+            return (LocalizedText.action_required.localized(), MeiColor.red)
         }
     }
     

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Combine
 
 class ChooseServiceViewModel: ObservableObject {
     @Published var services: [PortfolioItem] = []
@@ -16,11 +17,21 @@ class ChooseServiceViewModel: ObservableObject {
     @Published var selectedServiceDate: Date?
     @Published var minimumPrice: Double = 0.0
     @Published var isDeliveryAtYourAddress: Bool = false
+   
+    // MARK: - Properties for cancellation of async tasks (if needed)
+       private var cancellables = Set<AnyCancellable>() // If you are using Combine
+       private var task: Task<Void, Never>? // To hold reference for async tasks if needed
     
     func callSupplierServicesApi(supplierID: Int, compilation: @escaping (_ status: Bool) -> Void) {
-        isLoading = true
-        Task {
-            APIServices.shared.callSupplierServicesApi(supplierID: supplierID, limit: 100, page: 0) { response in
+        DispatchQueue.main.async { [weak self] in
+            self?.isLoading = true
+        }
+        // Cancel any previous async task (if needed)
+        task?.cancel()
+
+        task = Task {
+//            APIServices.shared.callSupplierServicesApi(supplierID: supplierID, limit: 100, page: 0) { response in
+            APIServices.shared.callSupplierServicesApi(supplierID: supplierID, limit: 100, page: 0, requestId: "chooser service supplier service api") { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message
@@ -81,9 +92,10 @@ class ChooseServiceViewModel: ObservableObject {
     func validate() -> Bool {
         var status: Bool = false
         calculatePrice()
-        if chooseService.supplierID == nil {
-            errorMessage = "suppler id is required"
-        } else if chooseService.totalPrice == 0.0 {
+//        if chooseService.supplierID == nil {
+//            errorMessage = "suppler id is required"
+//        } else 
+        if chooseService.totalPrice == 0.0 {
             errorMessage = LocalizedAlertText.please_select_at_least_one_item_before_proceeding.localized()
 //        } else if chooseService.totalPrice < minimumPrice { // not in use discussion with abhishek soni
 //            errorMessage = "minimum price \(minimumPrice) required"
@@ -103,17 +115,22 @@ class ChooseServiceViewModel: ObservableObject {
         for i in 0..<services.count {
             if services[i].isSelected {
                 if services[i].selectedQuantity > 0 {
-                    let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].selectedQuantity, hours: services[i].hours, minutes: services[i].mintues)
+                    let servicePrice : Double = (services[i].item_price! * Double(services[i].selectedQuantity))
+                    let item = BookingItem(supplierItemID: services[i].id!, itemPrice: servicePrice, itemUnit: services[i].item_unit!, quantity: services[i].selectedQuantity, hours: services[i].hours, minutes: services[i].mintues) //services[i].item_price!
                     bookingItems.append(item)
-                    totalPrice += (item.itemPrice * Double(item.quantity))
+//                    totalPrice += (item.itemPrice * Double(item.quantity))
+                    totalPrice += servicePrice
                 } else if services[i].hours > 0 || services[i].mintues > 0 {
-                    let item = BookingItem(supplierItemID: services[i].id!, itemPrice: services[i].item_price!, itemUnit: services[i].item_unit!, quantity: services[i].item_quantity!, hours: services[i].hours, minutes: services[i].mintues)
+                    let servicePrice : Double = (services[i].item_price! * Double(services[i].hours))+((services[i].item_price!/60) * 30)
+                    let item = BookingItem(supplierItemID: services[i].id!, itemPrice: servicePrice, itemUnit: services[i].item_unit!, quantity: services[i].item_quantity!, hours: services[i].hours, minutes: services[i].mintues) // services[i].item_price!
                     
-                    totalPrice += (item.itemPrice * Double(item.hours))+((item.itemPrice/60) * 30)
+//                    totalPrice += (item.itemPrice * Double(item.hours))+((item.itemPrice/60) * 30)
+                    totalPrice += servicePrice
                     
                     bookingItems.append(item)
                 }
             }
+            
         }
         chooseService.totalPrice = totalPrice
         chooseService.bookingItems = bookingItems
@@ -126,5 +143,17 @@ class ChooseServiceViewModel: ObservableObject {
         
 //        chooseService.additionalFee = services
     }
+    
+    func cancelSupplierServicesApi() {
+        APIManager.shared.cancelRequest(withRequestId: "chooser service supplier service api")
+    }
+    
+    // MARK: - Deinit Method for Manual Cleanup
+        deinit {
+            // Cancel any ongoing async task or subscription when the view model is deallocated
+            task?.cancel()
+            cancellables.removeAll() // Remove any Combine subscriptions if they exist
+            print("ChooseServiceViewModel has been deallocated")
+        }
 }
 

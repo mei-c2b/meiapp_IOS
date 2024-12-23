@@ -4,16 +4,6 @@
     "" : {
 
     },
-    "- %@%.2f" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "- %1$@%2$.2f"
-          }
-        }
-      }
-    },
     "--Select--" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65,14 +55,18 @@
         }
       }
     },
-    "#307-002-123" : {
-
-    },
     "%.1f" : {
 
     },
-    "%.2f" : {
-
+    "%.2f - %.2f" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$.2f - %2$.2f"
+          }
+        }
+      }
     },
     "%@" : {
 
@@ -107,6 +101,16 @@
         }
       }
     },
+    "%@ %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$lld"
+          }
+        }
+      }
+    },
     "%@ | %@" : {
       "localizations" : {
         "en" : {
@@ -117,22 +121,12 @@
         }
       }
     },
-    "%@: %@ " : {
+    "%@: %lld:%lld %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@: %2$@ "
-          }
-        }
-      }
-    },
-    "%@: %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@: %2$lld"
+            "value" : "%1$@: %2$lld:%3$lld %4$@"
           }
         }
       }
@@ -147,28 +141,24 @@
         }
       }
     },
-    "%@%.2f - $%.2f" : {
+    "%@%.2f - %@%.2f" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@%2$.2f - $%3$.2f"
+            "value" : "%1$@%2$.2f - %3$@%4$.2f"
           }
         }
       }
+    },
+    "%lf" : {
+
     },
     "%lld" : {
 
     },
-    "+ %@%.2f" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "+ %1$@%2$.2f"
-          }
-        }
-      }
+    "%lld%%" : {
+
     },
     "+%@%.2f" : {
       "localizations" : {
@@ -180,16 +170,7 @@
         }
       }
     },
-    "4.5" : {
-
-    },
-    "5.0" : {
-
-    },
-    "10:50" : {
-
-    },
-    "15 Jan 24" : {
+    "|" : {
 
     },
     "A to Z" : {
@@ -631,6 +612,9 @@
         }
       }
     },
+    "Add" : {
+
+    },
     "Add Address" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -914,6 +898,9 @@
           }
         }
       }
+    },
+    "Added Numbers:" : {
+
     },
     "Additional Direction" : {
       "extractionState" : "manual",
@@ -1459,6 +1446,9 @@
         }
       }
     },
+    "Anonymous User" : {
+
+    },
     "Apartment/Zone" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1749,9 +1739,6 @@
         }
       }
     },
-    "Avenida das Flores, 730 - Bom Jardim sector 47 dk" : {
-
-    },
     "Back" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1792,6 +1779,9 @@
           }
         }
       }
+    },
+    "back to view" : {
+
     },
     "Bank Account Details" : {
       "extractionState" : "manual",
@@ -2361,6 +2351,16 @@
         }
       }
     },
+    "Buy for %@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Buy for %1$@%2$@"
+          }
+        }
+      }
+    },
     "Camera" : {
       "localizations" : {
         "de" : {
@@ -2793,6 +2793,9 @@
         }
       }
     },
+    "choose address" : {
+
+    },
     "Choose Option" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2835,6 +2838,9 @@
       }
     },
     "Choose Photo By" : {
+
+    },
+    "choose service" : {
 
     },
     "Choose Your Address" : {
@@ -4551,6 +4557,12 @@
         }
       }
     },
+    "Download Complete!" : {
+
+    },
+    "Downloading..." : {
+
+    },
     "Email" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5385,6 +5397,9 @@
     "Female" : {
       "extractionState" : "manual"
     },
+    "fetch Products" : {
+
+    },
     "Fill your personal details" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6158,6 +6173,9 @@
         }
       }
     },
+    "HereAddressAutoCompleteView" : {
+
+    },
     "Hey" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6484,6 +6502,9 @@
     "In Dispute" : {
       "extractionState" : "manual"
     },
+    "In-App Purchases" : {
+
+    },
     "Information" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6651,19 +6672,6 @@
         }
       }
     },
-    "Item %lld selectedItem: %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Item %1$lld selectedItem: %2$lld"
-          }
-        }
-      }
-    },
-    "John Doe" : {
-
-    },
     "Key" : {
       "extractionState" : "manual"
     },
@@ -6751,6 +6759,9 @@
           }
         }
       }
+    },
+    "Loading products..." : {
+
     },
     "Login" : {
       "extractionState" : "manual",
@@ -6915,15 +6926,6 @@
           }
         }
       }
-    },
-    "Lorem ipsum dolor sit amet, consectetur adipisci amt. Lorem ipsum dolor sit amet, consectetur cin  ipsum." : {
-
-    },
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque et ligula." : {
-
-    },
-    "Lorem ipsum dolor sit amet, consectetur adipiscing." : {
-
     },
     "Low to High" : {
       "extractionState" : "manual",
@@ -7573,6 +7575,9 @@
         }
       }
     },
+    "No file selected" : {
+
+    },
     "No image selected" : {
 
     },
@@ -7853,6 +7858,9 @@
           }
         }
       }
+    },
+    "OK" : {
+
     },
     "Oldest to Newest" : {
       "extractionState" : "manual",
@@ -8507,6 +8515,9 @@
         }
       }
     },
+    "Pay Now" : {
+
+    },
     "Pay online" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8550,6 +8561,12 @@
     },
     "Payment" : {
       "extractionState" : "manual"
+    },
+    "Payment Example" : {
+
+    },
+    "Payment Successful!" : {
+
     },
     "Payment Type" : {
       "extractionState" : "manual",
@@ -8882,7 +8899,13 @@
     "Photo Library" : {
 
     },
+    "Pick a File" : {
+
+    },
     "Pick Image" : {
+
+    },
+    "Pick Image from Library" : {
 
     },
     "Place Orders" : {
@@ -9889,6 +9912,9 @@
         }
       }
     },
+    "Pull to Refresh" : {
+
+    },
     "Push Notifications" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10333,6 +10359,9 @@
           }
         }
       }
+    },
+    "Restore Purchases" : {
+
     },
     "Review Posted" : {
       "extractionState" : "manual"
@@ -10975,9 +11004,6 @@
         }
       }
     },
-    "Select a Date" : {
-
-    },
     "Select a Number" : {
 
     },
@@ -11097,6 +11123,9 @@
           }
         }
       }
+    },
+    "Select Date and Time" : {
+
     },
     "Select the language of your app from the list below." : {
       "extractionState" : "manual",
@@ -11264,6 +11293,9 @@
           }
         }
       }
+    },
+    "Selected File: %@" : {
+
     },
     "Selected Number: %@" : {
 
@@ -11649,6 +11681,9 @@
           }
         }
       }
+    },
+    "Start Download" : {
+
     },
     "Start time and End time cannot be same" : {
       "extractionState" : "manual",
@@ -12098,6 +12133,12 @@
         }
       }
     },
+    "Take Photo" : {
+
+    },
+    "Tap to download the file" : {
+
+    },
     "Tell us what you need, and when do you need it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12179,6 +12220,9 @@
           }
         }
       }
+    },
+    "test case" : {
+
     },
     "text sdfsf" : {
 

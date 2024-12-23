@@ -13,7 +13,7 @@ struct SignupView: View {
     //MARK: Property
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appRootManager: AppRootManager
-    @ObservedObject var viewModel = SignupViewModel()
+    @StateObject var viewModel = SignupViewModel()
     @State private var isSecurePasswordEntry = true
 //    @State private var isActiveLoginView: Bool = false
 //    @State private var isActiveDashboardView: Bool = false

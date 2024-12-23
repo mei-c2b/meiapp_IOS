@@ -13,13 +13,16 @@ struct AccountView: View {
     @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var appRootManager: AppRootManager
     @StateObject var viewModel = AccountViewModel()
+//    @StateObject var paymentViewModel = PaymentViewModel()
     @State private var selectedTimeSlotIndex: Int?
     @State private var isActiveMyPortfolioView: Bool = false
     @State private var isActiveCustomerReviewView: Bool = false
     @State private var isActiveSupplierReviewView: Bool = false
     @State private var isActiveSupplierAddInformationView: Bool = false
+    @State private var isActivePersonalSupplierAddInformationView: Bool = false
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
     @State private var isActiveSupplierPortfolioView: Bool = false
+    @State private var isActiveBusinessInfoSupplierPortfolioView: Bool = false
     @State private var isCustomerAccount: Bool = !Prefs.shared.isSupplierAccount
     @State private var isActiveSettingsView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
@@ -28,15 +31,21 @@ struct AccountView: View {
     @Environment(\.colorScheme) var colorScheme
     @State private var moreDataStringArray: [String] = []
     @State private var isPersonalInfoFlow: Bool = false
-    @State private var isBusinessInfoFlow: Bool = false
+    @State private var isActiveChooseServiceView: Bool = false
+    @State private var isActiveSupplierDetailsView: Bool = false
+    @State private var isActiveServiceSupplierView: Bool = false
+    @State private var isActiveRatingView: Bool = false
+    @State private var isReviewPosted: Bool = false
+    @State private var isActiveReceivedOrderDetailsView: Bool = false
+    @State private var isActivePaymentView: Bool = false
 
     //MARK: View
     var body: some View {
-        if networkMonitor.isConnected {
+//        if networkMonitor.isConnected {
             mainView
-        } else {
-            NoNetworkView()
-        }
+//        } else {
+//            NoNetworkView()
+//        }
     }
     
     var mainView: some View {
@@ -59,15 +68,46 @@ struct AccountView: View {
                 NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: .constant(0)), isActive: $isActiveSupplierReviewView){
                     EmptyView()
                 }
-                NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: isPersonalInfoFlow), isActive: $isActiveSupplierAddInformationView){
+                NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: false), isActive: $isActiveSupplierAddInformationView){
+                    EmptyView()
+                }
+                NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: true), isActive: $isActivePersonalSupplierAddInformationView){
                     EmptyView()
                 }
                 NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
                     EmptyView()
                 }
-                NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: isBusinessInfoFlow), isActive: $isActiveSupplierPortfolioView) {
+                NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: false), isActive: $isActiveSupplierPortfolioView) {
                     EmptyView()
                 }
+                NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: true), isActive: $isActiveBusinessInfoSupplierPortfolioView) {
+                    EmptyView()
+                }
+                if viewModel.userInfo != nil {
+                    NavigationLink(destination: ChooseServiceView(supplierID: Prefs.shared.isUserID, supplierInfo: viewModel.userInfo!), isActive: $isActiveChooseServiceView) {
+                        EmptyView()
+                    }
+                }
+                NavigationLink(destination: SupplierDetailsView(supplierID: .constant(Prefs.shared.isUserID)), isActive: $isActiveSupplierDetailsView) {
+                    EmptyView()
+                }
+                
+                NavigationLink(destination: ServiceSupplierView(categoriesIds: .constant([]), subCategoriesIds: .constant([]), searchKeyword: .constant("Art")), isActive: $isActiveServiceSupplierView) {
+                    EmptyView()
+                }
+                
+                NavigationLink(destination: RatingView(isSupplier: false, orderID: .constant(230), reviewAdded: $isReviewPosted), isActive: $isActiveRatingView) {
+                    EmptyView()
+                }
+                
+                NavigationLink(destination: ReceivedOrderDetailsView(orderID:.constant(230)), isActive: $isActiveReceivedOrderDetailsView){
+                    EmptyView()
+                }
+                
+                NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
+                    EmptyView()
+                }
+                
                 VStack(spacing: 0) {
                     accountHeaderView
                     accountProfileView
@@ -107,6 +147,9 @@ struct AccountView: View {
             
             
         }
+//        .onAppear {
+//            paymentViewModel.validationRestoreSubscription()
+//        }
         .task {
             if (Prefs.shared.isAccessToken.isEmpty == false) {
                 if Prefs.shared.isSupplierAccount {
@@ -227,7 +270,8 @@ struct AccountView: View {
                         case .success(let image):
                             image
                                 .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .scaledToFit()
+                                .aspectRatio(contentMode: .fill)
                         default:
                             ProgressView()
                         }
@@ -240,21 +284,23 @@ struct AccountView: View {
                             .stroke(MeiColor.white, lineWidth: 3.0)
                     }
                     .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
-                    Button {
-                        actionShareButton()
-                    } label: {
-                        VStack {
-                            Image(.iconShare)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 14.4, height: 16)
+                    if viewModel.userInfo?.supplier_user_status == UserStatus.approved.rawValue && viewModel.userInfo?.supplier_status == UserStatus.approved.rawValue && isCustomerAccount == false {
+                        Button {
+                            actionShareButton()
+                        } label: {
+                            VStack {
+                                Image(.iconShare)
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: 14.4, height: 16)
+                            }
+                            .frame(width: 29, height: 29)
+                            .background(MeiColor.white)
+                            .clipShape(Circle())
+                            .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                         }
-                        .frame(width: 29, height: 29)
-                        .background(MeiColor.white)
-                        .clipShape(Circle())
-                        .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
+                        .position(x: 85, y: 85)
                     }
-                    .position(x: 85, y: 85)
                 }
                 .frame(width: 103, height: 103)
             }
@@ -265,21 +311,86 @@ struct AccountView: View {
                 .font(MeiFontMontserrat.bold(size: 20.0))
                 .foregroundColor(MeiColor.black)
                 .padding(.horizontal, 20)
-            if let status_reason = viewModel.userInfo?.status_reason, status_reason.isEmpty == false {
-                Spacer().frame(height: 11)
-                Text(status_reason)
-                    .font(MeiFontMontserrat.medium(size: 12.0))
-                    .foregroundColor(MeiColor.red)
-                    .padding(.horizontal, 20)
-                    .multilineTextAlignment(.center)
-            } else if let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.user_status ?? "")), userStatus != nil  {
-                Spacer().frame(height: 11)
-                Text(userStatus!.textMessage)
-                    .font(MeiFontMontserrat.medium(size: 12.0))
-                    .foregroundColor(userStatus!.color)
-                    .padding(.horizontal, 20)
-                    .multilineTextAlignment(.center)
+            Text(viewModel.userInfo?.company_name ?? "")
+                .font(MeiFontMontserrat.bold(size: 18.0))
+                .foregroundColor(MeiColor.black)
+                .padding(.horizontal, 20)
+            if isCustomerAccount {
+                let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.user_status ?? ""))
+                if userStatus == .incomplete {
+                    Text(userStatus!.textMessage)
+                        .font(MeiFontMontserrat.medium(size: 12.0))
+                        .foregroundColor(userStatus!.color)
+                        .padding(.horizontal, 20)
+                        .multilineTextAlignment(.center)
+                } else if userStatus == .approved {
+                    Text(userStatus!.textMessage)
+                        .font(MeiFontMontserrat.medium(size: 12.0))
+                        .foregroundColor(userStatus!.color)
+                        .padding(.horizontal, 20)
+                        .multilineTextAlignment(.center)
+                } else {
+                    Text(viewModel.userInfo?.status_reason ?? "")
+                        .font(MeiFontMontserrat.medium(size: 12.0))
+                        .foregroundColor(MeiColor.red)
+                        .padding(.horizontal, 20)
+                        .multilineTextAlignment(.center)
+                }
+            } else {
+                let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.supplier_user_status ?? ""))
+                if userStatus == .incomplete {
+                    Text(userStatus!.textMessage)
+                        .font(MeiFontMontserrat.medium(size: 12.0))
+                        .foregroundColor(userStatus!.color)
+                        .padding(.horizontal, 20)
+                        .multilineTextAlignment(.center)
+                } else if userStatus == .approved {
+                  
+                    if viewModel.userInfo?.supplier_status == UserStatus.approved.rawValue {
+                        Text(LocalizedText.approved.localized())
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                            .foregroundColor(MeiColor.green)
+                            .padding(.horizontal, 20)
+                            .multilineTextAlignment(.center)
+                    } else if viewModel.userInfo?.supplier_status == UserStatus.pendingApproval.rawValue {
+                        Text(LocalizedText.supplier_approval_pending.localized())
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                            .foregroundColor(MeiColor.yellow)
+                            .padding(.horizontal, 20)
+                            .multilineTextAlignment(.center)
+                    } else if viewModel.userInfo?.supplier_status == UserStatus.rejected.rawValue {
+                        Text(LocalizedText.supplier_approval_rejected.localized())
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                            .foregroundColor(MeiColor.red)
+                            .padding(.horizontal, 20)
+                            .multilineTextAlignment(.center)
+                    }
+                    
+                } else {
+                    Text(viewModel.userInfo?.supplier_user_status_reason ?? "")
+                        .font(MeiFontMontserrat.medium(size: 12.0))
+                        .foregroundColor(MeiColor.red)
+                        .padding(.horizontal, 20)
+                        .multilineTextAlignment(.center)
+                }
             }
+            
+            
+//            if let status_reason = viewModel.userInfo?.status_reason, status_reason.isEmpty == false {
+//                Spacer().frame(height: 11)
+//                Text(status_reason)
+//                    .font(MeiFontMontserrat.medium(size: 12.0))
+//                    .foregroundColor(MeiColor.red)
+//                    .padding(.horizontal, 20)
+//                    .multilineTextAlignment(.center)
+//            } else if let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.user_status ?? "")), userStatus != nil  {
+//                Spacer().frame(height: 11)
+//                Text(userStatus!.textMessage)
+//                    .font(MeiFontMontserrat.medium(size: 12.0))
+//                    .foregroundColor(userStatus!.color)
+//                    .padding(.horizontal, 20)
+//                    .multilineTextAlignment(.center)
+//            }
             Spacer().frame(height: 11)
             HStack(spacing: 0) {
                 HStack {
@@ -292,7 +403,7 @@ struct AccountView: View {
                     } label: {
                         HStack(spacing: 6) {
                             VStack {
-                                Image(isCustomerAccount ? .iconEdit : .iconBusinessSupplier)
+                                Image(isCustomerAccount ? .iconBusinessSupplier : .iconEdit)
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: isCustomerAccount ? 9 : 12, height: isCustomerAccount ? 9 : 12 )
@@ -392,9 +503,12 @@ struct AccountView: View {
               
                 if availability.day_on == false {
 //                    Text(LocalizedText.day_off.localized()) // before use message
-                    Text(LocalizedText.unavailabel.localized())
-                        .font(MeiFontMontserrat.medium(size: 13.0))
-                        .foregroundColor(MeiColor.gray)
+                    HStack {
+                        Text(LocalizedText.unavailabel.localized())
+                            .font(MeiFontMontserrat.medium(size: 13.0))
+                            .foregroundColor(MeiColor.gray)
+                        Spacer()
+                    }
                 } else {
                     
                     VStack(spacing: 5) {
@@ -503,7 +617,8 @@ struct AccountView: View {
                         case .success(let image):
                             image
                                 .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .scaledToFit()
+                                .aspectRatio(contentMode: .fill)
                         default:
                             ProgressView()
                         }
@@ -521,7 +636,8 @@ struct AccountView: View {
                                .foregroundColor(MeiColor.black)
                                .lineLimit(1)
                         Spacer().frame(height: 1.0)
-                        Text((viewModel.userInfo?.currency_symbol ?? "")+"\(Double(portfolio.item_price ?? 0.0))"+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
+                        let tempPrice = String(format: "%.2f", (Double(portfolio.item_price ?? 0.0)))
+                        Text((viewModel.userInfo?.currency_symbol ?? "")+tempPrice+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
@@ -622,7 +738,8 @@ struct AccountView: View {
                                 case .success(let image):
                                     image
                                         .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .scaledToFit()
+                                        .aspectRatio(contentMode: .fill)
                                 default:
                                     ProgressView()
                                 }
@@ -681,13 +798,17 @@ struct AccountView: View {
     
     func actionShareButton() {
         debugPrint("account: action share")
-        appRootManager.currentRoot = .showDashboard
+//        isActiveChooseServiceView = true
+//        isActiveSupplierDetailsView = true
+//        isActiveServiceSupplierView = true
+//        isActiveRatingView = true
+//        isActiveReceivedOrderDetailsView = true
+//        isActivePaymentView = true
     }
     
     func actionBusinessInfoButton() {
         debugPrint("account: action business info")
-        self.isBusinessInfoFlow = true
-        self.isActiveSupplierPortfolioView = true
+        self.isActiveBusinessInfoSupplierPortfolioView = true
     }
     
     func actionBecomeASupplierButton() {
@@ -699,7 +820,7 @@ struct AccountView: View {
     func actionPersonalInfoButton() {
         debugPrint("account: action personal info")
         self.isPersonalInfoFlow = true
-        self.isActiveSupplierAddInformationView = true
+        self.isActivePersonalSupplierAddInformationView = true
     }
     
     func actionPortfolioSeeAll() {

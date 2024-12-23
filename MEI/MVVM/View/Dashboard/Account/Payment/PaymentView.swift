@@ -6,18 +6,24 @@
 //
 
 import SwiftUI
+import StoreKit
 
 struct PaymentView: View {
     @EnvironmentObject var appRootManager: AppRootManager
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = PaymentViewModel()
-    @State var selectedSubscriptionIndex: Int?
+    @StateObject var viewModel = PaymentViewModel()
+//    @State var selectedSubscriptionIndex: Int?
+    @State var selectedProductIdentifier: String?
+    @State var selectedProduct: SKProduct?
 //    @State var isActiveDashboardView: Bool = false
+    @StateObject private var iapManager = IAPManager()
+    @State var currencySymbol = "N/A"
+    @State private var isUpdateTransaction: Bool = false
     
-    @State var subscriptions = [
-        MeiSubscription(id: "1", price: 500.00, name: LocalizedText.monthly_subscription.localized(), currency_code: "US", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true),
-        MeiSubscription(id: "2", price: 1500.00, name: LocalizedText.annual_subscription.localized(), currency_code: "US", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true)
-    ]
+//    @State var subscriptions = [
+//        MeiSubscription(id: "com.meiapp.c2b.monthly", price: 59.90, name: LocalizedText.monthly_subscription.localized(), currency_code: "BRL", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true),
+//        MeiSubscription(id: "com.meiapp.c2b.annual", price: 499.90, name: LocalizedText.annual_subscription.localized(), currency_code: "BRL", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true)
+//    ]
     
     var body: some View {
         VStack {
@@ -26,6 +32,7 @@ struct PaymentView: View {
 //            }
             paymentHeaderView
             ScrollView() {
+//                testvier
                 aboutPayment
                 subscriptionOption
             }
@@ -36,6 +43,18 @@ struct PaymentView: View {
                         UIScrollView.appearance().bounces = true
                     }
             paymentProceedButton
+                .disabled(selectedProductIdentifier == nil)
+        }
+        .alert(isPresented: $viewModel.isShowAlert) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                if viewModel.isDismiss == true {
+                    if appRootManager.currentRoot == .dashboard {
+                        appRootManager.currentRoot = .showDashboard
+                    } else {
+                        appRootManager.currentRoot = .dashboard
+                    }
+                }
+            })
         }
         .navigationBarHidden(true)
     }
@@ -91,45 +110,120 @@ struct PaymentView: View {
     }
     
     var subscriptionOption: some View {
-        GeometryReader { proxy in
+        VStack(spacing: 20.0) {
+            if iapManager.products.isEmpty {
+                Text("Loading products...")
+                    .onAppear {
+                        iapManager.fetchProducts()
+                        SKPaymentQueue.default().add(iapManager) // Add observer
+                    }
+            } else {
+                ForEach(iapManager.products,  id: \.productIdentifier) { product in
+                    HStack(spacing: 0) {
+                        HStack(spacing: 0){
+                            Spacer().frame(width: 10)
+                            Button { } label: {
+                                Image(selectedProductIdentifier == product.productIdentifier ? .iconSelectedSubscription : .iconUnselectedSubscription)
+                                    .frame(width: 20, height: 20)
+                            }
+                            .allowsHitTesting(false)
+                            Spacer().frame(width: 5)
+                            Text("\(product.priceLocale.currencySymbol ?? currencySymbol)")
+                                .font(MeiFontMontserrat.medium(size: 16))
+                                .foregroundColor(MeiColor.black)
+                            Text("\(product.price)")
+                            //                                Text("\(product.localizedPrice ?? "N/A")")
+                                .font(MeiFontMontserrat.bold(size: 20))
+                                .foregroundColor(MeiColor.black)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .multilineTextAlignment(.leading)
+                        }
+                        .frame(width:((UIScreen.main.bounds.size.width-40)*46)/100)
+                        HStack(spacing: 0) {
+                            Spacer().frame(width: 2)
+                            Divider().padding(.vertical, 16)
+                            Spacer().frame(width: 4)
+                            Text(product.localizedTitle)
+                                .font(MeiFontMontserrat.medium(size: 15))
+                                .foregroundColor(MeiColor.black)
+                            Spacer()
+                        }
+                        .frame(width:((UIScreen.main.bounds.size.width-40)*54)/100)
+                        
+                    }
+                    .frame(minHeight: 62)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 15.0)
+                            .stroke(selectedProductIdentifier == product.productIdentifier ? MeiColor.red : MeiColor.gray, lineWidth: 1)
+                        
+                    }
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        debugPrint("selected subscription is: \(product.productIdentifier)")
+                        self.selectedProductIdentifier = product.productIdentifier == selectedProductIdentifier ? nil : product.productIdentifier
+                        self.selectedProduct =  selectedProduct == product ? nil : product
+                    }
+                    .disabled(iapManager.purchaseInProgress)
+                }
+            }
+        }
+        .onAppear {
+            
+            if let index = iapManager.products.firstIndex(where: { $0.productIdentifier.contains("monthly") }) {
+                self.selectedProductIdentifier = iapManager.products[index].productIdentifier == selectedProductIdentifier ? nil : iapManager.products[index].productIdentifier
+                self.selectedProduct =  selectedProduct == iapManager.products[index] ? nil : iapManager.products[index]
+            }
+            
+        }
+        .onChange(of: iapManager.transaction) { newValue in
+            if let transaction = newValue {
+                if iapManager.isTransactionSuccess && isUpdateTransaction && iapManager.purchaseInProgress == false {
+                    isUpdateTransaction = false
+                    viewModel.addSubscription(transaction)
+                } else {
+                    print("iapManager.isTransactionSuccess: \(iapManager.isTransactionSuccess), isUpdateTransaction: \(isUpdateTransaction), purchaseInProgress: \(iapManager.purchaseInProgress)")
+                }
+            }
+        }
+    }
+    
+    /* var subscriptionOption: some View { //before use
             VStack(spacing: 20){
                 ForEach(Array(subscriptions.enumerated()), id:\.offset) { index, subscription in
                     HStack(spacing: 0) {
                         HStack(spacing: 0){
-                                Spacer().frame(width: 14)
+                                Spacer().frame(width: 10)
                                 Button { } label: {
                                     Image(selectedSubscriptionIndex == index ? .iconSelectedSubscription : .iconUnselectedSubscription)
                                         .frame(width: 20, height: 20)
                                 }
                                 .allowsHitTesting(false)
-                                Spacer().frame(width: 9)
+                                Spacer().frame(width: 5)
                                 Text(subscription.currency_symbol)
                                     .font(MeiFontMontserrat.medium(size: 16))
                                     .foregroundColor(MeiColor.black)
-                                Spacer().frame(width: 2)
                                 Text("\(subscription.price, specifier: "%.2f")")
-                                    .font(MeiFontMontserrat.bold(size: 22))
+                                    .font(MeiFontMontserrat.bold(size: 20))
                                     .foregroundColor(MeiColor.black)
-                                    .frame(width: 100, alignment: .leading)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                                     .multilineTextAlignment(.leading)
+                                    .lineLimit(1)
                             }
-                            .frame(width: 154)
-                           
+                        .frame(width:((UIScreen.main.bounds.size.width-40)*46)/100)
                             HStack(spacing: 0) {
-                                Spacer().frame(width: 10)
+                                Spacer().frame(width: 2)
                                 Divider().padding(.vertical, 16)
-                                Spacer().frame(width: 10)
+                                Spacer().frame(width: 4)
                                 Text(subscription.name)
                                     .font(MeiFontMontserrat.medium(size: 15))
                                     .foregroundColor(MeiColor.black)
                                     .padding(0)
+                                    .lineLimit(1)
                                 Spacer()
-                                Spacer().frame(width: 14)
                             }
-                            .frame(width:proxy.size.width - 184)
+                            .frame(width:((UIScreen.main.bounds.size.width-40)*54)/100)
                             
                     }
-                    .frame(width: proxy.size.width-40)
                     .frame(minHeight: 62)
                     .overlay {
                         RoundedRectangle(cornerRadius: 15.0)
@@ -143,8 +237,7 @@ struct PaymentView: View {
                 }
             }
             .padding(.all, 20)
-        }
-    }
+    } */
     
     var paymentProceedButton: some View {
             Button {
@@ -163,6 +256,50 @@ struct PaymentView: View {
             .padding(20.0)
     }
     
+    
+    var testvier: some View {
+        NavigationView {
+                   VStack {
+                       if iapManager.products.isEmpty {
+                           Text("Loading products...")
+                               .onAppear {
+                                   iapManager.fetchProducts()
+                                   SKPaymentQueue.default().add(iapManager) // Add observer
+                               }
+                       } else {
+                           List(iapManager.products, id: \.productIdentifier) { product in
+                               VStack(alignment: .leading) {
+                                   Text(product.localizedTitle)
+                                       .font(.headline)
+                                   Text(product.localizedDescription)
+                                       .font(.subheadline)
+                                   Button("Buy for \(product.priceLocale.currencySymbol ?? "$")\(product.price)") {
+                                       iapManager.purchaseProduct(product)
+                                   }
+                                   .padding()
+                                   .disabled(iapManager.purchaseInProgress)
+                               }
+                           }
+                       }
+
+                       Button("Restore Purchases") {
+                           iapManager.restorePurchases()
+                       }
+                       .padding()
+                       
+                       Button("fetch Products") {
+                           iapManager.fetchProducts()
+                       }
+                       .padding()
+                   }
+                   .onAppear {
+                       SKPaymentQueue.default().add(iapManager) // Add observer
+                   }
+                   .navigationTitle("In-App Purchases")
+               }
+           
+    }
+    
     //MARK: Action
     
     //this function called when back button on tapped
@@ -174,9 +311,13 @@ struct PaymentView: View {
     //this function called when proceed button on tapped.
     func actionProceedButton() {
         debugPrint("action proceed button")
-        if selectedSubscriptionIndex != nil {
+//        if selectedSubscriptionIndex != nil {
+        isUpdateTransaction = true
+        if let product = selectedProduct, let productIdentifier = selectedProductIdentifier {
 //            self.isActiveDashboardView = true
-            appRootManager.currentRoot = .dashboard
+//            appRootManager.currentRoot = .dashboard
+            iapManager.purchaseProduct(product)
+//            iapManager.restorePurchases()
         }
     }
 

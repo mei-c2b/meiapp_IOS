@@ -12,6 +12,8 @@ class BookingViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     @Published var bookingData = BookingDataModel(booking_id: 0, order_number: "")
+//    @Published var address: String = ""
+//    @Published var city: String = ""
     
     
     func callCreateBookingsApi(chooseService: ChooseServiceModel, compilation: @escaping (_ status: Bool) -> Void) {
@@ -25,7 +27,7 @@ class BookingViewModel: ObservableObject {
                     self?.isLoading = false
                     if let response = response {
                         if response.data != nil {
-                            self?.bookingData = response.data!.count > 0 ? response.data![0] : BookingDataModel(booking_id: 0, order_number: "#iosOrder123")
+                            self!.bookingData = response.data!.count > 0 ? response.data![0] : BookingDataModel(booking_id: 0, order_number: "#")
                         }
                     }
                     self?.showAlert = !((response?.statusCode ?? 0) == 200)

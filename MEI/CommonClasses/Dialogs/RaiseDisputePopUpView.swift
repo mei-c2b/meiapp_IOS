@@ -21,6 +21,10 @@ struct RaiseDisputePopUpView: View {
                                 .font(MeiFontMontserrat.medium(size: 15))
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)
+                            Text(LocalizedText.do_you_want_to_proceed.localized())
+                                .font(MeiFontMontserrat.semiBold(size: 15))
+                                .foregroundColor(MeiColor.black)
+                                .multilineTextAlignment(.center)
                             HStack(spacing: 15) {
                                 Button(action: {self.actionNo()}) {
                                     Text(LocalizedText.no.localized().uppercased())

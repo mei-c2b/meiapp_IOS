@@ -35,20 +35,20 @@ class PlacedOrderDetailsViewModel: ObservableObject {
                     self?.errorMessage = response?.message
                     if response?.statusCode == 200 {
                         if let data = response?.data {
-                            self?.actualOrderDetails = data
-                            self?.orderDetails = data
+                            self!.actualOrderDetails = data
+                            self!.orderDetails = data
                         }
                     }
                     self?.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
             }, failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = error
                     self?.showAlert = true
+                    compilation(false)
                 }
-                compilation(false)
             })
         }
     }
@@ -61,22 +61,22 @@ class PlacedOrderDetailsViewModel: ObservableObject {
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message
-                    if response?.statusCode == 200 {
-                        if let data = response?.data {
-                            self?.actualOrderDetails = data
-                            self?.orderDetails = data
-                        }
-                    }
+//                    if response?.statusCode == 200 {
+//                        if let data = response?.data {
+//                            self!.actualOrderDetails = data
+//                            self!.orderDetails = data
+//                        }
+//                    }
                     self?.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
             }, failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = error
                     self?.showAlert = true
+                    compilation(false)
                 }
-                compilation(false)
             })
         }
     }

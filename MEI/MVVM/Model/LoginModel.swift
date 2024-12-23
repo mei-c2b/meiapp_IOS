@@ -14,7 +14,18 @@ struct LoginModel: Codable {
     var first_name: String?
     var last_name: String?
     var user_id: Int
+    var currency_id: Int?
+    var currency_code: String?
+    var currency_symbol: String?
+    var currency: CurrencyModel?
 }
+
+struct CurrencyModel: Codable {
+    var id: Int?
+    var code: String?
+    var symbol: String?
+}
+
 //"access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRhdmlkMkB5b3BtYWlsLmNvbSIsInN0YXR1cyI6IkFwcHJvdmVkIiwiZXhwIjoxNzMyMTA1OTI2fQ.puVgUtFYmntr1CSbOJWsifmhvBZyFbxDvKSBwL8UjrQ",
 // "token_type": "bearer",
 // "first_name": "Davinder",

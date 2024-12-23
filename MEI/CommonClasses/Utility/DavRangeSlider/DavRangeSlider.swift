@@ -60,17 +60,14 @@ struct DavRangeSlider: View {
             self.trackWidth = size.width
         }
         .onAppear{
-//            //left
-//            let lowerValuePercentage : Double = ((lowerRange-rangeValue.lowerBound) * 100)/(rangeValue.upperBound-rangeValue.lowerBound)
-//            let leftKnobXOffset = (lowerValuePercentage * (trackWidth-(leftKnobWidth + rightKnobWidth)))/100
-////            let leftKnobXOffset = (lowerValuePercentage * (trackWidth-(leftKnobWidth)))/100
-//            
-//            self.leftKnobXOffset = leftKnobXOffset
-//            
+            //left
+            let lowerValuePercentage : Double = ((lowerRange-rangeValue.lowerBound) * 100)/(rangeValue.upperBound-rangeValue.lowerBound)
+            let leftKnobXOffset = (lowerValuePercentage * (trackWidth-(rightKnobWidth)))/100
+            self.leftKnobXOffset = leftKnobXOffset
+            
             //right
             let upperValuePercentage : Double = ((upperRange-rangeValue.lowerBound) * 100)/(rangeValue.upperBound-rangeValue.lowerBound)
-            let rightKnobXOffset = (upperValuePercentage * (trackWidth-(leftKnobWidth + rightKnobWidth)))/100
-//            let rightKnobXOffset = (upperValuePercentage * (trackWidth-(rightKnobWidth)))/100
+            let rightKnobXOffset = (upperValuePercentage * (trackWidth-(leftKnobWidth)))/100
             
             self.rightKnobXOffset = rightKnobXOffset
         }
@@ -84,7 +81,7 @@ struct DavRangeSlider: View {
             let lowerRange = (leftKnobXOffsetPercentage*rangeValue.upperBound)/100
             self.lowerRange = lowerRange
         } else if valueLocationX < actualTrackWidth {
-            self.lowerRange = rangeValue.lowerBound
+//            self.lowerRange = rangeValue.lowerBound
 //        } else if valueLocationX > rangeValue.lowerBound {
 //            self.lowerRange = rangeValue.upperBound
         } else if valueLocationX > actualTrackWidth {

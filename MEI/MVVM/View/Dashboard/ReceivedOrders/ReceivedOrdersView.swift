@@ -12,7 +12,7 @@ struct ReceivedOrdersView: View {
     @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var appRootManager: AppRootManager
     @StateObject var viewModel = ReceivedOrdersViewModel()
-    @State var searchText: String = ""
+//    @State var searchText: String = ""
     @State var isActiveSortbyView: Bool = false
     @State var isActiveFilterView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
@@ -25,11 +25,11 @@ struct ReceivedOrdersView: View {
     
     //MARK: View
     var body: some View {
-        if networkMonitor.isConnected {
+//        if networkMonitor.isConnected {
             mainView
-        } else {
-            NoNetworkView()
-        }
+//        } else {
+//            NoNetworkView()
+//        }
     }
     
     
@@ -220,7 +220,7 @@ struct ReceivedOrdersView: View {
                     }
                     HStack {
                         HStack{
-                            TextField("", text: $searchText, prompt: Text(LocalizedText.search_orders.localized()).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
+                            TextField("", text: $viewModel.searchText, prompt: Text(LocalizedText.search_orders.localized()).foregroundColor(MeiColor.white).font(MeiFontMontserrat.medium(size: 12.0)))
                                 .font(MeiFontMontserrat.medium(size: 12.0))
                                 .foregroundColor(MeiColor.white)
                                 .onSubmit {
@@ -335,6 +335,7 @@ struct ReceivedOrdersView: View {
                         case .success(let image):
                             image
                                 .resizable()
+                                .scaledToFit()
                                 .aspectRatio(contentMode: .fill)
                         default:
                             ProgressView()
@@ -388,7 +389,7 @@ struct ReceivedOrdersView: View {
                                 Spacer()
                             }
                         HStack() {
-                            Text("+ \(order.currency_symbol)" + "\(order.total_price)")
+                            Text("+\(order.currency_symbol)" + String(format: "%.2f", (order.total_price)))
                                 .font(MeiFontMontserrat.medium(size: 13))
                                 .foregroundStyle(MeiColor.red)
                             Spacer()

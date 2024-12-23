@@ -7,23 +7,52 @@
 
 import SwiftUI
 
+struct ChooseServiceViewTest: View {
+    @Environment(\.dismiss) var dismiss
+    @State var supplierID: Int
+    @State var supplierInfo: UserInfoModel
+    
+    @StateObject private var viewModel = ChooseServiceViewModel()
+    @State private var showingAlert: Bool = false
+    @State private var showingAlertAdditionalInformationPopUpView: Bool = false
+    @State private var moreDataStringArray: [String] = []
+    @State private var showingCategorySubcategoryDetail: Bool = false
+    @State private var agreeWithAdditionalFee: Bool = false
+    @State private var isActiveDropServiceAddressView: Bool = false
+    @State private var isActivePickServiceAddressView: Bool = false
+
+    var body: some View {
+        ZStack {
+            VStack{
+                Button(action: { actionBack() }) {
+                    Text("back to view")
+                }
+            }
+        }
+    }
+    
+    func actionBack() {
+        dismiss()
+    }
+}
+
 struct ChooseServiceView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = ChooseServiceViewModel()
     @State private var showingAlert: Bool = false
     @State private var showingAlertAdditionalInformationPopUpView: Bool = false
+    @State private var moreDataStringArray: [String] = []
     @State private var showingCategorySubcategoryDetail: Bool = false
     @State private var agreeWithAdditionalFee: Bool = false
     @State private var isActiveDropServiceAddressView: Bool = false
     @State private var isActivePickServiceAddressView: Bool = false
     @State var supplierID: Int
     @State var supplierInfo: UserInfoModel
-    @State private var selectedDate: Date = Date()
-  
 
-    // State variable to hold the selected item
-    @State private var selectedItem: String = ""
-    @FocusState var isQuantityFocused:Bool
+
+//    // State variable to hold the selected item
+//    @State private var selectedItem: String = ""
+//    @FocusState var isQuantityFocused:Bool
     
     //hours
     let hours = Array(0...24).map { String($0) }
@@ -38,35 +67,38 @@ struct ChooseServiceView: View {
     @State private var mintuesIndex: Int? = 0
     @State private var listMintuesIndex: Int?
     @State private var selectedColor: Color = MeiColor.lightGray
+    @State private var isDateTimePickerView: Bool = false
     
+    @State private var isLoaded: Bool = false
     
+//
     var body: some View {
+        NavigationLink(destination: DropServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActiveDropServiceAddressView) {
+            EmptyView()
+        }
+        NavigationLink(destination: PickServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActivePickServiceAddressView) {
+            EmptyView()
+        }
         ZStack {
             VStack {
-                NavigationLink(destination: DropServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActiveDropServiceAddressView) {
-                    EmptyView()
-                }
-                NavigationLink(destination: PickServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActivePickServiceAddressView) {
-                    EmptyView()
-                }
                 chooseServiceHeader
                 chooseServiceList
                 chooseServiceAddress
                 chooseServiceInfo
                 chooseServiceProceedBottomButton
+
             }
             .onAppear{
                 viewModel.chooseService.supplierID = self.supplierID
             }
-            .onTapGesture {
-                //hide keyboard outside on view tapped
-                hideKeyboard()
-            }
             .task {
-                viewModel.callSupplierServicesApi(supplierID: supplierID) { status in }
+                if isLoaded == false {
+                    isLoaded = true
+                    viewModel.callSupplierServicesApi(supplierID: supplierID) { status in }
+                }
             }
             .overlay(content: {
-                
+
                 if showHours {
                     ZStack { DropDownMenu(options: hours, selectedOptionIndex: $hourIndex, showDropdown: $showHours) }.frame(maxWidth: .infinity, maxHeight: .infinity).background(.black.opacity(0.5)).onTapGesture {
                         showHours = false
@@ -77,17 +109,16 @@ struct ChooseServiceView: View {
                         showMintues = false
                     }
                 }
-                
+//
                 if showingAlert == true {
                     AdditionalDeliveryFeePopUpView(actionYes: {
                         self.agreeWithAdditionalFee = true
-                        self.viewModel.isDeliveryAtYourAddress = self.agreeWithAdditionalFee
-                        //                    viewModel.chooseService.
+                        self.viewModel.isDeliveryAtYourAddress = true
                         self.showingAlert = false
                         hideKeyboard()
                     }, actionNo: {
                         self.agreeWithAdditionalFee = false
-                        self.viewModel.isDeliveryAtYourAddress = self.agreeWithAdditionalFee
+                        self.viewModel.isDeliveryAtYourAddress = false
                         self.showingAlert = false
                         hideKeyboard()
                     })
@@ -95,9 +126,9 @@ struct ChooseServiceView: View {
                         hideKeyboard()
                     }
                 } else if showingCategorySubcategoryDetail == true {
-                    //                CategorySubCategoryPopView {
-                    //                    self.showingCategorySubcategoryDetail = false
-                    //                }
+                    CategorySubCategoryPopView(data: moreDataStringArray) {
+                        self.showingCategorySubcategoryDetail = false
+                    }
                 } else if showingAlertAdditionalInformationPopUpView {
                     AdditionalInformationPopUpView { text in
                         self.showingAlertAdditionalInformationPopUpView = false
@@ -118,273 +149,280 @@ struct ChooseServiceView: View {
                     .onTapGesture{
                         hideKeyboard()
                     }
+                } else if isDateTimePickerView {
+                    DateTimePickerView(date: viewModel.selectedServiceDate) {
+                        print("DateTimePicker: is dismiss")
+                        isDateTimePickerView = false
+                    } onOk: { date in
+                        print("DateTimePicker: is dismiss with date")
+                        viewModel.selectedServiceDate = date
+                        viewModel.chooseService.bookingDateTime = dateToString(date, formate: DateFormate.bookingDateRequest)
+                        isDateTimePickerView = false
+                    }
+
                 }
             })
             .navigationBarHidden(true)
             .alert(isPresented: $viewModel.showAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
             }
-            
+
             if viewModel.isLoading {
                 SpinnerView()
             }
-            
         }
     }
     
     var chooseServiceHeader: some View {
-        VStack {
-//            GeometryReader { geometry in
-                HStack(spacing: 0) {
-                    Button {
-                        actionBackButton()
-                    } label: {
-                        Image(.iconBack)
-                            .renderingMode(.template)
-                            .tint(MeiColor.black)
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 6, height: 11)
-                    }
-                    .frame(width: 20)
-                    Spacer()
-                    Text(LocalizedText.select_what_you_need.localized())
-                        .font(MeiFontMontserrat.bold(size: 16))
-                        .foregroundColor(MeiColor.black)
-                        .padding(.horizontal, 20)
-                        .lineLimit(1)
-                    Spacer()
-                                   Spacer()
-                                        .frame(width: 20)
-                    
-                }
-                .frame(height: 21)
-                .padding(20)
-//            }
+        HStack(spacing: 0) {
+            Button {
+                actionBackButton()
+            } label: {
+                Image(.iconBack)
+                    .renderingMode(.template)
+                    .tint(MeiColor.black)
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 6, height: 11)
+            }
+            .frame(height: 20)
+            Text(LocalizedText.select_what_you_need.localized())
+                .font(MeiFontMontserrat.bold(size: 16))
+                .foregroundColor(MeiColor.black)
+                .padding(.trailing, 20)
+                .frame(maxWidth: .infinity, alignment: .center)
+                .lineLimit(1)
+                .frame(height: 20)
         }
+        .frame(height: 21)
+        .padding(20)
     }
     
     var chooseServiceList: some View {
-        ScrollView {
-            VStack {
-                Text(LocalizedText.please_choose_the_services_and_or_products_you_want.localized())
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .font(MeiFontMontserrat.medium(size: 15))
-                    .foregroundColor(MeiColor.gray)
-                    .padding(.horizontal,20)
+        VStack {
+            Text(LocalizedText.please_choose_the_services_and_or_products_you_want.localized())
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .font(MeiFontMontserrat.medium(size: 15))
+                .foregroundColor(MeiColor.gray)
+                .padding(.horizontal,20)
+            ScrollView {
                 LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
-                    ForEach(Array($viewModel.services.enumerated()), id: \.offset) { index, $service in
+                    ForEach(Array(viewModel.services.enumerated()), id: \.offset) { index, service in
                         self.service(index, service)
                     }
                 }
                 .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
             }
-            .onChange(of: showMintues) { newValue in
-                if newValue == false {
-                    selectedMintues = "00"
-                    if let sIndex: Int = listMintuesIndex {
-                        if let mIndex: Int = mintuesIndex {
-                            viewModel.services[sIndex].mintues = Int(mintues[mIndex]) ?? 0
-                        }
-                    }
-                    listMintuesIndex = nil
-                    mintuesIndex =  nil
-                }
-            }
-            .onChange(of: showHours) { newValue in
-                if newValue == false {
-                    selectedHours = "00"
-                    if let sIndex: Int = listHourIndex {
-                        if let hIndex: Int = hourIndex {
-                            viewModel.services[sIndex].hours = Int(hours[hIndex]) ?? 0
-                        }
-                    }
-                    listHourIndex = nil
-                    hourIndex =  nil
-                }
+            .refreshable {
+                viewModel.callSupplierServicesApi(supplierID: supplierID) { status in }
             }
         }
-        .refreshable {
-            viewModel.callSupplierServicesApi(supplierID: supplierID) { status in }
+        .onChange(of: showMintues) { newValue in
+            if newValue == false {
+                selectedMintues = "00"
+                if let sIndex: Int = listMintuesIndex {
+                    if let mIndex: Int = mintuesIndex {
+                        viewModel.services[sIndex].mintues = Int(mintues[mIndex]) ?? 0
+                    }
+                }
+                listMintuesIndex = nil
+                mintuesIndex =  nil
+            }
+        }
+        .onChange(of: showHours) { newValue in
+            if newValue == false {
+                selectedHours = "00"
+                if let sIndex: Int = listHourIndex {
+                    if let hIndex: Int = hourIndex {
+                        viewModel.services[sIndex].hours = Int(hours[hIndex]) ?? 0
+                    }
+                }
+                listHourIndex = nil
+                hourIndex =  nil
+            }
         }
     }
                         
     
     func service(_ index: Int, _ service: PortfolioItem) -> some View {
         return VStack {
-            VStack(spacing: 0, content: {
-                HStack(spacing: 14.0, content: {
-                    AsyncImage(url: URL(string: ServerURL.imageUrl+(service.categories?.first?.category_icon ?? ""))) { phase in
-                        switch phase {
-                        case .failure:
-                            Image("placeholder_image")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                        default:
-                            ProgressView()
-                        }
-                    }
-                    .frame(width: 102, height: 102)
-                    .clipShape(Circle())
-                    .overlay {
-                        Circle()
-                            .stroke(MeiColor.red, lineWidth: 1.3)
-                    }
-                    VStack(alignment: .leading,spacing: nil, content: {
-                        Text(service.item_name ?? "")
-                               .font(MeiFontMontserrat.semiBold(size: 15.0))
-                               .foregroundColor(MeiColor.black)
-                               .lineLimit(1)
-                        Spacer().frame(height: 1.0)
-                        Text(Constant.currencySymbol+"\(Double(service.item_price ?? 0.0))"+" / "+((service.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(service.item_quantity ?? 0)"))
-                               .font(MeiFontMontserrat.semiBold(size: 13.0))
-                               .foregroundColor(MeiColor.red)
-                               .lineLimit(1)
-                        Spacer().frame(height: 7.0)
-                        if let firstItem: PortfolioItemCategories = service.categories?.first {
-                            HStack {
-                                Text("\(firstItem.category_name ?? "") | \(firstItem.sub_category_name ?? "")")
-                                    .font(MeiFontMontserrat.medium(size: 12.0))
-                                    .foregroundColor(MeiColor.gray)
-                                    .lineLimit(1)
-                                Spacer()
-                                if (service.categories?.count ?? 0) > 1 {
-                                    Text(LocalizedText.more___.localized())
-                                        .font(MeiFontMontserrat.medium(size: 13.0))
-                                        .foregroundColor(MeiColor.red)
-                                        .onTapGesture {
-                                            self.showingCategorySubcategoryDetail = true
-                                        }
-                                }
+            Button(action: {
+                debugPrint("choose service: item on tappped")
+                viewModel.services[index].isSelected.toggle()
+            }, label: {
+                VStack(spacing: 0, content: {
+                    HStack(spacing: 14.0, content: {
+                        AsyncImage(url: URL(string: ServerURL.imageUrl+(service.categories?.first?.category_icon ?? ""))) { phase in
+                            switch phase {
+                            case .failure:
+                                Image("placeholder_image")
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                            case .success(let image):
+                                image
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                            default:
+                                ProgressView()
                             }
                         }
-                        if service.item_unit == UnityMeasure.hourly.text {
-                            HStack(spacing: 15) {
-                                HStack(spacing:4) {
-                                    let hours: String = "\(service.hours < 10 ? "0" : "")\(service.hours)"
-                                    Text(LocalizedText.hrs_colon.localized())
-                                        .font(MeiFontMontserrat.semiBold(size: 12.0))
-                                        .foregroundColor(MeiColor.black)
-                                        .lineLimit(1)
-                                    Button(action: {
-                                        selectedHours = hours;
-//                                        hourIndex = self.hours.indices{ self.hours[$0] == hours }
-                                        for i in 0..<self.hours.count {
-                                            if self.hours[i] == "\(service.hours)" {
-                                                hourIndex = i
-                                                break;
-                                            }
-                                        }
-                                        listHourIndex = index;
-                                        showHours = true
-                                    }) {
-                                        HStack(spacing: 8) {
-                                            Text(hours)
-                                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                                .foregroundColor(MeiColor.gray)
-                                                .lineLimit(1)
-                                            Image(.iconDown)
-                                                .renderingMode(.template)
-                                                .tint(MeiColor.gray)
-                                                .aspectRatio(contentMode: .fit)
-                                                .frame(width: 9,height: 4)
-                                        }
-                                        .padding(.horizontal, 4)
-                                    }
-                                    .frame(width: 44, height: 20)
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 2)
-                                            .stroke(MeiColor.lightGray, lineWidth: 1)
-                                        )
-//                            DropDownMenu(options: hours, selectedOptionIndex: service.selectedItemIndex, showDropdown: service.showItemDropDown)
-                                }
-                                
-                                HStack(spacing:4) {
-                                    let mintues: String = "\(service.mintues < 10 ? "0" : "")\(service.mintues)"
-                                    Text(LocalizedText.mins_colon.localized())
-                                        .font(MeiFontMontserrat.semiBold(size: 12.0))
-                                        .foregroundColor(MeiColor.black)
-                                        .lineLimit(1)
-                                    Button(action: {
-                                        selectedMintues = mintues;
-//                                        mintuesIndex = self.mintues.indices{ self.mintues[$0] == mintues }
-                                        for i in 0..<self.mintues.count {
-                                            if self.mintues[i] == mintues {
-                                                mintuesIndex = i
-                                                break;
-                                            }
-                                        }
-                                        listMintuesIndex = index;
-                                        showMintues = true
-                                    }) {
-                                        HStack(spacing: 8) {
-                                            Text(mintues)
-                                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                                .foregroundColor(MeiColor.gray)
-                                                .lineLimit(1)
-                                            Image(.iconDown)
-                                                .renderingMode(.template)
-                                                .tint(MeiColor.gray)
-                                                .aspectRatio(contentMode: .fit)
-                                                .frame(width: 9,height: 4)
-                                        }
-                                        .padding(.horizontal, 4)
-                                    }
-                                    .frame(width: 44, height: 20)
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 2)
-                                            .stroke(MeiColor.lightGray, lineWidth: 1)
-                                        )
-                                }
-                            }
-                        } else {
-                            HStack(spacing: 6.0) {
-                                Text(LocalizedText.qty_colon.localized())
-                                    .font(MeiFontMontserrat.semiBold(size: 12.0))
-                                    .foregroundColor(MeiColor.black)
-                                    .lineLimit(1)
-                                Button(action: { viewModel.decrimentQuantity(index) }) {
-                                    Image(.iconMinus)
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 20,height: 20)
-                                }
+                        .frame(width: 102, height: 102)
+                        .clipShape(Circle())
+                        .overlay {
+                            Circle()
+                                .stroke(MeiColor.red, lineWidth: 1.3)
+                        }
+                        VStack(alignment: .leading,spacing: nil, content: {
+                            Text(service.item_name ?? "")
+                                   .font(MeiFontMontserrat.semiBold(size: 15.0))
+                                   .foregroundColor(MeiColor.black)
+                                   .lineLimit(1)
+                            Spacer().frame(height: 1.0)
+                            let tempPrice = String(format: "%.2f", (Double(service.item_price ?? 0.0)))
+                            Text((service.currency_symbol ?? "")+tempPrice+" / "+((service.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(service.item_quantity ?? 0) \(service.measurement_title ?? "")"))
+                                   .font(MeiFontMontserrat.semiBold(size: 13.0))
+                                   .foregroundColor(MeiColor.red)
+                                   .lineLimit(1)
+                            Spacer().frame(height: 7.0)
+                            if let firstItem: PortfolioItemCategories = service.categories?.first {
                                 HStack {
-                                    Text("\(service.selectedQuantity)")
-                                        .font(MeiFontMontserrat.medium(size: 13.0))
+                                    Text("\(firstItem.category_name ?? "") | \(firstItem.sub_category_name ?? "")")
+                                        .font(MeiFontMontserrat.medium(size: 12.0))
                                         .foregroundColor(MeiColor.gray)
                                         .lineLimit(1)
-                                        .padding(.horizontal,2)
-                                }
-                                .frame(width: 30, height: 20)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 2)
-                                        .stroke(MeiColor.lightGray, lineWidth: 1)
-                                    )
-                                Button(action: { viewModel.incrementQuantity(index) }) {
-                                    Image(.iconPlus)
-                                        .aspectRatio(contentMode: .fit)
-                                        .frame(width: 20,height: 20)
+                                    Spacer()
+                                    if (service.categories?.count ?? 0) > 1 {
+                                        Text(LocalizedText.more___.localized())
+                                            .font(MeiFontMontserrat.medium(size: 13.0))
+                                            .foregroundColor(MeiColor.red)
+                                            .onTapGesture {
+                                                actionMoreButton(index, service)
+                                            }
+                                    }
                                 }
                             }
-                        }
-                        
+                            if service.item_unit == UnityMeasure.hourly.text {
+                                HStack(spacing: 15) {
+                                    HStack(spacing:4) {
+                                        let hours: String = "\(service.hours < 10 ? "0" : "")\(service.hours)"
+                                        Text(LocalizedText.hrs_colon.localized())
+                                            .font(MeiFontMontserrat.semiBold(size: 12.0))
+                                            .foregroundColor(MeiColor.black)
+                                            .lineLimit(1)
+                                        Button(action: {
+                                            selectedHours = hours;
+    //                                        hourIndex = self.hours.indices{ self.hours[$0] == hours }
+                                            for i in 0..<self.hours.count {
+                                                if self.hours[i] == "\(service.hours)" {
+                                                    hourIndex = i
+                                                    break;
+                                                }
+                                            }
+                                            listHourIndex = index;
+                                            showHours = true
+                                        }) {
+                                            HStack(spacing: 8) {
+                                                Text(hours)
+                                                    .font(MeiFontMontserrat.medium(size: 13.0))
+                                                    .foregroundColor(MeiColor.gray)
+                                                    .lineLimit(1)
+                                                Image(.iconDown)
+                                                    .renderingMode(.template)
+                                                    .tint(MeiColor.gray)
+                                                    .aspectRatio(contentMode: .fit)
+                                                    .frame(width: 9,height: 4)
+                                            }
+                                            .padding(.horizontal, 4)
+                                        }
+                                        .frame(width: 44, height: 20)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 2)
+                                                .stroke(MeiColor.lightGray, lineWidth: 1)
+                                            )
+    //                            DropDownMenu(options: hours, selectedOptionIndex: service.selectedItemIndex, showDropdown: service.showItemDropDown)
+                                    }
+                                    
+                                    HStack(spacing:4) {
+                                        let mintues: String = "\(service.mintues < 10 ? "0" : "")\(service.mintues)"
+                                        Text(LocalizedText.mins_colon.localized())
+                                            .font(MeiFontMontserrat.semiBold(size: 12.0))
+                                            .foregroundColor(MeiColor.black)
+                                            .lineLimit(1)
+                                        Button(action: {
+                                            selectedMintues = mintues;
+    //                                        mintuesIndex = self.mintues.indices{ self.mintues[$0] == mintues }
+                                            for i in 0..<self.mintues.count {
+                                                if self.mintues[i] == mintues {
+                                                    mintuesIndex = i
+                                                    break;
+                                                }
+                                            }
+                                            listMintuesIndex = index;
+                                            showMintues = true
+                                        }) {
+                                            HStack(spacing: 8) {
+                                                Text(mintues)
+                                                    .font(MeiFontMontserrat.medium(size: 13.0))
+                                                    .foregroundColor(MeiColor.gray)
+                                                    .lineLimit(1)
+                                                Image(.iconDown)
+                                                    .renderingMode(.template)
+                                                    .tint(MeiColor.gray)
+                                                    .aspectRatio(contentMode: .fit)
+                                                    .frame(width: 9,height: 4)
+                                            }
+                                            .padding(.horizontal, 4)
+                                        }
+                                        .frame(width: 44, height: 20)
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 2)
+                                                .stroke(MeiColor.lightGray, lineWidth: 1)
+                                            )
+                                    }
+                                }
+                            } else {
+                                HStack(spacing: 6.0) {
+                                    Text(LocalizedText.qty_colon.localized())
+                                        .font(MeiFontMontserrat.semiBold(size: 12.0))
+                                        .foregroundColor(MeiColor.black)
+                                        .lineLimit(1)
+                                    Button(action: { viewModel.decrimentQuantity(index) }) {
+                                        Image(.iconMinus)
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: 20,height: 20)
+                                    }
+                                    HStack {
+                                        Text("\(service.selectedQuantity)")
+                                            .font(MeiFontMontserrat.medium(size: 13.0))
+                                            .foregroundColor(MeiColor.gray)
+                                            .lineLimit(1)
+                                            .padding(.horizontal,2)
+                                    }
+                                    .frame(width: 30, height: 20)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 2)
+                                            .stroke(MeiColor.lightGray, lineWidth: 1)
+                                        )
+                                    Button(action: { viewModel.incrementQuantity(index) }) {
+                                        Image(.iconPlus)
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: 20,height: 20)
+                                    }
+                                }
+                            }
+//
+                        })
                     })
+    //                .background(.green)
                 })
+                .padding(EdgeInsets(top: 15, leading: 15, bottom: 15, trailing: 15))
+                .clipShape(RoundedRectangle(cornerRadius: 15))
+                .frame(height: 133)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 15)
+                        .stroke(service.isSelected ? MeiColor.red : MeiColor.lightGray, lineWidth: 1)
+                    )
             })
-            .padding(EdgeInsets(top: 15, leading: 15, bottom: 15, trailing: 15))
-            .clipShape(RoundedRectangle(cornerRadius: 15))
-            .frame(height: 133)
-            .overlay(
-                RoundedRectangle(cornerRadius: 15)
-                    .stroke(service.isSelected ? MeiColor.red : MeiColor.lightGray, lineWidth: 1)
-                )
-            .onTapGesture {
-                viewModel.services[index].isSelected.toggle()
-            }
         }
     }
     
@@ -401,7 +439,12 @@ struct ChooseServiceView: View {
                     Button(action: {
 //                        AdditionalDeliveryFeePopUpView
                         hideKeyboard()
-                        self.showingAlert = true
+                        if self.agreeWithAdditionalFee == false {
+                            self.showingAlert = true
+                        } else {
+                            self.agreeWithAdditionalFee = false
+                            self.viewModel.isDeliveryAtYourAddress = false
+                        }
                     }) {
                         Image(agreeWithAdditionalFee ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
                             .aspectRatio(contentMode: .fit)
@@ -415,39 +458,43 @@ struct ChooseServiceView: View {
                         .lineLimit(1)
                         .padding(.horizontal,2)
                     Spacer()
-                    Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.dd_MMM_yy_Line_HHColonmm) : LocalizedText.select_a_date.localized())
+                    Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.bookingDateRequest) : LocalizedText.select_date_slash_Time.localized())
                         .font(MeiFontMontserrat.semiBold(size: 13.0))
                         .foregroundColor(viewModel.selectedServiceDate != nil ? MeiColor.black : Color(uiColor: .placeholderText))
                         .lineLimit(1)
                         .padding(.horizontal,2)
                         .padding(.vertical,10)
-                        .overlay {
-                            ZStack {
-                                DatePicker("Select a Date",
-                                           selection: $selectedDate,
-                                           in: Date()...,
-                                           displayedComponents: [.date, .hourAndMinute]
-                                           
-                                )
-                                .datePickerStyle(.compact)
-                                .environment(\.locale, .init(identifier: "en_GB"))
-                                .padding(.trailing,18)
-                                .onChange(of: selectedDate) { newValue in
-                                    viewModel.selectedServiceDate = newValue
-                                    viewModel.chooseService.bookingDateTime = dateToString(newValue, formate: DateFormate.dd_MMM_yy_HHColonmm)
-                                }
-                                
-                                Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.dd_MMM_yy_Line_HHColonmm) : LocalizedText.select_a_date.localized())
-                                    .font(MeiFontMontserrat.semiBold(size: 13.0))
-                                    .foregroundColor(MeiColor.black)
-                                    .lineLimit(1)
-                                    .padding(.horizontal,2)
-                                    .padding(.vertical,10)
-                                    .background(MeiColor.pink)
-                                    .allowsHitTesting(false)
-                            }
+                        .onTapGesture {
+                            isDateTimePickerView.toggle()
                         }
-                        .clipped()
+//                        .overlay {
+//                            ZStack {
+//                                VStack {
+//                                    DatePicker("Select a Date",
+//                                               selection: $selectedDate,
+//                                               in: Date()...,
+//                                               displayedComponents: [.date,.hourAndMinute]
+//                                               
+//                                    )
+//                                    .datePickerStyle(.compact)
+//                                    .environment(\.locale, .init(identifier: "en_GB"))
+//                                    .padding(.trailing,18)
+//                                    .onChange(of: selectedDate) { newValue in
+//                                        viewModel.selectedServiceDate = newValue
+//                                        viewModel.chooseService.bookingDateTime = dateToString(newValue, formate: DateFormate.dd_MMM_yy_HHColonmm)
+//                                    }
+//                                }
+//                                Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.bookingDateRequest) : LocalizedText.select_a_date.localized())
+//                                    .font(MeiFontMontserrat.semiBold(size: 13.0))
+//                                    .foregroundColor(MeiColor.black)
+//                                    .lineLimit(1)
+//                                    .padding(.horizontal,2)
+//                                    .padding(.vertical,10)
+//                                    .background(MeiColor.pink)
+//                                    .allowsHitTesting(false)
+//                            }
+//                        }
+//                        .clipped()
                 }
             }
             .padding(.all, 20)
@@ -489,6 +536,15 @@ struct ChooseServiceView: View {
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
             .padding(20.0)
             .contentShape(Rectangle())
+        
+    }
+    
+    func actionMoreButton(_ index: Int,_ supplierService: PortfolioItem) {
+        let data: [String] = (supplierService.categories ?? []).map({ "\($0.category_name ?? "") | \($0.sub_category_name ?? "")" })
+        if data.count > 1 {
+            self.moreDataStringArray = data
+            self.showingCategorySubcategoryDetail = true
+        }
     }
     
     //MARK: Action
@@ -510,6 +566,7 @@ struct ChooseServiceView: View {
     }
 }
 
-//#Preview {
-//    ChooseServiceView(supplierID: 1, supplierInfo: UserInfoModel)
-//}
+#Preview {
+    ChooseServiceView(supplierID: 1, supplierInfo: UserInfoModel())
+}
+

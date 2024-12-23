@@ -12,37 +12,42 @@ struct SelectAppLanguage: View {
 //    @AppStorage("selectedLanguage") private var language = LocalizationManager.shared.language
 //    @EnvironmentObject var languageManager: LanguageManager
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @StateObject private var viewModel = SelectAppLanguageViewModel()
     @State private var selectedLanguageIndex: Int?
     @State private var isActiveOnboardingView: Bool = false
-    @State private var isActiveDashboardView: Bool = false
+//    @State private var isActiveDashboardView: Bool = false
     @State var isComingFrom: ViewIdentifier?
     @State private var showAlert: Bool = false
     
+    
     var body: some View {
+        NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
+            EmptyView()
+        }
         ZStack {
             VStack(spacing: 0) {
-                if #available(iOS 16.0, *) {
-                    VStack {
-                        
-                    }
-                    .navigationDestination(isPresented: $isActiveOnboardingView) {
-                        OnboardingView()
-                    }
-                    .navigationDestination(isPresented: $isActiveDashboardView) {
-                        DashboardView(selectedTab: DashboardScreens.account.rawValue)
-                    }
-                } else {
-                    NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
-                        EmptyView()
-                    }
-                    //        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
-                    //            EmptyView()
-                    //        }
-                    NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
-                        EmptyView()
-                    }
-                }
+//                if #available(iOS 16.0, *) {
+//                    VStack {
+//                        
+//                    }
+//                    .navigationDestination(isPresented: $isActiveOnboardingView) {
+//                        OnboardingView()
+//                    }
+////                    .navigationDestination(isPresented: $isActiveDashboardView) {
+////                        DashboardView(selectedTab: DashboardScreens.account.rawValue)
+////                    }
+//                } else {
+//                    NavigationLink(destination: OnboardingView(), isActive: $isActiveOnboardingView){
+//                        EmptyView()
+//                    }
+//                    //        NavigationLink(destination: DashboardView(), isActive: $isActiveDashboardView){
+//                    //            EmptyView()
+//                    //        }
+////                    NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
+////                        EmptyView()
+////                    }
+//                }
                 if isComingFrom == .SettingsView {
                     changeLanguageHeader
                 } else {
@@ -141,7 +146,6 @@ struct SelectAppLanguage: View {
             .task {
                 viewModel.callLanguageApi { status in
                     showAlert = !status
-                    viewModel.languages
                     findSelectedLanguageIndex()
                 }
             }
@@ -192,7 +196,7 @@ struct SelectAppLanguage: View {
                     .lineLimit(1)
                     .frame(maxWidth: .infinity)
                Spacer() .frame(width: 20)
-            } 
+            }
         }
         .frame(height: 60)
     }
@@ -204,9 +208,14 @@ struct SelectAppLanguage: View {
         if isComingFrom == .SettingsView {
             //back to previous view
 //             dismiss()
-            self.isActiveDashboardView = true
+//            isActiveDashboardView = true
+            if appRootManager.currentRoot == .dashboard {
+                appRootManager.currentRoot = .showDashboard
+            } else {
+                appRootManager.currentRoot = .dashboard
+            }
         } else {
-            //navigate to onboarding screen	
+            //navigate to onboarding screen
             self.isActiveOnboardingView = true
         }
     }
@@ -252,5 +261,6 @@ struct SelectAppLanguage: View {
 #Preview {
     SelectAppLanguage()
 }
+
 
 
