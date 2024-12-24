@@ -44,6 +44,7 @@ struct EditAccountView: View {
     @State private var autocompleteAddress: HereLookup?
     @State private var isActiveHereAddressAutoCompleteView:Bool = false
     
+    
     //MARK: View
     var body: some View {
         ZStack{
@@ -210,7 +211,7 @@ struct EditAccountView: View {
                     .navigationBarHidden(true)
                     .padding(.bottom, keyboardObserver.isKeyboardVisible ? 20 : 0)
                 }
-                .onAppear{
+                .onAppear {
                     self.scrollViewProxy = scrollViewProxy
                 }
             }

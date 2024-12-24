@@ -10,6 +10,7 @@ class IAPManager: NSObject, ObservableObject {
     @Published var purchasedProductIdentifiers = Set<String>()
     @Published var transaction : SKPaymentTransaction?
     @Published var isTransactionSuccess : Bool = false
+    @Published var failedWithError : String = ""
     
     override init() {
            super.init()
@@ -19,11 +20,10 @@ class IAPManager: NSObject, ObservableObject {
 
     // Fetch products from the App Store
     func fetchProducts() {
-        let productIdentifiers = Set(["com.meiapp.c2b.monthly", "com.meiapp.c2b.annual", "testproid"])
+        let productIdentifiers = Set(["com.meiapp.c2b.monthly", "com.meiapp.c2b.annual"])
         productRequest = SKProductsRequest(productIdentifiers: productIdentifiers)
         productRequest?.start()
         productRequest?.delegate = self
-
     }
 
     // Purchase a product
@@ -51,7 +51,8 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
     // Handle product fetching response
     func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse) {
         DispatchQueue.main.async {
-            self.products = response.products
+            self.products = response.products.sorted(by: { $0.productIdentifier == "com.meiapp.c2b.monthly" && $1.productIdentifier != "com.meiapp.c2b.monthly" })
+//            self.products = response.products
 //            
 //            let product = response.products.map({ $0.productIdentifier.contains("monthly") }).
 //            
@@ -69,24 +70,30 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
             switch transaction.transactionState {
             case .purchased:
                 // Handle successful purchase
+                failedWithError = ""
                 handlePurchasedTransaction(transaction)
-                SKPaymentQueue.default().finishTransaction(transaction)
-                purchaseInProgress = false
                 isTransactionSuccess = true
+                purchaseInProgress = false
+                SKPaymentQueue.default().finishTransaction(transaction)
             case .failed:
                 // Handle failed transaction
+                failedWithError = ""
                 if let error = transaction.error {
                     print("Error: \(error.localizedDescription)")
+                    isTransactionSuccess = false
+                    purchaseInProgress = false
                     handleFailedTransaction(transaction)
                 }
-                SKPaymentQueue.default().finishTransaction(transaction)
-                purchaseInProgress = false
                 isTransactionSuccess = false
+                purchaseInProgress = false
+                SKPaymentQueue.default().finishTransaction(transaction)
             case .restored:
                 // Handle restored purchase
-                SKPaymentQueue.default().finishTransaction(transaction)
-                purchaseInProgress = false
+                failedWithError = ""
                 isTransactionSuccess = false
+                purchaseInProgress = false
+                SKPaymentQueue.default().finishTransaction(transaction)
+                
             default:
                 break
             }
@@ -117,6 +124,7 @@ extension IAPManager {
     // Handle successful purchase
       private func handlePurchasedTransaction(_ transaction: SKPaymentTransaction) {
           DispatchQueue.main.async {
+              self.failedWithError = ""
               self.purchasedProductIdentifiers.insert(transaction.payment.productIdentifier)
               self.transaction = transaction
               SKPaymentQueue.default().finishTransaction(transaction)
@@ -129,17 +137,23 @@ extension IAPManager {
             switch error.code {
             case .paymentCancelled:
                 // User canceled the payment
+                failedWithError = "Purchase canceled by the user."
                 print("Purchase canceled by the user.")
            case .paymentInvalid:
+                failedWithError = "The payment was invalid. : \(error.localizedDescription)"
                print("The payment was invalid. : \(error.localizedDescription)")
            case .paymentNotAllowed:
+                failedWithError = "Payments are not allowed on this device. : \(error.localizedDescription)"
                print("Payments are not allowed on this device. : \(error.localizedDescription)")
            case .storeProductNotAvailable:
+                failedWithError = "The product is no longer available. : \(error.localizedDescription)"
                print("The product is no longer available. : \(error.localizedDescription)")
            case .cloudServicePermissionDenied:
+                failedWithError = "User does not have permission to access the store. : \(error.localizedDescription)"
                print("User does not have permission to access the store. : \(error.localizedDescription)")
            default:
                 // Other errors
+                failedWithError = "Transaction failed with error: \(error.localizedDescription)"
                print("Transaction failed with error: \(error.localizedDescription)")
            }
         }
@@ -182,4 +196,23 @@ extension SKProduct {
         formatter.locale = self.priceLocale
         return formatter.string(from: self.price)
     }
+}
+
+// check the subscription
+import Foundation
+import UIKit
+import StoreKit
+extension UIView {
+func openStoreKitManageSubscriptionPreferences() async {
+        guard let windowScene = self.window?.windowScene else {
+//debugPrint("openStoreKitManagePreferences \(DebuggingIdentifiers.actionOrEventFailed) Failed to open StoreKit Manage Subscription Preferences as windowscene does not exist.")
+return
+}
+do {
+try await StoreKit.AppStore.showManageSubscriptions(in: windowScene)
+//debugPrint("openStoreKitManagePreferences \(DebuggingIdentifiers.actionOrEventSucceded) Opened StoreKit Manage Subscription Preferences.")
+} catch {
+//debugPrint("openStoreKitManagePreferences \(DebuggingIdentifiers.actionOrEventFailed) Failed to open StoreKit Manage Subscription Preferences with error \(error).")
+}
+}
 }

@@ -24,6 +24,7 @@ struct SupplierAddServiceView: View {
     @Binding var updateItemId: Int?
     @State private var itemAddOrUpdate = false
     @State private var scrollViewProxy: ScrollViewProxy?
+    @StateObject private var keyboardObserver = KeyboardObserver()
     
     private let menuItems = ContextMenu {
         Button {
@@ -48,7 +49,9 @@ struct SupplierAddServiceView: View {
             VStack{
                 addServiceHeaderView
                 addSupplierServiceTextFields
-                portfolioAddItemBottomButton
+                if keyboardObserver.isKeyboardVisible == false {
+                    portfolioAddItemBottomButton
+                }
             }
             .alert(isPresented: $showingAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {

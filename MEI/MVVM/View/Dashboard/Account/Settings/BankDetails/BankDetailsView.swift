@@ -265,7 +265,6 @@ struct BankDetailsView: View {
         }
     }
     
-    
 }
 
 #Preview {

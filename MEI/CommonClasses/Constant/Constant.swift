@@ -25,6 +25,7 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let manage_your_subscription = "Manage your subscription"
     static let action_required = "Action Required"
     static let unverified = "Unverified"
     static let supplier_approval_rejected = "Supplier Approval rejected"

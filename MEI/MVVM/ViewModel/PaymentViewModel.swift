@@ -34,61 +34,64 @@ class PaymentViewModel: ObservableObject {
     @Published var alertMessage: String = ""
     @Published var isShowAlert: Bool = false
     
-    func addSubscription(_ transaction: SKPaymentTransaction) {
-        isLoading = true
-        let productIdentifier: String = transaction.payment.productIdentifier.contains("monthly") ? "monthly" : "annually"
-        let request = CreateSupplierSubscriptionRequest(
-            orderId: "",
-            productId: productIdentifier,//transaction.payment.productIdentifier,
-            purchaseTime: "\(transaction.transactionDate?.timeIntervalSinceNow ?? 0.0)",
-            purchaseState: transaction.transactionState.rawValue,
-            purchaseToken: transaction.transactionIdentifier ?? "",
-            quantity: transaction.payment.quantity,
-            autoRenewing: false,
-            acknowledged: false
-        )
-        print("request: \(request)")
-        print("call subscription api")
-        isLoading = false
-    }
-    
-    
 //    func addSubscription(_ transaction: SKPaymentTransaction) {
 //        isLoading = true
-////        let transactionDate: String = transaction.transactionDate != nil ? transaction.transactionDate!.description : ""
 //        let productIdentifier: String = transaction.payment.productIdentifier.contains("monthly") ? "monthly" : "annually"
-//        Task {
-//            let request = CreateSupplierSubscriptionRequest(
-//                orderId: "",
-//                productId: productIdentifier,//transaction.payment.productIdentifier,
-//                purchaseTime: "\(transaction.transactionDate?.timeIntervalSince1970 ?? 0.0)",
-//                purchaseState: transaction.transactionState.rawValue,
-//                purchaseToken: transaction.transactionIdentifier ?? "",
-//                quantity: transaction.payment.quantity,
-//                autoRenewing: false,
-//                acknowledged: false
-//            )
-////            securePurchaseDetail(transaction, request, meiServerStatus: nil)
-//            
-//            APIServices.shared.callSupplierSubscriptionApi(request: request) { result in
-//                DispatchQueue.main.async {
-//                    self.isLoading = false
-//                    self.isDismiss = result?.status ?? false
-//                    self.alertMessage = result?.message ?? ""
-//                    self.isShowAlert = true
-////                    self.securePurchaseDetail(transaction, request, meiServerStatus: result?.statusCode == 200)
-//                }
-//            } failure: { failureMsg in
-//                DispatchQueue.main.async {
-//                    self.isLoading = false
-//                    self.isDismiss = false
-//                    self.alertMessage = failureMsg
-//                    self.isShowAlert = true
-////                    self.securePurchaseDetail(transaction, request, meiServerStatus: false)
-//                }
-//            }
+//        let request = CreateSupplierSubscriptionRequest(
+//            orderId: "",
+//            productId: productIdentifier,//transaction.payment.productIdentifier,
+//            purchaseTime: "\(transaction.transactionDate?.timeIntervalSinceNow ?? 0.0)",
+//            purchaseState: transaction.transactionState.rawValue,
+//            purchaseToken: transaction.transactionIdentifier ?? "",
+//            quantity: transaction.payment.quantity,
+//            autoRenewing: false,
+//            acknowledged: false
+//        )
+//        print("request: \(request)")
+//        print("call subscription api")
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+//            self.isLoading = false
 //        }
+//       
 //    }
+    
+    
+    func addSubscription(_ transaction: SKPaymentTransaction) {
+        isLoading = true
+//        let transactionDate: String = transaction.transactionDate != nil ? transaction.transactionDate!.description : ""
+        let productIdentifier: String = transaction.payment.productIdentifier.contains("monthly") ? "monthly" : "annually"
+        Task {
+            let request = CreateSupplierSubscriptionRequest(
+                orderId: "",
+                productId: productIdentifier,//transaction.payment.productIdentifier,
+                purchaseTime: "\(transaction.transactionDate?.timeIntervalSince1970 ?? 0.0)",
+                purchaseState: transaction.transactionState.rawValue,
+                purchaseToken: transaction.transactionIdentifier ?? "",
+                quantity: transaction.payment.quantity,
+                autoRenewing: false,
+                acknowledged: false
+            )
+//            securePurchaseDetail(transaction, request, meiServerStatus: nil)
+            
+            APIServices.shared.callSupplierSubscriptionApi(request: request) { result in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.isDismiss = result?.status ?? false
+                    self.alertMessage = result?.message ?? ""
+                    self.isShowAlert = true
+//                    self.securePurchaseDetail(transaction, request, meiServerStatus: result?.statusCode == 200)
+                }
+            } failure: { failureMsg in
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.isDismiss = false
+                    self.alertMessage = failureMsg
+                    self.isShowAlert = true
+//                    self.securePurchaseDetail(transaction, request, meiServerStatus: false)
+                }
+            }
+        }
+    }
     
 //    private func securePurchaseDetail(_ transaction: SKPaymentTransaction,_ request: CreateSupplierSubscriptionRequest, meiServerStatus: Bool?) {
 //        let purchaseSubcriptionPayment = MeiPurchaseSubcriptionPayment(

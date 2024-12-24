@@ -19,6 +19,7 @@ struct PaymentView: View {
     @StateObject private var iapManager = IAPManager()
     @State var currencySymbol = "N/A"
     @State private var isUpdateTransaction: Bool = false
+    @State private var failedWithError: Bool = false
     
 //    @State var subscriptions = [
 //        MeiSubscription(id: "com.meiapp.c2b.monthly", price: 59.90, name: LocalizedText.monthly_subscription.localized(), currency_code: "BRL", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true),
@@ -26,37 +27,48 @@ struct PaymentView: View {
 //    ]
     
     var body: some View {
-        VStack {
-//            NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
-//                EmptyView()
-//            }
-            paymentHeaderView
-            ScrollView() {
-//                testvier
-                aboutPayment
-                subscriptionOption
-            }
-            .onAppear {
-                        UIScrollView.appearance().bounces = false
-                    }
-            .onDisappear() {
-                        UIScrollView.appearance().bounces = true
-                    }
-            paymentProceedButton
-                .disabled(selectedProductIdentifier == nil)
-        }
-        .alert(isPresented: $viewModel.isShowAlert) {
-            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
-                if viewModel.isDismiss == true {
-                    if appRootManager.currentRoot == .dashboard {
-                        appRootManager.currentRoot = .showDashboard
-                    } else {
-                        appRootManager.currentRoot = .dashboard
-                    }
+        ZStack {
+            VStack {
+                //            NavigationLink(destination: DashboardView(selectedTab: DashboardScreens.account.rawValue), isActive: $isActiveDashboardView) {
+                //                EmptyView()
+                //            }
+                paymentHeaderView
+                ScrollView() {
+                    //                testvier
+                    aboutPayment
+                    subscriptionOption
+                        .alert(isPresented: $failedWithError) {
+                            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(iapManager.failedWithError), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                                iapManager.failedWithError = ""
+                            })
+                        }
                 }
-            })
+                .onAppear {
+                    UIScrollView.appearance().bounces = false
+                }
+                .onDisappear() {
+                    UIScrollView.appearance().bounces = true
+                }
+                paymentProceedButton
+                    .alert(isPresented: $viewModel.isShowAlert) {
+                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                            if viewModel.isDismiss == true {
+                                if appRootManager.currentRoot == .dashboard {
+                                    appRootManager.currentRoot = .showDashboard
+                                } else {
+                                    appRootManager.currentRoot = .dashboard
+                                }
+                            }
+                        })
+                    }
+                    .disabled(selectedProductIdentifier == nil)
+            }
+            
+            .navigationBarHidden(true)
+            if viewModel.isLoading {
+                SpinnerView()
+            }
         }
-        .navigationBarHidden(true)
     }
     
     var paymentHeaderView: some View {
@@ -118,69 +130,84 @@ struct PaymentView: View {
                         SKPaymentQueue.default().add(iapManager) // Add observer
                     }
             } else {
-                ForEach(iapManager.products,  id: \.productIdentifier) { product in
-                    HStack(spacing: 0) {
-                        HStack(spacing: 0){
-                            Spacer().frame(width: 10)
-                            Button { } label: {
-                                Image(selectedProductIdentifier == product.productIdentifier ? .iconSelectedSubscription : .iconUnselectedSubscription)
-                                    .frame(width: 20, height: 20)
-                            }
-                            .allowsHitTesting(false)
-                            Spacer().frame(width: 5)
-                            Text("\(product.priceLocale.currencySymbol ?? currencySymbol)")
-                                .font(MeiFontMontserrat.medium(size: 16))
-                                .foregroundColor(MeiColor.black)
-                            Text("\(product.price)")
-                            //                                Text("\(product.localizedPrice ?? "N/A")")
-                                .font(MeiFontMontserrat.bold(size: 20))
-                                .foregroundColor(MeiColor.black)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .multilineTextAlignment(.leading)
-                        }
-                        .frame(width:((UIScreen.main.bounds.size.width-40)*46)/100)
+                VStack(spacing:20.0) {
+                    ForEach(iapManager.products,  id: \.productIdentifier) { product in
                         HStack(spacing: 0) {
-                            Spacer().frame(width: 2)
-                            Divider().padding(.vertical, 16)
-                            Spacer().frame(width: 4)
-                            Text(product.localizedTitle)
-                                .font(MeiFontMontserrat.medium(size: 15))
-                                .foregroundColor(MeiColor.black)
-                            Spacer()
+                            HStack(spacing: 0){
+                                Spacer().frame(width: 10)
+                                Button { } label: {
+                                    Image(selectedProductIdentifier == product.productIdentifier ? .iconSelectedSubscription : .iconUnselectedSubscription)
+                                        .frame(width: 20, height: 20)
+                                }
+                                .allowsHitTesting(false)
+                                Spacer().frame(width: 5)
+                                Text("\(product.priceLocale.currencySymbol ?? currencySymbol)")
+                                    .font(MeiFontMontserrat.medium(size: 16))
+                                    .foregroundColor(MeiColor.black)
+                                Text("\(product.price)")
+                                //                                Text("\(product.localizedPrice ?? "N/A")")
+                                    .font(MeiFontMontserrat.bold(size: 20))
+                                    .foregroundColor(MeiColor.black)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .multilineTextAlignment(.leading)
+                            }
+                            .frame(width:((UIScreen.main.bounds.size.width-40)*46)/100)
+                            HStack(spacing: 0) {
+                                Spacer().frame(width: 2)
+                                Divider().padding(.vertical, 16)
+                                Spacer().frame(width: 4)
+                                Text(product.localizedTitle)
+                                    .font(MeiFontMontserrat.medium(size: 15))
+                                    .foregroundColor(MeiColor.black)
+                                Spacer()
+                            }
+                            .frame(width:((UIScreen.main.bounds.size.width-40)*54)/100)
+                            
                         }
-                        .frame(width:((UIScreen.main.bounds.size.width-40)*54)/100)
-                        
+                        .frame(minHeight: 62)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 15.0)
+                                .stroke(selectedProductIdentifier == product.productIdentifier ? MeiColor.red : MeiColor.gray, lineWidth: 1)
+                            
+                        }
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            debugPrint("selected subscription is: \(product.productIdentifier)")
+                            self.selectedProductIdentifier = product.productIdentifier == selectedProductIdentifier ? nil : product.productIdentifier
+                            self.selectedProduct =  selectedProduct == product ? nil : product
+                        }
+                        .disabled(iapManager.purchaseInProgress)
                     }
-                    .frame(minHeight: 62)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 15.0)
-                            .stroke(selectedProductIdentifier == product.productIdentifier ? MeiColor.red : MeiColor.gray, lineWidth: 1)
-                        
+                }
+                .onAppear {
+                    
+                    if let index = iapManager.products.firstIndex(where: { $0.productIdentifier.contains("monthly") }) {
+                        self.selectedProductIdentifier = iapManager.products[index].productIdentifier == selectedProductIdentifier ? nil : iapManager.products[index].productIdentifier
+                        self.selectedProduct =  selectedProduct == iapManager.products[index] ? nil : iapManager.products[index]
                     }
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        debugPrint("selected subscription is: \(product.productIdentifier)")
-                        self.selectedProductIdentifier = product.productIdentifier == selectedProductIdentifier ? nil : product.productIdentifier
-                        self.selectedProduct =  selectedProduct == product ? nil : product
-                    }
-                    .disabled(iapManager.purchaseInProgress)
+                    
                 }
             }
         }
-        .onAppear {
-            
-            if let index = iapManager.products.firstIndex(where: { $0.productIdentifier.contains("monthly") }) {
-                self.selectedProductIdentifier = iapManager.products[index].productIdentifier == selectedProductIdentifier ? nil : iapManager.products[index].productIdentifier
-                self.selectedProduct =  selectedProduct == iapManager.products[index] ? nil : iapManager.products[index]
+        .onChange(of: iapManager.failedWithError) { newValue in
+            print("end proceed action with error \(!iapManager.failedWithError.isEmpty)")
+            failedWithError = !iapManager.failedWithError.isEmpty
+        }
+        .onChange(of: iapManager.purchaseInProgress) {newValue in
+            if iapManager.isTransactionSuccess == false && iapManager.purchaseInProgress == false {
+                print("end proceed action 2")
+                isUpdateTransaction = false
             }
-            
         }
         .onChange(of: iapManager.transaction) { newValue in
             if let transaction = newValue {
                 if iapManager.isTransactionSuccess && isUpdateTransaction && iapManager.purchaseInProgress == false {
+                    print("end proceed action 1")
                     isUpdateTransaction = false
                     viewModel.addSubscription(transaction)
+               
                 } else {
+                    print("end proceed action 3")
                     print("iapManager.isTransactionSuccess: \(iapManager.isTransactionSuccess), isUpdateTransaction: \(isUpdateTransaction), purchaseInProgress: \(iapManager.purchaseInProgress)")
                 }
             }
@@ -300,6 +327,14 @@ struct PaymentView: View {
            
     }
     
+    
+    func checkActiveSubscription() -> Bool { 
+        guard let receiptURL = Bundle.main.appStoreReceiptURL, let receiptData = try? Data(contentsOf: receiptURL) else { return false } 
+        // Send `receiptData` to your server for validation or decode locally
+        return true
+        // Return true if subscription is active
+    }
+    
     //MARK: Action
     
     //this function called when back button on tapped
@@ -310,16 +345,28 @@ struct PaymentView: View {
     }
     //this function called when proceed button on tapped.
     func actionProceedButton() {
-        debugPrint("action proceed button")
-//        if selectedSubscriptionIndex != nil {
-        isUpdateTransaction = true
-        if let product = selectedProduct, let productIdentifier = selectedProductIdentifier {
-//            self.isActiveDashboardView = true
-//            appRootManager.currentRoot = .dashboard
-            iapManager.purchaseProduct(product)
-//            iapManager.restorePurchases()
+        if checkActiveSubscription() {
+            // Inform the user that they already have an active subscription
+            viewModel.alertMessage = "already have an active subscription"
+            viewModel.isShowAlert = true
+        } else {
+            // Trigger the purchase flow
+            debugPrint("action proceed button")
+            if isUpdateTransaction == false {
+                print("start proceed action")
+                isUpdateTransaction = true
+                if let product = selectedProduct, let productIdentifier = selectedProductIdentifier {
+                    //            self.isActiveDashboardView = true
+                    //            appRootManager.currentRoot = .dashboard
+                    iapManager.purchaseProduct(product)
+                    //            iapManager.restorePurchases()
+                } else {
+                    isUpdateTransaction = false
+                }
+            }
         }
     }
+    
 
 }
 

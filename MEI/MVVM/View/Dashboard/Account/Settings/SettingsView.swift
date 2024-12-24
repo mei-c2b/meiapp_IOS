@@ -288,6 +288,13 @@ struct SettingsView: View {
                 self.openLinkViewTitle = LocalizedText.terms_and_conditions.localized()
                 self.isActiveOpenLinkView = true
             }
+            break;  
+        case LocalizedText.subscription.localized():
+            debugPrint("-- subscription --")
+            let url = URL(string: "https://apps.apple.com/account/subscriptions")
+        //        let url = URL(string: "https://apps.apple.com/account/subscriptions=MEI-com.meiapp.c2b")
+        //        let url = URL(string: "https://apps.apple.com/account/subscriptions=MEI-com.meiapp.c2b&package=MEI-APP")
+            UIApplication.shared.open(url!, options: [:])
             break;
         case LocalizedText.logout.localized():
             debugPrint("-- logout --")

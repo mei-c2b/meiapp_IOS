@@ -41,6 +41,7 @@ struct SupplierAddBusinessInformationView: View {
     @State private var isLoaded: Bool = false
     @State private var isSave: Bool = false
     @State private var isNext: Bool = false
+    @StateObject private var keyboardObserver = KeyboardObserver()
     
     //MARK: View
     var body: some View {
@@ -57,10 +58,12 @@ struct SupplierAddBusinessInformationView: View {
             VStack {
                 supplierAddInfoView
                 supplierAddInfoTextFields
-                if viewModel.documentStatus.isEmpty == false {
-                    supplierDocumentStatus
+                if keyboardObserver.isKeyboardVisible == false {
+                    if viewModel.documentStatus.isEmpty == false {
+                        supplierDocumentStatus
+                    }
+                    supplierNextBottomButton
                 }
-                supplierNextBottomButton
             }
             .task {
                 if isLoaded == false {

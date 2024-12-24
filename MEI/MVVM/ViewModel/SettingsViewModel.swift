@@ -25,7 +25,7 @@ class SettingsViewModel: ObservableObject {
             Setting(title: LocalizedText.faqs.localized(), subTitle: LocalizedText.frequently_asked_questions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.privacy_policy.localized(), subTitle: LocalizedText.view_privacy_policy.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.terms_and_conditions.localized(), subTitle: LocalizedText.view_terms_and_conditions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
-            Setting(title: LocalizedText.subscription.localized(), subTitle: LocalizedText.view_terms_and_conditions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.subscription.localized(), subTitle: LocalizedText.manage_your_subscription.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.logout.localized(), subTitle: LocalizedText.in_case_you_want_to_switch_account.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.delete_account.localized(), subTitle: LocalizedText.delete_your_account.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false)
         ]
