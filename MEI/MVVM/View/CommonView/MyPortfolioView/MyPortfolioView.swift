@@ -17,6 +17,7 @@ struct MyPortfolioView: View {
     @Binding var supplierID: Int
     @State var isComingFrom: ViewIdentifier?
     
+    
     //MARK: View
     var body: some View {
         ZStack {
@@ -76,9 +77,29 @@ struct MyPortfolioView: View {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
                         ForEach(Array(viewModel.portfolio.enumerated()), id: \.offset) { index, portfolio in
                             self.portfolio(index, portfolio)
+                                .onAppear{
+                                    if viewModel.portfolio.count-1 == index {
+                                        if isComingFrom == .AccountView {
+                                            viewModel.loadMorePortfolioItemsApi() { status in }
+                                        } else {
+                                            viewModel.loadMorePortfolioItemsApi(supplierID: supplierID) { status in }
+                                        }
+                                    }
+                                }
                         }
                     }
                     .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))
+                }
+                .refreshable {
+                    if isComingFrom == .AccountView {
+                        viewModel.callPortfolioItemsApi { status in
+                            viewModel.showAlert = !status
+                        }
+                    } else {
+                        viewModel.callPortfolioItemsApi(supplierID: supplierID) { status in
+                            viewModel.showAlert = !status
+                        }
+                    }
                 }
                 .onAppear() {
                     if isComingFrom == .AccountView {

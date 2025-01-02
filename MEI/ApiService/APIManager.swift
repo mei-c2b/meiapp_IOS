@@ -278,6 +278,18 @@ public class APIManager {
         
         
         AF.upload(multipartFormData: { multipartFormData in
+            /*
+            for (key, value) in params {
+                               if let val = value as? Parameters {
+                                   for (key1, value) in val {
+                                       multipartFormData.append("\(value)".data(using: String.Encoding.utf8)!, withName: "\(key)[\(key1)]" as String)
+                                   }
+                                   multipartFormData.append(UIImageJPEGRepresentation(image, 0.5)!, withName: "\(key)[logo]", fileName: "company-logo.jpeg", mimeType: "image/jpeg")
+                               } else {
+                                   multipartFormData.append("\(value)".data(using: String.Encoding.utf8)!, withName: key as String)
+                               }
+                           }
+            */
                 
             for (key, value) in (parameters ?? [:]) {
                     if let temp = value as? String {
@@ -297,6 +309,11 @@ public class APIManager {
                                     multipartFormData.append(value.data(using: .utf8)!, withName: keyObj)
                             }
                         })
+                    }
+                    if let tempval = value as? Parameters {
+                        for (key1, value) in tempval {
+                            multipartFormData.append("\(value)".data(using: String.Encoding.utf8)!, withName: "\(key)[\(key1)]" as String)
+                        }
                     }
                 }
             if let files = files {

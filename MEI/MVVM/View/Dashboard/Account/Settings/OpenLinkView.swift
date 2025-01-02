@@ -11,6 +11,7 @@ struct OpenLinkView: View {
     @Environment(\.dismiss) var dismiss
 //    @StateObject var store = Store()
     var titleString: String = "OpenLink Title"
+    @Binding var urlString: String
     
     @State var isNavigatedBack: Bool = false
     var body: some View {
@@ -37,7 +38,7 @@ struct OpenLinkView: View {
                             .padding(.horizontal, 20)
                         }
                         .frame(height: 60)
-                      WebView(url: "https://developer.apple.com",
+                      WebView(url: urlString,
                                     onPageFinished: {
                                         print("Page finished loading!")
                                     },
@@ -50,15 +51,29 @@ struct OpenLinkView: View {
               }
               .background(.white)
               .navigationBarHidden(true)
-//              .onAppear{
+              .onAppear{
+                  print("url is: ", urlString)
 //                  Task {
 //                     await store.requestProducts()
 //                  }
-//              }
+              }
       }
+    
+//    private func openLinkUrl() -> String {
+//        switch titleString {
+//        case LocalizedText.faqs:
+//            return Prefs.shared.isFAQ
+//        case LocalizedText.terms_and_conditions:
+//            return Prefs.shared.isTermsCondition
+//        case LocalizedText.privacy_policy:
+//            return Prefs.shared.isPrivacyPolicy
+//        default:
+//            return ""
+//        }
+//    }
 
 }
-
-#Preview {
-    OpenLinkView()
-}
+//
+//#Preview {
+//    OpenLinkView()
+//}

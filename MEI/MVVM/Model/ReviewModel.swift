@@ -10,7 +10,7 @@ import Foundation
 struct ReviewData: Codable {
     let image: String?
     let name: String?
-    let reviews: [Review]?
+    var reviews: [Review]?
     let total_avg_reviews: Double?
 }
 

@@ -6,6 +6,7 @@
 //
 
 import Alamofire
+import Foundation
 
 struct APIServices {
     public static let shared = APIServices()
@@ -368,11 +369,11 @@ struct APIServices {
     }
     
     //Items Api : portfolio service list
-    func getItemsApi(success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func getItemsApi(limit: Int, page: Int, success: @escaping (_ result: CreateItemsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        APIManager.shared.callGetAPI(serverURL: ServerURL.items, headers: headers, parameters: nil, success: { response in
+        APIManager.shared.callGetAPI(serverURL: ServerURL.items+"?limit=\(limit)&page=\(page)", headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
                     let createItemsResponse = try JSONDecoder().decode(CreateItemsResponse.self, from: data)
@@ -537,6 +538,7 @@ struct APIServices {
           do {
             if let data = response.data {
               let createUserInfoResponse = try JSONDecoder().decode(CreateUserInfoResponse.self, from: data)
+                usersPrefsData(faq: createUserInfoResponse.data?.faq ?? "", sharelink: createUserInfoResponse.data?.share_link ?? "", privacylink: createUserInfoResponse.data?.privacy_policy ?? "", termslink: createUserInfoResponse.data?.terms_and_condition ?? "")
               success(createUserInfoResponse)
             }
           } catch {
@@ -555,6 +557,7 @@ struct APIServices {
           do {
             if let data = response.data {
               let createUserInfoResponse = try JSONDecoder().decode(CreateUserInfoResponse.self, from: data)
+                usersPrefsData(faq: createUserInfoResponse.data?.faq ?? "", sharelink: createUserInfoResponse.data?.share_link ?? "", privacylink: createUserInfoResponse.data?.privacy_policy ?? "", termslink: createUserInfoResponse.data?.terms_and_condition ?? "")
               success(createUserInfoResponse)
             }
           } catch {
@@ -1009,11 +1012,11 @@ struct APIServices {
     }
     
     //Chats Api
-    func callChatApi(success: @escaping (_ result: CreateChatListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callChatApi(searchKeyword:String, success: @escaping (_ result: CreateChatListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        APIManager.shared.callGetAPI(serverURL: ServerURL.chats, headers: headers, parameters: nil, success: { response in
+        APIManager.shared.callGetAPI(serverURL: ServerURL.chats+"?search_term=\(searchKeyword)", headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
                     let createChatListResponse = try JSONDecoder().decode(CreateChatListResponse.self, from: data)
@@ -1046,11 +1049,11 @@ struct APIServices {
     }
     
     //GetDisputedBookings Api
-    func callGetDisputedBookingsApi(success: @escaping (_ result: CreateDesputeListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callGetDisputedBookingsApi(limit: Int, success: @escaping (_ result: CreateDesputeListResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        APIManager.shared.callGetAPI(serverURL: ServerURL.getDisputedBookings, headers: headers, parameters: nil, success: { response in
+        APIManager.shared.callGetAPI(serverURL: "\(ServerURL.getDisputedBookings)?limit=\(limit)", headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
                     let createDesputeListResponse = try JSONDecoder().decode(CreateDesputeListResponse.self, from: data)
@@ -1322,6 +1325,21 @@ extension APIServices {
         if let currencySymbol = currencySymbol { Prefs.shared.isCurrencySymbol = currencySymbol }
     }
     
+    private func usersPrefsData(faq: String, sharelink:String, privacylink:String, termslink:String) {
+        if faq.isEmpty == false {
+            Prefs.shared.isFAQ = faq
+        }
+        if sharelink.isEmpty == false {
+            Prefs.shared.isShareLink = sharelink
+        }
+        if privacylink.isEmpty == false {
+            Prefs.shared.isPrivacyPolicy = privacylink
+        }
+        if termslink.isEmpty == false {
+            Prefs.shared.isTermsCondition = termslink
+        }
+    }
+    
     func convertDictionaryToJSON(_ dictionary: [String: Any]) -> String? {
 
        guard let jsonData = try? JSONSerialization.data(withJSONObject: dictionary, options: .prettyPrinted) else {
@@ -1345,6 +1363,34 @@ extension APIServices {
         }
         return nil
     }
+    
+ 
+    // Function to convert any value to UTF-8 encoded Data
+    func convertToUTF8Data(value: Any) -> Data? {
+        if let stringValue = value as? String {
+            return stringValue.data(using: .utf8)
+        } else if let nestedDict = value as? [String: Any] {
+            // If the value is a nested dictionary, we convert its contents
+            let convertedDict = convertDictionaryToUTF8Data(dict: nestedDict)
+            return try? JSONSerialization.data(withJSONObject: convertedDict, options: [])
+        }
+        // Handle other types (e.g., Int, etc.)
+        return nil
+    }
+
+    // Recursive function to convert dictionary to UTF-8 encoded Data
+    func convertDictionaryToUTF8Data(dict: [String: Any]) -> [String: Data] {
+        var utf8Dict: [String: Data] = [:]
+        
+        for (key, value) in dict {
+            if let utf8Data = convertToUTF8Data(value: value) {
+                utf8Dict[key] = utf8Data
+            }
+        }
+        
+        return utf8Dict
+    }
+
     
 }
 

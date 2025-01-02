@@ -26,11 +26,14 @@ struct DropServiceAddressView: View {
     @State var chooseService: ChooseServiceModel
     @State var autocompleteAddress: HereLookup?
     @State private var isLoaded: Bool = false
+    @State private var orderNumber: String = ""
+    @State private var bookingID: String = ""
+    
 
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: CongratulationsView(orderNumber: .constant(viewModel.bookingData.order_number), orderId:  .constant("\(viewModel.bookingData.booking_id)")), isActive: $isActiveCongratulationsView) {
+                NavigationLink(destination: CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID), isActive: $isActiveCongratulationsView) {
                     EmptyView()
                 }
                 NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .DropServiceAddressView), isActive: $isActiveHereAddressAutoCompleteView) {
@@ -63,6 +66,8 @@ struct DropServiceAddressView: View {
 //            autocompleteAddress = completeAddress
             if let completeAddress = autocompleteAddress {
                 city = completeAddress.address.city
+                autocompleteAddress = completeAddress
+                viewModel.autocompleteAddress = completeAddress
             }
         }
     }
@@ -280,6 +285,8 @@ struct DropServiceAddressView: View {
             chooseService.bookingAddress = autocompleteAddress?.title ?? ""
             chooseService.isDelivery = true
             viewModel.callCreateBookingsApi(chooseService: chooseService) { status in
+                self.bookingID = "\(viewModel.bookingData.booking_id)"
+                self.orderNumber = viewModel.bookingData.order_number
                 self.isActiveCongratulationsView = status
             }
         }

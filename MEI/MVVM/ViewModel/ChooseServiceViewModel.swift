@@ -17,6 +17,10 @@ class ChooseServiceViewModel: ObservableObject {
     @Published var selectedServiceDate: Date?
     @Published var minimumPrice: Double = 0.0
     @Published var isDeliveryAtYourAddress: Bool = false
+    private var limit: Int = 10
+    private var page: Int = 0
+    private var total : Int = 0
+    private var loadMoreData : Bool = false
    
     // MARK: - Properties for cancellation of async tasks (if needed)
        private var cancellables = Set<AnyCancellable>() // If you are using Combine
@@ -28,10 +32,10 @@ class ChooseServiceViewModel: ObservableObject {
         }
         // Cancel any previous async task (if needed)
         task?.cancel()
-
+        page = 0
         task = Task {
 //            APIServices.shared.callSupplierServicesApi(supplierID: supplierID, limit: 100, page: 0) { response in
-            APIServices.shared.callSupplierServicesApi(supplierID: supplierID, limit: 100, page: 0, requestId: "chooser service supplier service api") { response in
+            APIServices.shared.callSupplierServicesApi(supplierID: supplierID, limit: limit, page: page, requestId: "choose service supplier service api") { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message
@@ -45,7 +49,12 @@ class ChooseServiceViewModel: ObservableObject {
                                 tempData[i].mintues = 30
                             }
                         }
+                        if response?.total != nil {
+                            self?.total = (response?.total!)!
+                        }
                         self?.services = tempData
+                    } else {
+                        self?.services.removeAll()
                     }
                 }
                 compilation(response?.statusCode == 200)
@@ -57,6 +66,57 @@ class ChooseServiceViewModel: ObservableObject {
                 compilation(false)
             }
 
+        }
+    }
+    
+    func loadMoreSupplierServicesApi(supplierID: Int, compilation: @escaping (_ status: Bool) -> Void) {
+        if loadMoreData {
+            print("load more data already in progress")
+        } else {
+            if services.count < total {
+                isLoading = true
+                loadMoreData = true
+                page += 1
+                // Cancel any previous async task (if needed)
+//                task?.cancel()
+                
+                task = Task {
+                    //            APIServices.shared.callSupplierServicesApi(supplierID: supplierID, limit: 100, page: 0) { response in
+                    APIServices.shared.callSupplierServicesApi(supplierID: supplierID, limit: limit, page: page, requestId: "load more choose service supplier service api") { response in
+                        DispatchQueue.main.async { [weak self] in
+                            self?.isLoading = false
+                            self?.loadMoreData = false
+                            self?.errorMessage = response?.message
+                            if response?.statusCode == 200 {
+                                var tempData = response?.data ?? []
+                                for i in 0..<tempData.count {
+                                    if tempData[i].item_unit == UnityMeasure.quantity.text {
+                                        tempData[i].selectedQuantity = 1
+                                    } else if tempData[i].item_unit == UnityMeasure.hourly.text {
+                                        tempData[i].hours = 0
+                                        tempData[i].mintues = 30
+                                    }
+                                }
+                                self?.services += tempData
+                            } else {
+                                self?.page -= 1
+                            }
+                        }
+                        compilation(response?.statusCode == 200)
+                    } failure: { failureMsg in
+                        DispatchQueue.main.async { [weak self] in
+                            self?.page -= 1
+                            self?.isLoading = false
+                            self?.loadMoreData = false
+                            self?.errorMessage = failureMsg
+                        }
+                        compilation(false)
+                    }
+                    
+                }
+            } else {
+                print("already reached to end.")
+            }
         }
     }
     

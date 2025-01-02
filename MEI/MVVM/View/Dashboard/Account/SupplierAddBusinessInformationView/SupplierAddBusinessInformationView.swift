@@ -42,6 +42,7 @@ struct SupplierAddBusinessInformationView: View {
     @State private var isSave: Bool = false
     @State private var isNext: Bool = false
     @StateObject private var keyboardObserver = KeyboardObserver()
+    @State var isBuyServiceFlow: Bool = false
     
     //MARK: View
     var body: some View {
@@ -524,6 +525,8 @@ struct SupplierAddBusinessInformationView: View {
             Button {
                 if isPersonalInfoFlow {
                     actionSaveButton()
+                } else if isBuyServiceFlow {
+                    actionSaveButton()
                 } else {
                     actionNextButton()
                 }
@@ -541,11 +544,18 @@ struct SupplierAddBusinessInformationView: View {
             .alert(isPresented: $showingAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
                     if isPersonalInfoFlow && isSave {
-                        if appRootManager.currentRoot == .dashboard {
-                            appRootManager.currentRoot = .showDashboard
-                        } else {
-                            appRootManager.currentRoot = .dashboard
-                        }
+//                        if appRootManager.currentRoot == .dashboard {
+//                            appRootManager.currentRoot = .showDashboard
+//                        } else {
+//                            appRootManager.currentRoot = .dashboard
+//                        }
+                        NotificationCenter.default.post(name: Notification.Name.taskBackAccountScreen, object: true)
+                    } else if isBuyServiceFlow && isSave {
+//                        dismiss()
+//                        withAnimation(.none) {
+//                           dismiss()
+//                        }
+                        NotificationCenter.default.post(name: Notification.Name.taskBackToBuyProcess, object: true)
                     } else if isNext {
                         if isSave == false && isNext == true {
                             self.isActiveSupplierPortfolioView = true

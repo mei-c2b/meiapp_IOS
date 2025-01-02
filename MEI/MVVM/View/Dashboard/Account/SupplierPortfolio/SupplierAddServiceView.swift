@@ -25,6 +25,7 @@ struct SupplierAddServiceView: View {
     @State private var itemAddOrUpdate = false
     @State private var scrollViewProxy: ScrollViewProxy?
     @StateObject private var keyboardObserver = KeyboardObserver()
+    @State private var isCustomerAccount: Bool = !Prefs.shared.isSupplierAccount
     
     private let menuItems = ContextMenu {
         Button {
@@ -56,7 +57,11 @@ struct SupplierAddServiceView: View {
             .alert(isPresented: $showingAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
                     if itemAddOrUpdate {
-                        dismiss()
+                        if updateItemId != nil {
+                            NotificationCenter.default.post(name: Notification.Name.taskBackAccountScreen, object: true)
+                        } else {
+                            dismiss()
+                        }
                     }
                 })
             }

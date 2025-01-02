@@ -17,7 +17,8 @@ struct OrderFilterView: View {
         OrderStatus.cancelled.text,
         OrderStatus.confirmed.text,
         OrderStatus.accpeted.text,
-        OrderStatus.userCompleted.text,
+//        OrderStatus.userCompleted.text,
+        OrderStatus.complete.text,
         OrderStatus.supplierCompleted.text,
         OrderStatus.uncomplete.text,
         OrderStatus.uncompleteClosed.text,
@@ -90,7 +91,7 @@ struct OrderFilterView: View {
 //                            .padding(.vertical, 5)
                             .padding(.vertical, 12)
                             .overlay {
-                                RoundedRectangle(cornerRadius: 4.0)
+                                RoundedRectangle(cornerRadius: 8.0)
                                     .stroke(isSelectedID == element ? MeiColor.red : MeiColor.lightGray,lineWidth: 1.0)
                             }
                             .onTapGesture {
@@ -207,16 +208,20 @@ struct OrderFilterView: View {
             Button(action: {actionResetButton()}) {
                 Text(LocalizedText.reset.localized().uppercased())
                     .font(MeiFontMontserrat.extraBold(size: 16.0))
-                    .foregroundColor(MeiColor.black)
+                    .foregroundColor(MeiColor.white)
                     .frame(maxWidth: .infinity)
                     .contentShape(Rectangle())
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)
-            .overlay {
-                RoundedRectangle(cornerRadius: 7.0)
-                    .stroke(MeiColor.black,lineWidth: 1)
-            }
+            .background(MeiColor.gray)
+            .clipShape(RoundedRectangle(cornerRadius: 7.0))
+//            .frame(maxWidth: .infinity)
+//            .frame(height: 50)
+//            .overlay {
+//                RoundedRectangle(cornerRadius: 7.0)
+//                    .stroke(MeiColor.black,lineWidth: 1)
+//            }
             Button {
                 actionApplyButton()
             } label: {
@@ -261,6 +266,9 @@ struct OrderFilterView: View {
         selectedOrderDate = Date()
         isStopBookingUpdateDate = true
         selectedBookingDate = Date()
+        let orderStatus = convertToOrderStatus(isSelectedID ?? "")
+        callbackOrderFilter?(orderStatus,orderNumber,orderDate,bookingDate)
+        self.dismiss()
     }
 }
 

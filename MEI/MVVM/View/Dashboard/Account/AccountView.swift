@@ -42,10 +42,93 @@ struct AccountView: View {
     //MARK: View
     var body: some View {
 //        if networkMonitor.isConnected {
-            mainView
+//            mainView
 //        } else {
 //            NoNetworkView()
 //        }
+        if #available(iOS 16.0, *) {
+            mainView
+                .navigationDestination(isPresented: $isActiveSettingsView) {
+                    SettingsView()
+                }
+                .navigationDestination(isPresented: $isActiveMyPortfolioView) {
+                    MyPortfolioView(placeholderCurrencySymbol: viewModel.userInfo?.currency_symbol ?? "", supplierID: .constant(Prefs.shared.isUserID), isComingFrom: .AccountView)
+                }
+                .navigationDestination(isPresented: $isActiveCustomerReviewView) {
+                    ReviewsView(isCustomerReviews: true, supplierID: .constant(0))
+                }
+                .navigationDestination(isPresented: $isActiveSupplierReviewView) {
+                    ReviewsView(isCustomerReviews: false, supplierID: .constant(0))
+                }
+                .navigationDestination(isPresented: $isActiveSupplierAddInformationView) {
+                    SupplierAddInformationView(isPersonalInfoFlow: false)
+                }
+                .navigationDestination(isPresented: $isActivePersonalSupplierAddInformationView) {
+                    SupplierAddInformationView(isPersonalInfoFlow: true)
+                }
+                .navigationDestination(isPresented: $isActiveSupplierAddBusinessInformationView) {
+                    SupplierAddBusinessInformationView()
+                }
+                .navigationDestination(isPresented: $isActiveSupplierPortfolioView) {
+                    SupplierPortfolioView(isBusinessInfoFlow: false)
+                }
+                .navigationDestination(isPresented: $isActiveBusinessInfoSupplierPortfolioView) {
+                    SupplierPortfolioView(isBusinessInfoFlow: true)
+                }
+        } else {
+            NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
+                EmptyView()
+            }
+            NavigationLink(destination: MyPortfolioView(placeholderCurrencySymbol: viewModel.userInfo?.currency_symbol ?? "", supplierID: .constant(Prefs.shared.isUserID), isComingFrom: .AccountView), isActive: $isActiveMyPortfolioView){
+                EmptyView()
+            }
+            NavigationLink(destination: ReviewsView(isCustomerReviews: true, supplierID: .constant(0)), isActive: $isActiveCustomerReviewView){
+                EmptyView()
+            }
+            NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: .constant(0)), isActive: $isActiveSupplierReviewView){
+                EmptyView()
+            }
+            NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: false), isActive: $isActiveSupplierAddInformationView){
+                EmptyView()
+            }
+            NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: true), isActive: $isActivePersonalSupplierAddInformationView){
+                EmptyView()
+            }
+            NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
+                EmptyView()
+            }
+            NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: false), isActive: $isActiveSupplierPortfolioView) {
+                EmptyView()
+            }
+            NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: true), isActive: $isActiveBusinessInfoSupplierPortfolioView) {
+                EmptyView()
+            }
+//            if viewModel.userInfo != nil {
+//                NavigationLink(destination: ChooseServiceView(supplierID: Prefs.shared.isUserID, supplierInfo: viewModel.userInfo!), isActive: $isActiveChooseServiceView) {
+//                    EmptyView()
+//                }
+//            }
+//            NavigationLink(destination: SupplierDetailsView(supplierID: .constant(Prefs.shared.isUserID)), isActive: $isActiveSupplierDetailsView) {
+//                EmptyView()
+//            }
+            
+//            NavigationLink(destination: ServiceSupplierView(categoriesIds: .constant([]), subCategoriesIds: .constant([]), searchKeyword: .constant("Art")), isActive: $isActiveServiceSupplierView) {
+//                EmptyView()
+//            }
+            
+//            NavigationLink(destination: RatingView(isSupplier: false, orderID: .constant(230), reviewAdded: $isReviewPosted), isActive: $isActiveRatingView) {
+//                EmptyView()
+//            }
+            
+//            NavigationLink(destination: ReceivedOrderDetailsView(orderID:.constant(230)), isActive: $isActiveReceivedOrderDetailsView){
+//                EmptyView()
+//            }
+            
+//            NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
+//                EmptyView()
+//            }
+            mainView
+        }
     }
     
     var mainView: some View {
@@ -56,58 +139,6 @@ struct AccountView: View {
 //                }
                 guestUserAccountView
             } else {
-                NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
-                    EmptyView()
-                }
-                NavigationLink(destination: MyPortfolioView(placeholderCurrencySymbol: viewModel.userInfo?.currency_symbol ?? "", supplierID: .constant(Prefs.shared.isUserID), isComingFrom: .AccountView), isActive: $isActiveMyPortfolioView){
-                    EmptyView()
-                }
-                NavigationLink(destination: ReviewsView(isCustomerReviews: true, supplierID: .constant(0)), isActive: $isActiveCustomerReviewView){
-                    EmptyView()
-                }
-                NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: .constant(0)), isActive: $isActiveSupplierReviewView){
-                    EmptyView()
-                }
-                NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: false), isActive: $isActiveSupplierAddInformationView){
-                    EmptyView()
-                }
-                NavigationLink(destination: SupplierAddInformationView(isPersonalInfoFlow: true), isActive: $isActivePersonalSupplierAddInformationView){
-                    EmptyView()
-                }
-                NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
-                    EmptyView()
-                }
-                NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: false), isActive: $isActiveSupplierPortfolioView) {
-                    EmptyView()
-                }
-                NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: true), isActive: $isActiveBusinessInfoSupplierPortfolioView) {
-                    EmptyView()
-                }
-                if viewModel.userInfo != nil {
-                    NavigationLink(destination: ChooseServiceView(supplierID: Prefs.shared.isUserID, supplierInfo: viewModel.userInfo!), isActive: $isActiveChooseServiceView) {
-                        EmptyView()
-                    }
-                }
-                NavigationLink(destination: SupplierDetailsView(supplierID: .constant(Prefs.shared.isUserID)), isActive: $isActiveSupplierDetailsView) {
-                    EmptyView()
-                }
-                
-                NavigationLink(destination: ServiceSupplierView(categoriesIds: .constant([]), subCategoriesIds: .constant([]), searchKeyword: .constant("Art")), isActive: $isActiveServiceSupplierView) {
-                    EmptyView()
-                }
-                
-                NavigationLink(destination: RatingView(isSupplier: false, orderID: .constant(230), reviewAdded: $isReviewPosted), isActive: $isActiveRatingView) {
-                    EmptyView()
-                }
-                
-                NavigationLink(destination: ReceivedOrderDetailsView(orderID:.constant(230)), isActive: $isActiveReceivedOrderDetailsView){
-                    EmptyView()
-                }
-                
-                NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
-                    EmptyView()
-                }
-                
                 VStack(spacing: 0) {
                     accountHeaderView
                     accountProfileView
@@ -146,6 +177,16 @@ struct AccountView: View {
             }
             
             
+        }
+        .onReceive(NotificationCenter.default.publisher(for: Notification.Name.taskBackAccountScreen)) { notification in
+            if let status = notification.object as? Bool {
+                print("received taskBackAccountScreen")
+                withAnimation(.none) {
+                    isActiveBusinessInfoSupplierPortfolioView = false
+                    isActiveSupplierAddInformationView = false
+                    isActivePersonalSupplierAddInformationView = false
+                }
+            }
         }
 //        .onAppear {
 //            paymentViewModel.validationRestoreSubscription()
@@ -583,7 +624,7 @@ struct AccountView: View {
                 Button(action: {
                     actionPortfolioSeeAll()
                 }, label: {
-                    Text("\(LocalizedText.see_all.localized()) (\(viewModel.userInfo?.portfolio_items?.count ?? 0))")
+                    Text("\(LocalizedText.see_all.localized()) (\(viewModel.userInfo?.total_items ?? 0))")
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .foregroundColor(MeiColor.red)
                 })

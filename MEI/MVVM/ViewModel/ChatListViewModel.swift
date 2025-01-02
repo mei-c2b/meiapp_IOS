@@ -19,7 +19,7 @@ class ChatListViewModel: ObservableObject {
     func fetchChats(compilation: @escaping (_ status: Bool)  -> Void) {
         self.isLoading = true
         Task {
-            APIServices.shared.callChatApi() { response in
+            APIServices.shared.callChatApi(searchKeyword: searchText) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message

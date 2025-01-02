@@ -51,7 +51,7 @@ struct DisputeConversationView: View {
                 disputeConversationInfomation
                 disputeConversationSubHeader
                 disputeConversationList
-                if dispute?.dispute_status != "1" {
+                if dispute?.dispute_status == "0" {
                     disputeConversationBottomView
                 }
             }
@@ -104,13 +104,13 @@ struct DisputeConversationView: View {
     
     var disputeConversationInfomation: some View {
         VStack(alignment:.leading,spacing:10) {
-//            HStack {
-//                Spacer()
-//                Text(dispute?.dispute_status != "1" ? LocalizedText.pending.localized() :  LocalizedText.closed.localized())
-//                    .font(MeiFontMontserrat.medium(size: 13.0))
-//                    .foregroundColor(dispute?.dispute_status != "1" ? MeiColor.yellow : MeiColor.green)
-//                    .lineLimit(1)
-//            }
+            HStack {
+                Spacer()
+                Text(dispute?.dispute_status == "0" ? LocalizedText.pending.localized() :  LocalizedText.closed.localized())
+                    .font(MeiFontMontserrat.medium(size: 13.0))
+                    .foregroundColor(dispute?.dispute_status == "0" ? MeiColor.yellow : MeiColor.green)
+                    .lineLimit(1)
+            }
             HStack {
                 Text(LocalizedText.order_number_colon.localized())
                     .font(MeiFontMontserrat.bold(size: 13.0))

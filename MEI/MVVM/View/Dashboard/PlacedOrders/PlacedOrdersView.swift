@@ -133,7 +133,7 @@ struct PlacedOrdersView: View {
                         // Fallback on earlier versions
                         OrderFilterView(
                             isSelectedID: viewModel.orderStatus?.text,
-                            orderNumber: viewModel.orderStatus?.text ?? "",
+                            orderNumber: viewModel.orderNumber ?? "",
                             orderDate: viewModel.orderDate,
                             bookingDate: viewModel.bookingDate,
                             callbackOrderFilter: { orderStatus, orderNumber, orderDate, bookingDate in
@@ -295,6 +295,12 @@ struct PlacedOrdersView: View {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
                         ForEach(Array(viewModel.orders.enumerated()), id: \.offset) { index, order in
                             self.order(index,order)
+                                .onAppear{
+                                    if index == viewModel.orders.count-1 {
+                                        print("placed index :",index,"order: ",index+1)
+                                        viewModel.loadMorePlacedOrders()
+                                    }
+                                }
                         }
                     }
                     .padding(.all, 20)

@@ -14,7 +14,9 @@ class BookingViewModel: ObservableObject {
     @Published var bookingData = BookingDataModel(booking_id: 0, order_number: "")
 //    @Published var address: String = ""
 //    @Published var city: String = ""
-    
+    @Published var autocompleteAddress: HereLookup?
+    @Published var bookingAddress: BookingAddress?
+  
     
     func callCreateBookingsApi(chooseService: ChooseServiceModel, compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
@@ -31,16 +33,17 @@ class BookingViewModel: ObservableObject {
                         }
                     }
                     self?.showAlert = !((response?.statusCode ?? 0) == 200)
+                    compilation((response?.statusCode ?? 0) == 200)
                 }
-                compilation((response?.statusCode ?? 0) == 200)
+               
             }
             failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = error.description
                     self?.isLoading = false
                     self?.showAlert = true
+                    compilation(false)
                 }
-                compilation(false)
                 print(error)
             }
         }
@@ -88,6 +91,46 @@ class BookingViewModel: ObservableObject {
         params["longitude"] = request.longitude == 0 ? "" : "\(request.longitude)"
         params["city"] = request.city ?? ""
         params["apartment_zone"] = request.apartmentZone ?? ""
+        params["state"] = request.state ?? ""
+        params["district"] = request.district ?? ""
+        params["address_country"] = request.address_country ?? ""
+        
+        var bookingAddressParam: [String:String] = [:]
+        if autocompleteAddress != nil {
+            bookingAddressParam["city"] = autocompleteAddress?.address.city ?? ""
+            bookingAddressParam["countryCode"] = autocompleteAddress?.address.countryCode ?? ""
+            bookingAddressParam["countryName"] = autocompleteAddress?.address.countryName ?? ""
+            bookingAddressParam["county"] = autocompleteAddress?.address.county ?? ""
+            bookingAddressParam["district"] = autocompleteAddress?.address.district ?? ""
+            bookingAddressParam["label"] = autocompleteAddress?.address.label ?? ""
+            bookingAddressParam["postalCode"] = autocompleteAddress?.address.postalCode ?? ""
+            bookingAddressParam["state"] = autocompleteAddress?.address.state ?? ""
+            bookingAddressParam["stateCode"] = autocompleteAddress?.address.stateCode ?? ""
+            params["state"] = autocompleteAddress?.address.state ?? ""
+            params["district"] = autocompleteAddress?.address.district ?? ""
+            params["address_country"] = autocompleteAddress?.address.countryName ?? ""
+        } else if bookingAddress != nil {
+            bookingAddressParam["city"] = bookingAddress?.city ?? ""
+            bookingAddressParam["countryCode"] = bookingAddress?.countryCode ?? ""
+            bookingAddressParam["countryName"] = bookingAddress?.countryName ?? ""
+            bookingAddressParam["county"] = bookingAddress?.county ?? ""
+            bookingAddressParam["district"] = bookingAddress?.district ?? ""
+            bookingAddressParam["label"] = bookingAddress?.label ?? ""
+            bookingAddressParam["postalCode"] = bookingAddress?.postalCode ?? ""
+            bookingAddressParam["state"] = bookingAddress?.state ?? ""
+            bookingAddressParam["stateCode"] = bookingAddress?.stateCode ?? ""
+        }
+        params["booking_address_response"] = bookingAddressParam
+       
+//       do {
+//           let jsonData = try JSONSerialization.data(withJSONObject: bookingAddressParam, options: .prettyPrinted)
+//           if let jsonString = String(data: jsonData, encoding: .utf8) {
+//               print(jsonString)
+//               params["booking_address_response"] = jsonString
+//           }
+//       } catch {
+//           print("Error serializing JSON: \(error)")
+//       }
        
         return params
     }

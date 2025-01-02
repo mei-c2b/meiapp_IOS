@@ -24,6 +24,7 @@ struct SettingsView: View {
     @State private var isActiveDisputeView: Bool = false
     @State private var isActiveOpenLinkView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
+    @State private var urlString: String = ""
    
     //MARK: View
     
@@ -43,7 +44,7 @@ struct SettingsView: View {
         NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
             EmptyView()
         }
-        NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle), isActive:$isActiveOpenLinkView) {
+        NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle, urlString: $urlString), isActive:$isActiveOpenLinkView) {
             EmptyView()
         }
         ZStack{
@@ -270,14 +271,18 @@ struct SettingsView: View {
             break;
         case LocalizedText.faqs.localized():
             debugPrint("-- faqs --")
+            self.urlString = Prefs.shared.isFAQ
             self.openLinkViewTitle = LocalizedText.faqs.localized()
             DispatchQueue.main.async {
+                print("url value before open Link: \( self.urlString)")
                 self.isActiveOpenLinkView = true
             }
             break;
         case LocalizedText.privacy_policy.localized():
             debugPrint("-- privacy policy --")
             DispatchQueue.main.async {
+                self.urlString = Prefs.shared.isPrivacyPolicy
+                print("url value before open Link: \( self.urlString)")
                 self.openLinkViewTitle = LocalizedText.privacy_policy.localized()
                 self.isActiveOpenLinkView = true
             }
@@ -285,6 +290,8 @@ struct SettingsView: View {
         case LocalizedText.terms_and_conditions.localized():
             debugPrint("-- terms and conditions --")
             DispatchQueue.main.async {
+                self.urlString = Prefs.shared.isTermsCondition
+                print("url value before open Link: \( self.urlString)")
                 self.openLinkViewTitle = LocalizedText.terms_and_conditions.localized()
                 self.isActiveOpenLinkView = true
             }

@@ -381,6 +381,9 @@ struct EditAccountView: View {
                             viewModel.longitude = place.position.lng
                             viewModel.address = place.title
                             viewModel.addressCountry = place.address.countryName
+                            viewModel.autocompleteAddress = place
+                            viewModel.state = place.address.state
+                            viewModel.district = place.address.district
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else if viewModel.address.isEmpty == false {

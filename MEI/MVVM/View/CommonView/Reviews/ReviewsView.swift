@@ -124,6 +124,12 @@ struct ReviewsView: View {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
                         ForEach(Array((viewModel.reviewData?.reviews ?? []).enumerated()), id: \.offset) { index, review in
                             self.review(index, review)
+                                .onAppear {
+                                    let itemsCount = (viewModel.reviewData?.reviews ?? []).count
+                                    if (itemsCount > 0 ? itemsCount : 1)-1 == index {
+                                        viewModel.loadMoreSupplierReview(supplierID: supplierID, isSupplier: !isCustomerReviews) { status in }
+                                    }
+                                }
                         }
                         //Loading indicator
 //                         if viewModel.reviews.isEmpty == false {

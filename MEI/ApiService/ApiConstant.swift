@@ -177,6 +177,9 @@ struct CreateUpdateUserRequest: Codable {
     var latitude: String
     var longitude: String
     var address_country: String
+    var booking_address_response: BookingAddress
+    var state: String
+    var district: String
 }
 struct CreatePersonalizeInfoRequest: Codable {
     var information : String

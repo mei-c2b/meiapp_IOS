@@ -20,6 +20,9 @@ struct ChooseServiceModel: Codable {
     var name: String
     var founded: Int?
     var members: [String]?
+    var district: String?
+    var state: String?
+    var address_country: String?
 
     enum CodingKeys: String, CodingKey {
         case supplierID = "supplier_id"
@@ -59,6 +62,9 @@ struct ChooseServiceModel: Codable {
         self.name = ""
         self.founded = nil
         self.members = nil
+        self.district = ""
+        self.state = ""
+        self.address_country = ""
     }
 }
 

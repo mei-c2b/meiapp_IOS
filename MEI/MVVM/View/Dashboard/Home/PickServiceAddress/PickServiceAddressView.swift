@@ -14,11 +14,14 @@ struct PickServiceAddressView: View {
     @State private var isActiveCongratulationsView: Bool = false
     @State var supplierInfo: UserInfoModel
     @State var chooseService: ChooseServiceModel
+    @State private var orderNumber: String = ""
+    @State private var bookingID: String = ""
+    
     
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: CongratulationsView(orderNumber: .constant(viewModel.bookingData.order_number), orderId:  .constant("\(viewModel.bookingData.booking_id)")), isActive: $isActiveCongratulationsView) {
+                NavigationLink(destination: CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID), isActive: $isActiveCongratulationsView) {
                     EmptyView()
                 }
                 pickSerivceAddressHeader
@@ -134,7 +137,13 @@ struct PickServiceAddressView: View {
         print("action book for")
         chooseService.bookingAddress = supplierInfo.address
         chooseService.bookingAddressAdditionalDirection = supplierInfo.additional_direction
+        chooseService.state = supplierInfo.state
+        chooseService.district = supplierInfo.district
+        chooseService.address_country = supplierInfo.address_country
+        viewModel.bookingAddress = BookingAddress(city: supplierInfo.booking_address_response?.city ?? "", countryCode: supplierInfo.booking_address_response?.countryCode, countryName: supplierInfo.booking_address_response?.countryName, county: supplierInfo.booking_address_response?.county, district: supplierInfo.booking_address_response?.district, label: supplierInfo.booking_address_response?.label, postalCode: supplierInfo.booking_address_response?.postalCode, state: supplierInfo.booking_address_response?.state, stateCode: supplierInfo.booking_address_response?.stateCode)
         viewModel.callCreateBookingsApi(chooseService: chooseService) { status in
+            self.bookingID = "\(viewModel.bookingData.booking_id)"
+            self.orderNumber = viewModel.bookingData.order_number
             self.isActiveCongratulationsView = status
         }
     }

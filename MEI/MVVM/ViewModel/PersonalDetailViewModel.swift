@@ -19,6 +19,8 @@ class PersonalDetailViewModel: ObservableObject {
     @Published var genderIndex: Int?
     @Published var city: String = ""
     @Published var addressCountry: String = ""
+    @Published var state: String = ""
+    @Published var district: String = ""
     @FocusState private var focusedField: Field?
     @FocusState private var focusedView: FocusedView?
     @Published var alertMessage: String?
@@ -27,6 +29,7 @@ class PersonalDetailViewModel: ObservableObject {
     
     @Published var latitude: Double = 0.0
     @Published var longitude: Double = 0.0
+    @Published var userInfo: User?
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -59,7 +62,8 @@ class PersonalDetailViewModel: ObservableObject {
     
     func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city,latitude: "\(latitude)", longitude: "\(latitude)", address_country: addressCountry)
+        let bookingAddress = BookingAddress(city: userInfo?.booking_address_response?.city, countryCode: userInfo?.booking_address_response?.countryCode, countryName: userInfo?.booking_address_response?.countryName, county: userInfo?.booking_address_response?.county, district: userInfo?.booking_address_response?.district, label: userInfo?.booking_address_response?.label, postalCode: userInfo?.booking_address_response?.postalCode, state: userInfo?.booking_address_response?.state, stateCode: userInfo?.booking_address_response?.stateCode)
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: gender ?? "", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city,latitude: "\(latitude)", longitude: "\(latitude)", address_country: addressCountry,booking_address_response: bookingAddress,state: state, district: district)
         let reqestDict = updateUserParams(request: params)
         
 //        APIServices().callUpdateUser(parameters: reqestDict) { response in
@@ -68,6 +72,7 @@ class PersonalDetailViewModel: ObservableObject {
                 isLoading = false
                 errorMessage = response?.message ?? ""
                 alertMessage = response?.message ?? ""
+                userInfo = response?.data
             }
             compilation(response?.statusCode == 200)
         } failure: { error in

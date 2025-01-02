@@ -17,12 +17,11 @@ extension String {
     }
     
     func localized() -> String {
-//        let language = Prefs.shared.isSelectedAppLanguage
-////        print(language)
-//        let path = Bundle.main.path(forResource: language.code, ofType: "lproj")
-//        let bundleName = Bundle(path: path!)
-//        return NSLocalizedString(self, tableName: nil, bundle: bundleName!, value: "", comment: "")
-        return self
+        let language = Prefs.shared.isSelectedAppLanguage
+//        print(language)
+        let path = Bundle.main.path(forResource: language.code, ofType: "lproj")
+        let bundleName = Bundle(path: path!)
+        return NSLocalizedString(self, tableName: nil, bundle: bundleName!, value: "", comment: "")
     }
   
     func isValid(regexes: [String]) -> Bool {

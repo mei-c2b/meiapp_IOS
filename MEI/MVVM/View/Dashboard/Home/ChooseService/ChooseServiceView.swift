@@ -7,34 +7,34 @@
 
 import SwiftUI
 
-struct ChooseServiceViewTest: View {
-    @Environment(\.dismiss) var dismiss
-    @State var supplierID: Int
-    @State var supplierInfo: UserInfoModel
-    
-    @StateObject private var viewModel = ChooseServiceViewModel()
-    @State private var showingAlert: Bool = false
-    @State private var showingAlertAdditionalInformationPopUpView: Bool = false
-    @State private var moreDataStringArray: [String] = []
-    @State private var showingCategorySubcategoryDetail: Bool = false
-    @State private var agreeWithAdditionalFee: Bool = false
-    @State private var isActiveDropServiceAddressView: Bool = false
-    @State private var isActivePickServiceAddressView: Bool = false
-
-    var body: some View {
-        ZStack {
-            VStack{
-                Button(action: { actionBack() }) {
-                    Text("back to view")
-                }
-            }
-        }
-    }
-    
-    func actionBack() {
-        dismiss()
-    }
-}
+//struct ChooseServiceViewTest: View {
+//    @Environment(\.dismiss) var dismiss
+//    @State var supplierID: Int
+//    @State var supplierInfo: UserInfoModel
+//    
+//    @StateObject private var viewModel = ChooseServiceViewModel()
+//    @State private var showingAlert: Bool = false
+//    @State private var showingAlertAdditionalInformationPopUpView: Bool = false
+//    @State private var moreDataStringArray: [String] = []
+//    @State private var showingCategorySubcategoryDetail: Bool = false
+//    @State private var agreeWithAdditionalFee: Bool = false
+//    @State private var isActiveDropServiceAddressView: Bool = false
+//    @State private var isActivePickServiceAddressView: Bool = false
+//
+//    var body: some View {
+//        ZStack {
+//            VStack{
+//                Button(action: { actionBack() }) {
+//                    Text("back to view")
+//                }
+//            }
+//        }
+//    }
+//    
+//    func actionBack() {
+//        dismiss()
+//    }
+//}
 
 struct ChooseServiceView: View {
     @Environment(\.dismiss) var dismiss
@@ -209,6 +209,11 @@ struct ChooseServiceView: View {
                 LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
                     ForEach(Array(viewModel.services.enumerated()), id: \.offset) { index, service in
                         self.service(index, service)
+                            .onAppear {
+                                if viewModel.services.count-1 == index {
+                                    viewModel.loadMoreSupplierServicesApi(supplierID: supplierID) { status in }
+                                }
+                            }
                     }
                 }
                 .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))

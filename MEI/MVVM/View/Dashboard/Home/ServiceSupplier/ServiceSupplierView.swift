@@ -133,9 +133,20 @@ struct ServiceSupplierView: View {
             }
             .task {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+                    print("api call first time")
                     updateCountryAndCordinates { status in
                         viewModel.callSupplierListApi(categoriesIds: categoriesIds, subCategoriesIds: subCategoriesIds, searchKeyword: searchKeyword) {status in }
                     }
+                }
+            }
+            .onChange(of: locationManager.authorizationStatus) { authorizationStatus in
+                if authorizationStatus == .authorizedAlways || authorizationStatus == .authorizedAlways {
+                    print("location permission: \(authorizationStatus.debugDescription)")
+//                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+//                        updateCountryAndCordinates { status in
+//                            viewModel.callSupplierListApi(categoriesIds: categoriesIds, subCategoriesIds: subCategoriesIds, searchKeyword: searchKeyword) {status in }
+//                        }
+//                    }
                 }
             }
             .onDisappear{

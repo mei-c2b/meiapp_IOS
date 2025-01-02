@@ -255,20 +255,18 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     
     private func docfiles() -> [String: Any] {
         var docFiles = [String: Any]()
-        if selectedDocumentUrl == nil {
+//        if selectedDocumentUrl == nil {
             if selectedDocument != nil {
-                if selectedDocument != nil {
                     docFiles["document_img"] = selectedDocument!
-                }
-//                docFiles["document_img"] = UIImage(named: "placeholder_image")
             }
-        }
-        if selectedOrganizationDocumentURL == nil {
+//        docFiles["document_img"] = UIImage(named: "placeholder_image")
+//        }
+//        if selectedOrganizationDocumentURL == nil {
             if selectedOrganizationDocument != nil {
-                docFiles["document_img"] = selectedOrganizationDocument!
+                docFiles["organization_document_img"] = selectedOrganizationDocument!
             }
 //            docFiles["organization_document_img"] = UIImage(named: "placeholder_image")
-        }
+//        }
         return docFiles
     }
     

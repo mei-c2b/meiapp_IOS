@@ -90,7 +90,7 @@ struct ChatView: View {
                 .frame(width: 20)
                 Spacer()
 //                Text((participant?.user_name ?? "").isEmpty ? LocalizedText.anonymous_user : participant?.user_name ?? "")
-                Text((viewModel.chats?.user_name ?? LocalizedText.anonymous_user))
+                Text((viewModel.chats?.user_name ?? ""))
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                 Spacer()

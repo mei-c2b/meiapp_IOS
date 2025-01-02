@@ -134,17 +134,20 @@ class SupplierDetailsViewModel: ObservableObject {
                     self?.errorMessage = response?.message ?? ""
                     if response?.statusCode == 200 {
                         self?.userDocumentApprovalStatus = response?.data
+                        self?.errorMessage = self?.userDocumentApprovalStatus?.status_reason ?? ""
                         if self?.userDocumentApprovalStatus?.status == UserStatus.approved.rawValue {
                             compilation(true)
-                        } else if self?.userDocumentApprovalStatus?.status == UserStatus.pending.rawValue || self?.userDocumentApprovalStatus?.status == UserStatus.rejected.rawValue || self?.userDocumentApprovalStatus?.status == UserStatus.deleted.rawValue || self?.userDocumentApprovalStatus?.status == UserStatus.incomplete.rawValue {
+                        } else if self?.userDocumentApprovalStatus?.status == UserStatus.incomplete.rawValue {
+                            print("incomplete status")
+                            compilation(false)
+                        } else {
                             self?.errorMessage = self?.userDocumentApprovalStatus?.status_reason ?? ""
                             self?.showAlert = true
                             compilation(false)
-                        } else {
-                            compilation(false)
                         }
+                    } else {
+                        compilation(false)
                     }
-                    self?.showAlert = !(response?.statusCode == 200)
                 }
             } failure: { error in
                 // Ensure error handling is done on the main thread

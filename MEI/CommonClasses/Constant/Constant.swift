@@ -17,7 +17,6 @@ struct Constant {
     static let StripeSecretKey = "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
     static let StripePublishingKey = "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
     static let HereApiKey = "PwQRhHJyPjxWkau2GUJwjSo4gsOJrboepqLUW-ZTU04"
-    
 }
 
 struct WebViewCallbackKey {
@@ -25,6 +24,29 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let the_location_permission_is_disabled_Do_you_want_to_enable_it = "The location permission is disabled. Do you want to enable it?"
+    static let not_identified = "Not Identified"
+    static let invalid_schedule_range = "Invalid schedule range"
+    static let schedule_day_is_full = "Schedule day is full"
+    static let please_select_the_expected_delivery_time_for_your_order = "Please select the expected delivery time for your order."
+    static let please_enter_the_time_quantity_for_the_selected_items = "Please enter the time/quantity for the selected item(s)"
+    static let please_select_the_booking_address = "Please select the booking address"
+    static let your_order = "Your order"
+    static let has_been_placed = "has been placed."
+    static let n_a = "N/A"
+    static let service_time_colon = "Service Time:"
+    static let something_went_wrong = "Something went wrong"
+    static let please_select_rating = "Please select rating"
+    static let please_add_your_review = "Please add your review"
+    static let the_selected_date_and_time_must_be_in_the_future = "The selected date and time must be in the future."
+    static let country = "Country"
+    static let enter_country = "Enter Country"
+    static let please_allow_access_to_camera_and_photo_library = "Please allow access to camera and photo library"
+    static let session_expired_please_login = "Session expired. Please logIn"
+    static let please_enable_location_permissions_Allow_the_app_to_use_your_location_or_manually_select_a_location = "Please enable location permissions. Allow the app to use your location, or manually select a location"
+    static let success = "Success"
+    static let app_name = "MEI-App"
+    
     static let manage_your_subscription = "Manage your subscription"
     static let action_required = "Action Required"
     static let unverified = "Unverified"
@@ -610,20 +632,20 @@ func getTagByGender(_ tag: String?) -> Int {
 }
 
 enum OrderStatus: String {
-    case all = ""  // this case used by only orders filter
+    case all = "all"  // this case used by only orders filter
     case pending = "pending" // this OrderStatus also use for orders filter
     case accpeted = "accepted" // this OrderStatus also use for orders filter
     case cancelled = "cancelled" // this OrderStatus also use for orders filter
-    case paymentPending = "payment_pending"
-    case confirmed = "confirmed"
-    case complete = "complete"
-    case completeClosed = "complete_closed"
-    case uncomplete = "uncomplete"
-    case uncompleteClosed = "uncomplete_closed"
-    case supplierCompleted = "supplier_completed"
+    case paymentPending = "payment_pending" // this OrderStatus also use for orders filter
+    case confirmed = "confirmed" // this OrderStatus also use for orders filter
+    case complete = "complete" // this OrderStatus also use for orders filter
+    case completeClosed = "complete_closed" // this OrderStatus also use for orders filter
+    case uncomplete = "uncomplete" // this OrderStatus also use for orders filter
+    case uncompleteClosed = "uncomplete_closed" // this OrderStatus also use for orders filter
+    case supplierCompleted = "supplier_completed" // this OrderStatus also use for orders filter
     case userCompleted = "user_completed" // this OrderStatus also use for orders filter
-    case rejected = "rejected"
-    case dispute = "dispute"
+    case rejected = "rejected" // this OrderStatus also use for orders filter
+    case dispute = "dispute" // this OrderStatus also use for orders filter
 }
 
 extension OrderStatus {
@@ -912,8 +934,12 @@ func convertToOrderStatus(_ localizedString: String) -> OrderStatus? {
     case LocalizedText.in_complete.localized():
         return .uncomplete
     case LocalizedText.in_complete_closed.localized():
+        return .uncompleteClosed 
+    case LocalizedText.incomplete_closed.localized():
         return .uncompleteClosed
     case LocalizedText.supplier_completed.localized():
+        return .supplierCompleted
+    case LocalizedText.supplier_completed2.localized():
         return .supplierCompleted
     case LocalizedText.rejected.localized():
         return .rejected

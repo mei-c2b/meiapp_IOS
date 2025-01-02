@@ -112,7 +112,7 @@ struct ReceivedOrdersSortbyView: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 10)
                                 .overlay {
-                                    RoundedRectangle(cornerRadius: 4.0)
+                                    RoundedRectangle(cornerRadius: 8.0)
                                         .stroke((isSelectedItemID == element && isSelectedSortBy == .orderNumber) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
@@ -153,7 +153,7 @@ struct ReceivedOrdersSortbyView: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 10)
                                 .overlay {
-                                    RoundedRectangle(cornerRadius: 4.0)
+                                    RoundedRectangle(cornerRadius: 8.0)
                                         .stroke((isSelectedItemID == element && isSelectedSortBy == .orderStatus) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
@@ -193,7 +193,7 @@ struct ReceivedOrdersSortbyView: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 10)
                                 .overlay {
-                                    RoundedRectangle(cornerRadius: 4.0)
+                                    RoundedRectangle(cornerRadius: 8.0)
                                         .stroke((isSelectedItemID == element && isSelectedSortBy == .orderDate) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
@@ -233,7 +233,7 @@ struct ReceivedOrdersSortbyView: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 10)
                                 .overlay {
-                                    RoundedRectangle(cornerRadius: 4.0)
+                                    RoundedRectangle(cornerRadius: 8.0)
                                         .stroke((isSelectedItemID == element && isSelectedSortBy == .bookingDate) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
@@ -273,7 +273,7 @@ struct ReceivedOrdersSortbyView: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 10)
                                 .overlay {
-                                    RoundedRectangle(cornerRadius: 4.0)
+                                    RoundedRectangle(cornerRadius: 8.0)
                                         .stroke((isSelectedItemID == element && isSelectedSortBy == .customerName) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {
@@ -313,7 +313,7 @@ struct ReceivedOrdersSortbyView: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 10)
                                 .overlay {
-                                    RoundedRectangle(cornerRadius: 4.0)
+                                    RoundedRectangle(cornerRadius: 8.0)
                                         .stroke((isSelectedItemID == element && isSelectedSortBy == .amount) ? MeiColor.red :
                                                     MeiColor.lightGray,lineWidth: 1.0)
                                 }.onTapGesture {

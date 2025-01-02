@@ -44,6 +44,14 @@ struct UserInfoModel: Codable {
     let supplier_user_status: String?
     let supplier_user_status_reason: String?
     let company_name: String?
+    let faq: String?
+    let privacy_policy: String?
+    let share_link: String?
+    let terms_and_condition: String?
+    let booking_address_response: BookingAddress?
+    let state: String?
+    let district: String?
+    let address_country: String?
     
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -85,6 +93,14 @@ struct UserInfoModel: Codable {
         self.supplier_user_status = try container.decodeIfPresent(String.self, forKey: .supplier_user_status)
         self.supplier_user_status_reason = try container.decodeIfPresent(String.self, forKey: .supplier_user_status_reason)
         self.company_name = try container.decodeIfPresent(String?.self, forKey: .company_name) ?? ""
+        self.faq = try container.decodeIfPresent(String?.self, forKey: .faq) ?? ""
+        self.share_link = try container.decodeIfPresent(String?.self, forKey: .share_link) ?? ""
+        self.privacy_policy = try container.decodeIfPresent(String?.self, forKey: .privacy_policy) ?? ""
+        self.terms_and_condition = try container.decodeIfPresent(String?.self, forKey: .terms_and_condition) ?? ""
+        self.booking_address_response = try container.decodeIfPresent(BookingAddress?.self, forKey: .booking_address_response) ?? nil
+        self.state = try container.decodeIfPresent(String?.self, forKey: .state) ?? ""
+        self.district = try container.decodeIfPresent(String?.self, forKey: .district) ?? ""
+        self.address_country = try container.decodeIfPresent(String?.self, forKey: .address_country) ?? ""
     }
     
     init() {
@@ -126,6 +142,14 @@ struct UserInfoModel: Codable {
         self.supplier_user_status = ""
         self.supplier_user_status_reason = ""
         self.company_name = ""
+        self.faq = ""
+        self.share_link = ""
+        self.privacy_policy = ""
+        self.terms_and_condition = ""
+        self.booking_address_response = nil
+        self.state = ""
+        self.district = ""
+        self.address_country = ""
     }
     
 }

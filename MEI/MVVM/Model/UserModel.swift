@@ -8,7 +8,7 @@
 import Foundation
 
 struct User: Codable {
-//    let id: Int?
+    //    let id: Int?
     let first_name: String?
     let last_name: String?
     let address: String?
@@ -22,12 +22,27 @@ struct User: Codable {
     let longitude: String?
     let address_country: String?
     let currency: Currency?
+    let booking_address_response: BookingAddress?
+    let state: String?
+    let district: String?
 }
 
 struct Currency: Codable {
     let id: Int?
     let code: String?
     let symbol: String?
+}
+
+struct BookingAddress: Codable {
+    let city: String?
+    let countryCode: String?
+    let countryName: String?
+    let county: String?
+    let district: String?
+    let label: String?
+    let postalCode: String?
+    let state: String?
+    let stateCode: String?
 }
 
 struct UserDocumentApprovalStatus: Codable {

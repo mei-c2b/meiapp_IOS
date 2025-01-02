@@ -37,6 +37,10 @@ class Prefs
     private let userID = "user_id"
     private let currencySymbol = "currency_symbol"
     private let purchaseSubcriptionPaymentDetail = "purchaseSubcriptionPaymentDetail"
+    private let termsCondition = "terms_condition"
+    private let privacyPolicy = "privacy_policy"
+    private let shareLink = "share_link"
+    private let faqs = "faqs"
         
     var isUserID: Int {
         set {
@@ -336,6 +340,46 @@ class Prefs
             } else {
                 return MeiPurchaseSubcriptionPayment(orderId: nil, productId: nil, purchaseTime: nil, purchaseState: nil, purchaseToken: nil, quantity: nil, autoRenewing: nil, acknowledged: nil, userID: nil, userEmail: nil, userDeviceRegion: nil, meiServerStatus: nil, sktransactionDate: nil, sktransactionIdentifier: nil, sktransactionStateRawValue: nil, sktransactionPaymentQuantity: nil, sktransactionPaymentProductIdentifier: nil)
             }
+        }
+    }
+    
+    var isTermsCondition: String {
+        set {
+            defaults.setValue(newValue, forKey: termsCondition)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: termsCondition) ?? ""
+        }
+    }
+    
+    var isFAQ: String {
+        set {
+            defaults.setValue(newValue, forKey: faqs)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: faqs) ?? ""
+        }
+    }
+    
+    var isPrivacyPolicy: String {
+        set {
+            defaults.setValue(newValue, forKey: privacyPolicy)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: privacyPolicy) ?? ""
+        }
+    }
+    
+    var isShareLink: String {
+        set {
+            defaults.setValue(newValue, forKey: shareLink)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: shareLink) ?? ""
         }
     }
     

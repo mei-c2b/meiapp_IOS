@@ -257,6 +257,7 @@ struct ChatListView: View {
     //this function called when serach icon button on tapped.
     func actionSearchButton() {
         debugPrint("chat list: action search")
+        viewModel.fetchChats { status in }
     }
     
     //this function called when login button on tapped.

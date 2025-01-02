@@ -40,8 +40,10 @@ struct SupplierAddInformationView: View {
     @State private var showPhotoLibrary = false
     @State private var showCamera = false
     @State var isPersonalInfoFlow: Bool = false
+    @State var isBuyServiceFlow: Bool = false
     @State private var isActiveHereAddressAutoCompleteView: Bool = false
     @State private var isLoaded: Bool = false
+    @State private var isPersonalInfoFlowDismiss: Bool = false
 
     //MARK: View
     var body: some View {
@@ -54,7 +56,7 @@ struct SupplierAddInformationView: View {
                 //            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierAddBusinessInformationView) {
                 //                EmptyView()
                 //            }
-                NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? ""), isActive: $isActiveSupplierAddBusinessInformationView){
+                NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? "", isBuyServiceFlow: isBuyServiceFlow), isActive: $isActiveSupplierAddBusinessInformationView){
                     EmptyView()
                 }
                 NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {
@@ -67,7 +69,21 @@ struct SupplierAddInformationView: View {
                     supplierNextBottomButton
                 }
             }
+//            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.taskBackToBuyProcess)) { notification in
+//                if let status = notification.object as? Bool {
+//                    print("received taskBackToBuyProcess")
+//                    withAnimation(.none) {
+//                       dismiss()
+//                    }
+//                }
+//            }
             .onAppear{
+                print("onAppear isPersonalInfoFlowDismiss: \(isPersonalInfoFlowDismiss)")
+//                if isPersonalInfoFlowDismiss {
+//                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+//                        dismiss()
+//                    }
+//                }
 //                if let place = autocompleteAddress  {
 //                    viewModel.address = place.title
 //                    viewModel.city = place.address.city
@@ -85,6 +101,12 @@ struct SupplierAddInformationView: View {
             .onTapGesture {
                 //hide keyboard outside on view tapped
                 //            hideKeyboard()
+            }
+            .onDisappear {
+                if isPersonalInfoFlow {
+                    print("onDisappear isPersonalInfoFlowDismiss: \(isPersonalInfoFlowDismiss)")
+                    isPersonalInfoFlowDismiss = true
+                }
             }
             if viewModel.isLoading {
                 SpinnerView()
@@ -374,6 +396,9 @@ struct SupplierAddInformationView: View {
                             viewModel.longitude = place.position.lng
                             viewModel.address = place.title
                             viewModel.addressCountry = place.address.countryName
+                            viewModel.autocompleteAddress = place
+                            viewModel.state = place.address.state
+                            viewModel.district = place.address.district
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else if viewModel.address.isEmpty == false {

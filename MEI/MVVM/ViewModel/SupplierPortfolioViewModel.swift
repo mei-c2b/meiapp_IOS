@@ -14,21 +14,30 @@ class SupplierPortfolioViewModel: ObservableObject {
     @Published var showAlert: Bool = false
     @Published var deleteItemIndex: Int?
     @Published var deleteItemID: Int?
+    private var limit: Int = 10
+    private var page: Int = 0
+    private var total : Int = 0
+    private var loadMoreData : Bool = false
     
     deinit {
            print("SupplierPortfolioViewModel has been deallocated")
        }
     
-    
     func callPortfolioItemsApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
+        page = 0
         Task {
-            APIServices.shared.getItemsApi { response in
+            APIServices.shared.getItemsApi(limit: limit, page: page) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message
                     if response?.statusCode == 200 {
                         self?.supplierServices = response?.data ?? []
+                        if response?.total != nil {
+                            self?.total = (response?.total!)!
+                        }
+                    } else {
+                        self?.supplierServices.removeAll()
                     }
                 }
                 compilation(response?.statusCode == 200)
@@ -41,6 +50,45 @@ class SupplierPortfolioViewModel: ObservableObject {
             }
 
         }
+    }
+    
+    func loadMorePortfolioItemsApi(compilation: @escaping (_ status: Bool) -> Void) {
+        if loadMoreData {
+            print("load more data already in progress")
+        } else {
+            if supplierServices.count < total {
+                isLoading = true
+                loadMoreData = true
+                page += 1
+                Task {
+                    APIServices.shared.getItemsApi(limit: limit, page: page) { response in
+                        DispatchQueue.main.async { [weak self] in
+                            self?.isLoading = false
+                            self?.loadMoreData = false
+                            self?.errorMessage = response?.message
+                            if response?.statusCode == 200 {
+                                self?.supplierServices += response?.data ?? []
+                            } else {
+                                self?.page -= 1
+                            }
+                        }
+                        compilation(response?.statusCode == 200)
+                    } failure: { failureMsg in
+                        DispatchQueue.main.async { [weak self] in
+                            self?.page -= 1
+                            self?.isLoading = false
+                            self?.loadMoreData = false
+                            self?.errorMessage = failureMsg
+                        }
+                        compilation(false)
+                    }
+                    
+                }
+            } else {
+                print("already reached to end.")
+            }
+        }
+        
     }
     
     func callPortfolioDeleteItemsApi(compilation: @escaping (_ status: Bool) -> Void) {

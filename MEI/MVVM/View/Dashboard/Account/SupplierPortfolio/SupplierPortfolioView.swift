@@ -114,6 +114,11 @@ struct SupplierPortfolioView: View {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
                         ForEach(Array(self.viewModel.supplierServices.enumerated()), id: \.offset) { index, supplierService in
                             self.supplierService(index, supplierService)
+                                .onAppear {
+                                    if (viewModel.supplierServices.count-1) == index {
+                                        viewModel.loadMorePortfolioItemsApi { status in }
+                                    }
+                                }
                         }
                     }
                     .padding(EdgeInsets(top: 10, leading: 20, bottom: 20, trailing: 20))

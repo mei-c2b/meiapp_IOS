@@ -298,6 +298,12 @@ struct ReceivedOrdersView: View {
                     LazyVGrid(columns: [GridItem(.flexible())], spacing: 20) {
                         ForEach(Array(viewModel.orders.enumerated()), id: \.offset) { index, order in
                             self.order(index,order)
+                                .onAppear{
+                                    if index == viewModel.orders.count-1 {
+                                        print("received index :",index,"order: ",index+1)
+                                        viewModel.loadMoreReceivedOrders()
+                                    }
+                                }
                         }
                     }
                     .padding(.all, 20)
