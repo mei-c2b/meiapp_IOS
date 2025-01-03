@@ -27,18 +27,18 @@ struct SupplierAddServiceView: View {
     @StateObject private var keyboardObserver = KeyboardObserver()
     @State private var isCustomerAccount: Bool = !Prefs.shared.isSupplierAccount
     
-    private let menuItems = ContextMenu {
-        Button {
-            // Add this item to a list of favorites.
-        } label: {
-            Label("Add to Favorites", systemImage: "heart")
-        }
-        Button {
-            // Open Maps and center it on this item.
-        } label: {
-            Label("Show in Maps", systemImage: "mappin")
-        }
-    }
+//    private let menuItems = ContextMenu {
+//        Button {
+//            // Add this item to a list of favorites.
+//        } label: {
+//            Label("Add to Favorites", systemImage: "heart")
+//        }
+//        Button {
+//            // Open Maps and center it on this item.
+//        } label: {
+//            Label("Show in Maps", systemImage: "mappin")
+//        }
+//    }
     @State private var shouldShowMenu = true
     
     @State private var showPhotoPickerOption = false
@@ -190,7 +190,7 @@ struct SupplierAddServiceView: View {
                             .sheet(isPresented: $showCamera) {
                                 ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.image)
                             }
-                            .alert("MEI App", isPresented: $showPhotoPickerOption) {
+                            .alert("MEI-App", isPresented: $showPhotoPickerOption) {
                                 Button("Photo Library", role: .destructive) {
                                     self.showPhotoLibrary = true
                                 }

@@ -49,9 +49,9 @@ class Utility {
 //            case OrderStatus.completeClosed.rawValue:
 //                return (LocalizedText.complete_closed.localized(),MeiColor.green)//"Complete Closed"
 //            case OrderStatus.uncomplete.rawValue:
-//                return (LocalizedText.in_complete.localized(),MeiColor.yellow)//"Completed"
+//                return (LocalizedText.incomplete.localized(),MeiColor.yellow)//"Completed"
 //            case OrderStatus.uncompleteClosed.rawValue:
-//                return (LocalizedText.in_complete_closed.localized(),MeiColor.yellow)//"In Complete"
+//                return (LocalizedText.incomplete_closed.localized(),MeiColor.yellow)//"In Complete"
 //            case OrderStatus.supplierCompleted.rawValue:
 //                return (LocalizedText.supplier_completed.localized(),MeiColor.yellow)//"Supplier Completed"
 //            case OrderStatus.userCompleted.rawValue:

@@ -7,19 +7,6 @@
 
 import SwiftUI
 
-
-struct ReviewsViewT: View {
-    
-    @Environment(\.dismiss) var dismiss
-    @StateObject private var viewModel = ReviewsViewModel()
-    @State var isCustomerReviews: Bool = false
-    @Binding var supplierID: Int
-    
-    var body: some View {
-        Text("test case")
-    }
-}
-
 struct ReviewsView: View {
     //MARK: Property
     @Environment(\.dismiss) var dismiss

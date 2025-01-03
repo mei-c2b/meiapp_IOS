@@ -284,48 +284,48 @@ struct PaymentView: View {
     }
     
     
-    var testvier: some View {
-        NavigationView {
-                   VStack {
-                       if iapManager.products.isEmpty {
-                           Text("Loading products...")
-                               .onAppear {
-                                   iapManager.fetchProducts()
-                                   SKPaymentQueue.default().add(iapManager) // Add observer
-                               }
-                       } else {
-                           List(iapManager.products, id: \.productIdentifier) { product in
-                               VStack(alignment: .leading) {
-                                   Text(product.localizedTitle)
-                                       .font(.headline)
-                                   Text(product.localizedDescription)
-                                       .font(.subheadline)
-                                   Button("Buy for \(product.priceLocale.currencySymbol ?? "$")\(product.price)") {
-                                       iapManager.purchaseProduct(product)
-                                   }
-                                   .padding()
-                                   .disabled(iapManager.purchaseInProgress)
-                               }
-                           }
-                       }
-
-                       Button("Restore Purchases") {
-                           iapManager.restorePurchases()
-                       }
-                       .padding()
-                       
-                       Button("fetch Products") {
-                           iapManager.fetchProducts()
-                       }
-                       .padding()
-                   }
-                   .onAppear {
-                       SKPaymentQueue.default().add(iapManager) // Add observer
-                   }
-                   .navigationTitle("In-App Purchases")
-               }
-           
-    }
+//    var testvier: some View {
+//        NavigationView {
+//                   VStack {
+//                       if iapManager.products.isEmpty {
+//                           Text("Loading products...")
+//                               .onAppear {
+//                                   iapManager.fetchProducts()
+//                                   SKPaymentQueue.default().add(iapManager) // Add observer
+//                               }
+//                       } else {
+//                           List(iapManager.products, id: \.productIdentifier) { product in
+//                               VStack(alignment: .leading) {
+//                                   Text(product.localizedTitle)
+//                                       .font(.headline)
+//                                   Text(product.localizedDescription)
+//                                       .font(.subheadline)
+//                                   Button("Buy for \(product.priceLocale.currencySymbol ?? "$")\(product.price)") {
+//                                       iapManager.purchaseProduct(product)
+//                                   }
+//                                   .padding()
+//                                   .disabled(iapManager.purchaseInProgress)
+//                               }
+//                           }
+//                       }
+//
+//                       Button("Restore Purchases") {
+//                           iapManager.restorePurchases()
+//                       }
+//                       .padding()
+//                       
+//                       Button("fetch Products") {
+//                           iapManager.fetchProducts()
+//                       }
+//                       .padding()
+//                   }
+//                   .onAppear {
+//                       SKPaymentQueue.default().add(iapManager) // Add observer
+//                   }
+//                   .navigationTitle("In-App Purchases")
+//               }
+//           
+//    }
     
     
     func checkActiveSubscription() -> Bool { 

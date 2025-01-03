@@ -121,7 +121,7 @@ struct PersonalDetailView: View {
                                                 frameTitleIcon: CGSize(width: 17, height: 17),
                                                 title: LocalizedText.company_name.localized().uppercased(),
                                                 text: $viewModel.companyName,
-                                                placeholder: LocalizedText.enter_company_name.localized(), focusedField: isCompanyNameFocused
+                                                placeholder: LocalizedText.enter_company_name___.localized(), focusedField: isCompanyNameFocused
                                             )
                                             .id(Field.companyNameField)
                                             //address

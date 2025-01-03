@@ -7,54 +7,6 @@
 
 import SwiftUI
 
-struct erw: View {
-  
-    @State var isActive: Bool = false
-    @StateObject var viewmodel = ServiceSupplierViewModel()
-    @State private var autocompleteAddress: HereLookup?
-    
-    var body: some View {
-        NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress), isActive: $isActive) {
-            EmptyView()
-        }
-        VStack {
-            Text(autocompleteAddress?.title ?? "choose address")
-            Text("choose address")
-            Button(action: {
-                isActive = true
-            }) {
-                Text("HereAddressAutoCompleteView")
-            }
-        }
-    }
-    
-}
-
-
-//struct HereAddressAutoCompleteView: View {
-//    @Environment(\.dismiss) var dismiss
-//    @StateObject private var objHereAddressAutoCompleteViewModel = HereAddressAutoCompleteViewModel()
-//    var onSelect: ((HereLookup) -> Void)?
-//    
-//    var body: some View {
-//        VStack {
-//            Button(action: {
-//                Task {
-//                    // Perform any async tasks here, like network calls
-//                   let ade = HereLookup()
-//                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-//                        onSelect?(ade)
-//                        self.dismiss()
-//                    }
-//                }
-//            }) {
-//                Text("djksnfcjkdsnkjcsdnjklcdsl")
-//            }
-//        }
-//    }
-//    
-//}
-
 struct HereAddressAutoCompleteView: View {
     @Binding var hereAddressLookup: HereLookup?
 //    @Binding var formattedAddress: String?

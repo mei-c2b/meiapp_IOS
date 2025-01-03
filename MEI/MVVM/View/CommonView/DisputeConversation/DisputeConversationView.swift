@@ -574,7 +574,7 @@ struct DisputeConversationView: View {
                         }
                     )
                 }
-                .alert("MEI App", isPresented: $showPhotoPickerOption) {
+                .alert("MEI-App", isPresented: $showPhotoPickerOption) {
                     Button("Photo Library", role: .destructive) {
                         self.showPhotoLibrary = true
                     }

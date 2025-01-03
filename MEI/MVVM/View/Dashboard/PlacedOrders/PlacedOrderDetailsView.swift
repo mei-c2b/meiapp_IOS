@@ -491,7 +491,7 @@ struct PlacedOrderDetailsView: View {
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.black)
 //                Text((order.item_unit == UnityMeasure.quantity.text) ? "\(LocalizedText.qty.localized()): \(order.quantity)" : "\(LocalizedText.service_time.localized()): \("\(order.hours):\(order.minutes)".formattedServiceTime) ") //in figma UI formate
-                Text((order.item_unit == UnityMeasure.quantity.text) ? "\(LocalizedText.ordered_quantity_colon.localized()) \(order.quantity)" : "\(LocalizedText.service_time.localized()): \(order.hours):\(order.minutes) \(LocalizedText.hourly.localized())") // android app formate
+                Text((order.item_unit == UnityMeasure.quantity.text) ? "\(LocalizedText.ordered_quantity_colon.localized()) \(order.quantity)" : "\(LocalizedText.service_time_colon.localized()) \(order.hours):\(order.minutes) \(LocalizedText.hourly.localized())") // android app formate
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
             }
@@ -801,7 +801,7 @@ struct PlacedOrderDetailsView: View {
 //        case 5:
 //            print("Supplier: add review to customer")
 //        case 6:
-//            self.demoOrderStatusString = LocalizedText.in_complete.localized()
+//            self.demoOrderStatusString = LocalizedText.incomplete.localized()
 //            self.demoOrderStatusColor = MeiColor.yellow
 //        case 7:
 //            self.demoOrderStatusString = LocalizedText.in_dispute.localized()
@@ -827,29 +827,29 @@ struct PlacedOrderDetailsView: View {
         })
     }
     
-    var testStripePaymeny: some View {
-        VStack {
-                   Text("Payment Example")
-                       .font(.largeTitle)
-                       .padding()
-
-                   Button("Pay Now") {
-                       // Step 1: Fetch client secret from your backend
-                       fetchClientSecret()
-                   }
-                   .padding()
-                   .disabled(paymentSheet != nil)
-
-                   if isPaymentComplete {
-                       Text("Payment Successful!")
-                           .foregroundColor(.green)
-                   }
-               }
-               .onAppear {
-                   // Stripe initialization
-                   StripeAPI.defaultPublishableKey = Constant.StripePublishingKey
-               }
-    }
+//    var testStripePaymeny: some View {
+//        VStack {
+//                   Text("Payment Example")
+//                       .font(.largeTitle)
+//                       .padding()
+//
+//                   Button("Pay Now") {
+//                       // Step 1: Fetch client secret from your backend
+//                       fetchClientSecret()
+//                   }
+//                   .padding()
+//                   .disabled(paymentSheet != nil)
+//
+//                   if isPaymentComplete {
+//                       Text("Payment Successful!")
+//                           .foregroundColor(.green)
+//                   }
+//               }
+//               .onAppear {
+//                   // Stripe initialization
+//                   StripeAPI.defaultPublishableKey = Constant.StripePublishingKey
+//               }
+//    }
 //
     func fetchClientSecret() {
 

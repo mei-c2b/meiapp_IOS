@@ -54,6 +54,7 @@ class SettingsViewModel: ObservableObject {
             failure: { error in
                 print(error)
                 DispatchQueue.main.async {
+                    self.isLoading = false
                     self.errorMessage = error
                 }
                 compilation(false, error)
@@ -86,6 +87,7 @@ class SettingsViewModel: ObservableObject {
                 print(error)
                 DispatchQueue.main.async {
                     self.errorMessage = error
+                    self.isLoading = false
                 }
                 compilation(false, error)
             }
@@ -123,6 +125,7 @@ class SettingsViewModel: ObservableObject {
                 print(error)
                 DispatchQueue.main.async {
                     self.errorMessage = error
+                    self.isLoading = false
                     self.showAlert = true
                 }
                 compilation(false)
@@ -147,6 +150,7 @@ class SettingsViewModel: ObservableObject {
                 print(error)
                 DispatchQueue.main.async {
                     self.errorMessage = error
+                    self.isLoading = false
                     self.showAlert = true
                     compilation(false)
                 }

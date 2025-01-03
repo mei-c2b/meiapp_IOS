@@ -24,6 +24,9 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let complete closed = "Complete Closed"
+    static let unit_of_measure = "Unit of Measure"
+    static let unit_of_selling = "Unit of selling"
     static let the_location_permission_is_disabled_Do_you_want_to_enable_it = "The location permission is disabled. Do you want to enable it?"
     static let not_identified = "Not Identified"
     static let invalid_schedule_range = "Invalid schedule range"
@@ -44,7 +47,10 @@ struct LocalizedText {
     static let please_allow_access_to_camera_and_photo_library = "Please allow access to camera and photo library"
     static let session_expired_please_login = "Session expired. Please logIn"
     static let please_enable_location_permissions_Allow_the_app_to_use_your_location_or_manually_select_a_location = "Please enable location permissions. Allow the app to use your location, or manually select a location"
+    static let not_available = "Not Available"
+    static let order_status_updated = "Order status updated"
     static let success = "Success"
+    static let off = "Off"
     static let app_name = "MEI-App"
     
     static let manage_your_subscription = "Manage your subscription"
@@ -68,7 +74,6 @@ struct LocalizedText {
     static let supplier_completed2 = "Supplier - Completed"
     static let customer_completed2 = "Customer - Completed"
     static let incomplete_closed = "Incomplete - Closed"
-    static let incomplete = "Incomplete"
     static let offline = "Offline"
     static let online = "Online"
     static let ordered_quantity_colon = "Ordered Quantity:"
@@ -77,7 +82,7 @@ struct LocalizedText {
     static let subscription = "Subscription"
     static let search_by_location = "Search by location"
     static let allow_the_app_to_use_your_position_or_choose_a_location_from_the_location_icon_above = "Allow the app to use your position or choose a location from the location icon above"
-    static let unavailabel = "Unavailabel"
+    static let unavailable = "Unavailable"
     static let login_required = "Login required"
     static let payment_mode_colon = "Payment Mode:"
     static let male = "Male"
@@ -86,7 +91,7 @@ struct LocalizedText {
     static let quantity = "Quantity"
     static let enter_quantity___ = "Enter Quantity..."
     static let select_date___ = "Select Date..."
-    static let order_number___ = "Order Number..."
+    static let order_number___ = "Order Number..." // not found
     static let my_portfolio = "My Portfolio"
     static let documents_approved = "Documents Approved"
     static let incomplete_document_approval = "Incomplete Document Approval" 
@@ -94,10 +99,10 @@ struct LocalizedText {
     static let delete_item = "Delete Item"
     static let update_item = "Update Item"
     static let not_availabel = "Not Availabel"
-    static let day_off = "Day Off"
-    static let select_a_date = "Select a Date"
+//    static let day_off = "Day Off"
+//    static let select_a_date = "Select a Date"
     static let complete_closed = "Complete - Closed"
-    static let in_complete_closed = "In Complete Closed"
+//    static let in_complete_closed = "In Complete Closed" 
     static let supplier_completed = "Supplier Completed"
     static let customer_completed = "Customer Completed"
     
@@ -203,7 +208,7 @@ struct LocalizedText {
     static let next = "Next"
     static let add_item = "Add Item"
     static let notification = "Notification"
-    static let connected = "connected"
+//    static let connected = "connected"
     static let not = "not"
     static let toTheInternet = "We're %@ to the Internet."
     static let english = "English"
@@ -226,7 +231,7 @@ struct LocalizedText {
     static let selectAppLanguageSubTitle = "Select the language of your app from\nthe list below." //dublicate
     static let loginExistingAccount = "Login to your existing account"
     static let enterEmailAddress___ = "Enter Email Address…"
-    static let enterPassword = "Enter Password"
+//    static let enterPassword = "Enter Password"
     static let password = "Password"
     static let dontHaveAccount = "Don’t have an account? Sign up now."
     static let get_anything_done = "Get Anything Done"
@@ -248,7 +253,6 @@ struct LocalizedText {
     static let fill_your_personal_details = "Fill your personal details"
     static let enter_first_name = "Enter First Name..."
     static let enter_last_name = "Enter Last Name..."
-    static let enter_company_name = "Enter Company Name..."
     static let select_address = "Select Address..."
     static let enter_apartment_zone = "Enter Apartment/Zone..."
     static let enter_directions = "Enter Directions..."
@@ -314,7 +318,7 @@ struct LocalizedText {
     static let about = "About"
     static let availability = "Availability"
     static let see_all = "See All"
-    static let my_reviews = "My Reviews"
+    static let my_reviews = "My Reviews" // not found
     static let reviews_as_customer = "Reviews as Customer"
     static let reviews_as_supplier = "Reviews as Supplier"
     
@@ -343,7 +347,7 @@ struct LocalizedText {
     
     
     static let enter_password___ = "Enter Password…"
-    static let payment = "Payment"
+//    static let payment = "Payment"
     static let proceed = "Proceed"
     static let form_your_schedule = "Form your Schedule"
     static let work_in_the_time_slots_that_are_most_convenient_for_you = "Work in the time slots that are most convenient for you"
@@ -367,7 +371,7 @@ struct LocalizedText {
     static let delete_your_account = "Delete your account"
     static let update = "Update"
     static let bank_details = "Bank Details"
-    static let is_Verified = "isVerified"
+//    static let is_Verified = "isVerified"
     static let range = "Range"
     static let km = "Km"
     static let filter = "Filter"
@@ -380,14 +384,14 @@ struct LocalizedText {
     static let what_are_you_looking_for = "What are you looking for?"
     static let minutes = "Minutes"
     static let hours = "Hours"
-    static let hrs = "Hrs"
-    static let mins = "Mins"
-    static let qty = "Qty"
+//    static let hrs = "Hrs"
+//    static let mins = "Mins"
+//    static let qty = "Qty"
     static let qty_colon = "Qty:"
     static let hourly = "Hourly"
     static let delivery_at_your_address = "Delivery at your address"
     static let date_time = "Date/Time"
-    static let an_additional_delivery_fee_may_be_charged_later_by_the_supplier = "An additional delivery fee may be charged later by the supplier."
+    static let an_additional_delivery_fee_may_be_charged_later_by_the_supplier = "An additional delivery fee may be charged later by the supplier." // not found
     static let please_choose_the_services_and_or_products_you_want = "Please choose the services and/or products you want."
     static let select_what_you_need = "Select what you need"
     static let no = "No"
@@ -406,12 +410,12 @@ struct LocalizedText {
     static let your_review = "Your Review"
     static let access_waits_before_logging_in = "Access waits before\nlogging in"
     static let order_details = "Order Details"
-    static let email_address = "Email Address"
+//    static let email_address = "Email Address"
     static let booking_address = "Booking Address"
     static let order_date = "Order Date"
     static let order_date_colon = "Order Date:"
-    static let service_time = "Service Time"
-    static let order_summary = "Order Summary"
+//    static let service_time = "Service Time"
+//    static let order_summary = "Order Summary"
     static let order_summary_ = "Order Summary:"
 //    static let delivery = "Delivery"
     static let delivery_colon = "Delivery:"
@@ -436,14 +440,14 @@ struct LocalizedText {
     static let review_posted = "Review Posted"
     static let rejected = "Rejected"
     static let delivery_is_not_required_for_this_order = "Delivery is not required for this order"
-    static let total = "Total"
+//    static let total = "Total"
     static let order_not_completed = "Order Not Completed"
     static let raise_dispute = "Raise Dispute"
     static let dispute = "Dispute"
     static let disputes = "Disputes"
     static let supplier_name = "Supplier Name"
     static let pay_online = "Pay online"
-    static let in_complete = "Incomplete"
+    static let incomplete = "Incomplete"
     static let in_dispute = "In Dispute"
     static let are_you_sure_you_want_to_raise_the_dispute_ = "Are you sure you want to raise\nthe dispute?"
     static let submit = "Submit"
@@ -463,7 +467,7 @@ struct LocalizedText {
     static let logout_account = "Logout Account"
     static let are_you_sure_you_want_to_logout_ = "Are you sure you want to logout?"
     static let are_you_sure_you_want_to_delete_your_account__All_of_your_data_will_be_permanently_deleted_ = "Are you sure you want to delete your account? All of your data will be permanently deleted."
-    static let delete = "Delete"
+    static let delete = "Delete" //not found
     static let documents_approval_pending = "Documents Approval pending"
     static let distance = "Distance"
 }
@@ -473,16 +477,16 @@ struct LocalizedAlertText {
     static let please_enter_select_the_unit_of_selling = "Please select the unit of selling"
     static let please_select_your_document_type = "Please select your document type"
     static let please_enter_your_document_number = "Please enter your document number"
-    static let please_upload_your_document = "Please upload your document"
+    static let please_upload_your_document = "Please upload your document" // not found
     static let please_enter_your_organization_doc_number = "Please enter your organization doc number"
     static let please_upload_your_organization_document = "Please upload your organization document"
-    static let please_select_your_organization = "Please select your organization"
+//    static let please_select_your_organization = "Please select your organization"
     static let add_something_about_you_and_your_experience = "Add something about you and your experience"
     static let please_enter_the_quantity = "Please enter the quantity"
     static let please_select_category = "Please Select Category"
     static let please_select_subcategory = "Please Select SubCategory"
-    static let please_add_category_plus_icon_on_tapped = "Pease add category plus icon on tapped"
-    static let subCategory_have_no_items_select_other_category = "SubCategory have no items select other category"
+//    static let please_add_category_plus_icon_on_tapped = "Pease add category plus icon on tapped"
+    static let subCategory_have_no_items_select_other_category = "SubCategory have no items select other category" // not founded in translation file
     static let please_enter_select_the_unit_of_measure = "Please select the unit of measure"
     static let please_enter_the_item_name = "Please enter the item name"
     static let please_enter_the_price = "Please enter the price"
@@ -509,7 +513,7 @@ struct LocalizedAlertText {
     static let please_enter_your_company_name = "Please enter your company name"
     static let please_select_your_address = "Please select your address"
     static let please_enter_your_apartmentzone_name = "Please enter your Apartment/Zone"
-    static let please_enter_your_additional_direction = "Please enter your additional direction"
+    static let please_enter_your_additional_direction = "Please enter your additional direction" // not found
     static let please_enter_your_city_name = "Please enter your city"
     
     // NOT IN USE
@@ -931,10 +935,10 @@ func convertToOrderStatus(_ localizedString: String) -> OrderStatus? {
         return .confirmed
     case LocalizedText.complete_closed.localized():
         return .completeClosed
-    case LocalizedText.in_complete.localized():
+    case LocalizedText.incomplete.localized():
         return .uncomplete
-    case LocalizedText.in_complete_closed.localized():
-        return .uncompleteClosed 
+    case LocalizedText.incomplete_closed.localized():
+        return .uncompleteClosed
     case LocalizedText.incomplete_closed.localized():
         return .uncompleteClosed
     case LocalizedText.supplier_completed.localized():

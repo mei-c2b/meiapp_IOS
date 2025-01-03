@@ -112,13 +112,22 @@ public class APIManager {
 //            if responseUTF == ApiErrors.invalidToken.rawValue {
 //                failure(responseUTF)
 //            } else {
-                
-                switch response.result {
-                case .success:
-                    success(response)
-                case let .failure(error):
-                    failure(error.localizedDescription)
-                }
+                   if response.response?.statusCode == 401 {
+                       var failureMsg = "Token has been expired"
+                       if let data = response.data {
+                           if let msg = String(data: data, encoding: .utf8) {
+                               failureMsg = msg
+                           }
+                       }
+                       failure(failureMsg)
+                   } else {
+                       switch response.result {
+                       case .success:
+                           success(response)
+                       case let .failure(error):
+                           failure(error.localizedDescription)
+                       }
+                   }
 //            }
         }
     }
@@ -138,13 +147,22 @@ public class APIManager {
         AF.request(url, method: .put, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
         .responseJSON { response in
             print("Put Api response: \(response)")
-
-          switch response.result {
-          case .success:
-            success(response)
-          case let .failure(error):
-            failure(error.localizedDescription)
-          }
+            if response.response?.statusCode == 401 {
+                var failureMsg = "Token has been expired"
+                if let data = response.data {
+                    if let msg = String(data: data, encoding: .utf8) {
+                        failureMsg = msg
+                    }
+                }
+                failure(failureMsg)
+            } else {
+                switch response.result {
+                case .success:
+                    success(response)
+                case let .failure(error):
+                    failure(error.localizedDescription)
+                }
+            }
         }
     }
     

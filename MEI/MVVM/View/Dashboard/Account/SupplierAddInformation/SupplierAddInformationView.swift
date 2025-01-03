@@ -199,7 +199,7 @@ struct SupplierAddInformationView: View {
                             .sheet(isPresented: $showCamera) {
                                 ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.image)
                             }
-                            .alert("MEI App", isPresented: $showPhotoPickerOption) {
+                            .alert("MEI-App", isPresented: $showPhotoPickerOption) {
                                 Button("Photo Library", role: .destructive) {
                                     self.showPhotoLibrary = true
                                 }

@@ -545,7 +545,7 @@ struct AccountView: View {
                 if availability.day_on == false {
 //                    Text(LocalizedText.day_off.localized()) // before use message
                     HStack {
-                        Text(LocalizedText.unavailabel.localized())
+                        Text(LocalizedText.unavailable.localized())
                             .font(MeiFontMontserrat.medium(size: 13.0))
                             .foregroundColor(MeiColor.gray)
                         Spacer()

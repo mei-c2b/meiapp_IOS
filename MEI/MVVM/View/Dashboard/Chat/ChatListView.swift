@@ -40,6 +40,9 @@ struct ChatListView: View {
                 }
                 chatHeaderView
                 chatsList
+                    .alert(isPresented: $viewModel.showAlert) {
+                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                    }
             }
         }
         // .environment(\.colorScheme, .dark)

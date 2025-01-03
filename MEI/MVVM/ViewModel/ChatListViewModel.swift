@@ -14,6 +14,7 @@ class ChatListViewModel: ObservableObject {
     @Published var searchText: String = ""
     @Published var errorMessage: String?
     @Published var isLoading: Bool = false
+    @Published var showAlert: Bool = false
     @Published var selectedChat: ChatList?
     
     func fetchChats(compilation: @escaping (_ status: Bool)  -> Void) {
@@ -26,15 +27,18 @@ class ChatListViewModel: ObservableObject {
                     if response?.statusCode == 200 {
                         self?.actualChats = response?.data ?? []
                         self?.chats = response?.data ?? []
+                    } else {
+                        self?.showAlert = true
                     }
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
             } failure: { error in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
+                    self?.showAlert = true
                     self?.errorMessage = error
+                    compilation(false)
                 }
-                compilation(false)
             }
         }
     }
