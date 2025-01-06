@@ -120,7 +120,7 @@ struct DavDatePickerView: View {
 //                        self.finalSelectedDateString = formatDate(newSelectedDate)
 //                        self.showDatePicker = false
 //                    }) {
-//                        Text("Ok")
+//                        Text(LocalizedText.ok.localized())
 //                            .fontWeight(.medium)
 ////                            .font(Font.custom(Font.montserrat, size: 16.0))
 //                            .foregroundStyle(Color.white)

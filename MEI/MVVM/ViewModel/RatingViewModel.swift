@@ -19,11 +19,11 @@ class RatingViewModel: ObservableObject {
         var status = false
         
         if rating == 0.0 {
-            errorMessage = "some rating required"
+            errorMessage = LocalizedText.please_select_rating.localized()
         } else if textReview.isEmpty {
-            errorMessage = "please add your review"
+            errorMessage = LocalizedText.please_add_your_review.localized()
         } else if textReview.removeWhitespaces().isEmpty {
-            errorMessage = "please add some word"
+            errorMessage = LocalizedText.please_add_your_review.localized()
         } else {
             status = true
         }

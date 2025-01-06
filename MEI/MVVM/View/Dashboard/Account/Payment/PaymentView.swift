@@ -17,7 +17,7 @@ struct PaymentView: View {
     @State var selectedProduct: SKProduct?
 //    @State var isActiveDashboardView: Bool = false
     @StateObject private var iapManager = IAPManager()
-    @State var currencySymbol = "N/A"
+    @State var currencySymbol = LocalizedText.n_a.localized()
     @State private var isUpdateTransaction: Bool = false
     @State private var failedWithError: Bool = false
     
@@ -145,7 +145,7 @@ struct PaymentView: View {
                                     .font(MeiFontMontserrat.medium(size: 16))
                                     .foregroundColor(MeiColor.black)
                                 Text("\(product.price)")
-                                //                                Text("\(product.localizedPrice ?? "N/A")")
+                                //                                Text("\(product.localizedPrice ?? LocalizedText.n_a.localized())")
                                     .font(MeiFontMontserrat.bold(size: 20))
                                     .foregroundColor(MeiColor.black)
                                     .frame(maxWidth: .infinity, alignment: .leading)

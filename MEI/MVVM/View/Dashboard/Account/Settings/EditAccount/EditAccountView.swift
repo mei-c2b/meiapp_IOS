@@ -21,9 +21,9 @@ struct EditAccountView: View {
     @State private var isDismiss = false
     
     @State var genderOption = [
-        "Male".localized(),
-        "Female".localized(),
-        "Non identified".localized()
+        LocalizedText.male.localized(),
+        LocalizedText.female.localized(),
+        LocalizedText.not_identified.localized()
        ]
     
     //photo picker property

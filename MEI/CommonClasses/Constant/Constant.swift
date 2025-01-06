@@ -24,34 +24,41 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
-    static let complete closed = "Complete Closed"
-    static let unit_of_measure = "Unit of Measure"
-    static let unit_of_selling = "Unit of selling"
-    static let the_location_permission_is_disabled_Do_you_want_to_enable_it = "The location permission is disabled. Do you want to enable it?"
-    static let not_identified = "Not Identified"
-    static let invalid_schedule_range = "Invalid schedule range"
-    static let schedule_day_is_full = "Schedule day is full"
-    static let please_select_the_expected_delivery_time_for_your_order = "Please select the expected delivery time for your order."
-    static let please_enter_the_time_quantity_for_the_selected_items = "Please enter the time/quantity for the selected item(s)"
-    static let please_select_the_booking_address = "Please select the booking address"
     static let your_order = "Your order"
     static let has_been_placed = "has been placed."
-    static let n_a = "N/A"
-    static let service_time_colon = "Service Time:"
-    static let something_went_wrong = "Something went wrong"
-    static let please_select_rating = "Please select rating"
-    static let please_add_your_review = "Please add your review"
-    static let the_selected_date_and_time_must_be_in_the_future = "The selected date and time must be in the future."
     static let country = "Country"
     static let enter_country = "Enter Country"
-    static let please_allow_access_to_camera_and_photo_library = "Please allow access to camera and photo library"
-    static let session_expired_please_login = "Session expired. Please logIn"
-    static let please_enable_location_permissions_Allow_the_app_to_use_your_location_or_manually_select_a_location = "Please enable location permissions. Allow the app to use your location, or manually select a location"
+    static let please_select_the_expected_delivery_time_for_your_order = "Please select the expected delivery time for your order."
+    static let invalid_schedule_range = "Invalid schedule range"
+    static let schedule_day_is_full = "Schedule day is full"
+    static let the_selected_date_and_time_must_be_in_the_future = "The selected date and time must be in the future."
+    static let please_select_the_booking_address = "Please select the booking address"
     static let not_available = "Not Available"
     static let order_status_updated = "Order status updated"
+    
+
+    
+    static let the_location_permission_is_disabled_Do_you_want_to_enable_it = "The location permission is disabled. Do you want to enable it?"
+    static let please_enable_location_permissions_Allow_the_app_to_use_your_location_or_manually_select_a_location = "Please enable location permissions. Allow the app to use your location, or manually select a location"
+    static let please_allow_access_to_camera_and_photo_library = "Please allow access to camera and photo library"
+    
+  
+
     static let success = "Success"
     static let off = "Off"
     static let app_name = "MEI-App"
+    
+    // -- start
+    static let please_add_your_review = "Please add your review"
+    static let n_a = "N/A"
+    static let service_time_colon = "Service Time:"
+    static let unit_of_measure = "Unit of Measure"
+    static let unit_of_selling = "Unit of selling"
+    static let not_identified = "Not Identified"
+    static let please_select_rating = "Please select rating"
+    static let something_went_wrong = "Something went wrong"
+    static let session_expired_please_login = "Session expired. Please logIn"
+    //-- end
     
     static let manage_your_subscription = "Manage your subscription"
     static let action_required = "Action Required"
@@ -59,7 +66,7 @@ struct LocalizedText {
     static let supplier_approval_rejected = "Supplier Approval rejected"
     static let supplier_approval_pending = "Supplier Approval pending"
     static let approved = "Approved"
-    static let unity_of_selling = "Unity of Selling"
+//    static let unity_of_selling = "Unity of Selling"
     static let closed = "Closed"
     static let by_colon = "By:"
     static let please_select_a_reason_for_the_dispute = "Please select a reason for the dispute"
@@ -341,7 +348,7 @@ struct LocalizedText {
     static let enter_service___ = "Enter Service..."
     static let category = "Category"
     static let sub_category = "Sub Category"
-    static let unity_of_measure = "Unity of Measure"
+//    static let unity_of_measure = "Unity of Measure"
     static let price = "Price"
     static let enter_price___ = "Enter Price..."
     
@@ -499,6 +506,7 @@ struct LocalizedAlertText {
     static let please_select_the_booking_date = "Please select the booking date"
     
     //----
+    static let please_enter_the_time_quantity_for_the_selected_items = "Please enter the time/quantity for the selected item(s)"
     static let please_select_your_nationality = "Please select your nationality"
     static let please_upload_your_national_id = "Please upload your National ID"
     static let please_select_your_gender = "Please select your gender"

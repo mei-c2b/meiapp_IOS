@@ -163,6 +163,12 @@ struct AccountView: View {
                         }
                     }
                 }
+                .onReceive(NotificationCenter.default.publisher(for: Notification.Name.taskOpenLoginView)) { notification in
+                    if let status = notification.object as? Bool {
+                        print("received taskOpenLoginView")
+                        openLoginView()
+                    }
+                }
                 .overlay {
                     if showingCategorySubcategoryDetail == true {
                         CategorySubCategoryPopView(data: moreDataStringArray) {
@@ -829,6 +835,13 @@ struct AccountView: View {
                     .stroke(MeiColor.lightGray, lineWidth: 1)
                 )
         }
+    }
+    
+    private func openLoginView() {
+        APIManager.shared.cancelAllRequests()
+        AppData.shared.unAuthorizedUser = true
+        Prefs.resetDefaults()
+        appRootManager.currentRoot = .authentication
     }
     
     //MARK: Action

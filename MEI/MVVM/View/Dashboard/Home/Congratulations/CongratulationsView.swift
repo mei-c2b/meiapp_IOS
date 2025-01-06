@@ -63,6 +63,7 @@ struct CongratulationsView: View {
         //navigate to
         print("action done button")
 //        self.isActiveDashboardView = true
+        APIManager.shared.cancelAllRequests()
         if  appRootManager.currentRoot == .showDashboard {
             appRootManager.currentRoot = .dashboard
         } else {

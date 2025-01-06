@@ -11,7 +11,7 @@ import SwiftUI
 struct DropServiceAddressView: View {
     @StateObject private var viewModel = BookingViewModel()
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var sharedData : SharedData
+//    @EnvironmentObject var sharedData : AppData
     @State private var apartmentZoneNumber: String = ""
     @State private var additionalDirections: String = ""
     @State private var city: String = ""

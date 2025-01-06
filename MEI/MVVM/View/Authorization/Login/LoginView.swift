@@ -68,8 +68,8 @@ struct LoginView: View {
                             //TopView : skip button view
                             HStack(content: {
                                 Spacer()
-                                //                            Text(LocalizedText.skip.localized())
-                                Text("Skip".localized())
+                                Text(LocalizedText.skip.localized())
+//                                Text("Skip".localized())
                                     .font(MeiFontMontserrat.medium(size: 16.0))
                                 Image(.iconSkip)
                                     .resizable()
@@ -83,16 +83,16 @@ struct LoginView: View {
                             Spacer()
                                 .frame(height: 66.0)
                             //LoginView : title and subtitle
-                            //                        Text(LocalizedText.login.localized())
-                            Text("Login".localized())
+                            Text(LocalizedText.login.localized())
+//                            Text("Login".localized())
                                 .font(MeiFontMontserrat.extraBold(size: 22))
                                 .multilineTextAlignment(.center)
                                 .padding(.horizontal, 30.0)
                             Spacer().frame(height: 6.0)
                             TitleUnderlineView()
                             Spacer().frame(height: 15.0)
-                            //                        Text(LocalizedText.loginExistingAccount.localized())
-                            Text("Login to your existing account".localized())
+                            Text(LocalizedText.loginExistingAccount.localized())
+//                            Text("Login to your existing account".localized())
                                 .font(MeiFontMontserrat.medium(size: 15.0))
                                 .foregroundColor(MeiColor.gray)
                                 .multilineTextAlignment(.center)
@@ -201,8 +201,8 @@ struct LoginView: View {
                                     Button {
                                         actionForgotPasswordButton()
                                     } label: {
-                                        //                                    Text(LocalizedText.forgotPassword_.localized())
-                                        Text("Forgot Password?".localized())
+                                        Text(LocalizedText.forgotPassword_.localized())
+//                                        Text("Forgot Password?".localized())
                                             .font(MeiFontMontserrat.medium(size: 13.0))
                                             .foregroundColor(MeiColor.red)
                                     }
@@ -224,8 +224,8 @@ struct LoginView: View {
                                 Button {
                                     actionLoginButton()
                                 } label: {
-                                    //                                Text(LocalizedText.login.localized().uppercased())
-                                    Text("Login".localized().uppercased())
+                                    Text(LocalizedText.login.localized().uppercased())
+//                                    Text("Login".localized().uppercased())
                                         .font(MeiFontMontserrat.extraBold(size: 16.0))
                                         .foregroundColor(MeiColor.white)
                                         .frame(maxWidth: .infinity)
@@ -237,8 +237,8 @@ struct LoginView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 7.0))
                                 .alert(isPresented: $showingAlert) {
                                     Alert(title:
-                                            //                                        Text(LocalizedText.alert.localized().capitalized),
-                                          Text("alert".localized().capitalized),
+                                            Text(LocalizedText.alert.localized().capitalized),
+//                                          Text("alert".localized().capitalized),
                                           message: Text(alertMessage ?? ""),
                                           dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
                                         
@@ -252,6 +252,10 @@ struct LoginView: View {
                     }
                     .onAppear{
                         scrollViewProxy = reader
+                        if AppData.shared.unAuthorizedUser {
+                            alertMessage = LocalizedText.session_expired_please_login.localized()
+                            showingAlert = true
+                        }
                     }
                 }
             }
@@ -266,16 +270,16 @@ struct LoginView: View {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
 //            focusedField = .emailField
-//            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
-            alertMessage = "Please enter your email address".localized()
+            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
+//            alertMessage = "Please enter your email address".localized()
         } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
 //            focusedField = .emailField
-//            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
-            alertMessage = "Please check your email address".localized()
+            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
+//            alertMessage = "Please check your email address".localized()
         } else if viewModel.password.isEmpty {
 //            focusedField = .passwordField
-//            alertMessage = LocalizedAlertText.please_enter_your_password.localized()
-            alertMessage = "Please enter your password".localized()
+            alertMessage = LocalizedAlertText.please_enter_your_password.localized()
+//            alertMessage = "Please enter your password".localized()
 //        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
         } else if (viewModel.password.count <= 7) {
 //            focusedField = .passwordField

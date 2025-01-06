@@ -21,6 +21,7 @@ class ChooseServiceViewModel: ObservableObject {
     private var page: Int = 0
     private var total : Int = 0
     private var loadMoreData : Bool = false
+    private var totalSelectedItem : Int = 0
    
     // MARK: - Properties for cancellation of async tasks (if needed)
        private var cancellables = Set<AnyCancellable>() // If you are using Combine
@@ -156,7 +157,11 @@ class ChooseServiceViewModel: ObservableObject {
 //            errorMessage = "suppler id is required"
 //        } else 
         if chooseService.totalPrice == 0.0 {
-            errorMessage = LocalizedAlertText.please_select_at_least_one_item_before_proceeding.localized()
+            if totalSelectedItem > 0 {
+                errorMessage = LocalizedAlertText.please_enter_the_time_quantity_for_the_selected_items.localized()
+            } else {
+                errorMessage = LocalizedAlertText.please_select_at_least_one_item_before_proceeding.localized()
+            }
 //        } else if chooseService.totalPrice < minimumPrice { // not in use discussion with abhishek soni
 //            errorMessage = "minimum price \(minimumPrice) required"
         } else if isDeliveryAtYourAddress == true && selectedServiceDate == nil {
@@ -172,8 +177,10 @@ class ChooseServiceViewModel: ObservableObject {
         chooseService.totalPrice = 0.0
         var bookingItems: [BookingItem] = []
         var totalPrice: Double = 0.0
+        totalSelectedItem = 0
         for i in 0..<services.count {
             if services[i].isSelected {
+                totalSelectedItem += 1
                 if services[i].selectedQuantity > 0 {
                     let servicePrice : Double = (services[i].item_price! * Double(services[i].selectedQuantity))
                     let item = BookingItem(supplierItemID: services[i].id!, itemPrice: servicePrice, itemUnit: services[i].item_unit!, quantity: services[i].selectedQuantity, hours: services[i].hours, minutes: services[i].mintues) //services[i].item_price!

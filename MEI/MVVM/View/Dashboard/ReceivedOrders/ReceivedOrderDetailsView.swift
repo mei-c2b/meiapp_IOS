@@ -542,7 +542,7 @@ struct ReceivedOrderDetailsView: View {
             Text(LocalizedText.add_information_colon.localized())
                 .font(MeiFontMontserrat.bold(size: 15))
                 .foregroundColor(MeiColor.black)
-            Text(viewModel.orderDetails.booking_additional_information.isEmpty ? "N/A" : viewModel.orderDetails.booking_additional_information)
+            Text(viewModel.orderDetails.booking_additional_information.isEmpty ? LocalizedText.n_a.localized() : viewModel.orderDetails.booking_additional_information)
                 .font(MeiFontMontserrat.medium(size: 13))
                 .foregroundColor(MeiColor.gray)
         }
@@ -859,7 +859,7 @@ struct ReceivedOrderDetailsView: View {
                             .frame(width: (((UIScreen.main.bounds.size.width-40)*30)/100), alignment: .leading)
                             .lineLimit(1)
                         Spacer()
-                        Text("\(viewModel.orderDetails.additional_fee_reason.isEmpty ? "N/A" : viewModel.orderDetails.additional_fee_reason)")
+                        Text("\(viewModel.orderDetails.additional_fee_reason.isEmpty ? LocalizedText.n_a.localized() : viewModel.orderDetails.additional_fee_reason)")
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.gray)
                             .multilineTextAlignment(.trailing)

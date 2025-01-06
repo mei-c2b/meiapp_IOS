@@ -7,10 +7,12 @@
 
 import SwiftUI
 
-final class SharedData: ObservableObject {
+final class AppData: ObservableObject {
     
-    static let shared = SharedData()
+    static let shared = AppData()
     
-    @Published var hereSelectedPlace: HereLookup?
-    @Published var dropHereSelectedPlace: HereLookup?
+    private init() {}
+    
+    @Published var unAuthorizedUser: Bool = false
+    @Published var fcmToken: String = ""
 }

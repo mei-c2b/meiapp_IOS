@@ -15,6 +15,10 @@
 		2A084BF82C59069D0037D12B /* CongratulationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF72C59069D0037D12B /* CongratulationsView.swift */; };
 		2A0FBDA82D099FD100A63EB1 /* TomRatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FBDA72D099FD100A63EB1 /* TomRatingView.swift */; };
 		2A0FD7762D06F4520055EA7A /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FD7752D06F4520055EA7A /* SharedData.swift */; };
+		2A123D712D2BDA01002F523C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2A123D702D2BDA00002F523C /* GoogleService-Info.plist */; };
+		2A123D742D2BDD33002F523C /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 2A123D732D2BDD33002F523C /* FirebaseAnalytics */; };
+		2A123D762D2BDD33002F523C /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2A123D752D2BDD33002F523C /* FirebaseCore */; };
+		2A123D782D2BDD33002F523C /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 2A123D772D2BDD33002F523C /* FirebaseMessaging */; };
 		2A1249312CBE37FC001C9A15 /* DropDownMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */; };
 		2A1BEF262CD249CD00DE2657 /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1BEF252CD249CD00DE2657 /* IAPManager.swift */; };
 		2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD52C59F1C000118486 /* RatingView.swift */; };
@@ -253,6 +257,7 @@
 		2A084BF72C59069D0037D12B /* CongratulationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CongratulationsView.swift; sourceTree = "<group>"; };
 		2A0FBDA72D099FD100A63EB1 /* TomRatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TomRatingView.swift; sourceTree = "<group>"; };
 		2A0FD7752D06F4520055EA7A /* SharedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedData.swift; sourceTree = "<group>"; };
+		2A123D702D2BDA00002F523C /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropDownMenu.swift; sourceTree = "<group>"; };
 		2A1BEF252CD249CD00DE2657 /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		2A1E7DD52C59F1C000118486 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
@@ -473,6 +478,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A123D782D2BDD33002F523C /* FirebaseMessaging in Frameworks */,
+				2A123D742D2BDD33002F523C /* FirebaseAnalytics in Frameworks */,
+				2A123D762D2BDD33002F523C /* FirebaseCore in Frameworks */,
 				2A4F4E222C5CA69C001BF261 /* SwiftUITooltip in Frameworks */,
 				2A8578692D087D64006181BC /* MultiSlider in Frameworks */,
 				2AD68D6E2CEF6A9C006EE401 /* StoreKit.framework in Frameworks */,
@@ -1123,6 +1131,7 @@
 				2ADD930D2CCA06FC00DB188B /* Socket */,
 				2AE7ED502C9D3C56004ADE72 /* ApiService */,
 				2A27DF082C36B6FC00BF3006 /* Info.plist */,
+				2A123D702D2BDA00002F523C /* GoogleService-Info.plist */,
 				2AC55AC42C365A4E0066EB0C /* MEIApp.swift */,
 				2AF859582CABBF1000A298E2 /* SceneDelegate.swift */,
 				2AF859512CABB92400A298E2 /* AppDelegate.swift */,
@@ -1477,6 +1486,9 @@
 				2A8578682D087D64006181BC /* MultiSlider */,
 				2A22436C2D0967F2007E2277 /* RangeUISlider */,
 				2A99190D2D117CA2001322A1 /* SocketIO */,
+				2A123D732D2BDD33002F523C /* FirebaseAnalytics */,
+				2A123D752D2BDD33002F523C /* FirebaseCore */,
+				2A123D772D2BDD33002F523C /* FirebaseMessaging */,
 			);
 			productName = MEI;
 			productReference = 2AC55AC12C365A4E0066EB0C /* MEI.app */;
@@ -1566,6 +1578,7 @@
 				2A8578672D087D64006181BC /* XCRemoteSwiftPackageReference "MultiSlider" */,
 				2A22436B2D0967F2007E2277 /* XCRemoteSwiftPackageReference "RangeUISlider" */,
 				2A99190C2D117CA2001322A1 /* XCRemoteSwiftPackageReference "socket" */,
+				2A123D722D2BDD33002F523C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			productRefGroup = 2AC55AC22C365A4E0066EB0C /* Products */;
 			projectDirPath = "";
@@ -1588,6 +1601,7 @@
 				2AC55ACC2C365A4F0066EB0C /* Preview Assets.xcassets in Resources */,
 				2A27DEED2C36982B00BF3006 /* Colors.xcassets in Resources */,
 				2A27DF022C369B1200BF3006 /* Montserrat-Light.ttf in Resources */,
+				2A123D712D2BDA01002F523C /* GoogleService-Info.plist in Resources */,
 				2A4F4E342C5CB102001BF261 /* Main.storyboard in Resources */,
 				2A27DF032C369B1200BF3006 /* Montserrat-Bold.ttf in Resources */,
 				2A27DF042C369B1200BF3006 /* Montserrat-Medium.ttf in Resources */,
@@ -2200,14 +2214,20 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = QFB63YC73L;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MEITests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.MEITests;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.meiapp.c2b;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = MeiDevelopment;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2221,14 +2241,20 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = QFB63YC73L;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MEITests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.MEITests;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.meiapp.c2b;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = MeiDevelopment;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2316,6 +2342,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		2A123D722D2BDD33002F523C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.6.0;
+			};
+		};
 		2A22436B2D0967F2007E2277 /* XCRemoteSwiftPackageReference "RangeUISlider" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/chicio/RangeUISlider.git";
@@ -2367,6 +2401,21 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		2A123D732D2BDD33002F523C /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A123D722D2BDD33002F523C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		2A123D752D2BDD33002F523C /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A123D722D2BDD33002F523C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		2A123D772D2BDD33002F523C /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A123D722D2BDD33002F523C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
 		2A22436C2D0967F2007E2277 /* RangeUISlider */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2A22436B2D0967F2007E2277 /* XCRemoteSwiftPackageReference "RangeUISlider" */;

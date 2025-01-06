@@ -22,7 +22,7 @@ struct CustomAlertView: View {
                         .padding()
                     HStack {
                         Button(action: onDismiss) {
-                            Text("OK")
+                            Text(LocalizedText.ok.localized())
                                 .foregroundColor(.blue)
                                 .padding()
                                 .background(Color.white)

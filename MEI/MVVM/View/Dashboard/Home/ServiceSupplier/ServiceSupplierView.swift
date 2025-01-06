@@ -45,7 +45,7 @@ struct ServiceSupplierView: View {
     @State var address: String?
     @State private var isLoaded: Bool = false
     
-    @EnvironmentObject var sharedData : SharedData
+//    @EnvironmentObject var sharedData : AppData
     
    
     
@@ -118,7 +118,7 @@ struct ServiceSupplierView: View {
                 viewModel.organization = filter.organization
                 viewModel.arrRegion = filter.region
                 
-                print("shared data: \(sharedData.hereSelectedPlace?.title ?? "no address selected")")
+//                print("shared data: \(sharedData.hereSelectedPlace?.title ?? "no address selected")")
 //                if let selectedPlace = sharedData.hereSelectedPlace, isLoaded == true {
 //                    hereSelectedPlace = selectedPlace
                 if let selectedPlace = hereSelectedPlace, isLoaded == true {
@@ -127,7 +127,7 @@ struct ServiceSupplierView: View {
                     viewModel.longitude = selectedPlace.position.lng
                 }
                 if isLoaded == false {
-                    sharedData.hereSelectedPlace = nil
+//                    sharedData.hereSelectedPlace = nil
                     isLoaded = true
                 } 
             }

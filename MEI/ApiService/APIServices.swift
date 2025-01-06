@@ -27,7 +27,8 @@ struct APIServices {
                     success(createLoginResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -66,7 +67,8 @@ struct APIServices {
                     success(createSignupResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -94,7 +96,8 @@ struct APIServices {
                     success(createLanguageResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -115,7 +118,8 @@ struct APIServices {
                     success(createChangeLanguageResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -138,7 +142,8 @@ struct APIServices {
                     success(createForgotPasswordResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -160,7 +165,8 @@ struct APIServices {
                     success(createLogoutResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -182,7 +188,8 @@ struct APIServices {
                     success(createUpdateUserResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -206,7 +213,8 @@ struct APIServices {
                     success(createProfileResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -228,7 +236,8 @@ struct APIServices {
                     success(createUpdateUserResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -247,7 +256,8 @@ struct APIServices {
                     success(createCountriesResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -267,6 +277,7 @@ struct APIServices {
 //                }
 //            } catch {
 //                failure(FailureMessage(error.localizedDescription))
+//    failure(LocalizedText.something_went_wrong.localized())
 //            }
 //        }, failure: { error in
 //            failure(FailureMessage(error))
@@ -285,7 +296,8 @@ struct APIServices {
                     success(createOrganizationsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -304,7 +316,8 @@ struct APIServices {
                     success(createDocumentTypeResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -323,7 +336,8 @@ struct APIServices {
                     success(createPersonalizeInfoResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -342,7 +356,8 @@ struct APIServices {
                     success(createPersonalizeInfoResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -361,7 +376,8 @@ struct APIServices {
                     success(createCategoryResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -380,7 +396,8 @@ struct APIServices {
                     success(createItemsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -398,7 +415,8 @@ struct APIServices {
                     success(createItemsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -417,7 +435,8 @@ struct APIServices {
                     success(createItemIDResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -440,6 +459,7 @@ struct APIServices {
 //                }
 //            } catch {
 //                failure(FailureMessage(error.localizedDescription))
+//    failure(LocalizedText.something_went_wrong.localized())
 //            }
 //        }, failure: { error in
 //            failure(FailureMessage(error))
@@ -462,6 +482,7 @@ struct APIServices {
 //                }
 //            } catch {
 //                failure(FailureMessage(error.localizedDescription))
+//    failure(LocalizedText.something_went_wrong.localized())
 //            }
 //        }, failure: { error in
 //            failure(FailureMessage(error))
@@ -483,7 +504,8 @@ struct APIServices {
                     success(createUpdateItemsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -504,7 +526,8 @@ struct APIServices {
                     success(createDeleteItemsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -522,8 +545,8 @@ struct APIServices {
               success(createItemsResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
-              
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -542,7 +565,8 @@ struct APIServices {
               success(createUserInfoResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -561,7 +585,8 @@ struct APIServices {
               success(createUserInfoResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -579,7 +604,8 @@ struct APIServices {
               success(createItemsResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -600,7 +626,8 @@ struct APIServices {
                     success(createUpdateLanguageResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -621,7 +648,8 @@ struct APIServices {
                     success(createUpdateLanguageResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -644,7 +672,8 @@ struct APIServices {
                     success(createSupplierReviewResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -688,7 +717,8 @@ struct APIServices {
                     success(customizeResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -722,7 +752,8 @@ struct APIServices {
                     success(customizeResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -760,7 +791,8 @@ struct APIServices {
                     success(customizeResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -823,7 +855,8 @@ struct APIServices {
                     success(createSupplierListResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -841,7 +874,8 @@ struct APIServices {
               success(createSupplierInfoResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -860,7 +894,8 @@ struct APIServices {
                     success(createSupplierItemsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -882,7 +917,8 @@ struct APIServices {
                     success(createBookingsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -905,7 +941,8 @@ struct APIServices {
                     success(createGetBookingsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -925,7 +962,8 @@ struct APIServices {
                     success(createBookingResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -946,7 +984,8 @@ struct APIServices {
                     success(createUpdateBookingResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -966,7 +1005,8 @@ struct APIServices {
                     success(createReviewResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -985,7 +1025,8 @@ struct APIServices {
                     success(createOrganizationsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1004,7 +1045,8 @@ struct APIServices {
                     success(createRegoinsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1023,7 +1065,8 @@ struct APIServices {
                     success(createChatListResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1041,7 +1084,8 @@ struct APIServices {
                     success(createChatsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1060,7 +1104,8 @@ struct APIServices {
                     success(createDesputeListResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1079,7 +1124,8 @@ struct APIServices {
                     success(createChatsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1098,7 +1144,8 @@ struct APIServices {
                     success(createDisputeChatsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1118,7 +1165,8 @@ struct APIServices {
                     success(createChatUploadFileResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1137,7 +1185,8 @@ struct APIServices {
                     success(createNationalitiesResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1155,7 +1204,8 @@ struct APIServices {
               success(createItemsResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -1174,7 +1224,8 @@ struct APIServices {
                     success(createBankAccountDetailsResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1194,7 +1245,8 @@ struct APIServices {
                     success(createSupplierSubscriptionResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1213,7 +1265,8 @@ struct APIServices {
               success(createUserDocumentApprovalStatusResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -1232,7 +1285,8 @@ struct APIServices {
               success(createBookingDisputeTyeResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1250,7 +1304,8 @@ struct APIServices {
               success(createRaiseDisputeResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1270,7 +1325,8 @@ struct APIServices {
                     success(createChatUploadFileResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1288,8 +1344,8 @@ struct APIServices {
               success(createMeasurementUnitResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
-              
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -1307,7 +1363,8 @@ struct APIServices {
               success(createUpdateSupplierStripeResponse)
             }
           } catch {
-            failure(FailureMessage(error.localizedDescription))
+//            failure(FailureMessage(error.localizedDescription))
+              failure(LocalizedText.something_went_wrong.localized())
           }
         }, failure: { error in
           failure(FailureMessage(error))
@@ -1406,7 +1463,8 @@ extension APIServices {
                     success(hereAutoCompleteItem)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))
@@ -1423,7 +1481,8 @@ extension APIServices {
                     success(hereLookupResponse)
                 }
             } catch {
-                failure(FailureMessage(error.localizedDescription))
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
             failure(FailureMessage(error))

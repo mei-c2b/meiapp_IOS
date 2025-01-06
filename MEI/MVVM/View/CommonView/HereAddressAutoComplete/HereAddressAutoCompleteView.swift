@@ -11,7 +11,7 @@ struct HereAddressAutoCompleteView: View {
     @Binding var hereAddressLookup: HereLookup?
 //    @Binding var formattedAddress: String?
     @Environment(\.dismiss) var dismiss
-    @EnvironmentObject var sharedData: SharedData
+//    @EnvironmentObject var sharedData: AppData
     @StateObject private var objHereAddressAutoCompleteViewModel = HereAddressAutoCompleteViewModel()
 //    var onSelect: ((HereLookup) -> Void)?
     @FocusState private var isFocused: Bool

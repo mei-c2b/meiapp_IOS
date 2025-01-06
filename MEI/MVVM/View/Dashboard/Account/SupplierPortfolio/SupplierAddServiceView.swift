@@ -317,7 +317,7 @@ struct SupplierAddServiceView: View {
                         .cornerRadius(5.0)
                         
                         //unity_measure
-                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_selling.localized().uppercased(),selectionOption: $viewModel.selectionUnityMeasure, selectedOption: $viewModel.selectedUnityMeasure, tag: $viewModel.selectedUnityMeasureIndex)
+                        TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unit_of_selling.localized().uppercased(),selectionOption: $viewModel.selectionUnityMeasure, selectedOption: $viewModel.selectedUnityMeasure, tag: $viewModel.selectedUnityMeasureIndex)
                             .id(Field.unityMeasureField)
                             .onChange(of: viewModel.selectedUnityMeasureIndex) { newValue in
                                 viewModel.unityMeasureID =  viewModel.selectedUnityMeasureIndex
@@ -369,7 +369,7 @@ struct SupplierAddServiceView: View {
                             .onTapGesture { isQuantityFocused = true; scrollViewProxy?.scrollTo(Field.quantityField)}
                             
                             //quantity measurement unit
-                            TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unity_of_measure.localized().uppercased(),selectionOption: $viewModel.arrMeasurmentUnitsString, selectedOption: $viewModel.selectedMeasurmentUnit, tag: $viewModel.selectedMeasurmentUnitIndex)
+                            TextFieldDropDownView(titleIcon: Image(.iconMeasure),frameTitleIcon: CGSize(width: 18, height: 13),title: LocalizedText.unit_of_measure.localized().uppercased(),selectionOption: $viewModel.arrMeasurmentUnitsString, selectedOption: $viewModel.selectedMeasurmentUnit, tag: $viewModel.selectedMeasurmentUnitIndex)
                                 .id(Field.unityMeasureField)
                                 .onChange(of: viewModel.selectedMeasurmentUnitIndex) { newValue in
                                     if let idx = newValue {

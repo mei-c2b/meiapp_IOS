@@ -12,7 +12,6 @@ public typealias FailureMessage = String
 public class APIManager {
   public static let shared = APIManager()
     
-    
     enum ApiErrors: String {
         case invalidToken = "Invalid token"
         case notAuthenticated = "Not authenticated"
@@ -74,12 +73,23 @@ public class APIManager {
               
         request.responseJSON { response in
                   print("callPostAPI is \(response)")
-        switch response.result {
-        case .success:
-          success(response)
-        case let .failure(error):
-          failure(error.localizedDescription)
-        }
+            if response.response?.statusCode == 401 {
+                self.openLoginView()
+                var failureMsg = "Token has been expired"
+                if let data = response.data {
+                    if let msg = String(data: data, encoding: .utf8) {
+                        failureMsg = msg
+                    }
+                }
+                failure(failureMsg)
+            } else {
+                switch response.result {
+                case .success:
+                    success(response)
+                case let .failure(error):
+                    failure(error.localizedDescription)
+                }
+            }
       }
       
   }
@@ -113,6 +123,7 @@ public class APIManager {
 //                failure(responseUTF)
 //            } else {
                    if response.response?.statusCode == 401 {
+                       self.openLoginView()
                        var failureMsg = "Token has been expired"
                        if let data = response.data {
                            if let msg = String(data: data, encoding: .utf8) {
@@ -148,6 +159,7 @@ public class APIManager {
         .responseJSON { response in
             print("Put Api response: \(response)")
             if response.response?.statusCode == 401 {
+                self.openLoginView()
                 var failureMsg = "Token has been expired"
                 if let data = response.data {
                     if let msg = String(data: data, encoding: .utf8) {
@@ -197,12 +209,23 @@ public class APIManager {
 //        AF.requ
         AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
         .responseJSON { response in
-          switch response.result {
-          case .success:
-            success(response)
-          case let .failure(error):
-            failure(error.localizedDescription)
-          }
+            if response.response?.statusCode == 401 {
+                self.openLoginView()
+                var failureMsg = "Token has been expired"
+                if let data = response.data {
+                    if let msg = String(data: data, encoding: .utf8) {
+                        failureMsg = msg
+                    }
+                }
+                failure(failureMsg)
+            } else {
+                switch response.result {
+                case .success:
+                    success(response)
+                case let .failure(error):
+                    failure(error.localizedDescription)
+                }
+            }
         }
     }
     
@@ -383,5 +406,9 @@ public class APIManager {
              print("No request found with ID \(requestId) to cancel.")
          }
      }
+    
+    private func openLoginView() {
+        NotificationCenter.default.post(name: Notification.Name.taskOpenLoginView, object: true)
+    }
 
 }

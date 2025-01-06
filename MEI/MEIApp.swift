@@ -13,7 +13,7 @@ import Stripe
 @main
 struct MEIApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    @StateObject var sharedData = SharedData()
+//    @StateObject var sharedData = AppData()
     @StateObject private var appRootManager = AppRootManager()
     @StateObject var networkMonitor = NetworkMonitor()
     //    @StateObject private var localizationManager = LocalizationManager()
@@ -56,7 +56,7 @@ struct MEIApp: App {
             }
             .environmentObject(networkMonitor)
             .environmentObject(appRootManager)
-            .environmentObject(sharedData)
+//            .environmentObject(sharedData)
         }
     }
     
