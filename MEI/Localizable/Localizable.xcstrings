@@ -91,6 +91,16 @@
         }
       }
     },
+    "%@ %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ %3$@"
+          }
+        }
+      }
+    },
     "%@ %@%.2f" : {
       "localizations" : {
         "en" : {
@@ -169,9 +179,6 @@
           }
         }
       }
-    },
-    "|" : {
-
     },
     "A temporary hold has been placed on your funds on " : {
       "extractionState" : "manual",
@@ -718,6 +725,7 @@
       }
     },
     "Add" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1033,6 +1041,7 @@
       }
     },
     "Added Numbers:" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3060,41 +3069,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Categories/Sub-categories of Driver VIP"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categorías/Subcategorías de Conductor VIP"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Catégories/Sous-catégories de Conducteur VIP"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categorie/Sottocategorie di Autista VIP"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categorias/Subcategorias de Motorista VIP"
-          }
-        }
-      }
-    },
-    "Categories/Sub-categories\\nof Driver VIP" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kategorien/Unterkategorien von VIP-Fahrern"
           }
         },
         "es" : {
@@ -9295,6 +9269,7 @@
       }
     },
     "No data found" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13265,6 +13240,7 @@
       }
     },
     "Pull to Refresh" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17351,7 +17327,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver conversación de disputas\n"
+            "value" : "Ver conversación de disputas"
           }
         },
         "fr" : {
@@ -17369,7 +17345,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visualizar conversa sobre reclamações"
+            "value" : "Visualizar conversa sobre as disputas"
           }
         }
       }
@@ -18158,41 +18134,6 @@
         }
       }
     },
-    "Your order #%@ has been placed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ihre Bestellung #%@ wurde aufgegeben"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Su pedido #%@ ha sido registrado"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre commande #%@  a été enregistrée"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il tuo ordine #%@ è stato prenotato"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu pedido %@ foi registrado"
-          }
-        }
-      }
-    },
     "Your picked time should be different" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18312,6 +18253,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seu tempo de início deve ser menor que o tempo final"
+          }
+        }
+      }
+    },
+    "Your_order #%@ has been placed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihre Bestellung #%@ wurde aufgegeben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su pedido #%@ ha sido registrado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre commande #%@  a été enregistrée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo ordine #%@ è stato prenotato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu pedido %@ foi registrado"
           }
         }
       }

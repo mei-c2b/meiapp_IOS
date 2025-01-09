@@ -44,6 +44,8 @@ struct SupplierDetailsView: View {
     @State private var isActiveSupplierAddInformationView: Bool = false
     
     @State var participant: ChatList?
+    @EnvironmentObject var appData: AppData
+    @EnvironmentObject var appRootManager: AppRootManager
     
     var body: some View{
         if #available(iOS 16.0, *) {
@@ -271,6 +273,12 @@ struct SupplierDetailsView: View {
                 Spacer().frame(height: 6)
                 Button {
                     actionBuyButton()
+//                    appData.notificationType = "received_order"
+//                    appData.notificationOrderID = 253
+//                    appRootManager.currentRoot = .receivedOrderDetails
+                    // Trigger the navigation when the view is tapped
+                                      // Here's where you'd call the openNewView extension.
+//                                      UIApplication.shared.windows.first?.rootViewController?.view.openNewView(destination:  ReceivedOrderDetailsView(orderID: .constant(253)))
                 } label: {
                     Text(LocalizedText.buy.localized().uppercased())
                         .font(MeiFontMontserrat.bold(size: 16.0))

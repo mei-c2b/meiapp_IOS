@@ -130,8 +130,8 @@ class BankDetailsViewModel: ObservableObject {
                 DispatchQueue.main.async {
                     self.isLoading = false
                     self.errorMessage = error
+                    compilation(false)
                 }
-                compilation(false)
             }
         }
     }

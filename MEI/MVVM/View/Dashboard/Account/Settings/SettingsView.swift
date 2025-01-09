@@ -15,7 +15,7 @@ struct SettingsView: View {
     @StateObject private var viewModel = SettingsViewModel()
     @State var email = Prefs.shared.isEmail.isEmpty ? "" : Prefs.shared.isEmail
     @State var openLinkViewTitle = "OpenLink Title"
-    @State private var pushnotification: Bool = false
+    @State private var pushnotification: Bool = Prefs.shared.isSendPushNotification
     @State private var showDeleteAccountAlert: Bool = false
     @State private var showLogoutAlert: Bool = false
     @State private var isActiveEditAccountView: Bool = false
@@ -54,7 +54,7 @@ struct SettingsView: View {
                 settingList
             }
             .onAppear {
-                pushnotification = Prefs.shared.isSendPushNotification
+//                pushnotification = Prefs.shared.isSendPushNotification
                 viewModel.fetchSettings()
             }
             .navigationBarHidden(true)
@@ -114,7 +114,7 @@ struct SettingsView: View {
                         .stroke(MeiColor.red, lineWidth: 2)
                 }
                 VStack(alignment: .leading, spacing:2) {
-                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "|" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
+                    Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
                         .font(MeiFontMontserrat.bold(size: 15.0))
                         .foregroundColor(MeiColor.black)
                         .lineLimit(1)
@@ -142,7 +142,6 @@ struct SettingsView: View {
                     } else {
                         self.setting(setting)
                     }
-                    
                 }
             }
             .padding(.all, 20)
@@ -180,7 +179,7 @@ struct SettingsView: View {
                         .tint(MeiColor.green)
                         .frame(width:50, height: 30)
                         .onTapGesture {
-                            viewModel.callUpdatePushNotificationApi(toggle: pushnotification) { status in
+                            viewModel.callUpdatePushNotificationApi(toggle: !pushnotification) { status in
                                 if status == false {
                                     pushnotification.toggle()
                                 }
@@ -213,6 +212,9 @@ struct SettingsView: View {
             settingItemOnTapped(data.title)
         }
         .alert(Text(LocalizedText.delete_account.localized()),isPresented: $showDeleteAccountAlert) {
+            Button(role: .cancel) { } label: {
+                Text(LocalizedText.cancel.localized())
+            }
             Button(role: .destructive) {
                 // Handle the deletion.
                 actionDeteleButton()
@@ -223,6 +225,9 @@ struct SettingsView: View {
             Text(LocalizedText.are_you_sure_you_want_to_delete_your_account__All_of_your_data_will_be_permanently_deleted_.localized())
         }
         .alert(Text(LocalizedText.logout.localized()),isPresented: $showLogoutAlert) {
+            Button(role: .cancel) { } label: {
+                Text(LocalizedText.cancel.localized())
+            }
             Button(role: .destructive) {
                 // Handle the logout.
                 actionLoginButton()
@@ -349,6 +354,7 @@ struct SettingsView: View {
         //navigate to login screen
         debugPrint("setting: action logout button")
         viewModel.callLogoutAccountApi { status, message in
+            
 //            if status {
 //                Prefs.shared.isAccessToken = ""
 //                Prefs.shared.isAccessTokenType = ""
@@ -356,6 +362,21 @@ struct SettingsView: View {
                 Prefs.resetDefaults()
                 appRootManager.currentRoot = .authentication
 //            }
+        }
+    }
+    
+    func removeAppStoreReceiptURL() {
+        // Request a new receipt
+        if let receiptURL = Bundle.main.appStoreReceiptURL,
+           FileManager.default.fileExists(atPath: receiptURL.path) {
+            // Receipt exists
+            do { try FileManager.default.removeItem(atPath: receiptURL.path)
+            } catch {
+                print("failed to remove")
+            }
+            print("Receipt exists: \(receiptURL)")
+        } else {
+            // If the receipt doesn't exist, request it
         }
     }
     

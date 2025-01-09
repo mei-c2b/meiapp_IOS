@@ -159,7 +159,7 @@ struct PlacedOrdersView: View {
     var guestUserPlacedOrdersView: some View {
         GeometryReader { geometryReader in
             VStack {
-                Text(LocalizedText.placed_orders.localized())
+                Text(LocalizedText.placed_orders.localized().capitalized)
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.top,20)
@@ -392,7 +392,7 @@ struct PlacedOrdersView: View {
                             }
                         HStack() {
                             Text("-\(order.currency_symbol)" + String(format: "%.2f", (order.total_price)))
-                                .font(MeiFontMontserrat.medium(size: 13))
+                                .font(MeiFontMontserrat.semiBold(size: 13))
                                 .foregroundStyle(MeiColor.red)
                             Spacer()
                         }

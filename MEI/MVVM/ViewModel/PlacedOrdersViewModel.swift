@@ -33,7 +33,9 @@ class PlacedOrdersViewModel: ObservableObject {
         limit = 10
         page = 0
         total = 0
-        let request = CreateBookingRequest(booking_type: BookingType.placed.text, page: "\(page)", limit: "\(limit)", order_status: orderStatus?.rawValue, order_number: orderNumber, order_date: orderDate, booking_date: bookingDate, sort_by: sortBy?.rawValue, sort_order: sortOrder?.sortOrderText, search: searchText)
+        
+        let sortBy = (sortBy == .supplierName ? "name" : sortBy?.rawValue)
+        let request = CreateBookingRequest(booking_type: BookingType.placed.text, page: "\(page)", limit: "\(limit)", order_status: orderStatus?.rawValue, order_number: orderNumber, order_date: orderDate, booking_date: bookingDate, sort_by: sortBy, sort_order: sortOrder?.sortOrderText, search: searchText)
         Task {
             APIServices.shared.getBookings(request: request, success: { response in
                 DispatchQueue.main.async { [weak self] in
@@ -69,47 +71,47 @@ class PlacedOrdersViewModel: ObservableObject {
     }
     
     func loadMorePlacedOrders() {
-//        if loadMoreData {
-//            print("load more data already in progress")
-//        } else {
-//            if orders.count < total {
-//                page += 1
-//                isLoading = true
-//                loadMoreData = true
-//                let request = CreateBookingRequest(booking_type: BookingType.placed.text, page: "\(page)", limit: "\(limit)", order_status: orderStatus?.rawValue, order_number: orderNumber, order_date: orderDate, booking_date: bookingDate, sort_by: sortBy?.rawValue, sort_order: sortOrder?.sortOrderText, search: searchText)
-//                Task {
-//                    APIServices.shared.getBookings(request: request, success: { response in
-//                        DispatchQueue.main.async { [weak self] in
-//                            self?.isLoading = false
-//                            self?.loadMoreData = false
-//                            self?.errorMessage = response?.message
-//                            if response?.statusCode == 200 {
-//                                //                        if  self?.page == 0 {
-//                                //                            self?.actualOrders = response?.data ?? []
-//                                //                            self?.orders = response?.data ?? []
-//                                //                        } else {
-////                                self?.actualOrders += response?.data ?? []
-//                                self?.orders += response?.data ?? []
-//                                //                            }
-//                            } else {
-//                                self?.page -= 1
-//                            }
-//                            self?.showAlert = !(response?.statusCode == 200)
-//                        }
-//                    }, failure: { error in
-//                        DispatchQueue.main.async { [weak self] in
-//                            self?.page -= 1
-//                            self?.loadMoreData = false
-//                            self?.isLoading = false
-//                            self?.errorMessage = error
-//                            self?.showAlert = true
-//                        }
-//                        
-//                    })
-//                }
-//            } else {
-//                print("already reached to end.")
-//            }
-//        }
+        if loadMoreData {
+            print("load more data already in progress")
+        } else {
+            if orders.count < total {
+                page += 1
+                isLoading = true
+                loadMoreData = true
+                let request = CreateBookingRequest(booking_type: BookingType.placed.text, page: "\(page)", limit: "\(limit)", order_status: orderStatus?.rawValue, order_number: orderNumber, order_date: orderDate, booking_date: bookingDate, sort_by: sortBy?.rawValue, sort_order: sortOrder?.sortOrderText, search: searchText)
+                Task {
+                    APIServices.shared.getBookings(request: request, success: { response in
+                        DispatchQueue.main.async { [weak self] in
+                            self?.isLoading = false
+                            self?.loadMoreData = false
+                            self?.errorMessage = response?.message
+                            if response?.statusCode == 200 {
+                                //                        if  self?.page == 0 {
+                                //                            self?.actualOrders = response?.data ?? []
+                                //                            self?.orders = response?.data ?? []
+                                //                        } else {
+//                                self?.actualOrders += response?.data ?? []
+                                self?.orders += response?.data ?? []
+                                //                            }
+                            } else {
+                                self?.page -= 1
+                            }
+                            self?.showAlert = !(response?.statusCode == 200)
+                        }
+                    }, failure: { error in
+                        DispatchQueue.main.async { [weak self] in
+                            self?.page -= 1
+                            self?.loadMoreData = false
+                            self?.isLoading = false
+                            self?.errorMessage = error
+                            self?.showAlert = true
+                        }
+                        
+                    })
+                }
+            } else {
+                print("already reached to end.")
+            }
+        }
     }
 }

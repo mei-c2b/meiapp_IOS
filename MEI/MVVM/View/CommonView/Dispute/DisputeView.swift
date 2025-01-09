@@ -43,7 +43,7 @@ struct DisputeView: View {
                         .frame(width: 6,height: 11)
                 }
                 .frame(width: 20,height: 20)
-                Text(LocalizedText.disputes.localized())
+                Text(LocalizedText.dispute.localized())
                     .font(MeiFontMontserrat.bold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)

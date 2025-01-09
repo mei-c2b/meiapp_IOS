@@ -808,13 +808,13 @@ struct APIServices {
         
         var url: String = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&category_ids=\(request.category_ids)&address_country=\(request.address_country)&range=\(request.range)&price_min=\(request.price_min)&price_max=\(request.price_max)&subcategory_ids=\(request.subcategory_ids)"
         
-        if request.organization_ids.isEmpty == false {
+//        if request.organization_ids.isEmpty == false {
             url += "&organization_ids=\(request.organization_ids)"
-        }
+//        }
         
-        if request.country_ids.isEmpty == false {
+//        if request.country_ids.isEmpty == false {
             url += "&country_ids=\(request.country_ids)"
-        }
+//        }
         
 //        if request.price_min != 0 {
 //            url += "&price_min=\(request.price_min)"
@@ -824,29 +824,29 @@ struct APIServices {
 //            url += "&price_max=\(request.price_max)"
 //        }
         
-        if request.sort_by.isEmpty == false {
+//        if request.sort_by.isEmpty == false {
             url += "&sort_by=\(request.sort_by)"
-        }
+//        }
         
-        if request.sort_order.isEmpty == false {
+//        if request.sort_order.isEmpty == false {
             url += "&sort_order=\(request.sort_order)"
-        }
+//        }
         
-        if request.lat != 0 {
+//        if request.lat != 0 {
             url += "&lat=\(request.lat)"
-        }
+//        }
         
-        if request.long != 0 {
+//        if request.long != 0 {
             url += "&long=\(request.long)"
-        }
+//        }
         
-        if request.average_rating != 0 {
+//        if request.average_rating != 0 {
             url += "&average_rating=\(request.average_rating)"
-        }
+//        }
         
-        if request.category_search_keyword.isEmpty == false {
+//        if request.category_search_keyword.isEmpty == false {
             url += "&category_search_keyword=\(request.category_search_keyword)"
-        }
+//        }
         
         APIManager.shared.callGetAPI(serverURL: url, headers: headers, parameters: nil, requestId: requestId, success: { response in
             do {

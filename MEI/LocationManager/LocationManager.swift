@@ -82,6 +82,31 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
 }
 
 
+class LocationPermissionManager: NSObject, ObservableObject, CLLocationManagerDelegate {
+    private var locationManager = CLLocationManager()
+    
+    @Published var authorizationStatus: CLAuthorizationStatus?
+    
+    override init() {
+        super.init()
+        self.locationManager.delegate = self
+        self.locationManager.requestWhenInUseAuthorization()
+    }
+    
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        switch manager.authorizationStatus {
+        case .authorizedWhenInUse, .authorizedAlways:
+            authorizationStatus = manager.authorizationStatus
+        case .restricted, .denied:
+            authorizationStatus = manager.authorizationStatus
+        case .notDetermined:
+            authorizationStatus = .notDetermined
+        @unknown default:
+            break
+        }
+    }
+}
+
 //
 //class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
 //    private var locationManager = CLLocationManager()

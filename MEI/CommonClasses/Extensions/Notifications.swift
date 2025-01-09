@@ -12,4 +12,14 @@ extension Notification.Name {
     static let taskBackToBuyProcess = Notification.Name("taskBackToBuyProcess")
     static let taskBackAccountScreen = Notification.Name("taskBackAccountScreen")
     static let taskOpenLoginView = Notification.Name("taskOpenLoginView")
+    static let refreshPlacedOrderDetails = Notification.Name("refreshPlacedOrderDetails")
+    static let refreshReceivedOrderDetails = Notification.Name("refreshReceivedOrderDetails")
+    static let pushNotificationTapped = Notification.Name("pushNotificationTapped")
+//    static let updateRootViewPlacedOrderDetail = Notification.Name("updateRootViewPlacedOrderDetail")
+//    static let updateRootViewReceivedOrderDetail = Notification.Name("updateRootViewReceivedOrderDetail")
+}
+
+enum NotificationType: String {
+    case receivedOrder = "received_order"
+    case placedOrder = "placed_order"
 }

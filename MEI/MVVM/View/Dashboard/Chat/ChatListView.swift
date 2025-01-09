@@ -89,7 +89,7 @@ struct ChatListView: View {
                     
                     VStack(spacing: 20.0) {
 //                        Text(LocalizedText.you_dont_have_any_messages_yet.localized()) //before use message
-                        Text(LocalizedText.login_required.localized())
+                        Text(LocalizedText.login_required.localized().capitalized)
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)

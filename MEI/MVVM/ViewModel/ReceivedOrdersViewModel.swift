@@ -33,8 +33,8 @@ class ReceivedOrdersViewModel: ObservableObject {
         limit = 10
         page = 0
         total = 0
-        
-        let request = CreateBookingRequest(booking_type: BookingType.received.text, page: "\(page)", limit: "\(limit)", order_status: orderStatus?.rawValue, order_number: orderNumber, order_date: orderDate, booking_date: bookingDate, sort_by: sortBy?.rawValue, sort_order: sortOrder?.sortOrderText, search: searchText)
+        let sortBy = (sortBy == .customerName ? "name" : sortBy?.rawValue)
+        let request = CreateBookingRequest(booking_type: BookingType.received.text, page: "\(page)", limit: "\(limit)", order_status: orderStatus?.rawValue, order_number: orderNumber, order_date: orderDate, booking_date: bookingDate, sort_by: sortBy, sort_order: sortOrder?.sortOrderText, search: searchText)
         
         Task {
             APIServices.shared.getBookings(request: request, success: { response in

@@ -8,10 +8,9 @@
 import SwiftUI
 import SwiftUITooltip
 
-
-
 struct ReceivedOrderDetailsView: View {
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @StateObject private var viewModel = ReceivedOrderDetailsViewModel()
     @State private var additionalFee: String = ""
     @State private var discount: String = ""
@@ -38,6 +37,8 @@ struct ReceivedOrderDetailsView: View {
     @State private var orderCustomerID: Int = -1
     
     @State var participant: ChatList?
+    @State var comingFrom: ViewIdentifier?
+    @EnvironmentObject var appData: AppData
     
     var body: some View {
         ZStack {
@@ -215,6 +216,12 @@ struct ReceivedOrderDetailsView: View {
                 }.padding(.horizontal,20)
                     .padding(.vertical,20.0)
             }
+            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.refreshReceivedOrderDetails)) { notification in
+                if let status = notification.object as? Bool {
+                    print("received refreshReceivedOrderDetails")
+                    
+                }
+            }
             .task {
                 viewModel.fetchReceivedOrderDetail(orderID: orderID) { status in
                     print("order customer id before update: \(orderCustomerID)")
@@ -351,7 +358,7 @@ struct ReceivedOrderDetailsView: View {
         .padding(.horizontal, 20)
     }
     
-    var receivedOrderDetails: some View {
+    private var receivedOrderDetails: some View {
         VStack(alignment:.leading,spacing:0) {
             VStack(alignment:.leading,spacing:18) {
                 HStack(alignment:.top,spacing:10){
@@ -914,7 +921,15 @@ struct ReceivedOrderDetailsView: View {
     func actionBackButton() {
         //back to previous view
         debugPrint("action back")
-        self.dismiss()
+        if comingFrom == .WindowGroup {
+//            if appData.notificationOrderID != nil {
+//                appData.notificationOrderID = nil
+//                appData.notificationType = ""
+                appRootManager.currentRoot = .dashboard
+//            }
+        } else {
+            self.dismiss()
+        }
     }
     
     func actionChatButton() {

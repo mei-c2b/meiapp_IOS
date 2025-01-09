@@ -16,7 +16,7 @@
 //        GMSPlacesClient.provideAPIKey(APIKey)
 //        return true
 //    }
-//    
+//
 //    // MARK: UISceneSession Lifecycle
 //
 //    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
@@ -63,28 +63,31 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         return true
     }
     
-//    // This method is called when the app is in the foreground and a notification is received
-//    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-//        // Show alert, sound, or badge
+    // This method is called when the app is in the foreground and a notification is received
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        // Show alert, sound, or badge
 //        return [.banner, .sound]
-//    }
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification,
-        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void)
-    {
-        // Update the app interface directly.
-        
-        // Show a banner
-        completionHandler(.banner)
-
+        return [.banner, .list, .sound]
     }
+//    func userNotificationCenter(
+//        _ center: UNUserNotificationCenter,
+//        willPresent notification: UNNotification,
+//        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void)
+//    {
+//        // Update the app interface directly.
+//
+//        // Show a banner
+//        completionHandler(.banner)
+//
+//    }
     
     // This method is called when the app is opened from a notification tap (foreground or background)
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let userInfo = response.notification.request.content.userInfo
         print("Notification tapped: \(userInfo)")
-        
+        if Prefs.shared.isAccessToken.isEmpty == false {
+            handleNotificationType(userInfo)
+        }
         // Handle the action when the notification is tapped
         if response.notification.request.identifier == "localNotification" {
             // Navigate or perform an action based on this notification
@@ -101,11 +104,15 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
 extension AppDelegate {
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-        
+        if Prefs.shared.isAccessToken.isEmpty == false {
+            handleNotificationType(userInfo, true)
+        }
     }
     
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any]) {
-        
+        if Prefs.shared.isAccessToken.isEmpty == false {
+            handleNotificationType(userInfo)
+        }
     }
 }
 
@@ -117,7 +124,7 @@ extension AppDelegate: MessagingDelegate {
 //        FirebaseApp.configure()
 //        Messaging.messaging().delegate = self
 //        UNUserNotificationCenter.current().delegate = self
-//        
+//
 //        return true
 //    }
     
@@ -135,3 +142,110 @@ extension AppDelegate: MessagingDelegate {
     }
     
 }
+
+extension AppDelegate {
+    
+    private func handleNotificationType(_ userInfo: [AnyHashable: Any], _ backgroundFetchResult: Bool = false) {
+        
+        let notificationType = userInfo["type"] as? String
+        let orderID = Int(userInfo["order_id"] as? String ?? "")
+        let apsInfo = userInfo["aps"] as? [String: Any] ?? [:]
+        let badge = apsInfo["badge"] as? Int
+        let sound = apsInfo["sound"] as? String
+        
+//        let notificationType: String? = "received_order"
+//        let orderID: Int = 253
+        
+        let state = UIApplication.shared.applicationState
+        
+        print("backgroundFetchResult: \(backgroundFetchResult)")
+        
+        if notificationType != nil {
+            switch notificationType! {
+            case NotificationType.receivedOrder.rawValue:
+                print("receivedOrder")
+                
+                switch UIApplication.shared.applicationState {
+                    case .background:
+                        // background
+//                    AppData().notificationOrderID = orderID
+//                    AppData().notificationType = notificationType!
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                    }
+                    case .inactive:
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                    }
+                    case .active:
+                        // foreground
+                    if backgroundFetchResult {
+                        print("test on tapped notification 32e")
+//                        AppData.shared.notificationOrderID = 253
+//                        AppData.shared.notificationType = "receivedOrder"
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                        }
+                    } else {
+                        
+//                        let timeOut = AppRootManager.shared.currentRoot == .splash ? 3.0 : AppRootManager.shared.currentRoot == .dashboard || AppRootManager.shared.currentRoot == .showDashboard ? 1.0 : 0.5
+                        print("test on tapped notification")
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                        }
+                       
+                    }
+                    default:
+                        break
+                }
+                
+            case NotificationType.placedOrder.rawValue:
+//                AppData.shared.notificationType = notificationType!
+                print("placedOrder")
+                
+                switch UIApplication.shared.applicationState {
+                    case .background:
+                        // background
+//                    AppData().notificationOrderID = orderID
+//                    AppData().notificationType = notificationType!
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                    }
+                    case .inactive:
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                    }
+                    case .active:
+                        // foreground
+                    if backgroundFetchResult {
+                        if backgroundFetchResult {
+                            print("test on tapped notification 32e")
+                            //                        AppData.shared.notificationOrderID = 253
+                            //                        AppData.shared.notificationType = "receivedOrder"
+                            
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                            }
+                        } else {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                            }
+                        }
+                    } else {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                        }
+                    }
+                    default:
+                        break
+                }
+            default:
+                print("default")
+            }
+        } else {
+            print("Some thing went wrong")
+        }
+    }
+    
+}
+

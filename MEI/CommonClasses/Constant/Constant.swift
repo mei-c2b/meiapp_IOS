@@ -312,7 +312,7 @@ struct LocalizedText {
     static let search___ = "Search…"
     static let you_dont_have_any_messages_yet = "You don't have\nany messages yet."
     
-    static let add_information = "Additional Information"
+    static let add_information = "Add Information"
     static let add_information_colon = "Additional Information:"
     static let reviews = "Reviews"
     static let supplier_reviews = "Supplier Reviews"
@@ -375,7 +375,7 @@ struct LocalizedText {
     static let logout = "Logout"
     static let in_case_you_want_to_switch_account = "In case you want to switch account"
     static let delete_account = "Delete Account"
-    static let delete_your_account = "Delete your account"
+    static let delete_your_account = "Delete Your Account"
     static let update = "Update"
     static let bank_details = "Bank Details"
 //    static let is_Verified = "isVerified"
@@ -405,7 +405,7 @@ struct LocalizedText {
     static let yes = "Yes"
     static let do_you_want_to_proceed = "Do you want to proceed?"
     static let done = "Done"
-    static let categories_sub_categories_n_of_driver_vip = "Categories/Sub-categories\nof Driver VIP"
+//    static let categories_sub_categories_n_of_driver_vip = "Categories/Sub-categories\nof Driver VIP"
     static let choose_your_address = "Choose Your Address"
     static let collect_services_and_products_at_the_following_address = "Collect Services and Products at the Following Address."
     static let book_for = "Book for"
@@ -602,6 +602,7 @@ enum ViewIdentifier: Hashable {
     case SettingsView
     case DropServiceAddressView
     case SupplierAddInformationView
+    case WindowGroup
 }
 
 enum Regex: String {
@@ -620,28 +621,28 @@ enum Gender: String { //gender: 'Male', 'Female', 'Non identified'
 func getGenderByTag(_ tag: Int?) -> String {
     switch tag {
     case 0:
-        return Gender.male.rawValue
+        return Gender.male.rawValue.localized()
     case 1:
-        return Gender.female.rawValue
+        return Gender.female.rawValue.localized()
     case 2:
-        return Gender.nonIdentified.rawValue
+        return Gender.nonIdentified.rawValue.localized()
     default:
         return ""
     }
 }
 
-func getTagByGender(_ tag: String?) -> Int {
-    switch tag {
-    case Gender.male.rawValue:
-        return 0
-    case Gender.female.rawValue:
-        return 1
-    case Gender.nonIdentified.rawValue:
-        return 2
-    default:
-        return -1
-    }
-}
+//func getTagByGender(_ tag: String?) -> Int {
+//    switch tag {
+//    case Gender.male.rawValue:
+//        return 0
+//    case Gender.female.rawValue:
+//        return 1
+//    case Gender.nonIdentified.rawValue:
+//        return 2
+//    default:
+//        return -1
+//    }
+//}
 
 enum OrderStatus: String {
     case all = "all"  // this case used by only orders filter
@@ -819,11 +820,11 @@ enum BookingType: String {
 
 enum SortBy: String {
     case orderNumber = "order_number"
-    case orderStatus = "order_status"
+    case orderStatus = "status"//"order_status"
     case orderDate = "order_date"
     case bookingDate = "booking_date"
-    case customerName = "customer_name" // used for received order sortby only
-    case supplierName = "supplier_name" // used for placed order sortby only
+    case customerName = "customer_name" // used for received order sortby only // actul value: name
+    case supplierName = "supplier_name" // used for placed order sortby only // actul value: name
     case amount = "amount"
     case distance = "distance"
     case rating = "rating"
@@ -877,23 +878,23 @@ enum SortOrder: String {
         case .lowestToHighest:
             return "asc"
         case .hightToLowest:
-            return "des"
+            return "desc"
         case .newestToOldest:
-            return "des"//"asc"
+            return "desc"
         case .oldestToNewest:
-            return "asc"//"des"
+            return "asc"
         case .aToZ:
-            return "des"//"asc"
+            return "asc"
         case .zToA:
-            return "asc"//"des"
+            return "desc"
         case .lowToHigh:
-            return "des"//"asc"
+            return "desc"
         case .highToLow:
-            return "asc"//"des"
+            return "asc"
         case .closest_to_furthest:
-            return "des"//"asc"
+            return "desc"
         case .furthest_to_closest:
-            return "asc"//"des"
+            return "asc"
         }
     }
 }

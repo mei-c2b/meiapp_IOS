@@ -20,7 +20,7 @@ struct CategorySubCategoryPopView: View {
                 VStack {
                     VStack {
                         VStack(spacing: 20) {
-                            Text(LocalizedText.categories_sub_categories_n_of_driver_vip.localized())
+                            Text(LocalizedText.categories_sub_categories_of_driver_vip.localized())
                                 .font(MeiFontMontserrat.bold(size: 16))
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)

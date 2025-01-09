@@ -11,7 +11,7 @@ struct NoDataFoundView: View {
     var body: some View {
         GeometryReader { geometryReader in
             ZStack {
-                Text("No data found")
+                Text(LocalizedText.no_data_found.localized())
                     .font(MeiFontMontserrat.medium(size: 14))
                     .foregroundColor(MeiColor.black)
                     .multilineTextAlignment(.center)

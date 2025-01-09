@@ -12,6 +12,7 @@ import StripePaymentSheet
 
 struct PlacedOrderDetailsView: View {
     @Environment(\.dismiss) var dismiss
+    @EnvironmentObject var appRootManager: AppRootManager
     @StateObject private var viewModel = PlacedOrderDetailsViewModel()
     @State private var isRequestOnlinePayment: Bool = false
     @State private var ispayedOnlinePayment: Bool = false
@@ -46,6 +47,8 @@ struct PlacedOrderDetailsView: View {
     @State private var orderBookingNo: String = ""
     
     @State var participant: ChatList?
+    @State var comingFrom: ViewIdentifier?
+    @EnvironmentObject var appData: AppData
     
     var body: some View {
         ZStack {
@@ -235,6 +238,12 @@ struct PlacedOrderDetailsView: View {
                 }.padding(.horizontal,20)
                 .padding(.vertical,20)
             }
+            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.refreshPlacedOrderDetails)) { notification in
+                if let status = notification.object as? Bool {
+                    print("received refreshPlacedOrderDetails")
+                    
+                }
+            }
             .task {
                 viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in
                     print("order supplier id before update: \(orderSupplierID)")
@@ -384,7 +393,7 @@ struct PlacedOrderDetailsView: View {
         .padding(.horizontal, 20)
     }
     
-    var placedOrderDetails: some View {
+   private var placedOrderDetails: some View {
         VStack(alignment:.leading,spacing:0) {
             VStack(alignment:.leading,spacing:18) {
                 HStack(alignment:.top,spacing:10){
@@ -935,7 +944,15 @@ struct PlacedOrderDetailsView: View {
     func actionBackButton() {
         //back to previous view
         debugPrint("action back")
-        self.dismiss()
+        if comingFrom == .WindowGroup {
+//            if appData.notificationOrderID != nil {
+//                appData.notificationOrderID = nil
+//                appData.notificationType = ""
+                appRootManager.currentRoot = .dashboard
+//            }
+        } else {
+            self.dismiss()
+        }
     }
     
     func actionChatButton() {

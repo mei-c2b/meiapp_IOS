@@ -20,6 +20,8 @@ class AppRootManager: ObservableObject {
         case authentication
         case dashboard
         case showDashboard
+//        case placedOrderDetails
+//        case receivedOrderDetails
     }
 
 }

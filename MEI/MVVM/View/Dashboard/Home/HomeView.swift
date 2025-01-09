@@ -24,6 +24,7 @@ struct HomeView: View {
     @State var searchKeyword: String = ""
     @State var isLoaded: Bool = false
     @State var isActiveSettingsView: Bool = false
+    @StateObject private var locationManager = LocationPermissionManager()
     
     //MARK: View
     var body: some View {

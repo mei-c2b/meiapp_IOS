@@ -180,7 +180,7 @@ struct ReceivedOrdersView: View {
                     
                     VStack(spacing: 20.0) {
 //                        Text(LocalizedText.access_waits_before_logging_in.localized()) //before use message
-                        Text(LocalizedText.login_required.localized())
+                        Text(LocalizedText.login_required.localized().capitalized)
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)
@@ -396,7 +396,7 @@ struct ReceivedOrdersView: View {
                             }
                         HStack() {
                             Text("+\(order.currency_symbol)" + String(format: "%.2f", (order.total_price)))
-                                .font(MeiFontMontserrat.medium(size: 13))
+                                .font(MeiFontMontserrat.semiBold(size: 13))
                                 .foregroundStyle(MeiColor.red)
                             Spacer()
                         }

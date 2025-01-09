@@ -38,6 +38,9 @@ struct AccountView: View {
     @State private var isReviewPosted: Bool = false
     @State private var isActiveReceivedOrderDetailsView: Bool = false
     @State private var isActivePaymentView: Bool = false
+    
+    @State private var isActivityViewPresented = false
+
 
     //MARK: View
     var body: some View {
@@ -141,7 +144,13 @@ struct AccountView: View {
             } else {
                 VStack(spacing: 0) {
                     accountHeaderView
+                        .alert(isPresented: $viewModel.showAlert) {
+                            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                        }
                     accountProfileView
+                        .sheet(isPresented: $isActivityViewPresented) {
+                            ActivityViewController(items: [URL(string: Prefs.shared.isShareLink)!])
+                                    }
                     ScrollView {
                         VStack(spacing: 20) {
                             if isCustomerAccount {
@@ -216,9 +225,7 @@ struct AccountView: View {
                 }
             }
         }
-        .alert(isPresented: $viewModel.showAlert) {
-            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
-        }
+       
        // .environment(\.colorScheme, .dark)
         .background(.white)
         
@@ -252,7 +259,7 @@ struct AccountView: View {
                     
                     VStack(spacing: 20.0) {
 //                        Text(LocalizedText.access_waits_before_logging_in.localized()) // before use message
-                        Text(LocalizedText.login_required.localized())
+                        Text(LocalizedText.login_required.localized().capitalized)
                             .font(MeiFontMontserrat.medium(size: 20))
                             .foregroundColor(MeiColor.black)
                             .multilineTextAlignment(.center)
@@ -858,6 +865,8 @@ struct AccountView: View {
 //        isActiveRatingView = true
 //        isActiveReceivedOrderDetailsView = true
 //        isActivePaymentView = true
+//        NotificationManager.shared.scheduleNotification(in: 0.1, title: "File downloaded successfully!", body: "Test 2", userInfo: ["type":"received_order", "order_id": "253"])
+        isActivityViewPresented.toggle()
     }
     
     func actionBusinessInfoButton() {

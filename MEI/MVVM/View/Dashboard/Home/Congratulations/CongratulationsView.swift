@@ -31,7 +31,7 @@ struct CongratulationsView: View {
             Spacer().frame(height: 16)
 //            Text(LocalizedText.your_order_id_has_been_placed__.localized())
 //            Text("Your order \(orderNumber) has been placed.".localized())
-            Text("Your order \(orderNumber) has been booked".localized())
+            Text("\(LocalizedText.your_order.localized()) \(orderNumber) \(LocalizedText.has_been_placed.localized())")
                 .font(MeiFontMontserrat.medium(size: 17))
                 .foregroundColor(MeiColor.gray)
             Spacer()
@@ -73,5 +73,5 @@ struct CongratulationsView: View {
 }
 
 #Preview {
-    CongratulationsView(orderNumber: .constant(""), orderId: .constant(""))
+    CongratulationsView(orderNumber: .constant("256-632"), orderId: .constant("22"))
 }

@@ -61,6 +61,10 @@ public class APIManager {
       failure("Invalid URL")
       return
     }
+      
+      //Set the Cookie header in Alamofire request
+      let headers: HTTPHeaders = cookie(headers)
+       
       print("url is: \(serverURL)")
       print("headers: \(headers)")
       print("parameters are: \(parameters ?? [:])")
@@ -102,6 +106,9 @@ public class APIManager {
         failure("Invalid URL")
         return
       }
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
+        
         print("URL: \(url)")
         print("header: \(headers)")
         print("Parameters: \(parameters ?? [:])")
@@ -150,6 +157,9 @@ public class APIManager {
         return
       }
         
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
+        
         print("URL: \(url)")
         print("header: \(headers)")
         print("Parameters: \(parameters ?? [:])")
@@ -185,6 +195,9 @@ public class APIManager {
         return
       }
         
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
+        
       // Network request
         AF.request(url, method: .delete, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
         .responseJSON { response in
@@ -204,6 +217,9 @@ public class APIManager {
         failure("Invalid URL")
         return
       }
+        
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
         
       // Network request
 //        AF.requ
@@ -236,6 +252,10 @@ public class APIManager {
             failure("Invalid URL")
             return
         }
+        
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
+        
         
 //        multipartFormData.append(image!.jpegData(compressionQuality: 0.5)!, withName: "upload_data" , fileName: "file.jpeg", mimeType: "image/jpeg")
 
@@ -311,6 +331,10 @@ public class APIManager {
             failure("Invalid URL")
             return
         }
+        
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
+        
         print("url is: \(endUrl)")
         print("headers: \(headers)")
         print("parameters are: \(parameters ?? [:])")
@@ -411,4 +435,66 @@ public class APIManager {
         NotificationCenter.default.post(name: Notification.Name.taskOpenLoginView, object: true)
     }
 
+    private func cookie(_ header: HTTPHeaders? = nil) -> HTTPHeaders {
+        
+        var domain: String {
+            switch ServerURL.baseUrl {
+            case AppURL.live.rawValue:
+                return "meiapp-api.visionsdemo.com"
+            case AppURL.local.rawValue:
+                return "192.168.25.47:8000"
+            case AppURL.localSecond.rawValue:
+                return "192.168.25.44:8000"
+            default:
+                return ""
+            }
+        }
+        
+        var path: String {
+            switch ServerURL.baseUrl {
+            case AppURL.live.rawValue:
+                return "/api/"
+            case AppURL.local.rawValue:
+                return "/api/"
+            case AppURL.localSecond.rawValue:
+                return "/api/"
+            default:
+                return ""
+            }
+        }
+        
+        // Step 1: Create a cookie with the language code
+        let languageCode = Prefs.shared.isSelectedAppLanguage.code // Or any other language code, like "fr-FR"
+        let cookieProperties: [HTTPCookiePropertyKey: Any] = [
+            .domain: domain,  // Change this to your domain
+            .path: path,
+            .name: "selected_language",    // Cookie name
+            .value: languageCode,     // Cookie value (language code)
+            .secure: "TRUE",          // Optional: set secure flag
+            .expires: NSDate().addingTimeInterval(3600) // Cookie expires in 1 hour
+        ]
+
+        if let cookie = HTTPCookie(properties: cookieProperties) {
+            // Save the cookie in HTTPCookieStorage
+            HTTPCookieStorage.shared.setCookie(cookie)
+        }
+
+        // Step 2: Prepare the Cookie header with the created cookie
+        let cookieHeader = HTTPCookieStorage.shared.cookies?.compactMap { cookie -> String in
+            return "\(cookie.name)=\(cookie.value)"
+        }.joined(separator: "; ") ?? ""
+
+        // Step 3: Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = [
+            "Cookie": cookieHeader
+        ]
+        
+        if var allHeaders = header {
+            allHeaders.add(name: "Cookie", value: cookieHeader)
+            return allHeaders
+        } else {
+            return headers
+        }
+        
+    }
 }

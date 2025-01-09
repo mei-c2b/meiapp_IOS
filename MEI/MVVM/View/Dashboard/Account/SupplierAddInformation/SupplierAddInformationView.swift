@@ -246,10 +246,10 @@ struct SupplierAddInformationView: View {
                 .onAppear{
                     scrollViewProxy = reader
                 }
-                .refreshable {
-                    viewModel.callProfileApi { status in }
-                }
-                .navigationTitle("Pull to Refresh")
+//                .refreshable {
+//                    viewModel.callProfileApi { status in }
+//                }
+//                .navigationTitle("Pull to Refresh")
             }
         }
         

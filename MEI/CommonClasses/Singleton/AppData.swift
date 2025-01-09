@@ -1,5 +1,5 @@
 //
-//  SharedData.swift
+//  AppData.swift
 //  MEI
 //
 //  Created by Visions  IOS on 09/12/24.
@@ -11,8 +11,10 @@ final class AppData: ObservableObject {
     
     static let shared = AppData()
     
-    private init() {}
+//    private init() {}
     
     @Published var unAuthorizedUser: Bool = false
     @Published var fcmToken: String = ""
+    @Published var notificationType: String = ""
+    @Published var notificationOrderID: Int?
 }

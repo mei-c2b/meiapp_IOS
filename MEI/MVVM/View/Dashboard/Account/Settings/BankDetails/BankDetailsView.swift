@@ -68,7 +68,11 @@ struct BankDetailsView: View {
                 }
                 .task {
                     viewModel.callBankAccountDetailsApi { status in
-                        
+                        if status == false {
+                            if viewModel.bankAccountDetails == nil {
+                                actionAddBankDetail()
+                            }
+                        }
                     }
 //                    viewModel.callStripeWebhookApi { status in
 //                        

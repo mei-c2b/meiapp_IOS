@@ -13,7 +13,7 @@ import Stripe
 @main
 struct MEIApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-//    @StateObject var sharedData = AppData()
+    @StateObject var appData = AppData()
     @StateObject private var appRootManager = AppRootManager()
     @StateObject var networkMonitor = NetworkMonitor()
     //    @StateObject private var localizationManager = LocalizationManager()
@@ -52,11 +52,35 @@ struct MEIApp: App {
                     NavigationStack{
                         DashboardView()
                     }
+//                case .placedOrderDetails:
+//                    NavigationStack{
+//                        PlacedOrderDetailsView(orderID: .constant(appData.notificationOrderID!), comingFrom: .WindowGroup)
+//                    }
+//                case .receivedOrderDetails:
+//                    NavigationStack{
+//                        ReceivedOrderDetailsView(orderID: .constant(appData.notificationOrderID!), comingFrom: .WindowGroup)
+//                    }
                 }
             }
+//            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.updateRootViewPlacedOrderDetail)) { notification in
+//                if let status = notification.object as? Bool {
+//                    print("received updateRootViewPlacedOrderDetail")
+////                    appData.notificationType = ""
+////                    appData.notificationOrderID = 253
+//                    appRootManager.currentRoot = .placedOrderDetails
+//                }
+//            }
+//            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.updateRootViewReceivedOrderDetail)) { notification in
+//                if let status = notification.object as? Bool {
+//                    print("received updateRootViewReceivedOrderDetail")
+////                    appData.notificationType = ""
+////                    appData.notificationOrderID = 275
+//                    appRootManager.currentRoot = .receivedOrderDetails
+//                }
+//            }
             .environmentObject(networkMonitor)
             .environmentObject(appRootManager)
-//            .environmentObject(sharedData)
+            .environmentObject(appData)
         }
     }
     

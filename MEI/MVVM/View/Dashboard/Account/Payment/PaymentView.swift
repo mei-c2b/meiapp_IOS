@@ -326,7 +326,7 @@ struct PaymentView: View {
 //               }
 //           
 //    }
-    
+   
     
     func checkActiveSubscription() -> Bool { 
         guard let receiptURL = Bundle.main.appStoreReceiptURL, let receiptData = try? Data(contentsOf: receiptURL) else { return false } 

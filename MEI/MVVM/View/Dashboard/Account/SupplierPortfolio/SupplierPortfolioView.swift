@@ -21,7 +21,6 @@ struct SupplierPortfolioView: View {
     @State private var moreDataStringArray: [String] = []
     @State var isBusinessInfoFlow: Bool = false
    
-    
     //MARK: View
     var body: some View {
         ZStack{
@@ -56,11 +55,14 @@ struct SupplierPortfolioView: View {
                 })
             }
             .alert(Text(LocalizedText.delete_item.localized()),isPresented: $showDeleteItemAlert) {
+                Button(role: .cancel) { } label: {
+                    Text(LocalizedText.cancel.localized())
+                }
                 Button(role: .destructive) {
                     // Handle the deletion.
                     actionDeleteItemButton()
                 } label: {
-                    Text(LocalizedText.ok.localized())
+                    Text(LocalizedText.delete.localized())
                 }
             } message: {
                 Text(LocalizedAlertText.are_you_sure_you_want_to_delete_the_item.localized())
@@ -194,7 +196,7 @@ struct SupplierPortfolioView: View {
                                .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 1.0)
                         let tempPrice = String(format: "%.2f", (Double(supplierService.item_price ?? 0.0)))
-                        Text((supplierService.currency_symbol ?? "")+tempPrice+" / "+((supplierService.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(supplierService.item_quantity ?? 0)"))
+                        Text((supplierService.currency_symbol ?? "")+tempPrice+" / "+((supplierService.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(supplierService.item_quantity ?? 0) \(supplierService.measurement_title ?? "")"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
