@@ -56,15 +56,15 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         } else if (nationality ?? "").isEmpty {
             focusedField = .nationalityField
             alertMessage = LocalizedAlertText.please_select_your_nationality
-        } else if (documentType ?? "").isEmpty {
-            focusedField = .documentTypeField
-            alertMessage = LocalizedAlertText.please_select_your_document_type
-        } else if documentNumber.isEmpty {
-            focusedField = .documentNumberField
-            alertMessage = LocalizedAlertText.please_enter_your_document_number
-        } else if document.isEmpty {
-            focusedField = .documentField
-            alertMessage = LocalizedAlertText.please_upload_your_document
+//        } else if (documentType ?? "").isEmpty {
+//            focusedField = .documentTypeField
+//            alertMessage = LocalizedAlertText.please_select_your_document_type
+//        } else if documentNumber.isEmpty {
+//            focusedField = .documentNumberField
+//            alertMessage = LocalizedAlertText.please_enter_your_document_number
+//        } else if document.isEmpty {
+//            focusedField = .documentField
+//            alertMessage = LocalizedAlertText.please_upload_your_document
 //        } else if (organization ?? "").isEmpty {
 //            focusedField = .organizationField
 //            alertMessage = LocalizedAlertText.please_select_your_organization
@@ -227,31 +227,31 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         }
     }
     
-    func callDocumentTypeApi(compilation: @escaping (_ status: Bool) -> Void) {
-        self.isLoading = true
-        Task {
-            APIServices.shared.callDocumentTypesApi(parameters: nil) { response in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = response?.message
-                    self.alertMessage = response?.message
-                    if response?.statusCode == 200 {
-                        self.selectionDocumentType = response?.data ?? []
-                        self.selectionDocumentTypeString = self.selectionDocumentType.map({ $0.title ?? ""})
-                        print("selectionDocumentTypeString: \(self.selectionDocumentTypeString)")
-                    }
-                }
-                compilation(response?.statusCode == 200)
-            } failure: { error in
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    self.errorMessage = error
-                    self.alertMessage = error
-                }
-                compilation(false)
-            }
-        }
-    }
+//    func callDocumentTypeApi(compilation: @escaping (_ status: Bool) -> Void) {
+//        self.isLoading = true
+//        Task {
+//            APIServices.shared.callDocumentTypesApi(parameters: nil) { response in
+//                DispatchQueue.main.async {
+//                    self.isLoading = false
+//                    self.errorMessage = response?.message
+//                    self.alertMessage = response?.message
+//                    if response?.statusCode == 200 {
+//                        self.selectionDocumentType = response?.data ?? []
+//                        self.selectionDocumentTypeString = self.selectionDocumentType.map({ $0.title ?? ""})
+//                        print("selectionDocumentTypeString: \(self.selectionDocumentTypeString)")
+//                    }
+//                }
+//                compilation(response?.statusCode == 200)
+//            } failure: { error in
+//                DispatchQueue.main.async {
+//                    self.isLoading = false
+//                    self.errorMessage = error
+//                    self.alertMessage = error
+//                }
+//                compilation(false)
+//            }
+//        }
+//    }
     
     private func docfiles() -> [String: Any] {
         var docFiles = [String: Any]()
@@ -288,8 +288,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         let docFiles: [String: Any] = docfiles()
         
         Task {
-            APIServices.shared.callPersonalizeInfoApi(files: docFiles, parameters: requestDict) { response in
-                DispatchQueue.main.async {
+            APIServices.shared.callPersonalizeInfoApi(files: docFiles, parameters: requestDict) { response in                DispatchQueue.main.async {
                     self.isLoading = false
                     self.alertMessage = response?.message
                     self.errorMessage = response?.message
@@ -314,8 +313,8 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         var param: [String:Any] = [:]
         param["information"] = request.information
         param["nationality_id"] = request.nationality_id
-        param["document_type_id"] = request.document_type_id
-        param["document_number"] = request.document_number
+//        param["document_type_id"] = request.document_type_id
+//        param["document_number"] = request.document_number
         param["organization_id"] = "\(request.organization_id)"
         param["organization_document_number"] = request.organization_document_number
         param["remove_org_doc"] = request.remove_org_doc
@@ -338,9 +337,9 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                             if let nationalityID = responseData.nationalityID {
                                 self?.updateNationality(id: nationalityID)
                             }
-                            self?.updateDocument(id: responseData.documentTypeID)
-                            self?.documentNumber = responseData.documentNumber
-                            self?.updateDocument(endUrl: responseData.documentImg)
+//                            self?.updateDocument(id: responseData.documentTypeID)
+//                            self?.documentNumber = responseData.documentNumber
+//                            self?.updateDocument(endUrl: responseData.documentImg)
                             if let organizationID = responseData.organizationID {
                                 self?.updateOrganization(id: organizationID)
                             }
@@ -386,20 +385,20 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         self.organizationIndex = nil
     }
     
-    private func updateDocument(endUrl: String? = nil) {
-        
-        if endUrl?.isEmpty == false {
-            selectedDocumentUrl = URL(string: ServerURL.imageUrl + endUrl!)
-        }
-        
-        if let image = selectedDocument {
-            document = "DOC001"
-        } else if let url = selectedDocumentUrl {
-            document = String(url.absoluteString.split(separator: "/").last ?? "")
-        } else {
-            document = ""
-        }
-    }
+//    private func updateDocument(endUrl: String? = nil) {
+//        
+//        if endUrl?.isEmpty == false {
+//            selectedDocumentUrl = URL(string: ServerURL.imageUrl + endUrl!)
+//        }
+//        
+//        if let image = selectedDocument {
+//            document = "DOC001"
+//        } else if let url = selectedDocumentUrl {
+//            document = String(url.absoluteString.split(separator: "/").last ?? "")
+//        } else {
+//            document = ""
+//        }
+//    }
     
     private func updateOrganizationDocument(endUrl: String? = nil) {
         
@@ -425,14 +424,14 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         }
     }
     
-    private func updateDocument(id: Int) {
-        if (documentType ?? "").isEmpty && selectionDocumentType.count > 0 {
-            if let index: Int = selectionDocumentType.firstIndex(where: ({ $0.id == id })) {
-                documentType = selectionDocumentType[index].title
-                documentTypeIndex = index
-            }
-        }
-    }
+//    private func updateDocument(id: Int) {
+//        if (documentType ?? "").isEmpty && selectionDocumentType.count > 0 {
+//            if let index: Int = selectionDocumentType.firstIndex(where: ({ $0.id == id })) {
+//                documentType = selectionDocumentType[index].title
+//                documentTypeIndex = index
+//            }
+//        }
+//    }
     
     private func updateOrganization(id: Int) {
         organizationId = id

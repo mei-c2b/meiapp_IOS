@@ -13,6 +13,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appRootManager: AppRootManager
     @StateObject private var viewModel = SettingsViewModel()
+    @StateObject private var verificationService = VerificationService()
     @State var email = Prefs.shared.isEmail.isEmpty ? "" : Prefs.shared.isEmail
     @State var openLinkViewTitle = "OpenLink Title"
     @State private var pushnotification: Bool = Prefs.shared.isSendPushNotification
@@ -24,11 +25,15 @@ struct SettingsView: View {
     @State private var isActiveDisputeView: Bool = false
     @State private var isActiveOpenLinkView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
+//    @State private var isVeriffView: Bool = false
     @State private var urlString: String = ""
    
     //MARK: View
     
     var body: some View {
+//        NavigationLink(destination: VeriffView(), isActive: $isVeriffView) {
+//            EmptyView()
+//        }
         NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
             EmptyView()
         }
@@ -58,7 +63,7 @@ struct SettingsView: View {
                 viewModel.fetchSettings()
             }
             .navigationBarHidden(true)
-            if viewModel.isLoading {
+            if viewModel.isLoading || verificationService.isLoading {
                 SpinnerView()
             }
         }
@@ -165,6 +170,12 @@ struct SettingsView: View {
                         .font(MeiFontMontserrat.medium(size: 10))
                         .foregroundColor(stripeinfo.1)
                         .lineLimit(1)
+                } else if LocalizedText.verify_your_identity.localized() == data.title {
+                    let verificationInfo = viewModel.getVerificationStatusText()
+                    Text(verificationInfo.0)
+                        .font(MeiFontMontserrat.medium(size: 10))
+                        .foregroundColor(verificationInfo.1)
+                        .lineLimit(1)
                 }
             }
             Spacer()
@@ -240,6 +251,9 @@ struct SettingsView: View {
         .alert(isPresented: $viewModel.showAlert) {
             Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
         }
+        .alert(isPresented: $verificationService.showAlert) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(verificationService.message ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+        }
         
     }
     
@@ -258,6 +272,13 @@ struct SettingsView: View {
             DispatchQueue.main.async {
                 self.isActiveChangeLanguageView = true
             }
+            break; 
+        case LocalizedText.verify_your_identity.localized():
+            debugPrint("-- verify your identity --")
+            DispatchQueue.main.async {
+//                self.isVeriffView = true
+                verificationService.veriffSession()
+            }
             break;
         case LocalizedText.bank_account_details.localized():
             debugPrint("-- bank account details --")
@@ -268,7 +289,7 @@ struct SettingsView: View {
         case LocalizedText.push_notifications.localized():
             debugPrint("-- push notifications --")
             break;
-        case LocalizedText.disputes.localized():
+        case LocalizedText.dispute.localized():
             debugPrint("-- dispute --")
             DispatchQueue.main.async {
                 self.isActiveDisputeView = true

@@ -873,6 +873,8 @@ struct PlacedOrderDetailsView: View {
 //               address: address
 //           )
 //           configuration.shippingDetails = shippingDetails
+//            configuration.allowsPaymentMethodsRequiringShippingAddress = true
+//            configuration.billingDetailsCollectionConfiguration
             self.paymentSheet = PaymentSheet(paymentIntentClientSecret: viewModel.orderDetails.payment_intent, configuration: configuration)
             self.presentPaymentSheet()
         }

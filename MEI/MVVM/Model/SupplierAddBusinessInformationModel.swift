@@ -74,9 +74,10 @@ struct DocumentTypeNew: Codable {
 
 struct PersonalizeInfo: Codable {
     let information: String?
-    let countryID, documentTypeID: Int
-    let documentNumber: String
-    let documentImg: String?
+    let countryID: Int
+//    let documentTypeID: Int
+//    let documentNumber: String
+//    let documentImg: String?
     let organizationID: Int?
     let organizationDocumentNumber: String?
     let organizationDocumentImg: String?
@@ -100,9 +101,9 @@ struct PersonalizeInfo: Codable {
     enum CodingKeys: String, CodingKey {
         case information
         case countryID = "country_id"
-        case documentTypeID = "document_type_id"
-        case documentNumber = "document_number"
-        case documentImg = "document_img"
+//        case documentTypeID = "document_type_id"
+//        case documentNumber = "document_number"
+//        case documentImg = "document_img"
         case organizationID = "organization_id"
         case organizationDocumentNumber = "organization_document_number"
         case organizationDocumentImg = "organization_document_img"
@@ -116,9 +117,9 @@ struct PersonalizeInfo: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.information = try container.decodeIfPresent(String?.self, forKey: .information) ?? ""
         self.countryID = try container.decode(Int.self, forKey: .countryID)
-        self.documentTypeID = try container.decode(Int?.self, forKey: .documentTypeID) ?? -1
-        self.documentNumber = try container.decode(String?.self, forKey: .documentNumber) ?? ""
-        self.documentImg = try container.decodeIfPresent(String?.self, forKey: .documentImg) ?? ""
+//        self.documentTypeID = try container.decode(Int?.self, forKey: .documentTypeID) ?? -1
+//        self.documentNumber = try container.decode(String?.self, forKey: .documentNumber) ?? ""
+//        self.documentImg = try container.decodeIfPresent(String?.self, forKey: .documentImg) ?? ""
         self.organizationID = try container.decode(Int?.self, forKey: .organizationID)
         self.organizationDocumentNumber = try container.decode(String?.self, forKey: .organizationDocumentNumber)
         self.organizationDocumentImg = try container.decodeIfPresent(String?.self, forKey: .organizationDocumentImg) ?? ""

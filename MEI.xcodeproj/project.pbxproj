@@ -67,6 +67,7 @@
 		2A44629B2C464FDF00AAB719 /* ChatListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629A2C464FDF00AAB719 /* ChatListView.swift */; };
 		2A44629D2C46501A00AAB719 /* ChatListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629C2C46501A00AAB719 /* ChatListViewModel.swift */; };
 		2A44629F2C4650C500AAB719 /* ChatModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A44629E2C4650C500AAB719 /* ChatModel.swift */; };
+		2A493EB92D31158B00F7F7F2 /* VerificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A493EB82D31158B00F7F7F2 /* VerificationService.swift */; };
 		2A4D65932CA41259006CB18A /* AsyncImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4D65922CA41259006CB18A /* AsyncImageView.swift */; };
 		2A4F4E1E2C5CA549001BF261 /* ToolTip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4F4E1D2C5CA549001BF261 /* ToolTip.swift */; };
 		2A4F4E222C5CA69C001BF261 /* SwiftUITooltip in Frameworks */ = {isa = PBXBuildFile; productRef = 2A4F4E212C5CA69C001BF261 /* SwiftUITooltip */; };
@@ -135,6 +136,8 @@
 		2A9489D92C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9489D82C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift */; };
 		2A9489DB2C6CDA390077DAF8 /* ReceivedOrderSortbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9489DA2C6CDA390077DAF8 /* ReceivedOrderSortbyView.swift */; };
 		2A99190E2D117CA2001322A1 /* SocketIO in Frameworks */ = {isa = PBXBuildFile; productRef = 2A99190D2D117CA2001322A1 /* SocketIO */; };
+		2A99F18C2D3104170093A7C5 /* Veriff in Frameworks */ = {isa = PBXBuildFile; productRef = 2A99F18B2D3104170093A7C5 /* Veriff */; };
+		2A99F18F2D3104610093A7C5 /* VeriffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A99F18E2D3104610093A7C5 /* VeriffView.swift */; };
 		2AA0048D2C3D0EBF00DFB209 /* TextFieldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA0048C2C3D0EBF00DFB209 /* TextFieldView.swift */; };
 		2AA61D882C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA61D872C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift */; };
 		2AA61D8A2C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AA61D892C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift */; };
@@ -308,6 +311,7 @@
 		2A44629A2C464FDF00AAB719 /* ChatListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListView.swift; sourceTree = "<group>"; };
 		2A44629C2C46501A00AAB719 /* ChatListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatListViewModel.swift; sourceTree = "<group>"; };
 		2A44629E2C4650C500AAB719 /* ChatModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatModel.swift; sourceTree = "<group>"; };
+		2A493EB82D31158B00F7F7F2 /* VerificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationService.swift; sourceTree = "<group>"; };
 		2A4D65922CA41259006CB18A /* AsyncImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsyncImageView.swift; sourceTree = "<group>"; };
 		2A4F4E1D2C5CA549001BF261 /* ToolTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolTip.swift; sourceTree = "<group>"; };
 		2A4F4E232C5CB0F0001BF261 /* DarkView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DarkView.swift; sourceTree = "<group>"; };
@@ -374,6 +378,7 @@
 		2A9489D62C6C85790077DAF8 /* ServiceSupplierSortbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceSupplierSortbyView.swift; sourceTree = "<group>"; };
 		2A9489D82C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacedOrdersSortbyView.swift; sourceTree = "<group>"; };
 		2A9489DA2C6CDA390077DAF8 /* ReceivedOrderSortbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedOrderSortbyView.swift; sourceTree = "<group>"; };
+		2A99F18E2D3104610093A7C5 /* VeriffView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VeriffView.swift; sourceTree = "<group>"; };
 		2AA0048C2C3D0EBF00DFB209 /* TextFieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldView.swift; sourceTree = "<group>"; };
 		2AA61D872C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedOrderDetailsView.swift; sourceTree = "<group>"; };
 		2AA61D892C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceivedOrderDetailsViewModel.swift; sourceTree = "<group>"; };
@@ -492,6 +497,7 @@
 				55392930707845B5038C8A13 /* Pods_MEI.framework in Frameworks */,
 				2AC7492B2CF998790012EEC3 /* StripeFinancialConnections in Frameworks */,
 				2AC749292CF998790012EEC3 /* StripeCardScan in Frameworks */,
+				2A99F18C2D3104170093A7C5 /* Veriff in Frameworks */,
 				2A22436D2D0967F2007E2277 /* RangeUISlider in Frameworks */,
 				2A86FB702CAC25D00062DED6 /* SwiftyCrop in Frameworks */,
 				2AC7492D2CF998790012EEC3 /* StripeIdentity in Frameworks */,
@@ -1025,6 +1031,14 @@
 			path = DavSlider;
 			sourceTree = "<group>";
 		};
+		2A99F18D2D3104450093A7C5 /* VeriffView */ = {
+			isa = PBXGroup;
+			children = (
+				2A99F18E2D3104610093A7C5 /* VeriffView.swift */,
+			);
+			path = VeriffView;
+			sourceTree = "<group>";
+		};
 		2AA65F232C61E475000C2D81 /* Dispute */ = {
 			isa = PBXGroup;
 			children = (
@@ -1240,6 +1254,7 @@
 			children = (
 				2AC55AF72C366A050066EB0C /* UsersViewModel.swift */,
 				2ADF2F4A2CC146110048B092 /* RatingViewModel.swift */,
+				2A493EB82D31158B00F7F7F2 /* VerificationService.swift */,
 				2AC22A972C3821DE00F8C929 /* SelectAppLanguageViewModel.swift */,
 				2AF9AD642C3BF74E003A3F5E /* LoginViewModel.swift */,
 				2A6289842C3E5A1A00717869 /* SignupViewModel.swift */,
@@ -1288,6 +1303,7 @@
 			isa = PBXGroup;
 			children = (
 				2AD4C2472C50CFBD00E91ED7 /* SettingsView.swift */,
+				2A99F18D2D3104450093A7C5 /* VeriffView */,
 				2AFD19CF2C5229900056DE09 /* EditAccount */,
 				2AFD19C82C52139D0056DE09 /* BankDetails */,
 				2AC3B15F2CB669440052D01A /* OpenLinkView.swift */,
@@ -1503,6 +1519,7 @@
 				2A123D732D2BDD33002F523C /* FirebaseAnalytics */,
 				2A123D752D2BDD33002F523C /* FirebaseCore */,
 				2A123D772D2BDD33002F523C /* FirebaseMessaging */,
+				2A99F18B2D3104170093A7C5 /* Veriff */,
 			);
 			productName = MEI;
 			productReference = 2AC55AC12C365A4E0066EB0C /* MEI.app */;
@@ -1593,6 +1610,7 @@
 				2A22436B2D0967F2007E2277 /* XCRemoteSwiftPackageReference "RangeUISlider" */,
 				2A99190C2D117CA2001322A1 /* XCRemoteSwiftPackageReference "socket" */,
 				2A123D722D2BDD33002F523C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				2A99F18A2D3104170093A7C5 /* XCRemoteSwiftPackageReference "veriff-ios-spm" */,
 			);
 			productRefGroup = 2AC55AC22C365A4E0066EB0C /* Products */;
 			projectDirPath = "";
@@ -1839,6 +1857,7 @@
 				2AFD19D62C52356D0056DE09 /* ImagePicker.swift in Sources */,
 				2A5ACD2E2D2F89B000124F80 /* ActivityViewController.swift in Sources */,
 				2AE870012C4E1E6200E436AC /* SupplierPortfolioView.swift in Sources */,
+				2A493EB92D31158B00F7F7F2 /* VerificationService.swift in Sources */,
 				2AB964282C4A2E9E00102DB4 /* SupplierAddBusinessInformationView.swift in Sources */,
 				2A4F4E3D2C5CBDCD001BF261 /* ShapeView.swift in Sources */,
 				2A1F0B5D2D0AF2E7007C8B25 /* RaiseDisputeViewModel.swift in Sources */,
@@ -1955,6 +1974,7 @@
 				2A8503542C4FCDEC00427F8B /* SupplierSlotScheduleViewModel.swift in Sources */,
 				2A9489DB2C6CDA390077DAF8 /* ReceivedOrderSortbyView.swift in Sources */,
 				2AE714C82C452C3A000F9898 /* SortbyView.swift in Sources */,
+				2A99F18F2D3104610093A7C5 /* VeriffView.swift in Sources */,
 				2ADDEC572C5760A3009495C2 /* customeSlide.swift in Sources */,
 				2A7145602C664A3C004E0692 /* AppRootManager.swift in Sources */,
 				2ADF2F4B2CC146110048B092 /* RatingViewModel.swift in Sources */,
@@ -2148,9 +2168,11 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MEI/Info.plist;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NFCReaderUsageDescription = "MEI App required the NFC Scan permission to verify your identity";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MEI App need access camera to take Photo.";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "MEI App need your location to find nearby places.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MEI App need your location to find nearby places.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MEI App required the microphone permission to verify your identity";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MEI App need access photo library to take Photo.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -2195,9 +2217,11 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MEI/Info.plist;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NFCReaderUsageDescription = "MEI App required the NFC Scan permission to verify your identity";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MEI App need access camera to take Photo.";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "MEI App need your location to find nearby places.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MEI App need your location to find nearby places.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MEI App required the microphone permission to verify your identity";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MEI App need access photo library to take Photo.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -2406,6 +2430,14 @@
 				minimumVersion = 16.0.1;
 			};
 		};
+		2A99F18A2D3104170093A7C5 /* XCRemoteSwiftPackageReference "veriff-ios-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Veriff/veriff-ios-spm/";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.9.0;
+			};
+		};
 		2AC749232CF998790012EEC3 /* XCRemoteSwiftPackageReference "stripe-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/stripe/stripe-ios";
@@ -2456,6 +2488,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2A99190C2D117CA2001322A1 /* XCRemoteSwiftPackageReference "socket" */;
 			productName = SocketIO;
+		};
+		2A99F18B2D3104170093A7C5 /* Veriff */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A99F18A2D3104170093A7C5 /* XCRemoteSwiftPackageReference "veriff-ios-spm" */;
+			productName = Veriff;
 		};
 		2AC749242CF998790012EEC3 /* Stripe */ = {
 			isa = XCSwiftPackageProductDependency;

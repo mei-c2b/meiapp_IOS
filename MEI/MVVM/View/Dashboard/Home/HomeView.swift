@@ -204,7 +204,7 @@ struct HomeView: View {
                                         .overlay(
                                             RoundedRectangle(cornerRadius: 15.0)
 //                                                .stroke(MeiColor.lightGray, lineWidth: 1)
-                                                .stroke(((viewModel.isSelected("\(index)")) ? MeiColor.red : MeiColor.lightGray), lineWidth: (viewModel.isSelected("\(index)")) ? 2 : 1)
+                                                .stroke(((viewModel.isSelected("\(index)")) ? MeiColor.red : MeiColor.lightGray), lineWidth: (viewModel.isSelected("\(index)")) ? 1 : 1)
                                         )
                                     VStack(spacing:16){
                                         let urlString: String = ServerURL.imageUrl+(category.icon_path ?? "")

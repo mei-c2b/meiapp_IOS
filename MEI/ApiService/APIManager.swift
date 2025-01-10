@@ -363,6 +363,10 @@ public class APIManager {
                     if let temp = value as? Int {
                         multipartFormData.append("\(temp)".data(using: .utf8)!, withName: key)
                     }
+                
+                if let temp = value as? Bool {
+                    multipartFormData.append("\(temp)".data(using: .utf8)!, withName: key)
+                }
                     if let temp = value as? NSArray {
                         temp.forEach({ element in
                             let keyObj = key + "[]"

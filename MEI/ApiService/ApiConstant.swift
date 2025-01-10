@@ -98,6 +98,7 @@ struct ServerURL {
     static let raiseDispute = baseUrl+"raise-dispute"
     static let measurementUnits = baseUrl+"measurement-units"
     static let updateSupplierStripe = baseUrl+"update_supplier_stripe"
+    static let documentSession = baseUrl+"document-session"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -638,4 +639,13 @@ struct CreateUpdateSupplierStripeResponse: Codable {
     var statusCode : Int?
 }
 
+struct CreateVeriffSessionResponse: Codable {
+    var verification: VeriffVerification?
+    var status : String?
+}
 
+struct CreateDocumentSessionResponse: Codable {
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
+}

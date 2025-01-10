@@ -17,6 +17,7 @@ struct Constant {
     static let StripeSecretKey = "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
     static let StripePublishingKey = "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
     static let HereApiKey = "PwQRhHJyPjxWkau2GUJwjSo4gsOJrboepqLUW-ZTU04"
+    static let VeriffApiKey = "3b639207-84a3-4069-ba7b-275bb16d646a"
 }
 
 struct WebViewCallbackKey {
@@ -24,6 +25,8 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let add_change_identity_details = "Add/Change Identity Details"
+    static let verify_your_identity = "Verify your identity"
     static let your_order = "Your order"
     static let has_been_placed = "has been placed."
     static let country = "Country"

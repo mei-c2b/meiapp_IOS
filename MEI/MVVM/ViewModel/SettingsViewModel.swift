@@ -19,6 +19,7 @@ class SettingsViewModel: ObservableObject {
         settings = [
             Setting(title: LocalizedText.account.localized(), subTitle: LocalizedText.account_setting_and_login.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.change_language.localized(), subTitle: LocalizedText.change_app_language.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.verify_your_identity.localized(), subTitle: LocalizedText.add_change_identity_details.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.bank_account_details.localized(), subTitle: LocalizedText.add_change_bank_details.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.push_notifications.localized(), subTitle: LocalizedText.set_up_push_notifications.localized(), rightImage: .iconRightArrow, showToggle: true, toggleStatus: false),
             Setting(title: LocalizedText.dispute.localized(), subTitle: LocalizedText.view_disputes_conversation.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
@@ -166,6 +167,23 @@ class SettingsViewModel: ObservableObject {
                 return (LocalizedText.verified.localized(), MeiColor.green)
             } else {
                 return (LocalizedText.pending.localized(), MeiColor.yellow)
+            }
+        } else {
+            return (LocalizedText.action_required.localized(), MeiColor.red)
+        }
+    } 
+    
+    
+    func getVerificationStatusText() -> (String, Color) {
+        if let stripeVerificationStatus = stripeInfo?.user_status {
+            if stripeVerificationStatus == "Incomplete" {
+                return (LocalizedText.action_required.localized(), MeiColor.red)
+            } else if stripeVerificationStatus == "Rejected" {
+                return (LocalizedText.action_required.localized(), MeiColor.red)
+            }else if stripeVerificationStatus == "Approved" {
+                return (LocalizedText.approved.localized(), MeiColor.green)
+            } else {
+                return (LocalizedText.action_required.localized(), MeiColor.red)
             }
         } else {
             return (LocalizedText.action_required.localized(), MeiColor.red)

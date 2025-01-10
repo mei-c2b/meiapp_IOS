@@ -41,6 +41,7 @@ class Prefs
     private let privacyPolicy = "privacy_policy"
     private let shareLink = "share_link"
     private let faqs = "faqs"
+    private let veriffSessionID = "veriffSessionID"
         
     var isUserID: Int {
         set {
@@ -380,6 +381,16 @@ class Prefs
         }
         get {
             return defaults.string(forKey: shareLink) ?? ""
+        }
+    }
+    
+    var isVeriffSessionID: String {
+        set {
+            defaults.setValue(newValue, forKey: veriffSessionID)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: veriffSessionID) ?? ""
         }
     }
     

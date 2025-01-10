@@ -1040,6 +1040,9 @@
         }
       }
     },
+    "Add/Change Identity Details" : {
+      "extractionState" : "manual"
+    },
     "Added Numbers:" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7159,6 +7162,9 @@
           }
         }
       }
+    },
+    "get session url" : {
+
     },
     "Give your Rating" : {
       "extractionState" : "manual",
@@ -15679,6 +15685,9 @@
         }
       }
     },
+    "start veriff" : {
+
+    },
     "Status" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17305,6 +17314,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verificado"
+          }
+        }
+      }
+    },
+    "Verify your identity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestätigen Sie Ihre Identität"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verify your identity"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar su identidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez votre identité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica la tua identità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifique sua identidade"
           }
         }
       }

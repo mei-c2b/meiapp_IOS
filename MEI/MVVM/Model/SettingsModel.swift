@@ -37,4 +37,19 @@ struct UpdateSupplierStripeModel : Codable {
     var stripe_bank_account_id: String?
     var created_at: String?
     var deleted_at: String?
+    
+//    var is_user_profile_complete: Int?
+//    var is_supplier: Int?
+    var user_status: String?
+    var user_status_reason: String?
+}
+
+struct VeriffVerification : Codable {
+  
+    let host: String?
+    let id: String?
+    let sessionToken: String?
+    var status: String?
+    var url: String?
+//    var vendorData: Int?
 }

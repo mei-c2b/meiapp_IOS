@@ -77,18 +77,19 @@ struct SupplierAddBusinessInformationView: View {
                             nationality = viewModel.nationality
                             nationalityIndex = viewModel.nationalityIndex
                         }
-                        viewModel.callDocumentTypeApi { statusDocument in
+//                        viewModel.callDocumentTypeApi { statusDocument in
                             //                        showingAlert = !statusDocument
                             viewModel.callPersonalizeUserInfoApi { statusPersonalizeUser in
                                 //                            showingAlert = !statusPersonalizeUser
                                 viewModel.callOrganizationsApi(countryName: countryName, previousSelectedID: viewModel.organizationId) { statusOrganizations in
                                     //                                showingAlert = !statusOrganizations
-                                    if !statusOrganizations || !statusPersonalizeUser || !statusDocument || !statusNationalities {
+//                                    if !statusOrganizations || !statusPersonalizeUser || !statusDocument || !statusNationalities {
+                                    if !statusOrganizations || !statusPersonalizeUser || !statusNationalities {
                                         showingAlert = true
                                     }
                                 }
                             }
-                        }
+//                        }
                     }
                 }
             }
@@ -164,13 +165,13 @@ struct SupplierAddBusinessInformationView: View {
                         .onTapGesture { isInformationFocused = true; scrollViewProxy?.scrollTo(Field.informationField) }
                         //nationality
                         nationalityTextField
-                        //document_type
-                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.localized().uppercased(),selectionOption: $viewModel.selectionDocumentTypeString, selectedOption: $viewModel.documentType, tag: $viewModel.documentTypeIndex)
-                        .id(Field.documentTypeField)
-                        //document_number
-                        documentNumberTextField
-                        //document
-                        documentTextField
+//                        //document_type
+//                        TextFieldDropDownView(titleIcon: Image(.iconDocument),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.document_type.localized().uppercased(),selectionOption: $viewModel.selectionDocumentTypeString, selectedOption: $viewModel.documentType, tag: $viewModel.documentTypeIndex)
+//                        .id(Field.documentTypeField)
+//                        //document_number
+//                        documentNumberTextField
+//                        //document
+//                        documentTextField
                         
                         
                         //organization
@@ -193,7 +194,7 @@ struct SupplierAddBusinessInformationView: View {
 //                                    }
 //                                }
                             }
-                            if viewModel.organization != nil {
+//                            if viewModel.organization != nil {
                                 HStack {
                                     Spacer()
                                     Button {
@@ -208,7 +209,7 @@ struct SupplierAddBusinessInformationView: View {
                                         .frame(width: 22,height: 22)
                                     }
                                 }
-                            }
+//                            }
                         }
 //                        //organization
 //                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex, callbackSelectionOptionEmpty: {
@@ -483,7 +484,7 @@ struct SupplierAddBusinessInformationView: View {
 //                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
 //                    }
                 }
-                if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
+//                if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
                     HStack {
                         Spacer()
                         Button {
@@ -498,7 +499,7 @@ struct SupplierAddBusinessInformationView: View {
                             .frame(width: 22,height: 22)
                         }
                     }
-                }
+//                }
             }
         }
         .padding(0)

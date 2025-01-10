@@ -159,7 +159,7 @@ struct PlacedOrdersView: View {
     var guestUserPlacedOrdersView: some View {
         GeometryReader { geometryReader in
             VStack {
-                Text(LocalizedText.placed_orders.localized().capitalized)
+                Text(LocalizedText.placed_orders.localized())
                     .font(MeiFontMontserrat.bold(size: 16))
                     .foregroundColor(MeiColor.black)
                     .padding(.top,20)
@@ -183,7 +183,7 @@ struct PlacedOrdersView: View {
                         Button(action: {
                             actionLoginButton()
                         }, label: {
-                            Text(LocalizedText.login.localized())
+                            Text(LocalizedText.login.localized().uppercased())
                                 .font(MeiFontMontserrat.extraBold(size: 16))
                                 .foregroundColor(MeiColor.white)
                                 .padding(.horizontal, 20)
