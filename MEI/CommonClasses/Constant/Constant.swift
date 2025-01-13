@@ -17,7 +17,8 @@ struct Constant {
     static let StripeSecretKey = "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
     static let StripePublishingKey = "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
     static let HereApiKey = "PwQRhHJyPjxWkau2GUJwjSo4gsOJrboepqLUW-ZTU04"
-    static let VeriffApiKey = "3b639207-84a3-4069-ba7b-275bb16d646a"
+    static let VeriffApiKey = "3b639207-84a3-4069-ba7b-275bb16d646a" //Test
+//    static let VeriffApiKey = "783d95c9-345b-4e9a-86bb-605e98a02bed" //Live
 }
 
 struct WebViewCallbackKey {
@@ -25,6 +26,9 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let network_connection_seems_to_be_offline = "Network connection seems to be offline."
+    static let document_verification_is_required_please_go_to_settings_and_verify_your_identity = "Document verification is required please go to settings and verify your identity"
+    static let complete_your_profile = "Complete your profile"
     static let add_change_identity_details = "Add/Change Identity Details"
     static let verify_your_identity = "Verify your identity"
     static let your_order = "Your order"

@@ -17,24 +17,21 @@ struct ChoosebyCategoryView: View {
     @State var selectedCategories: [String: [SubCategory]] = [:]
     @State var selectedSubCategories: [String: [SubCategory]] = [:]
     @Binding var searchKeyword: String
+    @State private var isLoaded: Bool = false
     
     //MARK: View
     var body: some View {
-        mainView
-            .navigationDestination(isPresented: $isActiveServiceSupplierView) {
-                ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
+        if #available(iOS 16.0, *) {
+            mainView
+                .navigationDestination(isPresented: $isActiveServiceSupplierView) {
+                    ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
+                }
+        } else {
+            NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
+                EmptyView()
             }
-//        if #available(iOS 16.0, *) {
-//            mainView
-//                .navigationDestination(isPresented: $isActiveServiceSupplierView) {
-//                    ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
-//                }
-//        } else {
-//            NavigationLink(destination: ServiceSupplierView(categoriesIds:$categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
-//                EmptyView()
-//            }
-//            mainView
-//        }
+            mainView
+        }
     }
     
     var mainView: some View {
@@ -45,10 +42,13 @@ struct ChoosebyCategoryView: View {
         .navigationBarHidden(true)
         .background(.white)
         .onAppear{
-            for idx in 0..<categories.count {
-                if let categoryID = categories[idx].id {
-                    if let subCategories = categories[idx].sub_categories {
-                        selectedSubCategories["\(categoryID)"] = subCategories
+            if isLoaded == false {
+                isLoaded = true
+                for idx in 0..<categories.count {
+                    if let categoryID = categories[idx].id {
+                        if let subCategories = categories[idx].sub_categories {
+                            selectedSubCategories["\(categoryID)"] = subCategories
+                        }
                     }
                 }
             }

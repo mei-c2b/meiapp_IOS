@@ -147,7 +147,8 @@ struct SupplierAddInformationView: View {
                                 if (UIImage(named: "placeholder_profile")!) != viewModel.image {
                                     Image(uiImage: viewModel.image)
                                         .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .scaledToFit()
+                                        .aspectRatio(contentMode: .fill)
                                 } else {
                                     AsyncImage(url: URL(string: ServerURL.imageUrl+Prefs.shared.isProfileImage)) { phase in
                                         switch phase {

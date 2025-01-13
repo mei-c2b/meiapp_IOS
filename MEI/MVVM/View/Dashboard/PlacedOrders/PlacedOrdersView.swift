@@ -23,11 +23,11 @@ struct PlacedOrdersView: View {
     
     //MARK: View
     var body: some View {
-//        if networkMonitor.isConnected {
+        if networkMonitor.isConnected {
             mainView
-//        } else {
-//            NoNetworkView()
-//        }
+        } else {
+            NoNetworkView()
+        }
     }
     
     var mainView: some View {

@@ -19,7 +19,7 @@ struct NoNetworkView: View {
                         .aspectRatio(contentMode: .fit)
                         .frame(height: 85)
                         .padding(.bottom,20)
-                    Text("Network connection seems to be offline.")
+                    Text(LocalizedText.network_connection_seems_to_be_offline.localized())
                         .font(MeiFontMontserrat.medium(size: 14))
                         .foregroundColor(MeiColor.black)
                         .multilineTextAlignment(.center)

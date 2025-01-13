@@ -133,7 +133,10 @@ struct SupplierAddServiceView: View {
                                     ZStack {
                                         Image(uiImage: viewModel.image)
                                             .resizable()
-                                            .aspectRatio(contentMode: .fit)
+                                            .scaledToFit()
+                                            .aspectRatio(contentMode: .fill)
+//                                            .resizable()
+//                                            .aspectRatio(contentMode: .fit)
                                             .frame(width: 82, height: 82)
                                     }
                                 } else {

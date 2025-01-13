@@ -40,28 +40,28 @@ class SupplierAddInformationViewModel: ObservableObject {
         var isValid: Bool = false
         if firstName.removeWhitespaces().isEmpty {
             focusedField = .firstNameField
-            alertMessage = LocalizedAlertText.please_enter_your_first_name
+            alertMessage = LocalizedAlertText.please_enter_your_first_name.localized()
 //        } else if lastName.removeWhitespaces().isEmpty {
 //            focusedField = .lastNameField
-//            alertMessage = LocalizedAlertText.please_enter_your_last_name
+//            alertMessage = LocalizedAlertText.please_enter_your_last_name.localized()
         } else if (gender?.isEmpty == true) || (genderIndex == nil) {
 //            focusedField = .genderField
             alertMessage = LocalizedAlertText.please_select_your_gender.localized()
 //        } else if companyName.isEmpty {
 //            focusedField = .companyNameField
-//            alertMessage = LocalizedAlertText.please_enter_your_company_name
+//            alertMessage = LocalizedAlertText.please_enter_your_company_name.localized()
         } else if address.removeWhitespaces().isEmpty {
             focusedField = .addressField
-            alertMessage = LocalizedAlertText.please_select_your_address
+            alertMessage = LocalizedAlertText.please_select_your_address.localized()
 //        } else if apartmentzone.isEmpty {
 //            focusedField = .apartmentzoneField
-//            alertMessage = LocalizedAlertText.please_enter_your_apartmentzone_name
+//            alertMessage = LocalizedAlertText.please_enter_your_apartmentzone_name.localized()
 //        } else if additionalDirection.isEmpty {
 //            focusedField = .additionalDirectionField
-//            alertMessage = LocalizedAlertText.please_enter_your_additional_direction
+//            alertMessage = LocalizedAlertText.please_enter_your_additional_direction.localized()
 //        } else if city.isEmpty {
 //            focusedField = .lastNameField
-//            alertMessage = LocalizedAlertText.please_enter_your_city_name
+//            alertMessage = LocalizedAlertText.please_enter_your_city_name.localized()
         } else {
             isValid = true
         }

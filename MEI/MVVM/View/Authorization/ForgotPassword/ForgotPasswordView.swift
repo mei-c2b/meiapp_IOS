@@ -140,10 +140,10 @@ struct ForgotPasswordView: View {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
             focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_enter_your_email_address
+            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
         } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
             focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_check_your_email_address
+            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
         } else {
             isValid = true
         }

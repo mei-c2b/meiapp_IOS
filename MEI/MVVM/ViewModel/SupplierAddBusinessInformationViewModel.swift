@@ -52,28 +52,28 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         var isValid: Bool = false
         if information.isEmpty {
             focusedField = .informationField
-            alertMessage = LocalizedAlertText.add_something_about_you_and_your_experience
+            alertMessage = LocalizedAlertText.add_something_about_you_and_your_experience.localized()
         } else if (nationality ?? "").isEmpty {
             focusedField = .nationalityField
-            alertMessage = LocalizedAlertText.please_select_your_nationality
+            alertMessage = LocalizedAlertText.please_select_your_nationality.localized()
 //        } else if (documentType ?? "").isEmpty {
 //            focusedField = .documentTypeField
-//            alertMessage = LocalizedAlertText.please_select_your_document_type
+//            alertMessage = LocalizedAlertText.please_select_your_document_type.localized()
 //        } else if documentNumber.isEmpty {
 //            focusedField = .documentNumberField
-//            alertMessage = LocalizedAlertText.please_enter_your_document_number
+//            alertMessage = LocalizedAlertText.please_enter_your_document_number.localized()
 //        } else if document.isEmpty {
 //            focusedField = .documentField
-//            alertMessage = LocalizedAlertText.please_upload_your_document
+//            alertMessage = LocalizedAlertText.please_upload_your_document.localized()
 //        } else if (organization ?? "").isEmpty {
 //            focusedField = .organizationField
-//            alertMessage = LocalizedAlertText.please_select_your_organization
+//            alertMessage = LocalizedAlertText.please_select_your_organization.localized()
 //        } else if organizationDocNumber.isEmpty {
 //            focusedField = .organizationDocNumberField
-//            alertMessage = LocalizedAlertText.please_enter_your_organization_doc_number
+//            alertMessage = LocalizedAlertText.please_enter_your_organization_doc_number.localized()
 //        } else if organizationDocument.isEmpty {
 //            focusedField = .organizationDocumentField
-//            alertMessage = LocalizedAlertText.please_upload_your_organization_document
+//            alertMessage = LocalizedAlertText.please_upload_your_organization_document.localized()
         } else {
             isValid = true
         }

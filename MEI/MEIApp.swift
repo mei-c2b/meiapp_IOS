@@ -12,7 +12,9 @@ import Stripe
 
 @main
 struct MEIApp: App {
+    // Use AppDelegateAdaptor to bridge the AppDelegate methods
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    
     @StateObject var appData = AppData()
     @StateObject private var appRootManager = AppRootManager()
     @StateObject var networkMonitor = NetworkMonitor()

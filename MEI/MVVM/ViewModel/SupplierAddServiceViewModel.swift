@@ -64,14 +64,14 @@ class SupplierAddServiceViewModel: ObservableObject {
             alertMessage = LocalizedAlertText.please_enter_the_item_name.localized()
         } else if arrSelectedCategories.count == 0 {
             //            focusedField = .categoryField
-            alertMessage = LocalizedAlertText.please_select_category
+            alertMessage = LocalizedAlertText.please_select_category.localized()
 //            alertMessage = LocalizedAlertText.please_add_category_plus_icon_on_tapped.localized()
 //        } else if category.isEmpty {
 ////            focusedField = .categoryField
-//            alertMessage = LocalizedAlertText.please_select_category
+//            alertMessage = LocalizedAlertText.please_select_category.localized()
 //        } else if subCategory.isEmpty {
 ////            focusedField = .subCategoryField
-//            alertMessage = LocalizedAlertText.please_select_subcategory
+//            alertMessage = LocalizedAlertText.please_select_subcategory.localized()
         } else if (selectedUnityMeasure ?? "").isEmpty {
 //            focusedField = .unityMeasureField
             alertMessage = LocalizedAlertText.please_enter_select_the_unit_of_selling.localized()
@@ -93,9 +93,9 @@ class SupplierAddServiceViewModel: ObservableObject {
     func validateAddCategories() -> Bool {
         var isValid: Bool = false
         if (selectedCategory ?? "").isEmpty {
-            alertMessage = LocalizedAlertText.please_select_category
+            alertMessage = LocalizedAlertText.please_select_category.localized()
         } else if (selectedSubCategory ?? "").isEmpty {
-            alertMessage = LocalizedAlertText.please_select_subcategory
+            alertMessage = LocalizedAlertText.please_select_subcategory.localized()
         } else {
             isValid = true
         }

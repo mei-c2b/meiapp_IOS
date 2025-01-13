@@ -68,6 +68,13 @@ struct PaymentView: View {
             if viewModel.isLoading {
                 SpinnerView()
             }
+            if isUpdateTransaction {
+                VStack {
+                    Spacer()
+                }
+                .frame(width: UIScreen.main.bounds.size.width)
+                .background(Color.black.opacity(0.4))
+            } 
         }
     }
     

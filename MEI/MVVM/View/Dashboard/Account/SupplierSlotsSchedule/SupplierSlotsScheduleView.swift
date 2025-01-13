@@ -11,7 +11,7 @@ struct SupplierSlotsScheduleView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appRootManager: AppRootManager
     @StateObject var viewModel = SupplierSlotScheduleViewModel()
-    @State private var showDatePicker1 = false
+//    @State private var showDatePicker1 = false
     @State var selectedDataIndex: Int?
     @State private var isActivePaymentView: Bool = false
     var dateClosedRange: ClosedRange<Date> = {
@@ -202,8 +202,11 @@ struct SupplierSlotsScheduleView: View {
                                     
                                 } label: {
                                     HStack(spacing:4){
+                                        let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
+                                        let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: Date())!
+                                        let closedRange = (item.start_date.addingTimeInterval(60))...endDate
                                         // END TIME
-                                        DatePicker( "Select Time", selection: $item.end_date, in: dateClosedRange, displayedComponents: [.hourAndMinute] ) .labelsHidden() .environment(\.locale, Locale(identifier: "en_GB")) // Sets to 24-hour format
+                                        DatePicker("Select Time", selection: $item.end_date, in: closedRange, displayedComponents: [.hourAndMinute]) .labelsHidden() .environment(\.locale, Locale(identifier: "en_GB")) // Sets to 24-hour format
                                             .accentColor(.clear)
                                             .background(.clear)
                                             .labelsHidden()

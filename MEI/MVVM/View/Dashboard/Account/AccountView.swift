@@ -44,11 +44,9 @@ struct AccountView: View {
 
     //MARK: View
     var body: some View {
-//        if networkMonitor.isConnected {
+        if networkMonitor.isConnected {
 //            mainView
-//        } else {
-//            NoNetworkView()
-//        }
+
         if #available(iOS 16.0, *) {
             mainView
                 .navigationDestination(isPresented: $isActiveSettingsView) {
@@ -132,6 +130,9 @@ struct AccountView: View {
 //            }
             mainView
         }
+                    } else {
+                        NoNetworkView()
+                    }
     }
     
     var mainView: some View {
@@ -372,11 +373,22 @@ struct AccountView: View {
             if isCustomerAccount {
                 let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.user_status ?? ""))
                 if userStatus == .incomplete {
-                    Text(userStatus!.textMessage)
-                        .font(MeiFontMontserrat.medium(size: 12.0))
-                        .foregroundColor(userStatus!.color)
-                        .padding(.horizontal, 20)
-                        .multilineTextAlignment(.center)
+                    if viewModel.userInfo?.is_user_profile_complete == false {
+                        Text(LocalizedText.complete_your_profile)
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                            .foregroundColor(userStatus!.color)
+                            .padding(.horizontal, 20)
+                            .multilineTextAlignment(.center)
+                    } else {
+                        Text(userStatus!.textMessage.underline(font: MeiFontMontserrat.medium(size: 12), underlineStyle: .single, color: userStatus!.color))
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                            .foregroundColor(userStatus!.color)
+                            .padding(.horizontal, 20)
+                            .multilineTextAlignment(.center)
+                            .onTapGesture {
+                                isActiveSettingsView.toggle()
+                            }
+                    }
                 } else if userStatus == .approved {
                     Text(userStatus!.textMessage)
                         .font(MeiFontMontserrat.medium(size: 12.0))
@@ -393,11 +405,22 @@ struct AccountView: View {
             } else {
                 let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.supplier_user_status ?? ""))
                 if userStatus == .incomplete {
-                    Text(userStatus!.textMessage)
-                        .font(MeiFontMontserrat.medium(size: 12.0))
-                        .foregroundColor(userStatus!.color)
-                        .padding(.horizontal, 20)
-                        .multilineTextAlignment(.center)
+                    if viewModel.userInfo?.is_user_profile_complete == false {
+                        Text(LocalizedText.complete_your_profile)
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                            .foregroundColor(userStatus!.color)
+                            .padding(.horizontal, 20)
+                            .multilineTextAlignment(.center)
+                    } else {
+                        Text(userStatus!.textMessage.underline(font: MeiFontMontserrat.medium(size: 12), underlineStyle: .single, color: userStatus!.color))
+                            .font(MeiFontMontserrat.medium(size: 12.0))
+                            .foregroundColor(userStatus!.color)
+                            .padding(.horizontal, 20)
+                            .multilineTextAlignment(.center)
+                            .onTapGesture {
+                                isActiveSettingsView.toggle()
+                            }
+                    }
                 } else if userStatus == .approved {
                   
                     if viewModel.userInfo?.supplier_status == UserStatus.approved.rawValue {

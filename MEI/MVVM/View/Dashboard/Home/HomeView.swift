@@ -23,49 +23,39 @@ struct HomeView: View {
     @State var selectedCategories: [Category] = []
     @State var searchKeyword: String = ""
     @State var isLoaded: Bool = false
-    @State var isActiveSettingsView: Bool = false
+//    @State var isActiveSettingsView: Bool = false
     @StateObject private var locationManager = LocationPermissionManager()
     
     //MARK: View
     var body: some View {
         VStack {
-            NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
-                EmptyView()
+            if networkMonitor.isConnected {
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActiveServiceSupplierView) {
+                            ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
+                        }
+                        .navigationDestination(isPresented: $isActiveChoosebyCategoryView) {
+                            ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword)
+                        }
+//                        .navigationDestination(isPresented: $isActiveSettingsView) {
+//                            SettingsView()
+//                        }
+                } else {
+                    NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword), isActive: $isActiveChoosebyCategoryView) {
+                        EmptyView()
+                    }
+//                    NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
+//                        EmptyView()
+//                    }
+                    mainView
+                }
+            } else {
+                NoNetworkView()
             }
-            NavigationLink(destination: ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword), isActive: $isActiveChoosebyCategoryView) {
-                EmptyView()
-            }
-            NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
-                EmptyView()
-            }
-            mainView
-//                .navigationDestination(isPresented: $isActiveServiceSupplierView) {
-//                    ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
-//                }
-//                .navigationDestination(isPresented: $isActiveChoosebyCategoryView) {
-//                    ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword)
-//                }
-//            if networkMonitor.isConnected {
-//                if #available(iOS 16.0, *) {
-//                    mainView
-//                                        .navigationDestination(isPresented: $isActiveServiceSupplierView) {
-//                                            ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
-//                                        }
-//                                        .navigationDestination(isPresented: $isActiveChoosebyCategoryView) {
-//                                            ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword)
-//                                        }
-//                } else {
-//                                    NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
-//                                        EmptyView()
-//                                    }
-//                                    NavigationLink(destination: ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword), isActive: $isActiveChoosebyCategoryView) {
-//                                        EmptyView()
-//                                    }
-//                    mainView
-//                }
-//            } else {
-//                NoNetworkView()
-//            }
         }
     }
         

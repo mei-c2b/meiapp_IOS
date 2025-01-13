@@ -357,6 +357,7 @@
 		2A71455F2C664A3C004E0692 /* AppRootManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootManager.swift; sourceTree = "<group>"; };
 		2A7616BF2CA596F200DFD6F7 /* ViewControllerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewControllerView.swift; sourceTree = "<group>"; };
 		2A76F23E2D01DE100095BBEB /* SelectNationality.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectNationality.swift; sourceTree = "<group>"; };
+		2A7AB0C22D34EF8700CE8A5A /* MEIRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MEIRelease.entitlements; sourceTree = "<group>"; };
 		2A7CE75F2D00191800386E06 /* CustomAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomAlertView.swift; sourceTree = "<group>"; };
 		2A7CE7612D001FE700386E06 /* DateTimePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimePickerView.swift; sourceTree = "<group>"; };
 		2A7CE7632D007B7500386E06 /* HereAddressAutoCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HereAddressAutoCompleteView.swift; sourceTree = "<group>"; };
@@ -1152,6 +1153,7 @@
 		2AC55AC32C365A4E0066EB0C /* MEI */ = {
 			isa = PBXGroup;
 			children = (
+				2A7AB0C22D34EF8700CE8A5A /* MEIRelease.entitlements */,
 				2A5CCA902CEC947F005E5C6E /* MEI.entitlements */,
 				2A5CCA8D2CEC938A005E5C6E /* NotificationManager */,
 				2A3817322CD89007004DD5D3 /* LocationManager */,
@@ -2205,7 +2207,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = MEI/MEI.entitlements;
+				CODE_SIGN_ENTITLEMENTS = MEI/MEIRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;

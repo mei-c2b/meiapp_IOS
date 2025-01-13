@@ -65,9 +65,9 @@ class SupplierSlotScheduleViewModel: ObservableObject {
         allAvailabilityDayScheduleSelected = allAvailabilityDayScheduleSelectedArr.compactMap({ $0 == true ? nil : $0 }).count > 0 ? false : true
         
         if allAvailabilityDayScheduleSelected == false {
-            alertMessage = LocalizedAlertText.At_least_one_time_schedule_required_in_the_available_day
+            alertMessage = LocalizedAlertText.At_least_one_time_schedule_required_in_the_available_day.localized()
         } else if invaledTime == true {
-            alertMessage = LocalizedAlertText.start_time_must_be_before_end_time
+            alertMessage = LocalizedAlertText.start_time_must_be_before_end_time.localized()
         } else {
             status = true
         }
@@ -119,7 +119,8 @@ class SupplierSlotScheduleViewModel: ObservableObject {
         print(scheduleInsideArrayObject.schedules.last!.end_date.compare(scheduleInsideArrayObject.schedules.last!.start_date))
         if scheduleInsideArrayObject.schedules != nil && scheduleInsideArrayObject.schedules.count != 0 {
             if (scheduleInsideArrayObject.schedules.last!.start_date.timeIntervalSince1970) >= (scheduleInsideArrayObject.schedules.last!.end_date.timeIntervalSince1970)   {
-                alertMessage = "start date should less than end date"
+//                alertMessage = "start date should less than end date"
+                alertMessage = LocalizedText.start_time_should_be_less_than_end_time.localized()
                 showingAlert = true
                 return
             }

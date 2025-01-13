@@ -95,9 +95,11 @@ struct SupplierAddBusinessInformationView: View {
             }
             .onAppear{
                 if isLoaded {
-                    viewModel.selectionNationalityString = selectionNationalityString
-                    viewModel.nationality = nationality
-                    viewModel.nationalityIndex = nationalityIndex
+                    if nationality?.isEmpty == false {
+                        viewModel.selectionNationalityString = selectionNationalityString
+                        viewModel.nationality = nationality
+                        viewModel.nationalityIndex = nationalityIndex
+                    }
                 }
             }
             .onTapGesture {
@@ -594,6 +596,8 @@ struct SupplierAddBusinessInformationView: View {
 //                }
             }
         } else {
+            isSave = false
+            isNext = false
             showingAlert = true
         }
     }
@@ -613,6 +617,8 @@ struct SupplierAddBusinessInformationView: View {
                 showingAlert = true
             }
         } else {
+            isSave = false
+            isNext = false
             showingAlert = true
         }
     }

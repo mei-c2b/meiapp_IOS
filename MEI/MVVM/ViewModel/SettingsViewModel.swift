@@ -11,6 +11,7 @@ class SettingsViewModel: ObservableObject {
 
     @Published var isLoading = false
     @Published var showAlert = false
+    @Published var showVerification = false
     @Published var errorMessage: String?
     @Published var settings : [Setting] = []
     private var stripeInfo: UpdateSupplierStripeModel?
@@ -143,6 +144,7 @@ class SettingsViewModel: ObservableObject {
                     self.errorMessage = response?.message
                     self.isLoading = false
                     self.stripeInfo = response?.data
+                    self.showVerification = response?.data?.is_user_profile_complete ?? false
                     self.showAlert = !(response?.statusCode == 200)
                     compilation(response?.statusCode == 200 ? true : false)
                 }
@@ -179,11 +181,13 @@ class SettingsViewModel: ObservableObject {
             if stripeVerificationStatus == "Incomplete" {
                 return (LocalizedText.action_required.localized(), MeiColor.red)
             } else if stripeVerificationStatus == "Rejected" {
-                return (LocalizedText.action_required.localized(), MeiColor.red)
+                return (LocalizedText.rejected.localized(), MeiColor.red)
             }else if stripeVerificationStatus == "Approved" {
                 return (LocalizedText.approved.localized(), MeiColor.green)
+            }else if stripeVerificationStatus == "Pending" {
+                return (LocalizedText.pending.localized(), MeiColor.yellow)
             } else {
-                return (LocalizedText.action_required.localized(), MeiColor.red)
+                return (stripeVerificationStatus, MeiColor.yellow)
             }
         } else {
             return (LocalizedText.action_required.localized(), MeiColor.red)

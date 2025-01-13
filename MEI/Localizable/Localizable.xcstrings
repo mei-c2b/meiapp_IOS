@@ -1041,7 +1041,39 @@
       }
     },
     "Add/Change Identity Details" : {
-      "extractionState" : "manual"
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identitätsdetails hinzufügen/ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agregar/cambiar detalles de identidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter/Modifier les détails de l\\'identité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi/modifica i dettagli dell\\'identità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar/alterar detalhes de identidade"
+          }
+        }
+      }
     },
     "Added Numbers:" : {
       "extractionState" : "stale",
@@ -3848,6 +3880,41 @@
         }
       }
     },
+    "Complete your profile" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vervollständigen Sie Ihr Profil"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completa tu perfil"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complétez votre profil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completa il tuo profilo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete seu perfil"
+          }
+        }
+      }
+    },
     "Completed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5260,6 +5327,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo de Documento"
+          }
+        }
+      }
+    },
+    "Document verification is required please go to settings and verify your identity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Dokumentenverifizierung ist erforderlich. Bitte gehen Sie zu den Einstellungen und bestätigen Sie Ihre Identität"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se requiere verificación de documentos, vaya a configuración y verifique su identidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La vérification des documents est requise, veuillez accéder aux paramètres et vérifier votre identité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È richiesta la verifica del documento, vai alle impostazioni e verifica la tua identità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A verificação do documento é necessária, acesse as configurações e verifique sua identidade"
           }
         }
       }
@@ -9124,6 +9226,7 @@
       }
     },
     "Network connection seems to be offline." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

@@ -197,7 +197,8 @@ struct SupplierDetailsView: View {
                         case .success(let image):
                             image
                                 .resizable()
-                                .aspectRatio(contentMode: .fit)
+                                .scaledToFit()
+                                .aspectRatio(contentMode: .fill)
                         default:
                             ProgressView()
                         }
@@ -576,7 +577,8 @@ struct SupplierDetailsView: View {
                                 case .success(let image):
                                     image
                                         .resizable()
-                                        .aspectRatio(contentMode: .fit)
+                                        .scaledToFit()
+                                        .aspectRatio(contentMode: .fill)
                                 default:
                                     ProgressView()
                                 }
@@ -648,7 +650,14 @@ struct SupplierDetailsView: View {
                     }
                 } else {
                     if viewModel.userDocumentApprovalStatus?.status == UserStatus.incomplete.rawValue {
-                        self.isActiveSupplierAddInformationView = true
+                        if viewModel.supplierInfo.is_user_profile_complete == false {
+                            self.isActiveSupplierAddInformationView = true
+                        } else {
+                            DispatchQueue.main.async {
+                                self.viewModel.errorMessage = LocalizedText.document_verification_is_required_please_go_to_settings_and_verify_your_identity.localized()
+                                self.viewModel.showAlert = true
+                            }
+                        }
                     } else {
                         print("something went wrong!")
                     }
@@ -670,7 +679,16 @@ struct SupplierDetailsView: View {
                     }
                 } else {
                     if viewModel.userDocumentApprovalStatus?.status == UserStatus.incomplete.rawValue {
-                        self.isActiveSupplierAddInformationView = true
+                        
+                        if viewModel.supplierInfo.is_user_profile_complete == false {
+                            self.isActiveSupplierAddInformationView = true
+                        } else {
+                            DispatchQueue.main.async {
+                                self.viewModel.errorMessage = LocalizedText.document_verification_is_required_please_go_to_settings_and_verify_your_identity.localized()
+                                self.viewModel.showAlert = true
+                            }
+                        }
+                        
                     } else {
                         print("something went wrong!")
                     }

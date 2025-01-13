@@ -236,17 +236,17 @@ struct SignupView: View {
         var isValid: Bool = false
         if viewModel.email.isEmpty {
 //            focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_enter_your_email_address
+            alertMessage = LocalizedAlertText.please_enter_your_email_address.localized()
         } else if (viewModel.email.isValid(regexes: ["^[A-Z0-9a-z\\._%+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,49}$"]) == false) {
 //            focusedField = .emailField
-            alertMessage = LocalizedAlertText.please_check_your_email_address
+            alertMessage = LocalizedAlertText.please_check_your_email_address.localized()
         } else if viewModel.password.isEmpty {
 //            focusedField = .passwordField
-            alertMessage = LocalizedAlertText.please_enter_your_password
+            alertMessage = LocalizedAlertText.please_enter_your_password.localized()
 //        } else if (viewModel.password.isValid(regexes: ["^[a-zA-Z0-9]{8,}"]) == false) {
         } else if (viewModel.password.count <= 7) {
 //            focusedField = .passwordField
-            alertMessage = LocalizedAlertText.password_validation
+            alertMessage = LocalizedAlertText.password_validation.localized()
         } else {
             isValid = true
         }

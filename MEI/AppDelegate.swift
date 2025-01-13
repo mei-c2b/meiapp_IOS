@@ -249,3 +249,23 @@ extension AppDelegate {
     
 }
 
+extension AppDelegate {
+    
+    func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
+           // Handle the Universal Link
+           if userActivity.activityType == NSUserActivityTypeBrowsingWeb,
+              let incomingURL = userActivity.webpageURL {
+               // Check the URL and handle accordingly
+               handleIncomingURL(incomingURL)
+           }
+           return true
+       }
+    
+    private func handleIncomingURL(_ url: URL) {
+           // Example of handling URL
+           print("Received Universal Link: \(url.absoluteString)")
+           // You could use a custom URL scheme or pass this URL to a view
+           // In case of SwiftUI, pass this URL to a ViewModel or environment object
+       }
+    
+}

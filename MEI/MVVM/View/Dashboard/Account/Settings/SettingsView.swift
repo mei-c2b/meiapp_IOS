@@ -68,9 +68,9 @@ struct SettingsView: View {
             }
         }
         .task {
-            if Prefs.shared.isSupplierAccount {
+//            if Prefs.shared.isSupplierAccount {
                 viewModel.getUpdateSupplierStripe { status in }
-            }
+//            }
         }
     }
     
@@ -143,6 +143,7 @@ struct SettingsView: View {
                     if Prefs.shared.isSupplierAccount == false && LocalizedText.bank_account_details.localized() == setting.title {
                         
                     } else if Prefs.shared.isSupplierAccount == false && LocalizedText.subscription.localized() == setting.title {
+                    } else if viewModel.showVerification == false && LocalizedText.verify_your_identity.localized() == setting.title {
                         
                     } else {
                         self.setting(setting)

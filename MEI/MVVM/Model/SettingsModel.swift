@@ -38,7 +38,7 @@ struct UpdateSupplierStripeModel : Codable {
     var created_at: String?
     var deleted_at: String?
     
-//    var is_user_profile_complete: Int?
+    var is_user_profile_complete: Bool?
 //    var is_supplier: Int?
     var user_status: String?
     var user_status_reason: String?
