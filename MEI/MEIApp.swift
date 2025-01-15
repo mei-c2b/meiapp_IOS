@@ -12,9 +12,11 @@ import Stripe
 
 @main
 struct MEIApp: App {
+    @State var url : String = ""
     // Use AppDelegateAdaptor to bridge the AppDelegate methods
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    
+    @Environment(\.scenePhase) private var scenePhase
+
     @StateObject var appData = AppData()
     @StateObject private var appRootManager = AppRootManager()
     @StateObject var networkMonitor = NetworkMonitor()
@@ -83,7 +85,21 @@ struct MEIApp: App {
             .environmentObject(networkMonitor)
             .environmentObject(appRootManager)
             .environmentObject(appData)
+            .onOpenURL { url in
+                print(url)
+                if Utility().matchesUserShareProfilePattern(url.absoluteString) == true {
+                    print("share profile link")
+                    openSharedProfile(url: url)
+                } else {
+                    print("link not matched")
+                }
+            }
+            .onContinueUserActivity(url, perform: { userActivity in
+                print("continnue activity called")
+            })
+            
         }
+        
     }
     
     func requestNotificationPermission() {
@@ -97,6 +113,30 @@ struct MEIApp: App {
               }
           }
       }
+    
+    private func openSharedProfile(url: URL) {
+        if let supplierID: Int = Utility().extractUserID(from: url.absoluteString) {
+            switch scenePhase {
+            case .background: // background
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                    NotificationCenter.default.post(name: Notification.Name.taskOpenSharedProfile, object: ["supplier_id": supplierID, "type": "user/ /info"])
+                }
+            case .inactive: // inactive
+                DispatchQueue.main.asyncAfter(deadline: .now()) {
+                    NotificationCenter.default.post(name: Notification.Name.taskOpenSharedProfile, object: ["supplier_id": supplierID, "type": "user/ /info"])
+                }
+            case .active: // foreground
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    NotificationCenter.default.post(name: Notification.Name.taskOpenSharedProfile, object: ["supplier_id": supplierID, "type": "user/ /info"])
+                }
+            default:
+                break
+            }
+        } else {
+            print("sender id not found!")
+        }
+        
+    }
 }
 
 //class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {

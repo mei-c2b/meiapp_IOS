@@ -42,6 +42,9 @@ class Prefs
     private let shareLink = "share_link"
     private let faqs = "faqs"
     private let veriffSessionID = "veriffSessionID"
+//    private let isfromTerminatedState = "isfromTerminatedState"
+//    private let shareProfileSupplierID = "shareProfileSupplierID"
+//    private let openByURL = "openByURL"
         
     var isUserID: Int {
         set {
@@ -393,6 +396,39 @@ class Prefs
             return defaults.string(forKey: veriffSessionID) ?? ""
         }
     }
+    
+//    var isTerminatedState: Bool {
+//       set {
+//           defaults.setValue(newValue, forKey: isfromTerminatedState)
+//           defaults.synchronize()
+//       }
+//       get {
+//           return defaults.bool(forKey: isfromTerminatedState)
+//       }
+//   }
+//    var isShareProfileSupplierID: Int? {
+//        set {
+//            if let supplierID = newValue {
+//                defaults.setValue(String(supplierID), forKey: shareProfileSupplierID)
+//            } else {
+//                defaults.setValue(nil, forKey: shareProfileSupplierID)
+//            }
+//            defaults.synchronize()
+//        }
+//        get {
+//            return Int(defaults.string(forKey: shareProfileSupplierID) ?? "")
+//        }
+//    }
+//    
+//    var isOpenByURL: String {
+//        set {
+//            defaults.setValue(newValue, forKey: openByURL)
+//            defaults.synchronize()
+//        }
+//        get {
+//            return defaults.string(forKey: openByURL) ?? ""
+//        }
+//    }
     
     static func resetDefaults() {
         let lang = Prefs.shared.isSelectedAppLanguage

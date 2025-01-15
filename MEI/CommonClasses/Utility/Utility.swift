@@ -10,6 +10,40 @@ import AVFoundation
 import GooglePlaces
 
 class Utility {
+    func extractUserID(from input: String) -> Int? {
+        // Regular expression to match "user/number/info"
+        let pattern = "user/(\\d+)/info"
+        
+        // Create a regular expression object
+        let regex = try! NSRegularExpression(pattern: pattern, options: [])
+        
+        // Check if the input string matches the regular expression
+        let range = NSRange(location: 0, length: input.utf16.count)
+        if let match = regex.firstMatch(in: input, options: [], range: range) {
+            // Extract the number from the match (group 1 corresponds to the captured digits)
+            if let numberRange = Range(match.range(at: 1), in: input) {
+                let numberString = String(input[numberRange])
+                return Int(numberString)
+            }
+        }
+        
+        return nil // Return nil if no match is found
+    }
+    
+    func matchesUserShareProfilePattern(_ input: String) -> Bool {
+        // Regular expression pattern to match user/number/info
+        let pattern = "user/\\d+/info"
+        
+        // Create a regular expression object
+        let regex = try! NSRegularExpression(pattern: pattern, options: [])
+        
+        // Check if the input string matches the regular expression
+        let range = NSRange(location: 0, length: input.utf16.count)
+        let match = regex.firstMatch(in: input, options: [], range: range)
+        
+        // Return true if a match is found, otherwise false
+        return match != nil
+    }
     
 //    func flagImageResource() -> ImageResource
 //    {

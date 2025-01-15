@@ -193,11 +193,11 @@ struct SupplierAddServiceView: View {
                             .sheet(isPresented: $showCamera) {
                                 ImagePicker(sourceType: .camera, selectedImage: self.$viewModel.image)
                             }
-                            .alert("MEI-App", isPresented: $showPhotoPickerOption) {
-                                Button("Photo Library", role: .destructive) {
+                            .alert(LocalizedText.app_name.localized(), isPresented: $showPhotoPickerOption) {
+                                Button(LocalizedText.photo_library.localized(), role: .destructive) {
                                     self.showPhotoLibrary = true
                                 }
-                                Button("Camera", role: .destructive) {
+                                Button(LocalizedText.camera.localized(), role: .destructive) {
                                     if Utility().isCameraAvailable() == true {
                                         self.showCamera = true
                                     } else {
@@ -209,7 +209,7 @@ struct SupplierAddServiceView: View {
                                 }
                                 Button(LocalizedText.cancel.localized(), role: .cancel) {}
                             } message: {
-                                Text("Choose Photo By")
+                                Text(LocalizedText.choose_photo_by.localized())
                             }
                             
                         })

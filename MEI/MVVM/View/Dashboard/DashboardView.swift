@@ -105,16 +105,32 @@ struct DashboardView: View {
                             switch notificationType {
                             case NotificationType.receivedOrder.rawValue:
                                 print("receivedOrder")
-                                topViewController?.view.openNewView(destination:
-                                ReceivedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView))
+//                                topViewController?.view.openNewView(destination:
+//                                ReceivedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView))
                                
+                                topViewController?.view.openNewView(destination:
+                                                                        NavigationStack{ ReceivedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView) })
                             case NotificationType.placedOrder.rawValue:
                                 print("placedOrder")
-                                topViewController?.view.openNewView(destination:  PlacedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView))
+//                                topViewController?.view.openNewView(destination:  PlacedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView))
                                
+                                topViewController?.view.openNewView(destination: NavigationStack{ PlacedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView) })
                             default:
                                 print("default: notificationType not matched!")
                             }
+                                                        
+                        }
+                    }
+                    .onReceive(NotificationCenter.default.publisher(for: Notification.Name.taskOpenSharedProfile)) { notification in
+                        if let userInfo = notification.object as? [String: Any] {
+                            debugPrint("taskOpenSharedProfile")
+                            
+                            guard let supplierID = userInfo["supplier_id"] as? Int, let notificationType =  userInfo["type"] as? String, notificationType.isEmpty == false else {
+                                return
+                            }
+                            
+                            let topViewController =  UIApplication.shared.windowsTopViewController()
+                            topViewController?.view.openNewView(destination: NavigationStack {SupplierDetailsView(supplierID: .constant(supplierID))})
                                                         
                         }
                     }
@@ -127,7 +143,9 @@ struct DashboardView: View {
                         appearance.backgroundColor = UIColor.white
                         
                         UITabBar.appearance().scrollEdgeAppearance = appearance
+                        
                     }
+                  
                 }
                 .navigationBarHidden(true)
                 //        }
@@ -143,6 +161,14 @@ struct DashboardView: View {
 //            }
           
     }
+//        .onOpenURL { url in
+//            if Utility().matchesUserShareProfilePattern(url.absoluteString) == true {
+//                if let supplierID: Int = Utility().extractUserID(from: url.absoluteString) {
+//                    let topViewController =  UIApplication.shared.windowsTopViewController()
+//                    topViewController?.view.openNewView(destination: SupplierDetailsView(supplierID: .constant(supplierID)))
+//                }
+//            }
+//        }
        
     }
     

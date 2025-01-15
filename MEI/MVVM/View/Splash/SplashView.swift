@@ -84,6 +84,15 @@ struct SplashView: View {
 //                }
             }
         }
+        .onOpenURL { url in
+            if Utility().matchesUserShareProfilePattern(url.absoluteString) == true {
+                if let supplierID: Int = Utility().extractUserID(from: url.absoluteString) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                        NotificationCenter.default.post(name: Notification.Name.taskOpenSharedProfile, object: ["supplier_id": supplierID, "type": "user/ /info"])
+                    }
+                }
+            }
+        }
     }
     
     

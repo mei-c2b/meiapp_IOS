@@ -15,6 +15,7 @@ extension Notification.Name {
     static let refreshPlacedOrderDetails = Notification.Name("refreshPlacedOrderDetails")
     static let refreshReceivedOrderDetails = Notification.Name("refreshReceivedOrderDetails")
     static let pushNotificationTapped = Notification.Name("pushNotificationTapped")
+    static let taskOpenSharedProfile = Notification.Name("taskOpenSharedProfile")
 //    static let updateRootViewPlacedOrderDetail = Notification.Name("updateRootViewPlacedOrderDetail")
 //    static let updateRootViewReceivedOrderDetail = Notification.Name("updateRootViewReceivedOrderDetail")
 }

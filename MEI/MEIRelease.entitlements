@@ -6,7 +6,7 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>meiapp-api.visionsdemo.com</string>
+		<string>applinks:meiapp.visionsdemo.com</string>
 	</array>
 </dict>
 </plist>

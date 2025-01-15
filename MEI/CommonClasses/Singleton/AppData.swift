@@ -17,4 +17,5 @@ final class AppData: ObservableObject {
     @Published var fcmToken: String = ""
     @Published var notificationType: String = ""
     @Published var notificationOrderID: Int?
+//    @Published var taskOpenSharedProfileSupplierID: Int?
 }

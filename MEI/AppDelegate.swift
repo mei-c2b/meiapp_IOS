@@ -48,20 +48,59 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 //          SKPaymentQueue.default().remove(IAPManager())
       }
     
-    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-        // Handle the URL
-        print("Received URL: \(url)")
-//        NotificationCenter.default.post(name: .didReceiveURL, object: url)
-        return true
-    }
-    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         application.registerForRemoteNotifications()
         FirebaseApp.configure()
         Messaging.messaging().delegate = self
         UNUserNotificationCenter.current().delegate = self
+        
+        // If the app was launched via a push notification
+               if let notificationResponse = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
+                   // Handle the notification data here
+                   if let notificationData = notificationResponse["aps"] as? [String: Any] {
+                       print("App launched from terminated state with notification: \(notificationData)")
+                       
+                       if Prefs.shared.isAccessToken.isEmpty == false {
+                           handleNotificationType(notificationResponse,false,true)
+                       }
+                       
+                       // Handle the notification data as needed (e.g., navigate to a specific screen)
+                   }
+               }
+       
+        
+        // Check if the app was launched via a universal link
+                if let url = launchOptions?[.url] as? URL {
+                    print("App opened via Universal Link from terminated state: \(url)")
+//                    Prefs.shared.isOpenByURL = url.absoluteString
+//                    // Handle the universal link URL
+//                    if Utility().matchesUserShareProfilePattern(url.absoluteString) == true {
+//                        if let supplierID: Int = Utility().extractUserID(from: url.absoluteString) {
+//                            Prefs.shared.isTerminatedState = true
+//                            Prefs.shared.isShareProfileSupplierID = supplierID
+//                        }
+//                    }
+                } else {
+                    print("App launched without a universal link")
+                }
+        
+//        let isFromUrl = ((launchOptions?[UIApplication.LaunchOptionsKey.userActivityDictionary] as? NSDictionary)?[UIApplication.LaunchOptionsKey.userActivityType] as? String == NSUserActivityTypeBrowsingWeb)
+//        
+//        print("launchOptions is \(launchOptions) and url is \(UIApplication.LaunchOptionsKey.url)")
+//        if isFromUrl ==  true {
+//            isfromTerminatedState = true
+//            Prefs.shared.isTerminatedState = true
+//            Prefs.shared.isAccessToken
+////            universalLinkUrl = (launchOptions?[UIApplication.LaunchOptionsKey.userActivityDictionary] as? NSDictionary)
+//        }
+        
+
+//        AppData.shared.didFinishLaunchingWithOptions = true
         return true
     }
+    
+//    var isfromTerminatedState : Bool = false
+//    var universalLinkUrl : String = ""
     
     // This method is called when the app is in the foreground and a notification is received
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
@@ -145,7 +184,7 @@ extension AppDelegate: MessagingDelegate {
 
 extension AppDelegate {
     
-    private func handleNotificationType(_ userInfo: [AnyHashable: Any], _ backgroundFetchResult: Bool = false) {
+    private func handleNotificationType(_ userInfo: [AnyHashable: Any], _ backgroundFetchResult: Bool = false, _ isTerminated: Bool = false) {
         
         let notificationType = userInfo["type"] as? String
         let orderID = Int(userInfo["order_id"] as? String ?? "")
@@ -165,79 +204,91 @@ extension AppDelegate {
             case NotificationType.receivedOrder.rawValue:
                 print("receivedOrder")
                 
-                switch UIApplication.shared.applicationState {
+                if isTerminated {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
+                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                    }
+                } else {
+                    
+                    switch UIApplication.shared.applicationState {
                     case .background:
                         // background
-//                    AppData().notificationOrderID = orderID
-//                    AppData().notificationType = notificationType!
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
-                    }
-                    case .inactive:
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
-                    }
-                    case .active:
-                        // foreground
-                    if backgroundFetchResult {
-                        print("test on tapped notification 32e")
-//                        AppData.shared.notificationOrderID = 253
-//                        AppData.shared.notificationType = "receivedOrder"
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
-                        }
-                    } else {
-                        
-//                        let timeOut = AppRootManager.shared.currentRoot == .splash ? 3.0 : AppRootManager.shared.currentRoot == .dashboard || AppRootManager.shared.currentRoot == .showDashboard ? 1.0 : 0.5
-                        print("test on tapped notification")
+                        //                    AppData().notificationOrderID = orderID
+                        //                    AppData().notificationType = notificationType!
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                             NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
                         }
-                       
-                    }
-                    default:
-                        break
-                }
-                
-            case NotificationType.placedOrder.rawValue:
-//                AppData.shared.notificationType = notificationType!
-                print("placedOrder")
-                
-                switch UIApplication.shared.applicationState {
-                    case .background:
-                        // background
-//                    AppData().notificationOrderID = orderID
-//                    AppData().notificationType = notificationType!
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
-                    }
                     case .inactive:
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
-                    }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                        }
                     case .active:
                         // foreground
-                    if backgroundFetchResult {
                         if backgroundFetchResult {
                             print("test on tapped notification 32e")
                             //                        AppData.shared.notificationOrderID = 253
                             //                        AppData.shared.notificationType = "receivedOrder"
-                            
                             DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
                                 NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                            }
+                        } else {
+                            
+                            //                        let timeOut = AppRootManager.shared.currentRoot == .splash ? 3.0 : AppRootManager.shared.currentRoot == .dashboard || AppRootManager.shared.currentRoot == .showDashboard ? 1.0 : 0.5
+                            print("test on tapped notification")
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                            }
+                            
+                        }
+                    default:
+                        break
+                    }
+                }
+                
+            case NotificationType.placedOrder.rawValue:
+                //                AppData.shared.notificationType = notificationType!
+                print("placedOrder")
+                if isTerminated {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
+                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                    }
+                } else {
+                    switch UIApplication.shared.applicationState {
+                    case .background:
+                        // background
+                        //                    AppData().notificationOrderID = orderID
+                        //                    AppData().notificationType = notificationType!
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                        }
+                    case .inactive:
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                        }
+                    case .active:
+                        // foreground
+                        if backgroundFetchResult {
+                            if backgroundFetchResult {
+                                print("test on tapped notification 32e")
+                                //                        AppData.shared.notificationOrderID = 253
+                                //                        AppData.shared.notificationType = "receivedOrder"
+                                
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                                    NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                                }
+                            } else {
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                                    NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                                }
                             }
                         } else {
                             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                                 NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
                             }
                         }
-                    } else {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
-                        }
-                    }
                     default:
                         break
+                    }
                 }
             default:
                 print("default")
@@ -251,6 +302,16 @@ extension AppDelegate {
 
 extension AppDelegate {
     
+    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+        // Handle the universal link when the app is already running
+        print("App opened via Universal Link while running: \(url)")
+        return true
+    }
+    
+    func application(_ application: UIApplication, handleOpen url: URL) -> Bool {
+        print("open url called \(url)")
+        return true
+    }
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
            // Handle the Universal Link
            if userActivity.activityType == NSUserActivityTypeBrowsingWeb,
@@ -262,10 +323,25 @@ extension AppDelegate {
        }
     
     private func handleIncomingURL(_ url: URL) {
-           // Example of handling URL
-           print("Received Universal Link: \(url.absoluteString)")
-           // You could use a custom URL scheme or pass this URL to a view
-           // In case of SwiftUI, pass this URL to a ViewModel or environment object
-       }
+        // Example of handling URL
+        print("Received Universal Link: \(url.absoluteString)")
+        // You could use a custom URL scheme or pass this URL to a view
+        // In case of SwiftUI, pass this URL to a ViewModel or environment object
+        
+    }
     
+    private func openSharedProfile() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+            switch UIApplication.shared.applicationState {
+            case .background: // background
+                NotificationCenter.default.post(name: Notification.Name.taskOpenSharedProfile, object: ["supplier_id": 0, "type": "share"])
+            case .inactive: // inactive
+                NotificationCenter.default.post(name: Notification.Name.taskOpenSharedProfile, object: ["supplier_id": 0, "type": "share"])
+            case .active: // foreground
+                NotificationCenter.default.post(name: Notification.Name.taskOpenSharedProfile, object: ["supplier_id": 0, "type": "share"])
+            default:
+                break
+            }
+        }
+    }
 }

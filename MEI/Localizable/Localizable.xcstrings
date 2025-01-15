@@ -5592,6 +5592,41 @@
         }
       }
     },
+    "Download Failed!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download fehlgeschlagen!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Descarga fallida!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement échoué !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download non riuscito!"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha no download!"
+          }
+        }
+      }
+    },
     "Downloading..." : {
       "localizations" : {
         "de" : {
@@ -9961,6 +9996,9 @@
           }
         }
       }
+    },
+    "Open by url is: %@" : {
+
     },
     "Or choose by Category" : {
       "extractionState" : "manual",
@@ -16589,6 +16627,9 @@
           }
         }
       }
+    },
+    "test view" : {
+
     },
     "text sdfsf" : {
       "localizations" : {
