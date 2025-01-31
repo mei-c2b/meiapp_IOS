@@ -868,12 +868,13 @@ struct PlacedOrderDetailsView: View {
 //            configuration.merchantDisplayName = "MEI test stripe Payment"
             //Configure shipping details and address
 //            let address = PaymentSheet.Address(city: "San Francisco", country: "US", line1: "123 Main St", postalCode: "94105", state: "CA")
+//           let address = PaymentSheet.Address(city: "", country: "", line1: "", postalCode: "", state: "")
 //           let shippingDetails = PaymentSheet.ShippingDetails(
 //               name: "Jane Doe",
 //               address: address
 //           )
 //           configuration.shippingDetails = shippingDetails
-//            configuration.allowsPaymentMethodsRequiringShippingAddress = true
+            configuration.allowsPaymentMethodsRequiringShippingAddress = true
 //            configuration.billingDetailsCollectionConfiguration
             self.paymentSheet = PaymentSheet(paymentIntentClientSecret: viewModel.orderDetails.payment_intent, configuration: configuration)
             self.presentPaymentSheet()
@@ -958,8 +959,9 @@ struct PlacedOrderDetailsView: View {
     }
     
     func actionChatButton() {
-        participant = ChatList(conversation_id: -1, created_at: "", last_message: nil, profile_img: "", status: "", user_id: viewModel.orderDetails.supplier_user_id, user_name: "")
-        self.isActiveChatView = true
+        fetchClientSecret()
+//        participant = ChatList(conversation_id: -1, created_at: "", last_message: nil, profile_img: "", status: "", user_id: viewModel.orderDetails.supplier_user_id, user_name: "")
+//        self.isActiveChatView = true
     }
     
     func actionPayOnlineButton() {

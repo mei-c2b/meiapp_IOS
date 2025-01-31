@@ -54,6 +54,80 @@ public class APIManager {
 //          )
 //
 //    }
+    
+    
+    func callRawParametersPostAPI(serverURL: String, headers: HTTPHeaders? = nil, rowparameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+      
+        guard let url = URLComponents(string: "\(serverURL)") else {
+        failure("Invalid URL")
+        return
+      }
+        
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
+         
+        print("url is: \(serverURL)")
+        print("headers: \(headers)")
+        print("rowparameters are: \(rowparameters ?? [:])")
+        
+        var JsonString = "" //  Ex.:-  "{\"action\": \"fetch-data\"}"
+        
+        if let rowparams = rowparameters {
+            do {
+                // Convert the dictionary to Data using JSONSerialization
+                let jsonData = try JSONSerialization.data(withJSONObject: rowparams, options: .prettyPrinted)
+                
+                // Convert the Data to a JSON String
+                if let jsonString = String(data: jsonData, encoding: .utf8) {
+                    print(jsonString)
+                    JsonString = jsonString
+                }
+            } catch {
+                print("Error converting dictionary to JSON: \(error)")
+            }
+        }
+
+             
+               var request = URLRequest(url: URL(string: serverURL)!)
+               request.httpMethod = HTTPMethod.post.rawValue
+               request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        
+        if JsonString.isEmpty == false {
+            let pjson = JsonString
+            let data = (pjson.data(using: .utf8))! as Data
+            
+            request.httpBody = data
+        }
+        
+//        let request = AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
+//                ongoingRequests[requestId ?? UUID().uuidString] = request  // Store the request
+//        request.httpBody
+        
+        AF.request(request).responseJSON { (response) in
+                
+//          request.responseJSON { response in
+                    print("callPostAPI is \(response)")
+              if response.response?.statusCode == 401 {
+                  self.openLoginView()
+                  var failureMsg = "Token has been expired"
+                  if let data = response.data {
+                      if let msg = String(data: data, encoding: .utf8) {
+                          failureMsg = msg
+                      }
+                  }
+                  failure(failureMsg)
+              } else {
+                  switch response.result {
+                  case .success:
+                      success(response)
+                  case let .failure(error):
+                      failure(error.localizedDescription)
+                  }
+              }
+        }
+        
+    }
   
   func callPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
     

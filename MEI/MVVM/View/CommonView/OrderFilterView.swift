@@ -65,11 +65,11 @@ struct OrderFilterView: View {
             .onAppear {
                 if let book: Date = bookingDate {
                     selectedBookingDate = book
-                    bookingDateString = dateToString(book, formate: DateFormate.dd_MMM_yy)
+                    bookingDateString = dateToString(book, formate: DateFormate.ddslashMMslashyy)
                 }
                 if let order: Date = orderDate {
                     selectedOrderDate = order
-                    orderDateString = dateToString(order, formate: DateFormate.dd_MMM_yy)
+                    orderDateString = dateToString(order, formate: DateFormate.ddslashMMslashyy)
                 }
             }
         }

@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import StoreKit
+import UserNotifications
 
 struct SettingsView: View {
     
@@ -264,9 +266,9 @@ struct SettingsView: View {
         switch title {
         case LocalizedText.account.localized():
             debugPrint("-- account --")
-           // DispatchQueue.main.async {
+            DispatchQueue.main.async {
                 self.isActiveEditAccountView = true
-//            }
+            }
             break;
         case LocalizedText.change_language.localized():
             debugPrint("-- change language --")
@@ -325,10 +327,13 @@ struct SettingsView: View {
             break;  
         case LocalizedText.subscription.localized():
             debugPrint("-- subscription --")
-            let url = URL(string: "https://apps.apple.com/account/subscriptions")
-        //        let url = URL(string: "https://apps.apple.com/account/subscriptions=MEI-com.meiapp.c2b")
-        //        let url = URL(string: "https://apps.apple.com/account/subscriptions=MEI-com.meiapp.c2b&package=MEI-APP")
-            UIApplication.shared.open(url!, options: [:])
+//            let url = URL(string: "https://apps.apple.com/account/subscriptions")
+//        //        let url = URL(string: "https://apps.apple.com/account/subscriptions=MEI-com.meiapp.c2b")
+//        //        let url = URL(string: "https://apps.apple.com/account/subscriptions=MEI-com.meiapp.c2b&package=MEI-APP")
+//            UIApplication.shared.open(url!, options: [:])
+            Task {
+                await showManageSubscription()
+            }
             break;
         case LocalizedText.logout.localized():
             debugPrint("-- logout --")
@@ -348,6 +353,19 @@ struct SettingsView: View {
   
     }
     
+    func showManageSubscription() async {
+            do {
+                if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+                    try await StoreKit.AppStore.showManageSubscriptions(in: windowScene)
+                    print("Sheet is closed")
+                } else {
+                    print("No valid window scene found")
+                }
+            } catch {
+                print("Sheet can not be opened: \(error.localizedDescription)")
+            }
+        }
+    
     //MARK: Action
     //this function called when back button on tapped
     func actionBackButton() {
@@ -366,6 +384,17 @@ struct SettingsView: View {
 //                Prefs.shared.isAccessTokenType = ""
 //                self.isActiveLoginView = true
                 Prefs.resetDefaults()
+//                // Unregister from push notifications
+//                     UIApplication.shared.unregisterForRemoteNotifications()
+                
+                
+                     
+                     // Clear all notifications
+                     UNUserNotificationCenter.current().removeAllDeliveredNotifications()
+                     
+                     // Optionally reset badge count
+                     UIApplication.shared.applicationIconBadgeNumber = 0
+                
                 appRootManager.currentRoot = .authentication
             }
         }

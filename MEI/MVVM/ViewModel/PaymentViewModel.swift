@@ -56,7 +56,7 @@ class PaymentViewModel: ObservableObject {
 //    }
     
     
-    func addSubscription(_ transaction: SKPaymentTransaction) {
+    func addSubscription(_ transaction: SKPaymentTransaction, receiptDatabase64EncodedString: String) {
         isLoading = true
 //        let transactionDate: String = transaction.transactionDate != nil ? transaction.transactionDate!.description : ""
         let productIdentifier: String = transaction.payment.productIdentifier.contains("monthly") ? "monthly" : "annually"
@@ -67,6 +67,7 @@ class PaymentViewModel: ObservableObject {
                 purchaseTime: "\(transaction.transactionDate?.timeIntervalSince1970 ?? 0.0)",
                 purchaseState: transaction.transactionState.rawValue,
                 purchaseToken: transaction.transactionIdentifier ?? "",
+                receiptDatabase64EncodedString: receiptDatabase64EncodedString,
                 quantity: transaction.payment.quantity,
                 autoRenewing: false,
                 acknowledged: false
@@ -191,5 +192,139 @@ class PaymentViewModel: ObservableObject {
 //            }
 //        }
 //    }
+    
+    func appleReciptVerify(receiptData: String, compilation: @escaping (_ status: Bool) -> Void) {
+        let buyitunesURL = "https://buy.itunes.apple.com/verifyReceipt"
+        let sandboxitunesURL = "https://sandbox.itunes.apple.com/verifyReceipt"
+        isLoading = true
+        APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: buyitunesURL) { result, status in
+            if status == 21007 {
+                APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: sandboxitunesURL) { result, status in
+                    DispatchQueue.main.async {
+                        self.isLoading = false
+                        let isReceived = self.purchaseReceiptVerification(status)
+                        if isReceived == true {
+                            let isPurchased = self.latestReceiptInfoIsPurchased(data: result)
+                            compilation(isPurchased)
+                        } else {
+                            compilation(isReceived)
+                        }
+                    }
+                    print(result)
+                } failure: { failureMsg in
+                    DispatchQueue.main.async {
+                        self.isLoading = false
+                        compilation(false)
+                    }
+                    print(failureMsg)
+                }
+            } else {
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    let isReceived = self.purchaseReceiptVerification(status)
+                    if isReceived == true {
+                        let isPurchased = self.latestReceiptInfoIsPurchased(data: result)
+                        compilation(isPurchased)
+                    } else {
+                        compilation(isReceived)
+                    }
+                }
+                print(result)
+            }
+        } failure: { failureMsg in
+            DispatchQueue.main.async {
+                self.isLoading = false
+                compilation(false)
+            }
+            print(failureMsg)
+        }
+    }
+    
+    func latestReceiptInfoIsPurchased(data: Any) -> Bool {
+        let result = data as? NSDictionary
+        let latestReceiptInfo = result?["latest_receipt_info"] as? [NSDictionary]
+        if let receipt = latestReceiptInfo?.first {
+            let expires_date = receipt["expires_date"] //formate Etc/GMT
+            let original_purchase_date_ms = receipt["original_purchase_date_ms"] as? Double ?? 0.0
+            let expires_date_ms = Double(receipt["expires_date_ms"] as? String ?? "") ?? 0.0
+          
+            // Sample original purchase date in milliseconds (e.g., 1609459200000)
+            let expiresDateMs: Double = expires_date_ms
+
+            // Convert milliseconds to seconds and create a Date object
+            let expiresPurchaseDate = Date(timeIntervalSince1970: expiresDateMs / 1000)
+
+            // Get the current date/time
+            let currentDate = Date()
+
+            // Compare the two dates
+            if currentDate > expiresPurchaseDate {
+                print("The current date is after the expires purchase date.")
+                return false
+            } else if currentDate < expiresPurchaseDate {
+                print("The current date is before the expires purchase date.")
+                return true
+            } else {
+                print("The current date is the same as the expires purchase date.")
+                return false
+            }
+//            // Optional: Calculate the time difference in seconds
+//            let timeDifference = currentDate.timeIntervalSince(expiresPurchaseDate)
+//            print("Time difference in seconds: \(timeDifference)")
+            
+        } else {
+            return false
+        }
+    }
+    
+    func purchaseReceiptVerification(_ status: Int) -> Bool {
+        switch status {
+        case 21000:
+            print("The request to the App Store didn’t use the HTTP POST request method.")
+            return false
+        case 21001:
+            print("The App Store no longer sends this status code.")
+            return false
+        case 21002:
+            print("The data in the receipt-data property is malformed or the service experienced a temporary issue. Try again.")
+            return false
+        case 21003:
+            print("The system couldn’t authenticate the receipt.")
+            return false
+        case 21004:
+            print("The shared secret you provided doesn’t match the shared secret on file for your account.")
+            return false
+        case 21005:
+            print("The receipt server was temporarily unable to provide the receipt. Try again.")
+            return false
+        case 21006:
+            print("This receipt is valid, but the subscription is in an expired state. When your server receives this status code, the system also decodes and returns receipt data as part of the response. This status only returns for iOS 6-style transaction receipts for auto-renewable subscriptions.")
+            return false
+        case 21007:
+            print(" This receipt is from the test environment, but you sent it to the production environment for verification.")
+            return false
+        case 21008:
+            print("This receipt is from the production environment, but you sent it to the test environment for verification.")
+            return false
+        case 21009:
+            print("Internal data access error. Try again later.")
+            return false
+        case 21010:
+            print("The system can’t find the user account or the user account has been deleted.")
+            return false
+        case 21105:
+            print("internal data access error")
+            return false
+        case 0:
+            print("receiptData verfied success!")
+            return true
+        case 1:
+            print("receiptData verfied failed!")
+            return false
+        default:
+            print("receiptData something went wrong!")
+            return false
+        }
+    }
     
 }

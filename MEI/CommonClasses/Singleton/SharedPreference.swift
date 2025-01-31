@@ -284,7 +284,7 @@ class Prefs
             if let data = UserDefaults.standard.data(forKey: supplierFilter), let filter: FilterSuppliers = decodeFromJSON(data) {
                 return filter
             } else {
-                return FilterSuppliers(rating: nil, minPrice: nil, maxPrice: nil, organization: nil, region: [])
+                return FilterSuppliers(rating: nil, minPrice: nil, maxPrice: nil, organization: nil, region: [], genderTag: nil)
             }
         }
     }
@@ -489,6 +489,7 @@ struct FilterSuppliers: Codable {
     let maxPrice: Double?
     let organization: Organization?
     let region: [Region]
+    let genderTag: Int?
 }
 
 struct SortBySuppliers: Codable {

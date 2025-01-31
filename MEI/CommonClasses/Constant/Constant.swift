@@ -20,6 +20,7 @@ struct Constant {
     static let HereApiKey = "dcNwwD8eirIXzAYZNWCEHV08DgBhOYfUZsBzktI0XTM" //NewKey
     static let VeriffApiKey = "3b639207-84a3-4069-ba7b-275bb16d646a" //Test
 //    static let VeriffApiKey = "783d95c9-345b-4e9a-86bb-605e98a02bed" //Live
+    static let appSpecificSharedSecret = "5a63536d1a9048ea8b6c599a346b27a8"
 }
 
 struct WebViewCallbackKey {
@@ -536,6 +537,7 @@ struct LocalizedAlertText {
     static let please_enter_your_apartmentzone_name = "Please enter your Apartment/Zone"
     static let please_enter_your_additional_direction = "Please enter your additional direction" // not found
     static let please_enter_your_city_name = "Please enter your city"
+    static let please_add_any_necessary_information_in_order_to_better_solve_this_dispute_You_can_manage_this_via_the_Settings_Dispute_menu = "Please add any necessary information in order to better solve this dispute. You can manage this via the Settings > Dispute menu"
     
     // NOT IN USE
     
@@ -989,6 +991,7 @@ struct DateFormate {
     static let dd_MMM_yy_HHColonmm = "dd MMM yy HH:mm"
     static let bookingDateRequest = "dd/MM/yy HH:mm" // "29/11/24 16:32"
     static let dd_MMM_yy = "dd MMM yy"
+    static let ddslashMMslashyy = "dd/MM/yy"
     static let dd_MMM_yy_HHColonmmColonss = "dd-MMM-yy-HH:mm:ss" //file time stamp
 }
 

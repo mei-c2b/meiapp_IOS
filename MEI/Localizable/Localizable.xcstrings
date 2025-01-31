@@ -947,7 +947,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajouter un commentaire"
+            "value" : "Ajouter un avis"
           }
         },
         "it" : {
@@ -959,7 +959,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adicionar revisão"
+            "value" : "Adicionar avaliação"
           }
         }
       }
@@ -11448,6 +11448,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pedidos Feitos"
+          }
+        }
+      }
+    },
+    "Please add any necessary information in order to better solve this dispute. You can manage this via the Settings > Dispute menu" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte fügen Sie alle notwendigen Informationen hinzu, um diesen Streitfall besser lösen zu können. Sie können dies über das Menü „Einstellungen > Streitfall“ verwalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please add any necessary information in order to better solve this dispute. You can manage this via the Settings > Dispute menu"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluya toda la información necesaria para resolver mejor esta disputa. Puede gestionar esto a través del menú Configuración > Disputa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez ajouter toute information nécessaire afin de mieux résoudre ce litige. Vous pouvez gérer cela via le menu Paramètres > Litige"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi tutte le informazioni necessarie per risolvere al meglio questa controversia. Puoi gestirla tramite il menu Impostazioni > Disputa"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, inclua todas as informações necessárias para melhor resolver esta disputa. Você pode gerenciar isso através do menu Configurações > Disputa."
           }
         }
       }

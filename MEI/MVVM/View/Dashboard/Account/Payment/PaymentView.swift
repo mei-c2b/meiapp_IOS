@@ -20,6 +20,7 @@ struct PaymentView: View {
     @State var currencySymbol = LocalizedText.n_a.localized()
     @State private var isUpdateTransaction: Bool = false
     @State private var failedWithError: Bool = false
+    @State private var isCheckActiveSubscription: Bool = false
     
 //    @State var subscriptions = [
 //        MeiSubscription(id: "com.meiapp.c2b.monthly", price: 59.90, name: LocalizedText.monthly_subscription.localized(), currency_code: "BRL", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true),
@@ -63,7 +64,11 @@ struct PaymentView: View {
                     }
                     .disabled(selectedProductIdentifier == nil)
             }
-            
+            .task {
+                checkActiveSubscription { status in
+                    
+                }
+            }
             .navigationBarHidden(true)
             if viewModel.isLoading {
                 SpinnerView()
@@ -211,8 +216,17 @@ struct PaymentView: View {
                 if iapManager.isTransactionSuccess && isUpdateTransaction && iapManager.purchaseInProgress == false {
                     print("end proceed action 1")
                     isUpdateTransaction = false
-                    viewModel.addSubscription(transaction)
-               
+                    if isCheckActiveSubscription {
+                        viewModel.alertMessage = "Device Apple ID already have an active subscription connected with other account. use other Apple ID"
+                        viewModel.isShowAlert = true
+                    } else {
+                        if let receiptData = iapManager.getReceiptData() {
+                            print("Receipt Data: \(receiptData)")
+                            viewModel.addSubscription(transaction,receiptDatabase64EncodedString: receiptData)
+                        } else {
+                            viewModel.addSubscription(transaction,receiptDatabase64EncodedString: "")
+                        }
+                    }
                 } else {
                     print("end proceed action 3")
                     print("iapManager.isTransactionSuccess: \(iapManager.isTransactionSuccess), isUpdateTransaction: \(isUpdateTransaction), purchaseInProgress: \(iapManager.purchaseInProgress)")
@@ -335,12 +349,50 @@ struct PaymentView: View {
 //    }
    
     
-    func checkActiveSubscription() -> Bool { 
-        guard let receiptURL = Bundle.main.appStoreReceiptURL, let receiptData = try? Data(contentsOf: receiptURL) else { return false } 
-        // Send `receiptData` to your server for validation or decode locally
-        return true
-        // Return true if subscription is active
+    func checkActiveSubscription( compilation: @escaping (_ status: Bool) -> Void) {
+        // Read receiptData.
+        if let receiptData = iapManager.getReceiptData() {
+            viewModel.appleReciptVerify(receiptData: receiptData) { status in
+                isCheckActiveSubscription = status
+                compilation(status)
+            }
+        } else {
+            isCheckActiveSubscription = false
+            compilation(false)
+        }
     }
+        
+//    func oldcheckActiveSubscription() -> Bool {
+//        guard let receiptURL = Bundle.main.appStoreReceiptURL, let receiptData = try? Data(contentsOf: receiptURL) else { isCheckActiveSubscription = false; print("checkActiveSubscription end"); return false }
+//        // Send `receiptData` to your server for validation or decode locally
+//        isCheckActiveSubscription = true
+//        print("checkActiveSubscription end")
+//        
+//        
+//        // Get the receipt if it's available.
+//        if let appStoreReceiptURL = Bundle.main.appStoreReceiptURL,
+//            FileManager.default.fileExists(atPath: appStoreReceiptURL.path) {
+//
+//
+//            do {
+//                let receiptData = try Data(contentsOf: appStoreReceiptURL, options: .alwaysMapped)
+//                print(receiptData)
+//
+//
+//                let receiptString = receiptData.base64EncodedString(options: [])
+//                viewModel.appleReciptVerify(receiptData: receiptString)
+//                
+//            }
+//            catch { print("Couldn't read receipt data with error: " + error.localizedDescription) }
+//        }
+//        
+//        return true
+//        // Return true if subscription is active
+//   
+//        // Inform the user that they already have an active subscription
+////        viewModel.alertMessage = "Device Apple ID already have an active subscription connected with other account. use other Apple ID"
+////        viewModel.isShowAlert = true
+//    }
     
     //MARK: Action
     
@@ -352,28 +404,32 @@ struct PaymentView: View {
     }
     //this function called when proceed button on tapped.
     func actionProceedButton() {
-        if checkActiveSubscription() {
-            // Inform the user that they already have an active subscription
-            viewModel.alertMessage = "already have an active subscription"
-            viewModel.isShowAlert = true
-        } else {
-            // Trigger the purchase flow
-            debugPrint("action proceed button")
-            if isUpdateTransaction == false {
-                print("start proceed action")
-                isUpdateTransaction = true
-                if let product = selectedProduct, let productIdentifier = selectedProductIdentifier {
-                    //            self.isActiveDashboardView = true
-                    //            appRootManager.currentRoot = .dashboard
-                    iapManager.purchaseProduct(product)
-                    //            iapManager.restorePurchases()
-                } else {
-                    isUpdateTransaction = false
+        // Trigger the purchase flow
+        debugPrint("action proceed button")
+        checkActiveSubscription { status in
+//            if status == true {
+                if isUpdateTransaction == false {
+                    print("start proceed action")
+                    isUpdateTransaction = true
+                    if let product = selectedProduct, let productIdentifier = selectedProductIdentifier {
+                        //            self.isActiveDashboardView = true
+                        //            appRootManager.currentRoot = .dashboard
+                        iapManager.purchaseProduct(product)
+                        //            iapManager.restorePurchases()
+                    } else {
+                        isUpdateTransaction = false
+                    }
                 }
-            }
+//            } else {
+//                viewModel.alertMessage = "Device Apple ID already have an active subscription connected with other account. use other Apple ID"
+//                viewModel.isShowAlert = true
+//            }
         }
     }
     
+    
+    
+
 
 }
 

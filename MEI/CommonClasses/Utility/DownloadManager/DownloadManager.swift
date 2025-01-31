@@ -37,13 +37,13 @@ class DownloadManager: ObservableObject {
                 // Move the downloaded file to the desired destination
                 try FileManager.default.moveItem(at: location, to: destinationURL)
                 DispatchQueue.main.async {
-                    NotificationManager.shared.scheduleNotification(in: 0.5, title: "File downloaded successfully!", body: destinationURL.lastPathComponent, userInfo: ["url":destinationURL, "file": destinationURL.lastPathComponent, "status": true, "notification_type": "download_file"])
+                    NotificationManager.shared.scheduleNotification(in: 0.5, title: LocalizedText.download_complete_.localized(), body: destinationURL.lastPathComponent, userInfo: ["url":destinationURL, "file": destinationURL.lastPathComponent, "status": true, "notification_type": "download_file"])
                     self.downloadComplete = true
                     self.isDownloading = false
                 }
             } catch {
                 DispatchQueue.main.async {
-                    NotificationManager.shared.scheduleNotification(in: 0.5, title: "File downloaded failed!", body: destinationURL.lastPathComponent, userInfo: ["url":destinationURL, "file": destinationURL.lastPathComponent, "status": true, "notification_type": "download_file"])
+                    NotificationManager.shared.scheduleNotification(in: 0.5, title: LocalizedText.download_failed_.localized(), body: destinationURL.lastPathComponent, userInfo: ["url":destinationURL, "file": destinationURL.lastPathComponent, "status": false, "notification_type": "download_file"])
                     self.errorMessage = "Failed to save file: \(error.localizedDescription)"
                     self.isDownloading = false
                 }
@@ -80,4 +80,12 @@ class DownloadManager: ObservableObject {
         let fileManager = FileManager.default
         return fileManager.fileExists(atPath: path.path)
     }
+    
+    func openDownloadedFile(at path: String) {
+           let fileURL = URL(fileURLWithPath: path)
+
+           // Open the file using UIDocumentInteractionController or any method based on file type
+           let documentController = UIDocumentInteractionController(url: fileURL)
+           documentController.presentOptionsMenu(from: CGRect.zero, in: UIApplication.shared.windows.first!, animated: true)
+       }
 }

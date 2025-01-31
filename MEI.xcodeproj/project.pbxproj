@@ -15,6 +15,8 @@
 		2A084BF82C59069D0037D12B /* CongratulationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF72C59069D0037D12B /* CongratulationsView.swift */; };
 		2A0FBDA82D099FD100A63EB1 /* TomRatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FBDA72D099FD100A63EB1 /* TomRatingView.swift */; };
 		2A0FD7762D06F4520055EA7A /* AppData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FD7752D06F4520055EA7A /* AppData.swift */; };
+		2A105FC22D3A119800F25C8D /* StripePayments in Frameworks */ = {isa = PBXBuildFile; productRef = 2A105FC12D3A119800F25C8D /* StripePayments */; };
+		2A105FC42D3A119800F25C8D /* StripePaymentsUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2A105FC32D3A119800F25C8D /* StripePaymentsUI */; };
 		2A123D712D2BDA01002F523C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2A123D702D2BDA00002F523C /* GoogleService-Info.plist */; };
 		2A123D742D2BDD33002F523C /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 2A123D732D2BDD33002F523C /* FirebaseAnalytics */; };
 		2A123D762D2BDD33002F523C /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2A123D752D2BDD33002F523C /* FirebaseCore */; };
@@ -488,6 +490,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A105FC22D3A119800F25C8D /* StripePayments in Frameworks */,
 				2A123D782D2BDD33002F523C /* FirebaseMessaging in Frameworks */,
 				2A123D742D2BDD33002F523C /* FirebaseAnalytics in Frameworks */,
 				2A123D762D2BDD33002F523C /* FirebaseCore in Frameworks */,
@@ -504,6 +507,7 @@
 				2AC7492D2CF998790012EEC3 /* StripeIdentity in Frameworks */,
 				2AC749252CF998790012EEC3 /* Stripe in Frameworks */,
 				2AC749872CFA06770012EEC3 /* StripePaymentSheet in Frameworks */,
+				2A105FC42D3A119800F25C8D /* StripePaymentsUI in Frameworks */,
 				2AC749272CF998790012EEC3 /* StripeApplePay in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1522,6 +1526,8 @@
 				2A123D752D2BDD33002F523C /* FirebaseCore */,
 				2A123D772D2BDD33002F523C /* FirebaseMessaging */,
 				2A99F18B2D3104170093A7C5 /* Veriff */,
+				2A105FC12D3A119800F25C8D /* StripePayments */,
+				2A105FC32D3A119800F25C8D /* StripePaymentsUI */,
 			);
 			productName = MEI;
 			productReference = 2AC55AC12C365A4E0066EB0C /* MEI.app */;
@@ -2180,13 +2186,14 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.meiapp.c2b;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -2229,13 +2236,14 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.meiapp.c2b;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -2451,6 +2459,14 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		2A105FC12D3A119800F25C8D /* StripePayments */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StripePayments;
+		};
+		2A105FC32D3A119800F25C8D /* StripePaymentsUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StripePaymentsUI;
+		};
 		2A123D732D2BDD33002F523C /* FirebaseAnalytics */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2A123D722D2BDD33002F523C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;

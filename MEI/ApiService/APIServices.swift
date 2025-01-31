@@ -806,7 +806,9 @@ struct APIServices {
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         
-        var url: String = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&category_ids=\(request.category_ids)&address_country=\(request.address_country)&range=\(request.range)&price_min=\(request.price_min)&price_max=\(request.price_max)&subcategory_ids=\(request.subcategory_ids)"
+        let genderTag = request.genderTag != nil ? "\(request.genderTag!)" : ""
+        
+        var url: String = ServerURL.supplierList+"?limit=\(request.limit)&page=\(request.page)&category_ids=\(request.category_ids)&address_country=\(request.address_country)&range=\(request.range)&price_min=\(request.price_min)&price_max=\(request.price_max)&subcategory_ids=\(request.subcategory_ids)&gender=\(genderTag)"
         
 //        if request.organization_ids.isEmpty == false {
             url += "&organization_ids=\(request.organization_ids)"
@@ -930,8 +932,8 @@ struct APIServices {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        let bookingDate: String = request.booking_date != nil ? dateToString(request.booking_date!, formate: DateFormate.dd_MMM_yy) : ""
-        let orderDate: String = request.order_date != nil ? dateToString(request.order_date!, formate: DateFormate.dd_MMM_yy) : ""
+        let bookingDate: String = request.booking_date != nil ? dateToString(request.booking_date!, formate: DateFormate.ddslashMMslashyy) : ""
+        let orderDate: String = request.order_date != nil ? dateToString(request.order_date!, formate: DateFormate.ddslashMMslashyy) : ""
 //        let orderNumber: String = (request.order_number ?? "").replacingOccurrences(of: "#", with: "%")
         APIManager.shared.callGetAPI(serverURL: ServerURL.getBookings+"?booking_type=\(request.booking_type)&limit=\(request.limit)&page=\(request.page)&sort_by=\(request.sort_by ?? "")&sort_order=\(request.sort_order ?? "")&order_number=\(request.order_number ?? "")&order_status=\(request.order_status ?? "")&search=\(request.search ?? "")&booking_date=\(bookingDate)&order_date=\(orderDate)", headers: headers, parameters: nil, success: { response in
             print("response---- \(response)")
@@ -1237,7 +1239,7 @@ struct APIServices {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        let params = ["acknowledged":request.acknowledged, "autoRenewing":request.autoRenewing,"orderId":request.orderId,"productId":request.productId,"purchaseState":request.purchaseState,"purchaseTime":request.purchaseTime,"purchaseToken":request.purchaseToken,"quantity":request.quantity] as [String : Any]
+        let params = ["acknowledged":request.acknowledged, "autoRenewing":request.autoRenewing,"orderId":request.orderId,"productId":request.productId,"purchaseState":request.purchaseState,"purchaseTime":request.purchaseTime,"purchaseToken":request.purchaseToken,"quantity":request.quantity,"receipt_data":request.receiptDatabase64EncodedString] as [String : Any]
         APIManager.shared.callPostAPI(serverURL: ServerURL.supplierSubscription, headers: headers, parameters: params, success: { response in
             do {
                 if let data = response.data {
@@ -1418,6 +1420,30 @@ struct APIServices {
             failure(FailureMessage(error))
         })
     }
+    
+    //Apple Receiptverify
+    func appleReceiptVerify(encodedReceipt: String, url:String, success: @escaping (_ result: [String:Any], _ statusCode: Int) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        let base64Encode = Constant.appSpecificSharedSecret.base64Encoded() ?? ""
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+//        headers["Authorization"] = "Basic " + base64Encode // Replace with your shared secret
+        let parameters = ["receipt-data": encodedReceipt,"password": Constant.appSpecificSharedSecret] as [String : Any]
+        
+        APIManager.shared.callRawParametersPostAPI(serverURL: url, headers: headers, rowparameters: parameters, success: { response in
+            do {
+                if let data = response.data {
+                   if let jsonValue = try JSONSerialization.jsonObject(with: data) as? [String: Any], let statusCode = jsonValue["status"] as? Int {
+                        success(jsonValue, statusCode)
+                    }
+                }
+            } catch {
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
 }
 
 extension APIServices {
@@ -1536,5 +1562,18 @@ extension APIServices {
         }, failure: { error in
             failure(FailureMessage(error))
         })
+    }
+}
+
+
+extension String {
+
+    func base64Encoded() -> String? {
+        data(using: .utf8)?.base64EncodedString()
+    }
+
+    func base64Decoded() -> String? {
+        guard let data = Data(base64Encoded: self) else { return nil }
+        return String(data: data, encoding: .utf8)
     }
 }

@@ -32,8 +32,9 @@ struct RaiseDisputeView: View {
                 raiseDisputeHeader
                 raiseDisputeOrderNumber
                 raiseDisputeReason
-                if selectedReason != nil && selectedReasonIndex != nil { selectedReasonView }
+//                if selectedReason != nil && selectedReasonIndex != nil { selectedReasonView }
                 Spacer()
+                selectedReasonView
                 submitBottomButton
             }
             .alert(isPresented: $viewModel.isShowAlert) {
@@ -106,8 +107,9 @@ struct RaiseDisputeView: View {
     }
     
     var selectedReasonView: some View {
-        Text(selectedReason ?? "")
-            .font(MeiFontMontserrat.bold(size: 16.0))
+//        Text(selectedReason ?? "")
+        Text(LocalizedAlertText.please_add_any_necessary_information_in_order_to_better_solve_this_dispute_You_can_manage_this_via_the_Settings_Dispute_menu.localized())
+            .font(MeiFontMontserrat.regular(size: 12.0))
             .foregroundColor(MeiColor.black)
             .frame(maxWidth: .infinity, alignment: .leading)
             .multilineTextAlignment(.leading)
@@ -127,7 +129,9 @@ struct RaiseDisputeView: View {
         .frame(height: 50)
         .background(LinearGradient.buttonGradient)
         .clipShape(RoundedRectangle(cornerRadius: 7.0))
-        .padding(20.0)
+        .padding(.horizontal)
+        .padding(.bottom, 20)
+        .padding(.top, 10)
     }
     
     //MARK: Action
@@ -149,6 +153,7 @@ struct RaiseDisputeView: View {
             viewModel.postRaiseDispute(bookingID: bookingID, reasonID: viewModel.arrDisputeType[selectedReasonIndex!].id) { status in
                 isDismiss = true
                 if status {
+//                    viewModel.errorMessage = LocalizedAlertText.please_add_any_necessary_information_in_order_to_better_solve_this_dispute_You_can_manage_this_via_the_Settings_Dispute_menu.localized()
                     viewModel.isShowAlert = true
                 }
             }
@@ -156,8 +161,6 @@ struct RaiseDisputeView: View {
     }
 }
 
-//#Preview {
-//    RaiseDisputeView(onSubmit: {
-//        
-//    })
-//}
+#Preview {
+    RaiseDisputeView(bookingID: .constant(1), orderBookingNo: .constant("123"))
+}

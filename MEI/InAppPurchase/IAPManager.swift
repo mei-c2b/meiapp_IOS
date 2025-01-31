@@ -11,12 +11,21 @@ class IAPManager: NSObject, ObservableObject {
     @Published var transaction : SKPaymentTransaction?
     @Published var isTransactionSuccess : Bool = false
     @Published var failedWithError : String = ""
+    // Assume you have a user ID to associate with the purchase
+    private let userID = Prefs.shared.isUserID
     
     override init() {
            super.init()
            SKPaymentQueue.default().add(self) // Add transaction observer
            fetchProducts()
+           refreshReceipt()
        }
+    
+    func refreshReceipt() {
+        let request = SKReceiptRefreshRequest()
+        request.delegate = self
+        request.start()
+    }
 
     // Fetch products from the App Store
     func fetchProducts() {
@@ -31,7 +40,11 @@ class IAPManager: NSObject, ObservableObject {
         guard !purchaseInProgress else { return }
         purchaseInProgress = true
 
-        let payment = SKPayment(product: product)
+//        let payment = SKPayment(product: product)
+        let payment = SKMutablePayment(product: product)
+        
+        // Set the application username
+        payment.applicationUsername = "\(userID)"
         SKPaymentQueue.default().add(payment)
     }
 
@@ -68,6 +81,10 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
     func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
         for transaction in transactions {
             switch transaction.transactionState {
+            case .purchasing:
+                // Handle purchasing
+                print("Purchase in progress...")
+                break;
             case .purchased:
                 // Handle successful purchase
                 failedWithError = ""
@@ -118,6 +135,7 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
         // You can add custom logic here to check the payment method or product
         return true
     }
+    
 }
 
 extension IAPManager {
@@ -176,16 +194,36 @@ extension IAPManager {
 //          SKPaymentQueue.default().restoreCompletedTransactions()
 //      }
      
+    // Function to retrieve the receipt data
+       func getReceiptData() -> String? {
+           guard let receiptURL = Bundle.main.appStoreReceiptURL else {
+               print("Receipt URL is nil, no receipt found.")
+               return nil
+           }
+           
+           do {
+               let receiptData = try Data(contentsOf: receiptURL)
+               return receiptData.base64EncodedString(options: [])
+           } catch {
+               print("Failed to load receipt data: \(error.localizedDescription)")
+               return nil
+           }
+       }
 }
 
+// Delegate method to handle the receipt refresh response
 extension IAPManager {
     func paymentQueueShouldShowPriceConsent(_ paymentQueue: SKPaymentQueue) -> Bool {
         print("paymentQueueShouldShowPriceConsent")
         return true
     }
     
-    func request(_ request: SKRequest, didFailWithError error: any Error) {
-        print("erro: \(error)")
+    func requestDidFinish(_ request: SKRequest) {
+        print("Receipt refreshed successfully")
+    }
+    
+    func request(_ request: SKRequest, didFailWithError error: Error) {
+        print("Failed to refresh receipt: \(error.localizedDescription)")
     }
 }
 

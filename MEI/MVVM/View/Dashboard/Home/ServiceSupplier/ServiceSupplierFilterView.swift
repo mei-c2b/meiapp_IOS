@@ -15,13 +15,20 @@ struct ServiceSupplierFilterView: View {
     @StateObject private var viewModel = ServiceSupplierFilterViewModel()
 //    @State private var showingOrganization: Bool = false
     var selectedAddressCountryName: String = ""
-    var setOldValue: (Double,Double,Double,Organization?,[Region])?
-    var callbackApply: ((Double,Double,Double,Organization?,[Region]) -> Void)
+    var setOldValue: (Double,Double,Double,Organization?,[Region],Int?)?
+    var callbackApply: ((Double,Double,Double,Organization?,[Region],Int?) -> Void)
     @State private var refreshDoubleSlider: Bool = false
     @State private var refreshNationality: Bool = false
     @State private var previousSliderValues: [CGFloat] = [Constant.supplierListFilterMinPrice, Constant.supplierListFilterMaxPrice]
     @State private var minValueSelected: Double = 10
     @State private var maxValueSelected: Double = 40
+    
+    //new added filter
+    @State var genderOption = [
+        LocalizedText.male.localized(),
+        LocalizedText.female.localized(),
+        LocalizedText.not_identified.localized()
+       ]
     
     var body: some View {
         VStack(spacing:0){
@@ -29,6 +36,7 @@ struct ServiceSupplierFilterView: View {
             ratingStar
             range
             filterOrganization
+            filterGender
             filterNationality
             Spacer()
 //            supplierFliterApplyBottomButton
@@ -47,6 +55,7 @@ struct ServiceSupplierFilterView: View {
                 viewModel.doubleValue = [filter.1, filter.2]
                 previousSliderValues = [filter.1, filter.2]
                 viewModel.organization = filter.3?.org_name
+                viewModel.setGenderByTag(filter.5)
                 viewModel.fetchOrganizations(countryName: selectedAddressCountryName) { status in
                     DispatchQueue.main.async {
                         for organization in viewModel.selectionOrganization {
@@ -252,14 +261,22 @@ struct ServiceSupplierFilterView: View {
 //        .frame(width: 320)
 
     }
-//    
+    
     var filterOrganization: some View {
         TextFieldDropDownView(title: LocalizedText.organization.localized(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
             .id(Field.categoryField)
             .padding(.horizontal, 20)
             .padding(.top, 20)
     }
-//    
+    
+    var filterGender: some View {
+        //gender
+        TextFieldDropDownView(titleIcon: nil,frameTitleIcon: CGSize(width: 0, height: 20),title: LocalizedText.gender.localized(),selectionOption: $genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
+            .id(Field.genderField)
+            .padding(.horizontal, 20)
+            .padding(.top, 20)
+    }
+    
     var filterNationality: some View {
         GeometryReader { geometry in
             VStack(spacing:8) {
@@ -439,7 +456,7 @@ struct ServiceSupplierFilterView: View {
         let filter = viewModel.appliedValues()
 //        callbackApply(filter.0,filter.1,filter.2,filter.3,filter.4)
         print("values:\(filter.4)")
-        Prefs.shared.filterSuppliers = FilterSuppliers(rating: filter.0, minPrice: filter.1, maxPrice: filter.2, organization: filter.3, region: filter.4)
+        Prefs.shared.filterSuppliers = FilterSuppliers(rating: filter.0, minPrice: filter.1, maxPrice: filter.2, organization: filter.3, region: filter.4, genderTag: filter.5)
          let updatedfilter = Prefs.shared.filterSuppliers
         print("values:\(updatedfilter)")
         self.dismiss()

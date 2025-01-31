@@ -218,6 +218,7 @@ struct CreateSupplierListRequest: Codable {
     let address_country: String
     let category_search_keyword: String
     let subcategory_ids: String
+    let genderTag: Int?
 }
 
 struct CreateUpdateBookingAdditionalFeeRequest: Codable {
@@ -266,6 +267,7 @@ struct CreateSupplierSubscriptionRequest: Codable {
     let purchaseTime: String
     let purchaseState: Int
     let purchaseToken: String
+    let receiptDatabase64EncodedString: String
     let quantity: Int
     let autoRenewing: Bool
     let acknowledged: Bool

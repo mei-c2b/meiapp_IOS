@@ -889,6 +889,8 @@ struct AccountView: View {
 //        isActiveReceivedOrderDetailsView = true
 //        isActivePaymentView = true
 //        NotificationManager.shared.scheduleNotification(in: 0.1, title: "File downloaded successfully!", body: "Test 2", userInfo: ["type":"received_order", "order_id": "253"])
+//        openFile(at: "file:///var/mobile/Containers/Data/Application/76386852-BD5D-4A3B-BB44-A951846BAC0D/Documents/chat_file_08c935de-f4ea-4e47-a420-32dec08f6e9d15-Jan-25-18:12:37.png")
+//        openDownloadedFile(at: NSURL(string: "/var/mobile/Containers/Data/Application/4C37747A-F589-426B-85A4-F5489D939E19/Documents/chat_file_63d34c75-e254-4386-93f3-2aea596fff5915-Jan-25-18:25:16.jpg") as! URL)
         isActivityViewPresented.toggle()
     }
     
@@ -939,6 +941,25 @@ struct AccountView: View {
             self.showingCategorySubcategoryDetail = true
         }
     }
+    
+    func openFile(at fileName: String) {
+            let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            let fileURL = documentsURL.appendingPathComponent(fileName)
+            
+            // Ensure file exists
+            if FileManager.default.fileExists(atPath: fileURL.path) {
+                // Open the file using UIDocumentInteractionController (for example)
+                openFileInApp(fileURL)
+            } else {
+                print("File does not exist.")
+            }
+        }
+
+        func openFileInApp(_ fileURL: URL) {
+            // Use UIDocumentInteractionController to open the file in other apps if possible
+            let documentController = UIDocumentInteractionController(url: fileURL)
+            documentController.presentOptionsMenu(from: CGRect.zero, in: UIApplication.shared.windows.first!, animated: true)
+        }
   
 }
 

@@ -59,7 +59,7 @@ struct ServiceSupplierView: View {
                     HereAddressAutoCompleteView(hereAddressLookup: $hereSelectedPlace)
                 }
                 .navigationDestination(isPresented: $isActiveServiceSupplierFilterView) {
-                    ServiceSupplierFilterView(selectedAddressCountryName: viewModel.countryName, setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.arrRegion), callbackApply: { averageRating,minPrice,maxPrice,organization,region in
+                    ServiceSupplierFilterView(selectedAddressCountryName: viewModel.countryName, setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.arrRegion, viewModel.genderTag), callbackApply: { averageRating,minPrice,maxPrice,organization,region,genderTag in
                        print("service supplier: callback apply received")
                        
 //                       Prefs.shared.filterSuppliers = FilterSuppliers(rating: averageRating, minPrice: minPrice, maxPrice: maxPrice, organization: organization, region: region)
@@ -80,7 +80,7 @@ struct ServiceSupplierView: View {
             NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $hereSelectedPlace), isActive: $isActiveHereAddressAutoCompleteView) {
                 EmptyView()
             }
-            NavigationLink(destination: ServiceSupplierFilterView(selectedAddressCountryName: viewModel.countryName, setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.arrRegion), callbackApply: { averageRating,minPrice,maxPrice,organization,region in
+            NavigationLink(destination: ServiceSupplierFilterView(selectedAddressCountryName: viewModel.countryName, setOldValue: (viewModel.average_rating, viewModel.price_min, viewModel.price_max, viewModel.organization, viewModel.arrRegion, viewModel.genderTag), callbackApply: { averageRating,minPrice,maxPrice,organization,region,genderTag in
                 print("service supplier: callback apply received")
                 
 //                Prefs.shared.filterSuppliers = FilterSuppliers(rating: averageRating, minPrice: minPrice, maxPrice: maxPrice, organization: organization, region: region)
@@ -117,6 +117,7 @@ struct ServiceSupplierView: View {
                 viewModel.price_max = filter.maxPrice ?? Constant.supplierListFilterMaxPrice
                 viewModel.organization = filter.organization
                 viewModel.arrRegion = filter.region
+                viewModel.genderTag = filter.genderTag
                 
 //                print("shared data: \(sharedData.hereSelectedPlace?.title ?? "no address selected")")
 //                if let selectedPlace = sharedData.hereSelectedPlace, isLoaded == true {
@@ -560,6 +561,7 @@ struct ServiceSupplierView: View {
         viewModel.userAddress = nil
         viewModel.latitude = nil
         viewModel.longitude = nil
+        viewModel.countryName = ""
         locationManager.startLocation()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
             updateCountryAndCordinates { status in

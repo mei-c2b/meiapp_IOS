@@ -17,11 +17,12 @@ class ServiceSupplierViewModel: ObservableObject {
     private var limit: Int = 10
     private var page: Int = 0
   
-    @Published var countryName: String = "India"//(Locale.current.localizedString(forRegionCode: Locale.current.region?.identifier ?? "") ?? "")
+    @Published var countryName: String = ""//(Locale.current.localizedString(forRegionCode: Locale.current.region?.identifier ?? "") ?? "")
     @Published var userAddress: String?
     @Published var organization: Organization?
 //    @Published var region: Region? // before use inside filter
     @Published var arrRegion: [Region] = []
+    @Published var genderTag: Int?
     @Published var price_min: Double = Constant.supplierListFilterMinPrice
     @Published var price_max: Double = Constant.supplierListFilterMaxPrice
     @Published var average_rating: Double = 0.0
@@ -55,7 +56,7 @@ class ServiceSupplierViewModel: ObservableObject {
             return accumulator.isEmpty ? accumulator + country : accumulator + ",\(country)"
         }
        
-        let requestDict = CreateSupplierListRequest(limit: limit, page: page, category_ids: categories, organization_ids: organization?.id != nil ? "\(organization!.id!)" : "", country_ids: countriesIds, price_min: price_min, price_max: price_max, average_rating: average_rating, sort_by: sortBy?.rawValue ?? "", sort_order: sortOrder?.sortOrderText ?? "", lat: latitude ?? 0.0, long: longitude ?? 0.0, range: Double(Int(range)), address_country: countryName, category_search_keyword: searchKeyword, subcategory_ids: subCategories)
+        let requestDict = CreateSupplierListRequest(limit: limit, page: page, category_ids: categories, organization_ids: organization?.id != nil ? "\(organization!.id!)" : "", country_ids: countriesIds, price_min: price_min, price_max: price_max, average_rating: average_rating, sort_by: sortBy?.rawValue ?? "", sort_order: sortOrder?.sortOrderText ?? "", lat: latitude ?? 0.0, long: longitude ?? 0.0, range: Double(Int(range)), address_country: countryName, category_search_keyword: searchKeyword, subcategory_ids: subCategories, genderTag: genderTag)
         
         // Cancel any previous async task (if needed)
         task?.cancel()

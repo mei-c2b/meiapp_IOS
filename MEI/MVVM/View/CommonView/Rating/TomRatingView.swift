@@ -28,9 +28,15 @@ struct TomRatingView: View {
                         .frame(width: starSize, height: starSize)  // Make each star a consistent size
                 }
             }
+        .padding(.horizontal,10)
+        
 //            .frame(height: 40)
             .background(GeometryReader { geo in
                 Color.white.opacity(0.0001)
+                    .onTapGesture { location in
+                        let offsetX = location.x
+                        self.updateRating(from: offsetX, maxWidth: geo.size.width)
+                       }
                     .gesture(
                         DragGesture()
                             .onChanged { value in

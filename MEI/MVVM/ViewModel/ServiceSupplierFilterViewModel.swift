@@ -28,6 +28,10 @@ class ServiceSupplierFilterViewModel: ObservableObject {
     @Published var selectedRegion: Region?
     @Published var countries: [Country] = []
     
+    //new added filter
+    @Published var gender: String?
+    @Published var genderIndex: Int?
+    
     func fetchOrganizations(countryName: String, compilation: @escaping (_ status: Bool)  -> Void) {
         self.isLoading = true
         Task {
@@ -173,10 +177,12 @@ extension ServiceSupplierFilterViewModel {
         organization = nil
         regions = []
         selectedRegion = nil
-        Prefs.shared.filterSuppliers = FilterSuppliers(rating: 0.0, minPrice: 0.0, maxPrice: 2000.0, organization: nil, region: [])
+        gender = nil
+        genderIndex = nil
+        Prefs.shared.filterSuppliers = FilterSuppliers(rating: 0.0, minPrice: 0.0, maxPrice: 2000.0, organization: nil, region: [], genderTag: nil)
     }
     
-    func appliedValues() -> (Double,Double,Double,Organization?,[Region]) {
+    func appliedValues() -> (Double,Double,Double,Organization?,[Region],Int?) {
         var organizationValue: Organization?
         if let index = organizationIndex, selectionOrganization.count > index {
             organizationValue = selectionOrganization[index]
@@ -195,8 +201,26 @@ extension ServiceSupplierFilterViewModel {
             newRegionValue.append(tempRegion)
         }
         print(newRegionValue)
+        
    
-        return (preciseRound(rating, precision: .tenths), preciseRound(doubleValue[0], precision: .hundredths), preciseRound(doubleValue[1], precision: .hundredths), organizationValue, newRegionValue)
+        return (preciseRound(rating, precision: .tenths), preciseRound(doubleValue[0], precision: .hundredths), preciseRound(doubleValue[1], precision: .hundredths), organizationValue, newRegionValue, genderIndex)
+    }
+    
+    func setGenderByTag(_ tag: Int?) {
+        switch tag {
+        case 0:
+            self.genderIndex = 0
+            self.gender = LocalizedText.male.localized()
+        case 1:
+            self.genderIndex = 1
+            self.gender = LocalizedText.female.localized()
+        case 2:
+            self.genderIndex = 2
+            self.gender = LocalizedText.not_identified.localized()
+        default:
+            self.genderIndex = nil
+            self.gender = nil
+        }
     }
     
 }

@@ -53,6 +53,8 @@ struct BankDetailsView: View {
                         if let bankInfo: BankInfo = viewModel.bankAccountDetails?.bank_info.first {
                             self.bankDetail(0, bankInfo)
                                 .padding(EdgeInsets(top: 0, leading: 20, bottom: 20, trailing: 20))
+                        } else {
+                            addBankDetailView
                         }
                         Spacer()
 //                    if viewModel.bankAccountDetails?.status == BankAccountStatus.complete.rawValue {
@@ -265,6 +267,9 @@ struct BankDetailsView: View {
 //                openURL(linkURL) { accepted in
 //                    print("accepted: \(accepted)")
 //                }
+            }
+            if status == false {
+                
             }
         }
     }
