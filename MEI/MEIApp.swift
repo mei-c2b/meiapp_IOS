@@ -22,6 +22,7 @@ struct MEIApp: App {
     @StateObject var networkMonitor = NetworkMonitor()
     //    @StateObject private var localizationManager = LocalizationManager()
     //    @StateObject private var languageManager = LanguageManager()
+//    private let face = FaceFacadee()
     
     init() {
         //actual Google Places API key.
@@ -31,11 +32,12 @@ struct MEIApp: App {
         // Set up notification center delegate for handling notifications
 //        UNUserNotificationCenter.current().delegate = NotificationDelegate()
 //         Initialize Stripe with your publishable key
-        StripeAPI.defaultPublishableKey = Constant.StripePublishingKey
+        StripeAPI.defaultPublishableKey = ServerURL.constantKey.StripePublishingKey //Constant.StripePublishingKey
     }
     
     var body: some Scene {
         WindowGroup {
+//            FaceMainView(face: face)
             Group {
                 switch appRootManager.currentRoot {
                 case .splash:
@@ -87,11 +89,13 @@ struct MEIApp: App {
             .environmentObject(appData)
             .onOpenURL { url in
                 print(url)
-                if Utility().matchesUserShareProfilePattern(url.absoluteString) == true {
-                    print("share profile link")
-                    openSharedProfile(url: url)
-                } else {
-                    print("link not matched")
+                if url.absoluteString.contains("/en/user/"){
+                    if Utility().matchesUserShareProfilePattern(url.absoluteString) == true {
+                        print("share profile link")
+                        openSharedProfile(url: url)
+                    } else {
+                        print("link not matched")
+                    }
                 }
             }
             .onContinueUserActivity(url, perform: { userActivity in

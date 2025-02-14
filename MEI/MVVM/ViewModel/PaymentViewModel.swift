@@ -56,6 +56,7 @@ class PaymentViewModel: ObservableObject {
 //    }
     
     
+//    func addSubscription(_ transaction: SKPaymentTransaction, receiptDatabase64EncodedString: String, latestReceipt: InAppPurchaseInfo?) {
     func addSubscription(_ transaction: SKPaymentTransaction, receiptDatabase64EncodedString: String) {
         isLoading = true
 //        let transactionDate: String = transaction.transactionDate != nil ? transaction.transactionDate!.description : ""
@@ -69,8 +70,11 @@ class PaymentViewModel: ObservableObject {
                 purchaseToken: transaction.transactionIdentifier ?? "",
                 receiptDatabase64EncodedString: receiptDatabase64EncodedString,
                 quantity: transaction.payment.quantity,
-                autoRenewing: false,
-                acknowledged: false
+                autoRenewing: true,
+                acknowledged: false,
+                appleID: "",
+                deviceType: Constant.deviceType,
+                userID: "\(Prefs.shared.isUserID)"
             )
 //            securePurchaseDetail(transaction, request, meiServerStatus: nil)
             
@@ -193,13 +197,15 @@ class PaymentViewModel: ObservableObject {
 //        }
 //    }
     
+  
+    
     func appleReciptVerify(receiptData: String, compilation: @escaping (_ status: Bool) -> Void) {
-        let buyitunesURL = "https://buy.itunes.apple.com/verifyReceipt"
+//        let buyitunesURL = "https://buy.itunes.apple.com/verifyReceipt"
         let sandboxitunesURL = "https://sandbox.itunes.apple.com/verifyReceipt"
         isLoading = true
-        APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: buyitunesURL) { result, status in
-            if status == 21007 {
-                APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: sandboxitunesURL) { result, status in
+//        APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: buyitunesURL) { result, status, response in
+//            if status == 21007 {
+                APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: sandboxitunesURL) { result, status, response in
                     DispatchQueue.main.async {
                         self.isLoading = false
                         let isReceived = self.purchaseReceiptVerification(status)
@@ -218,26 +224,26 @@ class PaymentViewModel: ObservableObject {
                     }
                     print(failureMsg)
                 }
-            } else {
-                DispatchQueue.main.async {
-                    self.isLoading = false
-                    let isReceived = self.purchaseReceiptVerification(status)
-                    if isReceived == true {
-                        let isPurchased = self.latestReceiptInfoIsPurchased(data: result)
-                        compilation(isPurchased)
-                    } else {
-                        compilation(isReceived)
-                    }
-                }
-                print(result)
-            }
-        } failure: { failureMsg in
-            DispatchQueue.main.async {
-                self.isLoading = false
-                compilation(false)
-            }
-            print(failureMsg)
-        }
+//            } else {
+//                DispatchQueue.main.async {
+//                    self.isLoading = false
+//                    let isReceived = self.purchaseReceiptVerification(status)
+//                    if isReceived == true {
+//                        let isPurchased = self.latestReceiptInfoIsPurchased(data: result)
+//                        compilation(isPurchased)
+//                    } else {
+//                        compilation(isReceived)
+//                    }
+//                }
+//                print(result)
+//            }
+//        } failure: { failureMsg in
+//            DispatchQueue.main.async {
+//                self.isLoading = false
+//                compilation(false)
+//            }
+//            print(failureMsg)
+//        }
     }
     
     func latestReceiptInfoIsPurchased(data: Any) -> Bool {
@@ -325,6 +331,78 @@ class PaymentViewModel: ObservableObject {
             print("receiptData something went wrong!")
             return false
         }
+    }
+    
+    //New added Checks
+    func appleReciptVerifyResponse(receiptData: String, compilation: @escaping (_ status: Bool,_ response: ReceiptValidationResponse?, _ responseData: Data?) -> Void) {
+//        let buyitunesURL = "https://buy.itunes.apple.com/verifyReceipt"
+        let sandboxitunesURL = "https://sandbox.itunes.apple.com/verifyReceipt"
+        isLoading = true
+//        APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: buyitunesURL) { result, status, response  in
+//            if status == 21007 {
+                APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: sandboxitunesURL) { result, status, response in
+                    DispatchQueue.main.async {
+                        self.isLoading = false
+                        let isReceived = self.purchaseReceiptVerification(status)
+                        if isReceived == true {
+                            let purchaseResult = self.receiptValidationResponse(jsonData: response)
+                            compilation(purchaseResult.0, purchaseResult.1, response)
+                        } else {
+                            compilation(isReceived, nil, response)
+                        }
+                    }
+                    print(result)
+                } failure: { failureMsg in
+                    DispatchQueue.main.async {
+                        self.isLoading = false
+                        compilation(false, nil, nil)
+                    }
+                    print(failureMsg)
+                }
+//            } else {
+//                DispatchQueue.main.async {
+//                    self.isLoading = false
+//                    let isReceived = self.purchaseReceiptVerification(status)
+//                    if isReceived == true {
+//                        let purchaseResult = self.receiptValidationResponse(jsonData: response)
+//                        compilation(purchaseResult.0, purchaseResult.1, response)
+//                    } else {
+//                        compilation(isReceived, nil, nil)
+//                    }
+//                }
+//                print(result)
+//            }
+//        } 
+//    failure: { failureMsg in
+//            DispatchQueue.main.async {
+//                self.isLoading = false
+//                compilation(false, nil, nil)
+//            }
+//            print(failureMsg)
+//        }
+    }
+    
+    private func receiptValidationResponse(jsonData: Data?) -> (Bool, ReceiptValidationResponse?){
+        
+        guard let jsonData = jsonData else {
+            return (false, nil)
+        }
+        
+        let decoder = JSONDecoder()
+        do {
+            let receiptResponse = try decoder.decode(ReceiptValidationResponse.self, from: jsonData)
+            // Process the response, for example, check if the subscription is auto-renewing
+            if let latestReceiptInfo = receiptResponse.latest_receipt_info.first {
+                return (true, receiptResponse)
+            } else {
+                return (false, receiptResponse)
+            }
+        } catch {
+            print("Failed to parse receipt data.")
+            print("Error decoding JSON: \(error)")
+            return (false, nil)
+        }
+        
     }
     
 }

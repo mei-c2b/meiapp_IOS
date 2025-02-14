@@ -24,9 +24,34 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
+## DocumentReader
+
+© 2024 RegulaForensics. All rights reserved.
+
+
+## DocumentReaderFullRFID
+
+© 2024 RegulaForensics. All rights reserved.
+
+
+## FaceCoreBasic
+
+© 2024 RegulaForensics. All rights reserved.
+
+
+## FaceSDK
+
+© 2024 RegulaForensics. All rights reserved.
+
+
 ## GooglePlaces
 
 Copyright 2024 Google LLC
+
+## RegulaCommon
+
+© 2024 RegulaForensics. All rights reserved.
+
 
 ## TOCropViewController
 

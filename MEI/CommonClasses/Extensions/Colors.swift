@@ -38,6 +38,7 @@ class MeiColor {
     static let midRed = Color("MidRed")
     static let midLightGray = Color("MidLightGray")
     static let pink = Color("Pink")
+    static let highlight = Color("highlight")
 }
 
 extension LinearGradient {

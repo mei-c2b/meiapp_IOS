@@ -26,14 +26,24 @@ struct SettingsView: View {
     @State private var isActiveBankDetailsView: Bool = false
     @State private var isActiveDisputeView: Bool = false
     @State private var isActiveOpenLinkView: Bool = false
+    @State private var isRegulaFullProcessing: Bool = false
+    @State private var isRegulaVerificationPopUpView: Bool = false
+    @State private var isDisableVerifyYourIdentity: Bool = false
 //    @State private var isActiveLoginView: Bool = false
 //    @State private var isVeriffView: Bool = false
     @State private var urlString: String = ""
+//    @State private var isActivePaymentView: Bool = false
+    
+    private let face = FaceFacadee()
+    private let reader = ReaderFacade()
    
     //MARK: View
     
     var body: some View {
 //        NavigationLink(destination: VeriffView(), isActive: $isVeriffView) {
+//            EmptyView()
+//        }
+//        NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
 //            EmptyView()
 //        }
         NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
@@ -54,12 +64,23 @@ struct SettingsView: View {
         NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle, urlString: $urlString), isActive:$isActiveOpenLinkView) {
             EmptyView()
         }
+        
         ZStack{
             VStack {
                 settingsHeader
                 settingsSubHeader
                 settingList
             }
+            .overlay(content: {
+                if isRegulaVerificationPopUpView {
+                    RegulaVerificationPopUpView {
+                        isRegulaVerificationPopUpView = false
+                        isRegulaFullProcessing = true
+                    } actionNo: {
+                        isRegulaVerificationPopUpView = false
+                    }
+                }
+            })
             .onAppear {
 //                pushnotification = Prefs.shared.isSendPushNotification
                 viewModel.fetchSettings()
@@ -73,6 +94,13 @@ struct SettingsView: View {
 //            if Prefs.shared.isSupplierAccount {
                 viewModel.getUpdateSupplierStripe { status in }
 //            }
+        }
+        
+    
+        .navigationDestination(isPresented: $isRegulaFullProcessing) {
+            RegulaFullProcessing(reader: reader, face: face)
+//            MainView(reader: reader)
+//            FaceMainView(face: face)
         }
     }
     
@@ -179,6 +207,11 @@ struct SettingsView: View {
                         .font(MeiFontMontserrat.medium(size: 10))
                         .foregroundColor(verificationInfo.1)
                         .lineLimit(1)
+                        .onAppear() {
+                            if verificationInfo.2 == .approved {
+                                isDisableVerifyYourIdentity = true
+                            }
+                        }
                 }
             }
             Spacer()
@@ -215,11 +248,13 @@ struct SettingsView: View {
             }
         }
         .padding(.all, 15)
-        .background(.white)
+//        .background(.white)
+        .background((LocalizedText.verify_your_identity.localized() == data.title && isDisableVerifyYourIdentity) ? MeiColor.highlight : MeiColor.white)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .overlay(
             RoundedRectangle(cornerRadius: 8)
-                .stroke(MeiColor.lightGray, lineWidth: 1)
+                .stroke(MeiColor.lightGray, lineWidth: 1) //highlight
+//                .stroke(LocalizedText.verify_your_identity.localized() == data.title ? MeiColor.green : MeiColor.lightGray, lineWidth: 1)
         )
         .onTapGesture {
             debugPrint("setting: list item tapped.")
@@ -264,6 +299,13 @@ struct SettingsView: View {
     
     func settingItemOnTapped(_ title: String) {
         switch title {
+//        case "Payment IAP":
+//            debugPrint("-- Payment IAP --")
+//            DispatchQueue.main.async {
+////                self.isRegulaFullProcessing = true
+//                self.isActivePaymentView = true
+//            }
+//            break;
         case LocalizedText.account.localized():
             debugPrint("-- account --")
             DispatchQueue.main.async {
@@ -278,9 +320,13 @@ struct SettingsView: View {
             break; 
         case LocalizedText.verify_your_identity.localized():
             debugPrint("-- verify your identity --")
-            DispatchQueue.main.async {
-//                self.isVeriffView = true
-                verificationService.veriffSession()
+            if isDisableVerifyYourIdentity == false {
+                DispatchQueue.main.async {
+                    //                self.isVeriffView = true
+                    //                verificationService.veriffSession()
+//                    self.isRegulaFullProcessing = true
+                    self.isRegulaVerificationPopUpView = true
+                }
             }
             break;
         case LocalizedText.bank_account_details.localized():

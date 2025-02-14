@@ -19,9 +19,15 @@ class SocketManagerHelper: ObservableObject {
     @Published var isSocketConnected: Bool = false
     @Published var receivedMessages: NSDictionary = [:]  // Store received messages
     
+    let headers: [String: String] = [
+        "C2B_WS_Token": ServerURL.constantKey.socketHeader,
+    ]
+    
     private init() {
         let url = URL(string: ServerURL.socketURL)! // Replace with your server URL
-        manager = SocketManager(socketURL: url, config: [.log(true), .compress,  .reconnectAttempts(5), .reconnectWait(3), .forceWebsockets(true)])
+        manager = SocketManager(socketURL: url, config: [.log(true), .compress,  .reconnectAttempts(5), .reconnectWait(3), .forceWebsockets(true), .extraHeaders(headers)])
+        
+   
         socket = manager.defaultSocket
         
         setupSocketEvents()
@@ -41,6 +47,21 @@ class SocketManagerHelper: ObservableObject {
     }
     
     private func setupSocketEvents() {
+        
+        
+        socket.on(clientEvent: .error) { data, ack in
+        
+          print("data:", data)
+//            socket.connect();
+         
+        };
+        
+        socket.on(clientEvent: .websocketUpgrade) { data, ack in
+        
+          print("data:", data)
+//            socket.connect();
+         
+        };
         
         
         socket.on(clientEvent: .connect) { data, ack in

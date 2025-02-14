@@ -104,14 +104,15 @@ struct PersonalDetailView: View {
                                                 }, focusedField: isFirstNameFocused)
                                             .id(Field.firstNameField)
                                             //last_name
-                                            TextFieldWithIconButtons(
-                                                titleIcon: Image(.iconUser),
-                                                frameTitleIcon: CGSize(width: 14, height: 14),
-                                                title: LocalizedText.last_name.localized().uppercased(),
-                                                text: $viewModel.lastName,
-                                                placeholder: LocalizedText.enter_last_name.localized(), focusedField: isLastNameFocused
-                                            )
-                                            .id(Field.lastNameField)
+                                            lastName
+//                                            TextFieldWithIconButtons(
+//                                                titleIcon: Image(.iconUser),
+//                                                frameTitleIcon: CGSize(width: 14, height: 14),
+//                                                title: LocalizedText.last_name.localized().uppercased() + " \n" + LocalizedText.as_described_in_your_id_card.localized().uppercased(),
+//                                                text: $viewModel.lastName,
+//                                                placeholder: LocalizedText.enter_last_name.localized(), focusedField: isLastNameFocused
+//                                            )
+//                                            .id(Field.lastNameField)
                                             //gender
                                             TextFieldDropDownView(titleIcon: Image(.iconGender),frameTitleIcon: CGSize(width: 19, height: 20),title: LocalizedText.gender.localized().uppercased(),selectionOption: $genderOption, selectedOption: $viewModel.gender, tag: $viewModel.genderIndex)
                                                 .id(Field.genderField)
@@ -213,6 +214,47 @@ struct PersonalDetailView: View {
     
     //MARK: Function
   
+    var lastName: some View {
+        VStack(spacing: 6.0) {
+            HStack(alignment: .top) {
+            
+                Image(.iconUser)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 14, height: 14)
+                VStack(alignment: .leading) {
+                    Text(LocalizedText.last_name.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    Text(LocalizedText.as_described_in_your_id_card.localized().uppercased())
+                        .font(MeiFontMontserrat.bold(size: 10.0))
+                    
+                }
+                Spacer()
+            }
+            HStack(spacing: 14.0) {
+                    if #available(iOS 17.0, *) {
+                        TextField(LocalizedText.enter_last_name.localized(), text: $viewModel.lastName, onEditingChanged: { (editingChanged) in
+                        })
+                        .focusable(isLastNameFocused)
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                    } else {
+                        TextField(LocalizedText.enter_last_name.localized(), text: $viewModel.lastName, onEditingChanged: { (editingChanged) in
+                        })
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                    }
+            }
+            .padding(.horizontal, 14.0)
+            .frame(height: 48.0)
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
+                    .padding(.all, 1)
+            )
+            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+        }
+        .padding(0)
+        .id(Field.lastNameField)
+    }
     
     //MARK: Action
     

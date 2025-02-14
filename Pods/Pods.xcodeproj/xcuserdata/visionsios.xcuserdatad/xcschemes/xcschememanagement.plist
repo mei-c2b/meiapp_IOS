@@ -14,6 +14,26 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
+		<key>DocumentReader.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>DocumentReaderFullRFID.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>FaceCoreBasic.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>FaceSDK.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
 		<key>GooglePlaces-GooglePlacesResources.xcscheme</key>
 		<dict>
 			<key>isShown</key>
@@ -35,6 +55,11 @@
 			<false/>
 		</dict>
 		<key>Pods-MEITests.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>RegulaCommon.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>

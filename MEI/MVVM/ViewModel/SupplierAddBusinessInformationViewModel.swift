@@ -74,6 +74,10 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
 //        } else if organizationDocument.isEmpty {
 //            focusedField = .organizationDocumentField
 //            alertMessage = LocalizedAlertText.please_upload_your_organization_document.localized()
+            
+        } else if (organizationDocument.isEmpty && organizationDocNumber.isEmpty && (organization ?? "").isEmpty) == false && (organizationDocument.isEmpty || organizationDocNumber.isEmpty || (organization ?? "").isEmpty) == true {
+            focusedField = .organizationDocumentField
+            alertMessage = LocalizedAlertText.please_provide_the_organization_member_id_and_card_or_clean_the_organization_field.localized()
         } else {
             isValid = true
         }
@@ -85,7 +89,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
 //        if (userPersonalizeInfo?.information ?? "") != information {
 //            
 //        } else if (userPersonalizeInfo?.documentNumber ?? "") != documentNumber {
-//            
+//
 //        } else if (userPersonalizeInfo?.organizationDocumentNumber ?? "") != organizationDocNumber {
 //            
 //        }

@@ -11,7 +11,10 @@ import SwiftUI
 enum AppURL: String {
     case localSecond = "http://192.168.25.44:8000"
     case local = "http://192.168.25.47:8000/api/"
-    case live = "https://meiapp-api.visionsdemo.com/api/"
+    case live = "https://meiapp-api.visionsdemo.com/"
+    case development = "https://api-dev.meiapp.app/"
+    case staging = "https://api-stg.meiapp.app/"
+    case production = "https://api.meiapp.app/"
     
     var base: String {
         switch self {
@@ -21,6 +24,12 @@ enum AppURL: String {
             "http://192.168.25.47:8000/api/"
         case .live:
             "https://meiapp-api.visionsdemo.com/api/"
+        case .development:
+            "https://api-dev.meiapp.app/api/"
+        case .staging:
+            "https://api-stg.meiapp.app/api/"
+        case .production:
+            "https://api.meiapp.app/api/"
         }
     }
     
@@ -32,6 +41,12 @@ enum AppURL: String {
             "http://192.168.25.47:8000/"
         case .live:
             "https://meiapp-api.visionsdemo.com/"
+        case .development:
+            "https://api-dev.meiapp.app/"
+        case .staging:
+            "https://api-stg.meiapp.app/"
+        case .production:
+            "https://api.meiapp.app/"
         }
     }
     
@@ -43,13 +58,70 @@ enum AppURL: String {
             "http://192.168.25.47:8000"
         case .live:
             "https://meiapp-api.visionsdemo.com"
+        case .development:
+            "wss://ws-dev.meiapp.app"
+        case .staging:
+            "wss://ws-stg.meiapp.app"
+        case .production:
+            "wss://ws-api.meiapp.app"
+        }
+    }
+    
+    var socketHeader: String {
+        switch self {
+        case .localSecond:
+            ""
+        case .local:
+            ""
+        case .live:
+            "" //12
+        case .development:
+            "#1Ax|uS47w+]"
+        case .staging:
+            "K}Gi8l3?|5[r"
+        case .production:
+            "45e~4rW%(9UY"
+        }
+    }
+    var StripeSecretKey: String {
+        switch self {
+        case .localSecond:
+            "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
+        case .local:
+            "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
+        case .live:
+            "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
+        case .development:
+            "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
+        case .staging:
+            "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
+        case .production:
+            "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"
+        }
+    }
+    
+    var StripePublishingKey: String {
+        switch self {
+        case .localSecond:
+            "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
+        case .local:
+            "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
+        case .live:
+            "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
+        case .development:
+            "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
+        case .staging:
+            "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
+        case .production:
+            "pk_live_51Q7D8dCuAY6dKcvAj77ifBgpFPsiGKO97CZERrPS8L6j2B5QWmdMAh72QRtS9kbDkEuULl96vrrdQMT7Vy1hUO2i005WjPO55U"
         }
     }
     
 }
 
 struct ServerURL {
-    static private var serverBaseURL: AppURL = .live
+    static private var serverBaseURL: AppURL = .development
+    static let constantKey: AppURL = serverBaseURL
     static let imageUrl = serverBaseURL.image
     static let baseUrl = serverBaseURL.base
     static let socketURL = serverBaseURL.socket
@@ -99,6 +171,7 @@ struct ServerURL {
     static let measurementUnits = baseUrl+"measurement-units"
     static let updateSupplierStripe = baseUrl+"update_supplier_stripe"
     static let documentSession = baseUrl+"document-session"
+    static let userUpdateApprovalStatus = baseUrl+"user/update-approval-status"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -271,6 +344,9 @@ struct CreateSupplierSubscriptionRequest: Codable {
     let quantity: Int
     let autoRenewing: Bool
     let acknowledged: Bool
+    let appleID: String
+    let deviceType: String
+    let userID: String
 }
 
 //MARK: Response
@@ -650,4 +726,10 @@ struct CreateDocumentSessionResponse: Codable {
     var message : String?
     var status : Bool?
     var statusCode : Int?
+}
+
+struct CreateUserUpdateApprovalStatusResponse: Codable {
+  var status: Bool
+  var statusCode: Int
+  var message: String
 }

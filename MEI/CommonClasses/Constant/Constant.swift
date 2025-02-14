@@ -9,18 +9,24 @@ import SwiftUI
 
 struct Constant {
     static let currencySymbol = "BRL"
+    static let deviceType = "iOS"
+    static let ipAddress = "0.0.0.0"
     static let supplierListFilterMinPrice: Double = 0.0
     static let supplierListFilterMaxPrice: Double = 2000.0
     static let supplierListMinRange: Double = 1.0
     static let supplierListMaxRange: Double = 10.0
     
-    static let StripeSecretKey = "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
-    static let StripePublishingKey = "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
-//    static let HereApiKey = "PwQRhHJyPjxWkau2GUJwjSo4gsOJrboepqLUW-ZTU04" //old Key
     static let HereApiKey = "dcNwwD8eirIXzAYZNWCEHV08DgBhOYfUZsBzktI0XTM" //NewKey
+    static let appSpecificSharedSecret = "5a63536d1a9048ea8b6c599a346b27a8"
+    
+    
+//    static let StripeSecretKey = "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
+//    static let StripePublishingKey = "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
+//    static let HereApiKey = "PwQRhHJyPjxWkau2GUJwjSo4gsOJrboepqLUW-ZTU04" //old Key
+  
     static let VeriffApiKey = "3b639207-84a3-4069-ba7b-275bb16d646a" //Test
 //    static let VeriffApiKey = "783d95c9-345b-4e9a-86bb-605e98a02bed" //Live
-    static let appSpecificSharedSecret = "5a63536d1a9048ea8b6c599a346b27a8"
+    
 }
 
 struct WebViewCallbackKey {
@@ -28,6 +34,55 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    //Regula SDK
+    static let regula_start_verification = "Start Verification"
+    static let regula_try_again = "Try Again"
+    static let regula_livenessRetryTitleTryAgain = "Try Again"
+    static let regula_verification = "Verification"
+    static let regula_face_could_not_be_verified = "Face could not be verified"
+    static let regula_document_could_not_be_verified = "Document could not be verified"
+    static let regula_user_and_document_do_not_match = "User and document do not match"
+    static let regula_document_was_not_verified_please_try_again = "Document was not verified, please try again"
+    static let regula_face_was_not_verified_please_try_again = "Face was not verified, please try again"
+    static let regula_it_can_take_some_minutes = "It can take some minutes…"
+    static let regula_step1old = "Step 1 : Scan your ID document"
+    static let regula_step1 = "Step 1 : Scan your ID, starting with the side containing the photo"
+    static let regula_step2 = "Step 2 : Take a selfie to prove you’re the owner of the ID document"
+    static let regula_hintFit2 = "Center your face"
+    static let regula_hintStayStill = "Hold steady"
+    static let regula_faceLivenessCameraLayoutPreparingService = "Preparing service"
+    static let regula_livenessGuideHead = "Selfie time!"
+    static let regula_livenssStartPromptTextGetReady = "Get ready"
+    static let regula_livenssStartPromptTextIllumination = "Good illumination."
+    static let regula_livenssStartPromptTextNoAccessories = "No accessories: glasses, mask, hat, etc."
+    static let regula_livenssStartPromptTextCameraLevel = "Camera at eye level."
+    static let regula_livenessGuideButton = "Go"
+    static let regula_hintMoveAway = "Move away"
+    static let regula_hintLookStraight = "Look straight"
+    static let regula_turn_your_head_a_bit = "Turn your head a bit"
+    static let regula_let_try_that_again = "Let's try that again"
+    static let regula_livenessRetryTextGuidelines = "But please follow these guidelines:"
+    static let regula_livenessRetryTextEnvironment = "Ambient lighting is not too bright or too dark and there are no shadows or glare on your face"
+    static let regula_livenessRetryTextSubject = "Neutral facial expression (no smiling, eyes open and mouth closed), no mask, sunglasses or headwear"
+    static let regula_retry = "Retry"
+    static let regula_livenessRetryActionRetry = "Retry"
+    static let regula_livenessProcessingTitleProcessing = "Processing..."
+    static let regula_strPresentNextPage = "Please provide the next page"
+    static let regula_strDocumentTooSmall = "Fit the document into the frame"
+    static let regula_strPlaceDocumentInFrame = "Fit the document into the frame"
+    static let regula_strProcessingDocument = "Document Processing..."
+    static let regula_strGlaresOnDocument = "Avoid glare on the document"
+    static let regula_strLookingDocument = "Searching for a document..."
+    static let regula_strKeepDeviceStill = "Hold the device still"
+    static let regula_instruction_Title = "You are about to undergo an identity check."
+    static let regula_instruction1 = "regula_instruction1"//"- Go to a place with good lighting"
+    static let regula_instruction2 = "regula_instruction2"//"- Have your valid ID document at hand"
+    static let regula_instruction3 = "regula_instruction3"//"- Avoid reflections on your face and document"
+    static let regula_instruction4 = "regula_instruction4"//"- Keep a neutral face, without smiling and with your eyes open"
+    static let regula_instruction5 = "regula_instruction5"//"- Do not wear glasses, caps or any head covering"
+    static let regula_instruction_all = "regula_instruction_all"
+    
+    static let as_described_in_your_id_card = "(as described in your ID card)"
     static let download_complete_ = "Download Complete!"
     static let download_failed_ = "Download Failed!"
     static let camera = "Camera"
@@ -495,6 +550,8 @@ struct LocalizedText {
 
 struct LocalizedAlertText {
 //    self
+    static let please_provide_the_organization_member_id_and_card_or_clean_the_organization_field = "Please provide the organization member id and card or clean the organization field"
+    static let please_enter_the_complete_organization_details_or_remove_from_the_screen = "Please enter the complete organization details or remove from the screen"
     static let please_enter_select_the_unit_of_selling = "Please select the unit of selling"
     static let please_select_your_document_type = "Please select your document type"
     static let please_enter_your_document_number = "Please enter your document number"
@@ -1081,4 +1138,25 @@ enum BankDetailsVerifiedStatus: String {
     }
 }
 
+enum UserUpdateApprovalStatus: String {
+    case pending = "Pending"
+    case approved = "Approved"
+    case rejected = "Rejected"
+}
 
+enum UserUpdateApprovalStatusReason: String {
+    case document_could_not_be_verified = "document_could_not_be_verified"
+    case user_and_document_do_not_match = "user_and_document_do_not_match"
+    case face_could_not_be_verified = "face_could_not_be_verified"
+    case verified = "verified"
+    case empty = ""
+}
+
+enum UserVerificationStatus: String {
+    case incomplete = "incomplete"
+    case rejected = "rejected"
+    case approved = "approved"
+    case pending = "pending"
+    case action_required = "action_required"
+    case unknown = "unknown"
+}

@@ -274,13 +274,17 @@ struct EditAccountView: View {
     }
     private var lastNameTextField: some View {   //LastName Textfield
             VStack(spacing: 6.0) {
-                HStack {
+                HStack(alignment: .top) {
                     Image(.iconUser)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 14.0, height: 14.0)
-                    Text(LocalizedText.last_name.localized().uppercased())
-                        .font(MeiFontMontserrat.bold(size: 14.0))
+                    VStack(alignment: .leading) {
+                        Text(LocalizedText.last_name.localized().uppercased())
+                            .font(MeiFontMontserrat.bold(size: 14.0))
+                        Text(LocalizedText.as_described_in_your_id_card.localized().uppercased())
+                            .font(MeiFontMontserrat.bold(size: 10.0))
+                    }
                     Spacer()
                 }
                 HStack(spacing: 14.0) {

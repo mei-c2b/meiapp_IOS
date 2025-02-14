@@ -305,12 +305,22 @@ extension AppDelegate {
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         // Handle the universal link when the app is already running
         print("App opened via Universal Link while running: \(url)")
-        return true
+//        if url.absoluteString.contains("verify-email"){
+        if url.absoluteString.contains("/en/user/"){
+            return true
+        } else {
+            return false
+        }
     }
     
     func application(_ application: UIApplication, handleOpen url: URL) -> Bool {
         print("open url called \(url)")
-        return true
+//        if url.absoluteString.contains("verify-email"){
+        if url.absoluteString.contains("/en/user/"){
+            return true
+        } else {
+            return false
+        }
     }
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
            // Handle the Universal Link

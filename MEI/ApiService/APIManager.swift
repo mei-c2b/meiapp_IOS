@@ -224,6 +224,44 @@ public class APIManager {
         }
     }
     
+    func callPutURLEncodingAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+      
+      guard var url = URLComponents(string: "\(serverURL)") else {
+        failure("Invalid URL")
+        return
+      }
+        
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
+        
+        print("URL: \(url)")
+        print("header: \(headers)")
+        print("Parameters: \(parameters ?? [:])")
+        
+      // Network request
+        AF.request(url, method: .put, parameters: parameters, encoding: URLEncoding.default, headers: headers)
+        .responseJSON { response in
+            print("Put Api response: \(response)")
+            if response.response?.statusCode == 401 {
+                self.openLoginView()
+                var failureMsg = "Token has been expired"
+                if let data = response.data {
+                    if let msg = String(data: data, encoding: .utf8) {
+                        failureMsg = msg
+                    }
+                }
+                failure(failureMsg)
+            } else {
+                switch response.result {
+                case .success:
+                    success(response)
+                case let .failure(error):
+                    failure(error.localizedDescription)
+                }
+            }
+        }
+    }
+    
     func callPutAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
       guard var url = URLComponents(string: "\(serverURL)") else {
@@ -261,6 +299,49 @@ public class APIManager {
             }
         }
     }
+    
+    func callPutAPIDavidNew(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+      
+      guard var url = URLComponents(string: "\(serverURL)") else {
+        failure("Invalid URL")
+        return
+      }
+        
+        //Set the Cookie header in Alamofire request
+        let headers: HTTPHeaders = cookie(headers)
+        
+        print("URL: \(url)")
+        print("header: \(headers)")
+        print("Parameters: \(parameters ?? [:])")
+        
+        let mutableDictionary = NSMutableDictionary()
+      // Network request
+        AF.request(url, method: .put, parameters: mutableDictionary as! Parameters, encoding: JSONEncoding.default, headers: headers)
+        .responseJSON { response in
+            print("Put Api response: \(response)")
+            if response.response?.statusCode == 401 {
+                self.openLoginView()
+                var failureMsg = "Token has been expired"
+                if let data = response.data {
+                    if let msg = String(data: data, encoding: .utf8) {
+                        failureMsg = msg
+                    }
+                }
+                failure(failureMsg)
+            } else {
+                switch response.result {
+                case .success:
+                    success(response)
+                case let .failure(error):
+                    failure(error.localizedDescription)
+                }
+            }
+        }
+    }
+    
+
+    
+    
     
     func callDeleteAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
@@ -516,28 +597,36 @@ public class APIManager {
     private func cookie(_ header: HTTPHeaders? = nil) -> HTTPHeaders {
         
         var domain: String {
-            switch ServerURL.baseUrl {
-            case AppURL.live.rawValue:
+            switch ServerURL.constantKey {
+            case .live:
                 return "meiapp-api.visionsdemo.com"
-            case AppURL.local.rawValue:
+            case .local:
                 return "192.168.25.47:8000"
-            case AppURL.localSecond.rawValue:
+            case .localSecond:
                 return "192.168.25.44:8000"
-            default:
-                return ""
+            case .development:
+                return "api-dev.meiapp.app"
+            case .staging:
+                return "api-stg.meiapp.app"
+            case .production:
+                return "api.meiapp.app"
             }
         }
         
         var path: String {
-            switch ServerURL.baseUrl {
-            case AppURL.live.rawValue:
+            switch ServerURL.constantKey {
+            case .live:
                 return "/api/"
-            case AppURL.local.rawValue:
+            case .local:
                 return "/api/"
-            case AppURL.localSecond.rawValue:
+            case .localSecond:
                 return "/api/"
-            default:
-                return ""
+            case .development:
+                return "/api/"
+            case .staging:
+                return "/api/"
+            case .production:
+                return "/api/"
             }
         }
         

@@ -23,6 +23,11 @@
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>wss://ws-dev.meiapp.app</key>
+			<array/>
+		</dict>
 	</dict>
 	<key>NSDocumentFolderUsageDescription</key>
 	<string>We need access to your documents for file picking.</string>

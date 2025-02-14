@@ -99,6 +99,7 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
                     print("Error: \(error.localizedDescription)")
                     isTransactionSuccess = false
                     purchaseInProgress = false
+//                    detectError(error: error as NSError)
                     handleFailedTransaction(transaction)
                 }
                 isTransactionSuccess = false
@@ -111,6 +112,11 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
                 purchaseInProgress = false
                 SKPaymentQueue.default().finishTransaction(transaction)
                 
+//            case .deferred:
+//                failedWithError = ""
+//                isTransactionSuccess = false
+//                purchaseInProgress = false
+//                SKPaymentQueue.default().finishTransaction(transaction)
             default:
                 break
             }
@@ -148,6 +154,41 @@ extension IAPManager {
               SKPaymentQueue.default().finishTransaction(transaction)
           }
       }
+    
+//    private func detectError(error: NSError) {
+////        if let error = transaction.error as NSError? {
+//            if error.domain == "ASDErrorDomain" && error.code == 907 {
+//                // Handle the case where the user cancels authentication
+//            } else if error.domain == "AMSErrorDomain" {
+//                switch error.code {
+//                case 6:
+//                    // Handle user cancellation during authentication
+//                    print("Authentication failed: User cancelled")
+//                    failedWithError = "Authentication failed: User cancelled"
+//                    // You may want to prompt the user to try again or handle the flow accordingly.
+//                case 100:
+//                    // Handle general authentication failure
+//                    print("Authentication failed: Invalid credentials or other issue")
+//                    failedWithError = "Authentication failed: Invalid credentials or other issue"
+//                    // Ask the user to check their Apple ID or sign in again.
+//                case 7:
+//                    // Handle network-related authentication failure
+//                    print("Authentication failed due to network error")
+//                    failedWithError = "Authentication failed due to network error"
+//                    // Suggest the user check their network connection.
+//                case 102:
+//                    // Handle the case where no Apple ID is configured
+//                    print("No Apple ID configured on the device.")
+//                    failedWithError = "No Apple ID configured on the device."
+//                    // Prompt the user to configure their Apple ID in Settings.
+//                default:
+//                    // Handle any other errors or log them for debugging
+//                    print("Unknown AMSErrorDomain error code: \(error.code)")
+//                    failedWithError = "Unknown AMSErrorDomain error code: \(error.code)"
+//                }
+//            }
+////        }
+//    }
     
       // Handle failed purchase
     private func handleFailedTransaction(_ transaction: SKPaymentTransaction) {

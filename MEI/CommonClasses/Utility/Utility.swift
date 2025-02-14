@@ -45,6 +45,25 @@ class Utility {
         return match != nil
     }
     
+//    func localizationTableName() -> String {
+//        switch Prefs.shared.isSelectedAppLanguage.code {
+//        case "de":
+//            return "de.lproj"
+//        case "en":
+//            return "en.lproj"
+//        case "es":
+//            return "es.lproj"
+//        case "pt":
+//            return "pt.lproj"
+//        case "fr":
+//            return "fr.lproj"
+//        case "it":
+//            return "it.lproj"
+//        default:
+//            return "en.lproj"
+//        }
+//    }
+    
 //    func flagImageResource() -> ImageResource
 //    {
 //        switch Prefs.shared.isSelectedAppLanguage {

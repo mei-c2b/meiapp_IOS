@@ -55,6 +55,41 @@
         }
       }
     },
+    "(as described in your ID card)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(gemäß Ihrem Personalausweis)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(según su documento de identidad)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(selon votre carte d'identité)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(come da tua carta d'identità)"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(conforme seu doc. de identidade)"
+          }
+        }
+      }
+    },
     "%.1f" : {
 
     },
@@ -1636,6 +1671,41 @@
         }
       }
     },
+    "Ambient lighting is not too bright or too dark and there are no shadows or glare on your face" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Umgebungsbeleuchtung ist weder zu hell noch zu dunkel, und es gibt keine Schatten oder Blendungen auf Ihrem Gesicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La iluminación ambiental no es demasiado fuerte ni demasiado tenue, y no hay sombras ni reflejos en tu rostro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’éclairage ambiant n’est ni trop fort ni trop faible, et il n’y a pas d’ombres ni de reflets sur votre visage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'illuminazione ambientale non è né troppo forte né troppo debole e non ci sono ombre o riflessi sul tuo viso"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A iluminação ambiente não está muito forte nem muito fraca, e não há sombras ou reflexos no seu rosto"
+          }
+        }
+      }
+    },
     "Amount" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2255,6 +2325,41 @@
         }
       }
     },
+    "Avoid glare on the document" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vermeiden Sie Blendunggen auf dem Dokument"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evite reflejos en el documento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "èvitez les refleuts sur le document"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evita i riflessi sul documento"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evite reflexos no documento"
+          }
+        }
+      }
+    },
     "Back" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2295,6 +2400,9 @@
           }
         }
       }
+    },
+    "Back to home" : {
+
     },
     "Bank Account Details" : {
       "extractionState" : "manual",
@@ -2864,6 +2972,41 @@
         }
       }
     },
+    "But please follow these guidelines:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte befolgen Sie diese Richtlinien:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, sigue estas indicaciones:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez suivre ces directives :"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per favore, segui queste linee guida:"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, siga estas diretrizes:"
+          }
+        }
+      }
+    },
     "Buy" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2964,6 +3107,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Câmera"
+          }
+        }
+      }
+    },
+    "Camera at eye level." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera auf Augenhöhe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámara a la altura de los ojos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caméra au niveau des yeux"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotocamera all'altezza degli occhi"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Câmera ao nível dos olhos"
           }
         }
       }
@@ -3169,6 +3347,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "categoria"
+          }
+        }
+      }
+    },
+    "Center your face" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zentrieren Sie Ihr Gesicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centra tu rostro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centrez votre visage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centra il tuo viso"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centralize seu rosto"
           }
         }
       }
@@ -3762,6 +3975,9 @@
           }
         }
       }
+    },
+    "Comparison" : {
+
     },
     "Complete - Closed" : {
       "extractionState" : "manual",
@@ -5261,6 +5477,41 @@
         }
       }
     },
+    "Document could not be verified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokument konnte nicht verifiziert werden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo verificar el documento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le document n'a pas pu être vérifié"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il documento non può essere verificato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O documento não pôde ser verificado"
+          }
+        }
+      }
+    },
     "Document Number" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5295,6 +5546,44 @@
           }
         }
       }
+    },
+    "Document processing..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokumentenverarbeitung..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procesamiento de documentos..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traitement de documents..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elaborazione di documenti..."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processando documentos..."
+          }
+        }
+      }
+    },
+    "Document Status" : {
+
     },
     "Document Type" : {
       "extractionState" : "manual",
@@ -5362,6 +5651,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A verificação do documento é necessária, acesse as configurações e verifique sua identidade"
+          }
+        }
+      }
+    },
+    "Document was not verified, please try again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Dokument wurde nicht verifiziert, bitte versuchen Sie es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El documento no fue verificado, inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le document n'a pas été vérifié, veuillez réessayer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il documento non è stato verificato, riprova."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O documento não foi verificado, tente novamente."
           }
         }
       }
@@ -6539,6 +6863,82 @@
         }
       }
     },
+    "Face Capture" : {
+
+    },
+    "Face could not be verified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gesicht konnte nicht verifiziert werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo verificar el rostro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le visage n'a pas pu être vérifié"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il volto non può essere verificato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O rosto não pôde ser verificado"
+          }
+        }
+      }
+    },
+    "Face Detection" : {
+
+    },
+    "Face was not verified, please try again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Gesicht wurde nicht verifiziert, bitte versuchen Sie es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El rostro no fue verificado, inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le visage n'a pas été vérifié, veuillez réessayer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il volto non è stato verificato, riprova."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O rosto não foi verificado, tente novamente."
+          }
+        }
+      }
+    },
     "FAQs" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6775,6 +7175,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome"
+          }
+        }
+      }
+    },
+    "Fit the document into the frame" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passen Sie das Dokument in den Rahmen ein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajusta el documento dentro del marco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustez le document dans le cadre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adatta il documento al riquadro"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste o documento dentro do quadro"
           }
         }
       }
@@ -7300,6 +7735,41 @@
         }
       }
     },
+    "Get ready" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manchen Sie sich bereit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepárate"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparez-vous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparati"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare-se"
+          }
+        }
+      }
+    },
     "get session url" : {
 
     },
@@ -7344,6 +7814,41 @@
         }
       }
     },
+    "Go" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adelante"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allez"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai"
+          }
+        }
+      }
+    },
     "Go to settings and allow the required permissions" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7384,6 +7889,44 @@
           }
         }
       }
+    },
+    "Good illumination." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gute Beleuchtung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Buena iluminación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonne illumination"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buona illuziminazione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boa iluminação"
+          }
+        }
+      }
+    },
+    "Graphics" : {
+
     },
     "has been placed." : {
       "extractionState" : "manual",
@@ -7608,6 +8151,76 @@
         }
       }
     },
+    "Hold steady" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleiben Sie ruhig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantente quieto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restez immobile"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimani fermo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fique parado"
+          }
+        }
+      }
+    },
+    "Hold the device still" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halten Sie das Gerät still"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén el dispositivo quieto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez l'appareil immobile"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni fermo il dispositivo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantenha o dispositivo imóvel"
+          }
+        }
+      }
+    },
     "Home" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7800,6 +8413,9 @@
           }
         }
       }
+    },
+    "Image" : {
+
     },
     "In case you want to switch account" : {
       "extractionState" : "manual",
@@ -8023,6 +8639,12 @@
         }
       }
     },
+    "Initializing ..." : {
+
+    },
+    "Initializing..." : {
+
+    },
     "Instantly browse available providers near you for what you need." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8095,6 +8717,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intervalo de programação inválido"
+          }
+        }
+      }
+    },
+    "It can take some minutes…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies kann einige Minuten dauern..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto puede tardar algunos minutos..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela peut prendre quelques minutes..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potrebbe richiedere alcuni minuti..."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso pode levar alguns minutos..."
           }
         }
       }
@@ -8262,6 +8919,50 @@
           }
         }
       }
+    },
+    "Let's try that again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versuchen wir es noch einmal"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intentémoslo de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayons"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proviamo di nuovo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vamos tentar novamente"
+          }
+        }
+      }
+    },
+    "Liveness" : {
+
+    },
+    "Liveness status: FAILED" : {
+
+    },
+    "Liveness status: PASSED" : {
+
     },
     "Loading products..." : {
       "localizations" : {
@@ -8527,6 +9228,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sair da conta"
+          }
+        }
+      }
+    },
+    "Look straight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schauen Sie geradeaus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira recto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regardez droit devant vous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda dritto"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olhe reto"
           }
         }
       }
@@ -9032,6 +9768,41 @@
         }
       }
     },
+    "Move away" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treten Sie zurück"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aléjate"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reculez"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allontanati"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afaste-se"
+          }
+        }
+      }
+    },
     "My Portfolio" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9295,6 +10066,41 @@
         }
       }
     },
+    "Neutral facial expression (no smiling, eyes open and mouth closed), no mask, sunglasses or headwear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neutraler Gesichtsausdruck (kein Lächeln, mit offenen Augen und geschlossenem Mund), keine Maske, Sonnenbrille oder Kopfbedeckung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expresión facial neutra (sin sonreír, con los ojos abiertos y la boca cerrada), sin mascarilla, gafas de sol ni sombrero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expression faciale neutre (pas de sourire, les yeux ouverts et la bouche fermée), pas de masque, de lunettes de soleil ou de couvre-chef"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espressione facciale neutra (niente sorrisi, occhi aperti e bocca chiusa), niente mascherina, occhiali da sole o copricapo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expressão facial neutra (sem sorrisos, com os olhos abertos e a boca fechada), sem máscara, óculos escuros ou chapéus"
+          }
+        }
+      }
+    },
     "Newest to Oldest" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9412,6 +10218,41 @@
         }
       }
     },
+    "No accessories: glasses, mask, hat, etc." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Accessoires: Brille, Maske, Hut usw."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin accesorios: gafas, mascarilla, sombrero, etc."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d'accesoires: lunettes, masque, chapeau, etc."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niente accessori: occhiali, mascherina, cappello, ecc."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem acessórios: óculos, máscara, chapéu etc."
+          }
+        }
+      }
+    },
     "No data found" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -9462,6 +10303,9 @@
           }
         }
       }
+    },
+    "No Image" : {
+
     },
     "No image selected" : {
       "localizations" : {
@@ -11750,6 +12594,41 @@
         }
       }
     },
+    "Please enter the complete organization details or remove from the screen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte geben Sie die vollständigen Organisationsdetails ein oder entfernen Sie sie vom Bildschirm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrese los detalles completos de la organización o elimínelos de la pantalla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez saisir les détails complets de l'organisation ou les supprimer de l'écran"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci i dettagli completi dell'organizzazione o rimuovili dallo schermo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insira os detalhes completos da organização ou remova-os da tela"
+          }
+        }
+      }
+    },
     "Please enter the item name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12330,6 +13209,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Por favor, faça login para continuar"
+          }
+        }
+      }
+    },
+    "Please provide the next page" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte geben Sie die nächste Seite an"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, proporciona la siguiente página"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez fournir la page suivante"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per favore, fornisci la pagina successiva"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, forneça a próxima página"
+          }
+        }
+      }
+    },
+    "Please provide the organization member id and card or clean the organization field" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte geben Sie den Mitgliedsausweis und die Mitgliedskarte der Organisation an oder löschen Sie das Organisationsfeld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proporcione el ID y la tarjeta de miembro de la organización o limpie el campo de la organización."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez fournir l'identifiant et la carte du membre de l'organisation ou nettoyer le champ de l'organisation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fornire l'ID e la tessera del membro dell'organizzazione o pulire il campo dell'organizzazione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forneça o ID e o cartão do membro da organização ou limpe o campo da organização"
           }
         }
       }
@@ -13023,6 +13972,9 @@
         }
       }
     },
+    "Portrait comparison" : {
+
+    },
     "Portuguese" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13341,6 +14293,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prosseguir"
+          }
+        }
+      }
+    },
+    "Processing..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verarbeitung..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procesando..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traitement en cours..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elaborazione..."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processando..."
           }
         }
       }
@@ -13813,6 +14800,255 @@
         }
       }
     },
+    "Reference" : {
+
+    },
+    "regula_instruction_all" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "- Gehen Sie an einen Ort mit guter Beleuchtung  \n- Halten Sie Ihr gültiges Ausweisdokument bereit  \n- Vermeiden Sie Spiegelungen auf Ihrem Gesicht und Ihrem Dokument  \n- Behalten Sie ein neutrales Gesicht, ohne zu lächeln und halten Sie die Augen offen  \n- Tragen Sie keine Brille, Mütze oder Kopfbedeckung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Go to a place with good lighting  \n- Have your valid ID document at hand  \n- Avoid reflections on your face and document  \n- Keep a neutral face, without smiling and with your eyes open  \n- Do not wear glasses, caps or any head covering"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "- Dirígete a un lugar con buena iluminación  \n- Ten a mano tu documento de identidad vigente  \n- Evita los reflejos en tu rostro y documento  \n- Mantén un rostro neutral, sin sonreír y con los ojos abiertos  \n- No uses gafas, gorras ni ningún otro elemento que cubra tu cabeza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "- Rendez-vous dans un endroit bien éclairé  \n- Ayez à portée de main votre pièce d'identité en cours de validité  \n- Évitez les reflets sur votre visage et votre document  \n- Gardez un visage neutre, sans sourire et les yeux ouverts  \n- Ne portez pas de lunettes, de casquettes ou de couvre-chef"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "- Dirígete a un lugar con buena iluminación  \n- Ten a mano tu documento de identidad vigente  \n- Evita los reflejos en tu rostro y documento  \n- Mantén un rostro neutral, sin sonreír y con los ojos abiertos  \n- No uses gafas, gorras ni ningún otro elemento que cubra tu cabeza"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "- Vá para um lugar com boa iluminação  \n- Tenha seu documento de identidade válido em mãos  \n- Evite reflexos no rosto e no documento  \n- Mantenha uma face neutra, sem sorrisos e com olhos abertos  \n- Não utilize óculos, bonés ou qualquer cobertura de cabeça"
+          }
+        }
+      }
+    },
+    "regula_instruction1" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Gehen Sie an einen Ort mit guter Beleuchtung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Go to a place with good lighting"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Dirígete a un lugar con buena iluminación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Rendez-vous dans un endroit bien éclairé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Dirígete a un lugar con buena iluminación"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Vá para um lugar com boa iluminação"
+          }
+        }
+      }
+    },
+    "regula_instruction2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Halten Sie Ihr gültiges Ausweisdokument bereit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Have your valid ID document at hand"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Ten a mano tu documento de identidad vigente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Ayez à portée de main votre pièce d'identité en cours de validité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Ten a mano tu documento de identidad vigente"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Tenha seu documento de identidade válido em mãos"
+          }
+        }
+      }
+    },
+    "regula_instruction3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Vermeiden Sie Spiegelungen auf Ihrem Gesicht und Ihrem Dokument"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Avoid reflections on your face and document"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Evita los reflejos en tu rostro y documento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Évitez les reflets sur votre visage et votre document"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Evita los reflejos en tu rostro y documento"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Evite reflexos no rosto e no documento"
+          }
+        }
+      }
+    },
+    "regula_instruction4" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Behalten Sie ein neutrales Gesicht, ohne zu lächeln und halten Sie die Augen offen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Keep a neutral face, without smiling and with your eyes open"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Mantén un rostro neutral, sin sonreír y con los ojos abiertos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Gardez un visage neutre, sans sourire et les yeux ouverts"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Mantén un rostro neutral, sin sonreír y con los ojos abiertos"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Mantenha uma face neutra, sem sorrisos e com olhos abertos"
+          }
+        }
+      }
+    },
+    "regula_instruction5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Tragen Sie keine Brille, Mütze oder Kopfbedeckung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Do not wear glasses, caps or any head covering"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- No uses gafas, gorras ni ningún otro elemento que cubra tu cabeza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Ne portez pas de lunettes, de casquettes ou de couvre-chef"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- No uses gafas, gorras ni ningún otro elemento que cubra tu cabeza"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Não utilize óculos, bonés ou qualquer cobertura de cabeça"
+          }
+        }
+      }
+    },
     "Reject Order" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13967,6 +15203,44 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restaurar"
+          }
+        }
+      }
+    },
+    "Results Page" : {
+
+    },
+    "Retry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar novamente"
           }
         }
       }
@@ -14292,6 +15566,9 @@
           }
         }
       }
+    },
+    "Scenarios" : {
+
     },
     "Schedule Date" : {
       "extractionState" : "manual",
@@ -14634,6 +15911,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Busca…"
+          }
+        }
+      }
+    },
+    "Searching for a document..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokument wird gesucht..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando un documento..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche d’un document..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca di un documento..."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurando um documento..."
           }
         }
       }
@@ -15234,6 +16546,41 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : ""
+          }
+        }
+      }
+    },
+    "Selfie time!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selfie-Zeit!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Hora de la selfie!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C'est l'heure du selfie!"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "è il momento della selfie!"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora da selfie!"
           }
         }
       }
@@ -15870,6 +17217,41 @@
     "start veriff" : {
 
     },
+    "Start Verification" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfen starten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar verificación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrer la vérification"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia la verifica"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar verificação"
+          }
+        }
+      }
+    },
     "Status" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15907,6 +17289,138 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Status"
+          }
+        }
+      }
+    },
+    "Status: error" : {
+
+    },
+    "status: FAILED" : {
+
+    },
+    "Status: ok" : {
+
+    },
+    "status: PASSED" : {
+
+    },
+    "Status: wasNotDone" : {
+
+    },
+    "Step 1 : Scan your ID document" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt 1: Scannen Sie Ihr Ausweisdokument"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step 1 : Scan your ID document"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso 1: Escanea tu documento de identidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape 1 : Scannez votre document d'identité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passaggio 1: Scansiona il tuo documento d'identità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo 1: Escaneie seu documento de identidade"
+          }
+        }
+      }
+    },
+    "Step 1 : Scan your ID, starting with the side containing the photo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt 1: Scansiona il tuo documento d'identità, iniziando dal lato contenente la foto"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step 1 : Scan your ID, starting with the side containing the photo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso 1: Escanee su identificación, comenzando por el lado que contiene la foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape 1 : Scannez votre pièce d'identité en commençant par le côté contenant la photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passaggio 1: Escanee su identificación, comenzando por el lado que contiene la foto"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo 1: Escaneie seu documento de identidade, começando pelo lado contendo a photo"
+          }
+        }
+      }
+    },
+    "Step 2 : Take a selfie to prove you’re the owner of the ID document" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt 2: Machen Sie ein Selfie, um zu beweisen, dass Sie der Besitzer des Ausweisdokuments sind"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso 2: Tómate una selfie para demostrar que eres el dueño del documento de identidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape 2 : Prenez un selfie pour prouver que vous êtes le propriétaire du document d'identité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passaggio 2: Fatti un selfie per dimostrare che sei il proprietario del documento d'identità"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo 2: Tire uma selfie para provar que você é o dono do documento de identidade"
           }
         }
       }
@@ -16672,6 +18186,9 @@
     "test view" : {
 
     },
+    "Text" : {
+
+    },
     "text sdfsf" : {
       "localizations" : {
         "fr" : {
@@ -16961,6 +18478,41 @@
         }
       }
     },
+    "Try Again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versuchen Sie es erneut"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intentar otra vez"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essayer à nouveau"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar novamente"
+          }
+        }
+      }
+    },
     "Tuesday" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16998,6 +18550,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terça-feira"
+          }
+        }
+      }
+    },
+    "Turn your head a bit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drehen Sie Ihren Kopf ein wenig"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira un poco la cabeza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tournez légèrement la tête"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira leggermente la testa"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vire a cabeça um pouco"
           }
         }
       }
@@ -17462,6 +19049,76 @@
         }
       }
     },
+    "User and document do not match" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzer und Dokument stimmen nicht überein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El usuario y el documento no coinciden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'utilisateur et le document ne correspondent pas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'utente e il documento non corrispondono"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuário e documento não correspondem"
+          }
+        }
+      }
+    },
+    "Verification" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificação"
+          }
+        }
+      }
+    },
     "Verified" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17666,6 +19323,9 @@
           }
         }
       }
+    },
+    "Visual vs. Live" : {
+
     },
     "Wait for the job to complete." : {
       "extractionState" : "manual",
@@ -18108,6 +19768,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sim"
+          }
+        }
+      }
+    },
+    "You are about to undergo an identity check." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie werden einer Identitätskontrolle unterzogen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estás a punto de realizarte un control de identidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous vous apprêtez à subir un contrôle d'identité."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stai per sottoporti a un controllo di identità."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você está prestes a fazer uma verificação de identidade. "
           }
         }
       }

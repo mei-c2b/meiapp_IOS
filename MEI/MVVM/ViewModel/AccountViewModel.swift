@@ -16,7 +16,7 @@ class AccountViewModel: ObservableObject {
     func callLogoutApi(compilation: @escaping (_ status: Bool) -> Void) {
         Task {
             isLoading = true
-            let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token: "testv", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
+            let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token: Prefs.shared.isFCMToken, device_type: Constant.deviceType, language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: Constant.ipAddress))
             
             APIServices.shared.callCreateLogin(parameters: requestDict) { response in
                 DispatchQueue.main.async { [weak self] in

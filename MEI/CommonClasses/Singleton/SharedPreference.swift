@@ -41,6 +41,7 @@ class Prefs
     private let privacyPolicy = "privacy_policy"
     private let shareLink = "share_link"
     private let faqs = "faqs"
+    private let fcmToken = "fcmToken"
     private let veriffSessionID = "veriffSessionID"
 //    private let isfromTerminatedState = "isfromTerminatedState"
 //    private let shareProfileSupplierID = "shareProfileSupplierID"
@@ -121,6 +122,16 @@ class Prefs
         }
         get {
             return defaults.string(forKey: deviceToken) ?? ""
+        }
+    }  
+    
+    var isFCMToken: String {
+        set {
+            defaults.setValue(newValue, forKey: fcmToken)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: fcmToken) ?? ""
         }
     }
     

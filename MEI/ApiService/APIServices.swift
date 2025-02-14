@@ -1422,7 +1422,7 @@ struct APIServices {
     }
     
     //Apple Receiptverify
-    func appleReceiptVerify(encodedReceipt: String, url:String, success: @escaping (_ result: [String:Any], _ statusCode: Int) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func appleReceiptVerify(encodedReceipt: String, url:String, success: @escaping (_ result: [String:Any], _ statusCode: Int,_ response: Data) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         let base64Encode = Constant.appSpecificSharedSecret.base64Encoded() ?? ""
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
@@ -1433,8 +1433,30 @@ struct APIServices {
             do {
                 if let data = response.data {
                    if let jsonValue = try JSONSerialization.jsonObject(with: data) as? [String: Any], let statusCode = jsonValue["status"] as? Int {
-                        success(jsonValue, statusCode)
+                       success(jsonValue, statusCode, data)
                     }
+                }
+            } catch {
+//                failure(FailureMessage(error.localizedDescription))
+                failure(LocalizedText.something_went_wrong.localized())
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
+    //User Update Approval Status
+    func callUserUpdateApprovalStatus(parameters: Parameters? = nil, success: @escaping (_ result: CreateUserUpdateApprovalStatusResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json" //"application/x-www-form-urlencoded"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        
+        APIManager.shared.callMultipartFormDataPutAPI(serverURL: ServerURL.userUpdateApprovalStatus, headers: headers, parameters: parameters, success: { response in
+            print("response---- \(response)")
+            do {
+                if let data = response.data {
+                    let createUserUpdateApprovalStatusResponse = try JSONDecoder().decode(CreateUserUpdateApprovalStatusResponse.self, from: data)
+                    success(createUserUpdateApprovalStatusResponse)
                 }
             } catch {
 //                failure(FailureMessage(error.localizedDescription))

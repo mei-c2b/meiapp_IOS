@@ -18,6 +18,7 @@ class SettingsViewModel: ObservableObject {
     
     func fetchSettings() {
         settings = [
+//            Setting(title: "Payment IAP", subTitle: "Full Processing", rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.account.localized(), subTitle: LocalizedText.account_setting_and_login.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.change_language.localized(), subTitle: LocalizedText.change_app_language.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.verify_your_identity.localized(), subTitle: LocalizedText.add_change_identity_details.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
@@ -176,21 +177,21 @@ class SettingsViewModel: ObservableObject {
     } 
     
     
-    func getVerificationStatusText() -> (String, Color) {
+    func getVerificationStatusText() -> (String, Color, UserVerificationStatus) {
         if let stripeVerificationStatus = stripeInfo?.user_status {
             if stripeVerificationStatus == "Incomplete" {
-                return (LocalizedText.action_required.localized(), MeiColor.red)
+                return (LocalizedText.action_required.localized(), MeiColor.red, .incomplete)
             } else if stripeVerificationStatus == "Rejected" {
-                return (LocalizedText.rejected.localized(), MeiColor.red)
+                return (LocalizedText.rejected.localized(), MeiColor.red, .rejected)
             }else if stripeVerificationStatus == "Approved" {
-                return (LocalizedText.approved.localized(), MeiColor.green)
+                return (LocalizedText.approved.localized(), MeiColor.green, .approved)
             }else if stripeVerificationStatus == "Pending" {
-                return (LocalizedText.pending.localized(), MeiColor.yellow)
+                return (LocalizedText.pending.localized(), MeiColor.yellow, .pending)
             } else {
-                return (stripeVerificationStatus, MeiColor.yellow)
+                return (stripeVerificationStatus, MeiColor.yellow, .unknown)
             }
         } else {
-            return (LocalizedText.action_required.localized(), MeiColor.red)
+            return (LocalizedText.action_required.localized(), MeiColor.red,.action_required)
         }
     }
     
