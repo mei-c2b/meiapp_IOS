@@ -12,6 +12,9 @@ struct DashboardView: View {
     @State var selectedTab = 0
 //    @State var networkMonitor = NetworkMonitor()
     @EnvironmentObject var appData: AppData
+    let itemWidth = (UIScreen.main.bounds.width-30)/5
+    let itemImageSize:CGFloat = 18
+    
     var body: some View {
 //        NavigationStack {
         ZStack {
@@ -91,6 +94,141 @@ struct DashboardView: View {
                                 .background(.yellow)
                             }
                         //                    .foregroundColor(selectedTab == 4 ? MeiColor.red : MeiColor.gray)
+                    }
+                    .overlay {
+                        VStack(spacing: 0) {
+                            Spacer()
+//                            Spacer().frame(height: 10).background(.gray)
+//                            Rectangle().fill(MeiColor.midLightGray).frame(height: 0.7)
+                            HStack(alignment: .top, spacing: 5) {
+            //                    Spacer()
+//                                Button(action: { selectedTab = 0 }) {
+                                    VStack(spacing: 2) {
+                                        Image(.iconHome)
+                                            .renderingMode(.template)
+                                            .resizable()
+                                            .scaledToFit()
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: itemImageSize, height: itemImageSize)
+                                            .padding(.top, 5)
+                                            .foregroundColor(selectedTab == 0 ? MeiColor.red : MeiColor.midLightGray)
+                                        Text(LocalizedText.home.localized())
+                                            .lineLimit(2)
+                                            .font(Font.system(size: 10.0))
+//                                            .foregroundColor(MeiColor.midLightGray)
+                                            .multilineTextAlignment(.center)
+                                            .foregroundColor(selectedTab == 0 ? MeiColor.black : MeiColor.midLightGray)
+                                    }.onTapGesture {
+                                         selectedTab = 0
+                                    }
+//                                }
+                                
+                                .frame(width: itemWidth)
+            //                    Spacer()
+//                                Button(action: { selectedTab = 1 }) {
+                                    VStack(spacing: 2) {
+                                        Image(.iconReceivedOrder)
+                                            .renderingMode(.template)
+                                            .resizable()
+                                            .scaledToFit()
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: itemImageSize, height: itemImageSize)
+                                            .padding(.top, 5)
+                                            .foregroundColor(selectedTab == 1 ? MeiColor.red : MeiColor.midLightGray)
+                                        Text(LocalizedText.received_orders.localized())
+                                            .lineLimit(2)
+                                            .font(Font.system(size: 10.0))
+//                                            .foregroundColor(MeiColor.midLightGray)
+                                            .multilineTextAlignment(.center)
+                                            .foregroundColor(selectedTab == 1 ? MeiColor.black : MeiColor.midLightGray)
+                                    }.onTapGesture {
+                                        selectedTab = 1
+                                    }
+//                                }
+                               
+                                .frame(width: itemWidth)
+            //                    Spacer()
+//                                Button(action: { selectedTab = 2 }) {
+                                    VStack(spacing: 2) {
+                                        Image(.iconChat)
+                                            .renderingMode(.template)
+                                            .resizable()
+                                            .scaledToFit()
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: itemImageSize, height: itemImageSize)
+                                            .padding(.top, 5)
+                                            .foregroundColor(selectedTab == 2 ? MeiColor.red : MeiColor.midLightGray)
+                                        Text(LocalizedText.chats.localized())
+                                            .lineLimit(2)
+                                            .font(Font.system(size: 10.0))
+//                                            .foregroundColor(MeiColor.midLightGray)
+                                            .multilineTextAlignment(.center)
+                                            .foregroundColor(selectedTab == 2 ? MeiColor.black : MeiColor.midLightGray)
+                                    }
+                                    .onTapGesture {
+                                        selectedTab = 2
+                                    }
+//                                }
+                              
+                                .frame(width: itemWidth)
+            //                    Spacer()
+//                                Button(action: { selectedTab = 3 }) {
+                                    VStack(spacing: 2) {
+                                        Image(.iconPlaceOrder)
+                                            .renderingMode(.template)
+                                            .resizable()
+                                            .scaledToFit()
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: itemImageSize, height: itemImageSize)
+                                            .padding(.top, 5)
+                                            .foregroundColor(selectedTab == 3 ? MeiColor.red : MeiColor.midLightGray)
+                                        Text(LocalizedText.placed_orders.localized())
+                                            .lineLimit(2)
+                                            .font(Font.system(size: 10.0))
+//                                            .foregroundColor(MeiColor.midLightGray)
+                                            .multilineTextAlignment(.center)
+                                            .foregroundColor(selectedTab == 3 ? MeiColor.black : MeiColor.midLightGray)
+                                    }
+                                    .onTapGesture {
+                                        selectedTab = 3
+                                    }
+//                                }
+                               
+                                .frame(width: itemWidth)
+            //                    Spacer()
+//                                Button(action: { selectedTab = 4 }) {
+                                    VStack(spacing: 2) {
+                                        Image(.iconTabUser)
+                                            .renderingMode(.template)
+                                            .resizable()
+                                            .scaledToFit()
+                                            .aspectRatio(contentMode: .fit)
+                                            .frame(width: itemImageSize, height: itemImageSize)
+                                            .padding(.top, 5)
+                                            .foregroundColor(selectedTab == 4 ? MeiColor.red : MeiColor.midLightGray)
+                                        Text(LocalizedText.account.localized())
+                                            .lineLimit(2)
+                                            .font(Font.system(size: 10.0))
+//                                            .foregroundColor(MeiColor.midLightGray)
+                                            .multilineTextAlignment(.center)
+                                            .foregroundColor(selectedTab == 4 ? MeiColor.black : MeiColor.midLightGray)
+                                    }
+                                    .onTapGesture {
+                                        selectedTab = 4
+                                    }
+//                                }
+                               
+                                .frame(width: itemWidth)
+            //                    Spacer()
+                            }
+                            
+                            .padding(.horizontal, 5)
+                            .background(.white)
+            //                .padding()
+            //                .background(Color.gray.opacity(0.2))
+//                            Spacer().frame(height: 1).background(.gray)
+                        }
+                        
                     }
                     .onReceive(NotificationCenter.default.publisher(for: Notification.Name.pushNotificationTapped)) { notification in
                         if let userInfo = notification.object as? [String: Any] {
