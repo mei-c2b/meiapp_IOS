@@ -23,9 +23,9 @@ struct SupplierAddInformationView: View {
     @FocusState var isLastNameFocused:Bool
     @FocusState var isGenderFocused:Bool
     @State var genderOption = [
-        "Male".localized(),
-        "Female".localized(),
-        "Non identified".localized()
+        LocalizedText.male.localized(),
+        LocalizedText.female.localized(),
+        LocalizedText.not_identified.localized()
        ]
     @FocusState var isCompanyNameFocused:Bool
     @FocusState var isAddressFocused:Bool
@@ -472,7 +472,7 @@ struct SupplierAddInformationView: View {
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 16.0, height: 16.0)
-                Text(LocalizedText.additional_direction.localized().uppercased())
+                Text(LocalizedText.additional_directions.localized().uppercased())
                     .font(MeiFontMontserrat.bold(size: 14.0))
                 Spacer()
             }

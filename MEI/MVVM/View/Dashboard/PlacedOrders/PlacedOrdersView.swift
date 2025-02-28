@@ -11,7 +11,7 @@ struct PlacedOrdersView: View {
     @EnvironmentObject var networkMonitor: NetworkMonitor
     @EnvironmentObject var appRootManager: AppRootManager
 //    @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = PlacedOrdersViewModel()
+    @StateObject var viewModel = PlacedOrdersViewModel()
     @State var isActiveSortbyView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
     @State private var isActivePlacedOrderDetailsView: Bool = false
@@ -443,3 +443,4 @@ struct PlacedOrdersView: View {
 #Preview {
     PlacedOrdersView()
 }
+

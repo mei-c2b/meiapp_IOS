@@ -40,6 +40,7 @@ struct AccountView: View {
     @State private var isActivePaymentView: Bool = false
     
     @State private var isActivityViewPresented = false
+    private let customWidth = ((UIScreen.main.bounds.width-40)*75)/100
 
 
     //MARK: View
@@ -364,6 +365,7 @@ struct AccountView: View {
             Spacer().frame(height: 8)
             Text("\(Prefs.shared.isFirstName)\(Prefs.shared.isLastName)".isEmpty ? "" : "\(Prefs.shared.isFirstName) \(Prefs.shared.isLastName)")
                 .font(MeiFontMontserrat.bold(size: 20.0))
+                .multilineTextAlignment(.center)
                 .foregroundColor(MeiColor.black)
                 .padding(.horizontal, 20)
             Text(viewModel.userInfo?.company_name ?? "")
@@ -711,7 +713,7 @@ struct AccountView: View {
                         Text(portfolio.item_name ?? "")
                                .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
-                               .lineLimit(1)
+                               .lineLimit(2)
                         Spacer().frame(height: 1.0)
                         let tempPrice = String(format: "%.2f", (Double(portfolio.item_price ?? 0.0)))
                         Text((viewModel.userInfo?.currency_symbol ?? "")+tempPrice+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0)"))
@@ -742,7 +744,9 @@ struct AccountView: View {
             })
             .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))
             .clipShape(RoundedRectangle(cornerRadius: 15))
-            .frame(width: 306, height: 108)
+//            .frame(width: 306, height: 108)
+            .frame(width: customWidth)
+            .frame(minHeight: 108)
             .overlay(
                 RoundedRectangle(cornerRadius: 15)
                     .stroke(MeiColor.lightGray, lineWidth: 1)
@@ -859,7 +863,8 @@ struct AccountView: View {
             })
             .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))
             .clipShape(RoundedRectangle(cornerRadius: 15))
-            .frame(width: 307, height: 133)
+//            .frame(width: 307, height: 133)
+            .frame(width: customWidth, height: 133)
             .overlay(
                 RoundedRectangle(cornerRadius: 15)
                     .stroke(MeiColor.lightGray, lineWidth: 1)

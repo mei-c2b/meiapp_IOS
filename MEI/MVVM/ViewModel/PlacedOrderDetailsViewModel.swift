@@ -7,6 +7,8 @@
 
 import Foundation
 import SwiftUITooltip
+import Stripe
+import StripePaymentSheet
 
 class PlacedOrderDetailsViewModel: ObservableObject {
     
@@ -82,3 +84,21 @@ class PlacedOrderDetailsViewModel: ObservableObject {
     }
 
 }
+
+//extension PlacedOrderDetailsViewModel: AddressViewControllerDelegate {
+//    func addressViewControllerDidFinish(_ addressViewController: StripePaymentSheet.AddressViewController, with address: StripePaymentSheet.AddressViewController.AddressDetails?) {
+//        print("addressViewControllerDidFinish")
+//    }
+//    
+//    func addressConfiguration() -> AddressViewController {
+//        var addressConfiguration = AddressViewController.Configuration(
+//            additionalFields: .init(phone: .required),
+//            //              allowedCountries: ["US", "CA", "GB"],
+//            title: "Shipping Address"
+//        )
+//        
+//        addressConfiguration.defaultValues = .init(isCheckboxSelected: true)
+//        let addressViewController = AddressViewController(configuration: addressConfiguration, delegate: self)
+//        return addressViewController
+//    }
+//}

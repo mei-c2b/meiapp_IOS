@@ -20,7 +20,7 @@ class FullProccessingViewModel: ObservableObject {
         Task {
             isLoading = true
             let requestDict = ["approval_status": approvalStatus ?? "", "status_reason": statusReason ?? "", "document_verification_response": documentVerificationResponse ?? ""]
-            
+            print("requestDict: \(requestDict)")
             APIServices.shared.callUserUpdateApprovalStatus(parameters: requestDict) { response in
                 DispatchQueue.main.async {
                     self.isLoading = false

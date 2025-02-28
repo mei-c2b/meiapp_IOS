@@ -20,9 +20,9 @@ struct PersonalDetailView: View {
     @FocusState var isLastNameFocused:Bool
     @FocusState var isGenderFocused:Bool
     @State var genderOption = [
-        "Male".localized(),
-        "Female".localized(),
-        "Non identified".localized()
+        LocalizedText.male.localized(),
+        LocalizedText.female.localized(),
+        LocalizedText.not_identified.localized()
        ]
     @FocusState var isCompanyNameFocused:Bool
     @FocusState var isAddressFocused:Bool
@@ -154,7 +154,7 @@ struct PersonalDetailView: View {
                                             TextFieldWithIconButtons(
                                                 titleIcon: Image(.iconInfo),
                                                 frameTitleIcon: CGSize(width: 16, height: 16),
-                                                title: LocalizedText.additional_direction.localized().uppercased(),
+                                                title: LocalizedText.additional_directions.localized().uppercased(),
                                                 text: $viewModel.additionalDirection,
                                                 placeholder: LocalizedText.enter_directions.localized(), focusedField: isAdditionalDirectionFocused
                                             )

@@ -149,8 +149,8 @@ struct ServiceSupplierFilterView: View {
     }
 //    
     var range: some View {
-        VStack {
-            VStack {
+        VStack(spacing: 0.0) {
+            VStack(spacing: 0.0) {
                 HStack {
                     Text(LocalizedText.cost.localized())
                         .font(MeiFontMontserrat.bold(size: 14))
@@ -163,16 +163,18 @@ struct ServiceSupplierFilterView: View {
                         .foregroundColor(MeiColor.gray)
                         .lineLimit(1)
                 }
+                .frame(height: 10.0)
+                .padding(.horizontal, 20)
+                .padding(.top, 10)
                 if refreshDoubleSlider {
                     doubleSlider
                 } else {
                     doubleSlider
                 }
-                Spacer().frame(height: 20)
+                Spacer().frame(height: 10)
             }
-            .frame(height: 90)
-            .padding(.horizontal, 20)
-            .padding(.top, 30)
+            .padding(.top, 10)
+//            .frame(height: 10) //90
             .background(MeiColor.lightPink)
             .cornerRadius(8)
         }
@@ -194,7 +196,7 @@ struct ServiceSupplierFilterView: View {
 //            thumbShadowColor: MeiColor.lightPink2
 //        )
         
-        VStack {
+        VStack(spacing: 0.0) {
            
                 MultiValueSlider(
                     //                value: $doubleValue,
@@ -222,6 +224,7 @@ struct ServiceSupplierFilterView: View {
                     
                     
                 )
+                .frame(height: 30.0)
                 .onChange(of: viewModel.doubleValue) { newValues in
                                // Call custom method to check old and new values
                     print("before change value min: \(previousSliderValues[0]), max: \(previousSliderValues[1])")
@@ -237,11 +240,14 @@ struct ServiceSupplierFilterView: View {
                 .accentColor(MeiColor.red)
                 //            .thumbTintColor(.red)
                 //            .snapImage(.init(systemName: "line.diagonal"))
-                .frame(width: (UIScreen.main.bounds.size.width-80))
+//                .frame(width: (UIScreen.main.bounds.size.width-80))
+                .frame(width: (UIScreen.main.bounds.size.width-60))
                 //            .frame(maxWidth: .infinity)
                 .scaledToFit()
                 
             }
+        .padding(0)
+       
         
 //        VStack{
 //            RangeSliderView(scaleMinValue: 5, scaleMaxValue: 80, slideMinRange: 0, slideMaxRange: 2000, minValue: self.$minValueSelected, maxValue: self.$maxValueSelected, minimumpercentageVal: 1, barWidth: 8)

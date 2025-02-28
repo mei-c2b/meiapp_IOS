@@ -112,6 +112,15 @@ struct MyPortfolioView: View {
                         }
                     }
                 }
+            }.overlay {
+                if viewModel.portfolio.count == 0 {
+                        NoDataFoundView()
+//                    Text(LocalizedText.please_add_the_services_or_products_you_want_to_sell.localized())
+//                        .font(MeiFontMontserrat.medium(size: 14))
+//                        .foregroundColor(MeiColor.black)
+//                        .multilineTextAlignment(.center)
+//                        .padding(.horizontal,20)
+                }
             }
     }
     
@@ -157,7 +166,7 @@ struct MyPortfolioView: View {
                         Text(portfolio.item_name ?? "")
                                .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
-                               .lineLimit(1)
+                               .lineLimit(2)
                                .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 1.0)
                         let tempPrice = String(format: "%.2f", (Double(portfolio.item_price ?? 0.0)))
@@ -189,7 +198,8 @@ struct MyPortfolioView: View {
             })
             .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))
             .clipShape(RoundedRectangle(cornerRadius: 15))
-            .frame(height: 108)
+//            .frame(height: 108)
+            .frame(minHeight: 108)
             .overlay(
                 RoundedRectangle(cornerRadius: 15)
                     .stroke(MeiColor.lightGray, lineWidth: 1)
@@ -219,3 +229,4 @@ struct MyPortfolioView: View {
 #Preview {
     MyPortfolioView(supplierID: .constant(-1))
 }
+

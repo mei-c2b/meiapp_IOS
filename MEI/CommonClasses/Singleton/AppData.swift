@@ -16,6 +16,7 @@ final class AppData: ObservableObject {
     @Published var unAuthorizedUser: Bool = false
     @Published var fcmToken: String = ""
     @Published var notificationType: String = ""
+    @Published var currentScreen: ViewIdentifier = .None
     @Published var notificationOrderID: Int?
 //    @Published var taskOpenSharedProfileSupplierID: Int?
 }

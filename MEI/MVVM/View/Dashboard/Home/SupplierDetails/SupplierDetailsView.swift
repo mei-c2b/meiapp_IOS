@@ -42,10 +42,13 @@ struct SupplierDetailsView: View {
     @State private var moreDataStringArray: [String] = []
     @State private var isActiveSupplierReviewView: Bool = false
     @State private var isActiveSupplierAddInformationView: Bool = false
+    @State private var toggleRefreshAverageRating: Bool = false
+    @State private var totalAverageRating: Double = 0.0
     
     @State var participant: ChatList?
     @EnvironmentObject var appData: AppData
     @EnvironmentObject var appRootManager: AppRootManager
+    private let customWidth = ((UIScreen.main.bounds.width-40)*75)/100
     
     var body: some View{
         if #available(iOS 16.0, *) {
@@ -123,7 +126,15 @@ struct SupplierDetailsView: View {
             .navigationBarHidden(true)
             .task {
                 print("supplierID is here \(supplierID)")
-                viewModel.callSupplierInfoApi(supplierID: supplierID) { status in }
+                viewModel.callSupplierInfoApi(supplierID: supplierID) { status in
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                        if viewModel.supplierInfo.total_average_reviews != nil {
+                            totalAverageRating = viewModel.supplierInfo.total_average_reviews!
+                            print("test cash", totalAverageRating)
+                            toggleRefreshAverageRating.toggle()
+                        }
+                    }
+                }
             }
             .overlay {
                 if showingCategorySubcategoryDetail == true {
@@ -250,12 +261,20 @@ struct SupplierDetailsView: View {
                         .foregroundColor(MeiColor.black)
                         .padding(.horizontal, 20)
                 }
+             
                 HStack {
                     HStack(spacing: 2, content: {
-                        RatingsView(value: viewModel.supplierInfo.total_average_reviews ?? 0.0, spacing: 2, starSize: 11) { value in
-                            print("rating changed")
+                        if toggleRefreshAverageRating {
+                            RatingsView(value: totalAverageRating, spacing: 2, starSize: 11) { value in
+                                print("rating changed")
+                            }
+                            .allowsHitTesting(false)
+                        } else {
+                            RatingsView(value: totalAverageRating, spacing: 2, starSize: 11) { value in
+                                print("rating changed")
+                            }
+                            .allowsHitTesting(false)
                         }
-                        .allowsHitTesting(false)
                     })
                     Text("\((viewModel.supplierInfo.total_average_reviews ?? 0.0), specifier: "%.1f")")
                         .font(MeiFontMontserrat.medium(size: 12.0))
@@ -263,6 +282,7 @@ struct SupplierDetailsView: View {
                         .lineLimit(1)
                 }
                 .frame(height: 17)
+                
                 HStack{
                     Text("\(viewModel.supplierInfo.currency_symbol ?? "")\((viewModel.supplierInfo.min_price ?? 0.0), specifier: "%.2f") - \(viewModel.supplierInfo.currency_symbol ?? "")\((viewModel.supplierInfo.max_price ?? 0.0), specifier: "%.2f")")
                         .font(MeiFontMontserrat.semiBold(size: 13))
@@ -456,10 +476,12 @@ struct SupplierDetailsView: View {
     func portfolio(_ index: Int,_ portfolio: PortfolioItem) -> some View {
         return
                 HStack(spacing: 14.0, content: {
-                    AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.categories?.first?.category_icon ?? ""))) { phase in
+//                    AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.categories?.first?.category_icon ?? ""))) { phase in
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+(portfolio.item_image ?? ""))) { phase in
                         switch phase {
                         case .failure:
-                            Image("placeholder_image")
+//                            Image("placeholder_image")
+                            Image("placeholder_portfolio")
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                         case .success(let image):
@@ -481,14 +503,15 @@ struct SupplierDetailsView: View {
                         Text(portfolio.item_name ?? "")
                                .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
-                               .lineLimit(1)
+                               .lineLimit(2)
                                .padding(.bottom, 1.0)
                         let tempPrice: String = String(format: "%.2f", (Double(portfolio.item_price ?? 0.0)))
                         Text((portfolio.currency_symbol ?? "")+tempPrice+" / "+((portfolio.item_unit ?? "") == UnityMeasure.hourly.text ? LocalizedText.hourly.localized() : LocalizedText.qty_colon.localized() + " \(portfolio.item_quantity ?? 0) \(portfolio.measurement_title ?? "")"))
                                .font(MeiFontMontserrat.semiBold(size: 13.0))
                                .foregroundColor(MeiColor.red)
                                .lineLimit(1)
-                               .padding(.bottom, 7.0)
+                               .padding(.bottom, 1.0)
+//                               .padding(.bottom, 7.0)
                         if let firstItem: PortfolioItemCategories = portfolio.categories?.first {
                             HStack {
                                 Text("\(firstItem.category_name ?? "") | \(firstItem.sub_category_name ?? "")")
@@ -510,7 +533,10 @@ struct SupplierDetailsView: View {
                 })
             .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))
             .clipShape(RoundedRectangle(cornerRadius: 15))
-            .frame(width: 306, height: 108)
+//            .frame(width: 306, height: 108)
+//            .frame(width: 306)
+            .frame(width: customWidth)
+            .frame(minHeight: 108)
             .overlay(
                 RoundedRectangle(cornerRadius: 15)
                     .stroke(MeiColor.lightGray, lineWidth: 1)
@@ -600,14 +626,17 @@ struct SupplierDetailsView: View {
                                    .font(MeiFontMontserrat.semiBold(size: 15.0))
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)
+                        HStack{
                             RatingsView(value: review.rating_value ?? 0.0, spacing: 2, starSize: 11) { value in
                                 print("rating changed")
                             }
                             .allowsHitTesting(false)
                             Text("\((review.rating_value ?? 0.0), specifier: "%.1f")")
                                 .font(MeiFontMontserrat.medium(size: 13.0))
-                                   .foregroundColor(MeiColor.gray)
-                                   .lineLimit(1)
+                                .foregroundColor(MeiColor.gray)
+                                .lineLimit(1)
+                            Spacer()
+                        }
                     })
                     Spacer()
                 })
@@ -617,7 +646,8 @@ struct SupplierDetailsView: View {
             })
             .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))
             .clipShape(RoundedRectangle(cornerRadius: 15))
-            .frame(width: 307, height: 133)
+//            .frame(width: 307, height: 133)
+            .frame(width: customWidth, height: 133)
             .overlay(
                 RoundedRectangle(cornerRadius: 15)
                     .stroke(MeiColor.lightGray, lineWidth: 1)
@@ -635,6 +665,9 @@ struct SupplierDetailsView: View {
     
     func actionChatButton() {
         debugPrint("supplier detail: action chat button")
+        let value = viewModel.supplierInfo.total_average_reviews ?? 0.0
+        print("vsal", value)
+        print("totalAverageRating", totalAverageRating)
         //navigate to Chat
         if (Prefs.shared.isAccessToken.isEmpty == true) {
             viewModel.errorMessage = LocalizedText.login_required.localized()

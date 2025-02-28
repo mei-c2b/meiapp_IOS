@@ -111,7 +111,8 @@ struct ChoosebyCategoryView: View {
                     HStack {
                         VStack(spacing: 7.0) {
                             HStack {
-                                Text(Prefs.shared.isAccessToken.isEmpty ? LocalizedText.hey.localized() : LocalizedText.hey.localized() + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "" : ", " + Prefs.shared.isFirstName + " " + Prefs.shared.isLastName))
+                                Text(Prefs.shared.isAccessToken.isEmpty ? LocalizedText.hey.localized() : LocalizedText.hey.localized() + (Prefs.shared.isFirstName.isEmpty ? "" : ", " + Prefs.shared.isFirstName))
+                                        //LocalizedText.hey.localized() + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "" : ", " + Prefs.shared.isFirstName + " " + Prefs.shared.isLastName))
                                     .font(MeiFontMontserrat.bold(size: 22.0))
                                     .foregroundColor(MeiColor.white)
                                 Spacer()
@@ -224,6 +225,7 @@ struct ChoosebyCategoryView: View {
             if (selectedCategories["\(category.id ?? -1)"] ?? []).count > 0 {
                 Divider().frame(height: 1.0).background(MeiColor.lightGray).padding(.horizontal,1.0)
                 let columns = [GridItem(.flexible()), GridItem(.flexible())]
+                //LazyVGrid
                 LazyVGrid(columns: columns) {
                     ForEach(Array((selectedCategories["\(category.id ?? -1)"] ?? []).enumerated()), id: \.offset) { index, subCategory in
                         HStack(spacing:0.0) {

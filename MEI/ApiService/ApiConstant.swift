@@ -59,7 +59,7 @@ enum AppURL: String {
         case .live:
             "https://meiapp-api.visionsdemo.com"
         case .development:
-            "wss://ws-dev.meiapp.app"
+            "https://ws-dev.meiapp.app"
         case .staging:
             "wss://ws-stg.meiapp.app"
         case .production:

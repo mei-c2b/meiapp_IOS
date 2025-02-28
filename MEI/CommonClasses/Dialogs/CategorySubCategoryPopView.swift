@@ -24,6 +24,7 @@ struct CategorySubCategoryPopView: View {
                                 .font(MeiFontMontserrat.bold(size: 16))
                                 .foregroundColor(MeiColor.black)
                                 .multilineTextAlignment(.center)
+                                .padding(.horizontal, 30)
                             Rectangle()
                                 .fill(MeiColor.lightGray)
                                 .frame(height: 1)

@@ -3736,6 +3736,41 @@
         }
       }
     },
+    "Close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschlossener"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiusa"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechada"
+          }
+        }
+      }
+    },
     "Closed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5314,6 +5349,7 @@
       }
     },
     "Disputes" : {
+      "comment" : "Reclamações",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5349,7 +5385,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reclamações"
+            "value" : "Disputas"
           }
         }
       }
@@ -10841,6 +10877,41 @@
         }
       }
     },
+    "Open" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offener"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abierta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvert"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperta"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aberta"
+          }
+        }
+      }
+    },
     "Open by url is: %@" : {
 
     },
@@ -12368,6 +12439,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adicione itens do portfólio"
+          }
+        }
+      }
+    },
+    "Please add the services or products you want to sell" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte fügen Sie die Dienstleistungen oder Produkte hinzu, die Sie verkaufen möchten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor agregue los servicios o productos que desea vender"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez ajouter les services ou produits que vous souhaitez vendre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi i servizi o i prodotti che vuoi vendere"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, adicione os serviços ou produtos que você deseja vender"
           }
         }
       }
@@ -16141,6 +16247,9 @@
           }
         }
       }
+    },
+    "Select an Option" : {
+
     },
     "Select App Language" : {
       "extractionState" : "manual",

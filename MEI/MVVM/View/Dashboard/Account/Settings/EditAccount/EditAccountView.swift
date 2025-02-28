@@ -44,6 +44,8 @@ struct EditAccountView: View {
     @State private var autocompleteAddress: HereLookup?
     @State private var isActiveHereAddressAutoCompleteView:Bool = false
     
+    @State private var isLoaded: Bool = false
+    
     
     //MARK: View
     var body: some View {
@@ -60,8 +62,11 @@ struct EditAccountView: View {
             }
             .navigationBarHidden(true)
             .task {
-                viewModel.callProfileApi { status in
-                    showingAlert = !status
+                if isLoaded == false {
+                    isLoaded = true
+                    viewModel.callProfileApi { status in
+                        showingAlert = !status
+                    }
                 }
             }
             .alert(isPresented: $showingAlert) {
@@ -457,7 +462,7 @@ struct EditAccountView: View {
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 16.0, height: 16.0)
-                    Text(LocalizedText.additional_direction.localized().uppercased())
+                    Text(LocalizedText.additional_directions.localized().uppercased())
                         .font(MeiFontMontserrat.bold(size: 14.0))
                     Spacer()
                 }

@@ -146,7 +146,7 @@ struct ReviewsView: View {
         return VStack {
             VStack(alignment: .leading, spacing: 8.0, content: {
                 HStack(spacing: 14.0, content: {
-                    AsyncImage(url: URL(string: ServerURL.imageUrl+(viewModel.reviewData?.image ?? ""))) { phase in
+                    AsyncImage(url: URL(string: ServerURL.imageUrl+(review.profile_img ?? ""))) { phase in
                         switch phase {
                         case .failure:
                             Image("placeholder_profile")
@@ -172,16 +172,20 @@ struct ReviewsView: View {
                         .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                     VStack(spacing: 3, content: {
                         HStack {
+                            Spacer()
+                            Text((review.created_at ?? "").formattedReviewDate)
+                                .font(MeiFontMontserrat.medium(size: 13.0))
+                                .foregroundColor(MeiColor.gray)
+                                .lineLimit(1)
+                        }
+                        HStack {
                             Text("\(review.first_name ?? "") \(review.last_name ?? "")")
                                    .font(MeiFontMontserrat.semiBold(size: 15.0))
                                    .foregroundColor(MeiColor.black)
                                    .lineLimit(1)
                             Spacer()
-                            Text((review.created_at ?? "").formattedReviewDate)
-                                .font(MeiFontMontserrat.medium(size: 13.0))
-                                   .foregroundColor(MeiColor.gray)
-                                   .lineLimit(1)
-                                   .padding(.bottom,20)
+                          
+//                                   .padding(.bottom,20)
                         }
                         HStack {
                             RatingsView(value: review.rating_value ?? 0.0, spacing: 2, starSize: 11) { value in

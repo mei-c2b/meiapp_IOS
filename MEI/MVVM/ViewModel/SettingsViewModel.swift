@@ -9,12 +9,14 @@ import SwiftUI
 
 class SettingsViewModel: ObservableObject {
 
+    @Published var isDisableVerifyYourIdentity = false
     @Published var isLoading = false
     @Published var showAlert = false
     @Published var showVerification = false
-    @Published var errorMessage: String?
+    @Published var errorMessage: String = ""
     @Published var settings : [Setting] = []
     private var stripeInfo: UpdateSupplierStripeModel?
+    
     
     func fetchSettings() {
         settings = [
@@ -24,7 +26,7 @@ class SettingsViewModel: ObservableObject {
             Setting(title: LocalizedText.verify_your_identity.localized(), subTitle: LocalizedText.add_change_identity_details.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.bank_account_details.localized(), subTitle: LocalizedText.add_change_bank_details.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.push_notifications.localized(), subTitle: LocalizedText.set_up_push_notifications.localized(), rightImage: .iconRightArrow, showToggle: true, toggleStatus: false),
-            Setting(title: LocalizedText.dispute.localized(), subTitle: LocalizedText.view_disputes_conversation.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.disputes.localized(), subTitle: LocalizedText.view_disputes_conversation.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.faqs.localized(), subTitle: LocalizedText.frequently_asked_questions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.privacy_policy.localized(), subTitle: LocalizedText.view_privacy_policy.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.terms_and_conditions.localized(), subTitle: LocalizedText.view_terms_and_conditions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
@@ -42,7 +44,7 @@ class SettingsViewModel: ObservableObject {
             let requestDict = logoutParams(request: CreateLogoutRequest(time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             APIServices.shared.callCreateSignup(parameters: requestDict) { response in
                 DispatchQueue.main.async {
-                    self.errorMessage = response?.message
+                    self.errorMessage = response?.message ?? ""
                     self.isLoading = false
                 }
                 if let response = response {
@@ -73,8 +75,11 @@ class SettingsViewModel: ObservableObject {
             
             APIServices.shared.callDeleteAccountApi { response in
                 DispatchQueue.main.async {
-                    self.errorMessage = response?.message
+                    self.errorMessage = response?.message ?? ""
                     self.isLoading = false
+                    if response?.statusCode != 200 {
+                        self.showAlert = true
+                    }
                 }
                 
                 if let response = response {
@@ -115,7 +120,7 @@ class SettingsViewModel: ObservableObject {
         Task {
             APIServices.shared.callUpdatePushNotification(status: toggle) { response in
                 DispatchQueue.main.async {
-                    self.errorMessage = response?.message
+                    self.errorMessage = response?.message ?? ""
                     self.isLoading = false
                     self.showAlert = true
                     if response?.statusCode == 200 {
@@ -142,11 +147,19 @@ class SettingsViewModel: ObservableObject {
         Task {
             APIServices.shared.getUpdateSupplierStripe() { response in
                 DispatchQueue.main.async {
-                    self.errorMessage = response?.message
+                    self.errorMessage = response?.message ?? ""
                     self.isLoading = false
                     self.stripeInfo = response?.data
                     self.showVerification = response?.data?.is_user_profile_complete ?? false
                     self.showAlert = !(response?.statusCode == 200)
+                    
+                 
+                    if self.getVerificationStatusText().2 == .approved {
+                        self.isDisableVerifyYourIdentity = true
+                    } else {
+                        self.isDisableVerifyYourIdentity = false
+                    }
+                    
                     compilation(response?.statusCode == 200 ? true : false)
                 }
             }

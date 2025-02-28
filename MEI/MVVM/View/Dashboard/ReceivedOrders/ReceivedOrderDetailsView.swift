@@ -196,13 +196,15 @@ struct ReceivedOrderDetailsView: View {
                         } else {
                             receivedOrderAddReview
                         }
-                    } else if orderStatus == .uncomplete && viewModel.orderDetails.payment_mode == PaymentMode.online.rawValue {
+//                    } else if orderStatus == .uncomplete && viewModel.orderDetails.payment_mode == PaymentMode.online.rawValue {
                         
-                    } else if orderStatus == .uncomplete && viewModel.orderDetails.payment_mode == PaymentMode.offline.rawValue {
-                        if viewModel.orderDetails.is_review_posted {
-                            receivedOrderReviewPosted
-                        } else {
-                            receivedOrderAddReview
+                    } else if orderStatus == .uncomplete { //}&& viewModel.orderDetails.payment_mode == PaymentMode.offline.rawValue {
+                        if viewModel.orderDetails.is_customer_review_posted {
+                            if viewModel.orderDetails.is_review_posted {
+                                receivedOrderReviewPosted
+                            } else {
+                                receivedOrderAddReview
+                            }
                         }
                     } else if orderStatus == .supplierCompleted {
                         
@@ -216,10 +218,25 @@ struct ReceivedOrderDetailsView: View {
                 }.padding(.horizontal,20)
                     .padding(.vertical,20.0)
             }
+            .onAppear{
+                appData.currentScreen = .ReceivedOrderDetailsView
+            }
+            .onDisappear{
+                appData.currentScreen = .None
+            }
             .onReceive(NotificationCenter.default.publisher(for: Notification.Name.refreshReceivedOrderDetails)) { notification in
-                if let status = notification.object as? Bool {
-                    print("received refreshReceivedOrderDetails")
+                if let userInfo = notification.object as? [String: Any] {
+                    print("received pushNotificationTapped")
                     
+                    guard let orderID = userInfo["order_id"] as? Int else {
+                        return
+                    }
+                    self.orderID = orderID
+                    viewModel.fetchReceivedOrderDetail(orderID: orderID) { status in
+                        print("order customer id before update: \(orderCustomerID)")
+                        orderCustomerID = viewModel.orderDetails.user_id
+                        print("order customer id after update: \(orderCustomerID)")
+                    }
                 }
             }
             .task {
@@ -466,7 +483,7 @@ struct ReceivedOrderDetailsView: View {
                     .stroke(MeiColor.red, lineWidth: 1)
                     .frame(width: 29, height: 29)
             }
-            VStack(alignment:.leading){
+            VStack(alignment:.leading, spacing: 10){
                 Text("\(order.item_name)")
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.black)
@@ -476,9 +493,12 @@ struct ReceivedOrderDetailsView: View {
                     .foregroundColor(MeiColor.gray)
             }
             Spacer()
-            Text("\(order.currency_symbol)\(order.item_price, specifier: "%.2f")")
-                .font(MeiFontMontserrat.semiBold(size: 13))
-                .foregroundColor(MeiColor.red)
+            VStack{
+                Text("\(order.currency_symbol)\(order.item_price, specifier: "%.2f")")
+                    .font(MeiFontMontserrat.semiBold(size: 13))
+                    .foregroundColor(MeiColor.red)
+                Spacer()
+            }
         }
         .padding(.all, 14)
         .background(MeiColor.lightPink)

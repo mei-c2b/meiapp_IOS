@@ -25,5 +25,3 @@ struct Review: Codable {
     
     let created_at: String?
 }
-
-

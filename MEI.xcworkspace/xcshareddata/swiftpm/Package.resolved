@@ -150,8 +150,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stripe/stripe-ios",
       "state" : {
-        "revision" : "53ca7a35ceac4bf8755bef33c38ed2b94ef37d05",
-        "version" : "24.1.3"
+        "revision" : "3f0d668f75e2728c901f77340c44445ab89ceb2c",
+        "version" : "24.0.0"
       }
     },
     {

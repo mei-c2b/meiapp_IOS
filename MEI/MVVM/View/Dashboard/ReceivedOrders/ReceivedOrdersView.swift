@@ -60,6 +60,9 @@ struct ReceivedOrdersView: View {
                     ordersList
                 }
             }
+            .onAppear {
+               
+            }
             .onTapGesture {
                 if (Prefs.shared.isAccessToken.isEmpty == false) {
                     if focusedField == .searchField {

@@ -28,7 +28,7 @@ struct SettingsView: View {
     @State private var isActiveOpenLinkView: Bool = false
     @State private var isRegulaFullProcessing: Bool = false
     @State private var isRegulaVerificationPopUpView: Bool = false
-    @State private var isDisableVerifyYourIdentity: Bool = false
+//    @State private var isDisableVerifyYourIdentity: Bool = false
 //    @State private var isActiveLoginView: Bool = false
 //    @State private var isVeriffView: Bool = false
     @State private var urlString: String = ""
@@ -90,13 +90,14 @@ struct SettingsView: View {
                 SpinnerView()
             }
         }
+        .alert(isPresented: $viewModel.showAlert) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+        }
         .task {
 //            if Prefs.shared.isSupplierAccount {
                 viewModel.getUpdateSupplierStripe { status in }
 //            }
         }
-        
-    
         .navigationDestination(isPresented: $isRegulaFullProcessing) {
             RegulaFullProcessing(reader: reader, face: face)
 //            MainView(reader: reader)
@@ -173,7 +174,7 @@ struct SettingsView: View {
                     if Prefs.shared.isSupplierAccount == false && LocalizedText.bank_account_details.localized() == setting.title {
                         
                     } else if Prefs.shared.isSupplierAccount == false && LocalizedText.subscription.localized() == setting.title {
-                    } else if viewModel.showVerification == false && LocalizedText.verify_your_identity.localized() == setting.title {
+//                    } else if viewModel.showVerification == false && LocalizedText.verify_your_identity.localized() == setting.title {
                         
                     } else {
                         self.setting(setting)
@@ -207,11 +208,13 @@ struct SettingsView: View {
                         .font(MeiFontMontserrat.medium(size: 10))
                         .foregroundColor(verificationInfo.1)
                         .lineLimit(1)
-                        .onAppear() {
-                            if verificationInfo.2 == .approved {
-                                isDisableVerifyYourIdentity = true
-                            }
-                        }
+//                        .onAppear() {
+//                            if verificationInfo.2 == .approved {
+//                                isDisableVerifyYourIdentity = true
+//                            } else {
+//                                isDisableVerifyYourIdentity = false
+//                            }
+//                        }
                 }
             }
             Spacer()
@@ -249,7 +252,7 @@ struct SettingsView: View {
         }
         .padding(.all, 15)
 //        .background(.white)
-        .background((LocalizedText.verify_your_identity.localized() == data.title && isDisableVerifyYourIdentity) ? MeiColor.highlight : MeiColor.white)
+        .background((LocalizedText.verify_your_identity.localized() == data.title && viewModel.isDisableVerifyYourIdentity) ? MeiColor.highlight : MeiColor.white)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .overlay(
             RoundedRectangle(cornerRadius: 8)
@@ -286,9 +289,6 @@ struct SettingsView: View {
         } message: {
             Text(LocalizedText.are_you_sure_you_want_to_logout_.localized())
         }
-        .alert(isPresented: $viewModel.showAlert) {
-            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
-        }
         .alert(isPresented: $verificationService.showAlert) {
             Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(verificationService.message ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
         }
@@ -320,7 +320,7 @@ struct SettingsView: View {
             break; 
         case LocalizedText.verify_your_identity.localized():
             debugPrint("-- verify your identity --")
-            if isDisableVerifyYourIdentity == false {
+            if viewModel.isDisableVerifyYourIdentity == false {
                 DispatchQueue.main.async {
                     //                self.isVeriffView = true
                     //                verificationService.veriffSession()
@@ -338,7 +338,7 @@ struct SettingsView: View {
         case LocalizedText.push_notifications.localized():
             debugPrint("-- push notifications --")
             break;
-        case LocalizedText.dispute.localized():
+        case LocalizedText.disputes.localized(): //dispute
             debugPrint("-- dispute --")
             DispatchQueue.main.async {
                 self.isActiveDisputeView = true
@@ -432,9 +432,6 @@ struct SettingsView: View {
                 Prefs.resetDefaults()
 //                // Unregister from push notifications
 //                     UIApplication.shared.unregisterForRemoteNotifications()
-                
-                
-                     
                      // Clear all notifications
                      UNUserNotificationCenter.current().removeAllDeliveredNotifications()
                      

@@ -43,7 +43,7 @@ struct DisputeView: View {
                         .frame(width: 6,height: 11)
                 }
                 .frame(width: 20,height: 20)
-                Text(LocalizedText.dispute.localized())
+                Text(LocalizedText.disputes.localized())
                     .font(MeiFontMontserrat.bold(size: 16.0))
                     .foregroundColor(MeiColor.black)
                     .lineLimit(1)
@@ -86,7 +86,7 @@ struct DisputeView: View {
         VStack(alignment:.leading,spacing:10) {
             HStack {
                 Spacer()
-                Text(dispute.dispute_status == "0" ? LocalizedText.pending.localized() :  LocalizedText.closed.localized())
+                Text(dispute.dispute_status == "0" ? LocalizedText.open.localized() :  LocalizedText.close.localized())
                     .font(MeiFontMontserrat.medium(size: 13.0))
                     .foregroundColor(dispute.dispute_status == "0" ? MeiColor.yellow : MeiColor.green)
                     .lineLimit(1)

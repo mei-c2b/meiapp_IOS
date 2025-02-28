@@ -130,15 +130,15 @@ struct SupplierAddServiceView: View {
                         HStack(content: {
                             HStack{
                                 if viewModel.placeholderItem != viewModel.image {
-                                    ZStack {
+//                                    ZStack {
                                         Image(uiImage: viewModel.image)
                                             .resizable()
                                             .scaledToFit()
                                             .aspectRatio(contentMode: .fill)
 //                                            .resizable()
 //                                            .aspectRatio(contentMode: .fit)
-                                            .frame(width: 82, height: 82)
-                                    }
+//                                            .frame(width: 82, height: 82)
+//                                    }
                                 } else {
                                     AsyncImage(url: URL(string: ServerURL.imageUrl+(viewModel.portfolioItem?.item_image ?? ""))) { phase in
                                         switch phase {
@@ -147,7 +147,7 @@ struct SupplierAddServiceView: View {
                                                 Image("placeholder_add_ supplier_service2")
                                                     .resizable()
                                                     .aspectRatio(contentMode: .fit)
-                                                    .frame(width: 82, height: 82)
+//                                                    .frame(width: 82, height: 82)
                                             }
                                         case .success(let image):
                                             image
@@ -448,7 +448,7 @@ struct SupplierAddServiceView: View {
     
     
 //    var categorySubCategoryList: some View {}
-//    
+//
 //    func categorySubCategory() -> some View {}
     
     var portfolioAddItemBottomButton: some View {

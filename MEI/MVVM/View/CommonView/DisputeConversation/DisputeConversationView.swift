@@ -106,7 +106,7 @@ struct DisputeConversationView: View {
         VStack(alignment:.leading,spacing:10) {
             HStack {
                 Spacer()
-                Text(dispute?.dispute_status == "0" ? LocalizedText.pending.localized() :  LocalizedText.closed.localized())
+                Text(dispute?.dispute_status == "0" ? LocalizedText.open.localized() :  LocalizedText.close.localized())
                     .font(MeiFontMontserrat.medium(size: 13.0))
                     .foregroundColor(dispute?.dispute_status == "0" ? MeiColor.yellow : MeiColor.green)
                     .lineLimit(1)

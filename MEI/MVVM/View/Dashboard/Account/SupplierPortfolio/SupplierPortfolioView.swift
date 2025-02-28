@@ -150,7 +150,12 @@ struct SupplierPortfolioView: View {
                         }
                     }
                     if viewModel.supplierServices.count == 0 {
-                        NoDataFoundView()
+//                        NoDataFoundView()
+                        Text(LocalizedText.please_add_the_services_or_products_you_want_to_sell.localized())
+                            .font(MeiFontMontserrat.medium(size: 14))
+                            .foregroundColor(MeiColor.black)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal,20)
                     }
                 }
             }
@@ -158,7 +163,36 @@ struct SupplierPortfolioView: View {
     
     func supplierService(_ index: Int,_ supplierService: PortfolioItem) -> some View {
         return VStack {
-            VStack(spacing: 8.0, content: {
+            VStack(spacing: 0.0, content: {
+                HStack(spacing:10) {
+                    Spacer()
+                    Button {
+                        //add edit supplier service action
+                        updateItemId = supplierService.id
+                        actionEditIconButton()
+                    } label: {
+                        Image(.iconEdit)
+                            .frame(width: 12, height: 12)
+                            .aspectRatio(contentMode: .fit)
+                    }
+                    .frame(width: 22, height: 22)
+                    .background(MeiColor.green)
+                    .cornerRadius(5)
+                    Button {
+                        //add delete supplier service action
+                        viewModel.deleteItemIndex = index
+                        viewModel.deleteItemID = supplierService.id
+                        showDeleteItemAlert = true
+                    } label: {
+                        Image(.iconX)
+                            .frame(width: 10.0, height: 10.0)
+                            .aspectRatio(contentMode: .fit)
+                    }
+                    .frame(width: 22, height: 22)
+                    .background(MeiColor.red)
+                    .cornerRadius(5)
+
+                }
                 HStack(spacing: 14.0) {
                     ZStack {
 //                        AsyncImage(url: URL(string: ServerURL.imageUrl+(supplierService.categories?.first?.category_icon ?? ""))) { phase in // before use
@@ -192,7 +226,7 @@ struct SupplierPortfolioView: View {
                         Text(supplierService.item_name ?? "")
                                .font(MeiFontMontserrat.semiBold(size: 15.0))
                                .foregroundColor(MeiColor.black)
-                               .lineLimit(1)
+                               .lineLimit(2)
                                .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(height: 1.0)
                         let tempPrice = String(format: "%.2f", (Double(supplierService.item_price ?? 0.0)))
@@ -225,46 +259,47 @@ struct SupplierPortfolioView: View {
             })
             .padding(EdgeInsets(top: 15, leading: 20, bottom: 20, trailing: 20))
             .clipShape(RoundedRectangle(cornerRadius: 15))
-            .frame(height: 133)
+//            .frame(height: 133)
+            .frame(minHeight: 133)
             .overlay(
                 RoundedRectangle(cornerRadius: 15)
                     .stroke(MeiColor.lightGray, lineWidth: 1)
                 )
-            .overlay {
-                VStack {
-                    HStack(spacing:10) {
-                        Spacer()
-                        Button {
-                            //add edit supplier service action
-                            updateItemId = supplierService.id
-                            actionEditIconButton()
-                        } label: {
-                            Image(.iconEdit)
-                                .frame(width: 12, height: 12)
-                                .aspectRatio(contentMode: .fit)
-                        }
-                        .frame(width: 22, height: 22)
-                        .background(MeiColor.green)
-                        .cornerRadius(5)
-                        Button {
-                            //add delete supplier service action
-                            viewModel.deleteItemIndex = index
-                            viewModel.deleteItemID = supplierService.id
-                            showDeleteItemAlert = true
-                        } label: {
-                            Image(.iconX)
-                                .frame(width: 10.0, height: 10.0)
-                                .aspectRatio(contentMode: .fit)
-                        }
-                        .frame(width: 22, height: 22)
-                        .background(MeiColor.red)
-                        .cornerRadius(5)
-
-                    }
-                    .padding(.all, 14.0)
-                    Spacer()
-                }
-            }
+//            .overlay {
+//                VStack {
+//                    HStack(spacing:10) {
+//                        Spacer()
+//                        Button {
+//                            //add edit supplier service action
+//                            updateItemId = supplierService.id
+//                            actionEditIconButton()
+//                        } label: {
+//                            Image(.iconEdit)
+//                                .frame(width: 12, height: 12)
+//                                .aspectRatio(contentMode: .fit)
+//                        }
+//                        .frame(width: 22, height: 22)
+//                        .background(MeiColor.green)
+//                        .cornerRadius(5)
+//                        Button {
+//                            //add delete supplier service action
+//                            viewModel.deleteItemIndex = index
+//                            viewModel.deleteItemID = supplierService.id
+//                            showDeleteItemAlert = true
+//                        } label: {
+//                            Image(.iconX)
+//                                .frame(width: 10.0, height: 10.0)
+//                                .aspectRatio(contentMode: .fit)
+//                        }
+//                        .frame(width: 22, height: 22)
+//                        .background(MeiColor.red)
+//                        .cornerRadius(5)
+//
+//                    }
+//                    .padding(.all, 14.0)
+//                    Spacer()
+//                }
+//            }
         }
     }
     

@@ -25,6 +25,7 @@ struct HomeView: View {
     @State var isLoaded: Bool = false
 //    @State var isActiveSettingsView: Bool = false
     @StateObject private var locationManager = LocationPermissionManager()
+    @EnvironmentObject var appData: AppData
     
     //MARK: View
     var body: some View {
@@ -74,7 +75,8 @@ struct HomeView: View {
                                                      ?
                                                      LocalizedText.hey.localized()
                                                      :
-                                                        LocalizedText.hey.localized() + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "" : ", " + Prefs.shared.isFirstName + " " + Prefs.shared.isLastName)
+                                                        LocalizedText.hey.localized() + (Prefs.shared.isFirstName.isEmpty ? "" : ", " + Prefs.shared.isFirstName)
+//                                                     LocalizedText.hey.localized() + ((Prefs.shared.isFirstName + Prefs.shared.isLastName).isEmpty ? "" : ", " + Prefs.shared.isFirstName + " " + Prefs.shared.isLastName)
                                                 )
                                                     .font(MeiFontMontserrat.bold(size: 22.0))
                                                     .foregroundColor(MeiColor.white)
@@ -223,6 +225,7 @@ struct HomeView: View {
                                             .foregroundColor(MeiColor.black)
                                             .font(MeiFontMontserrat.medium(size:15))
                                             .multilineTextAlignment(.center)
+                                            .padding(.horizontal,5)
                                     }
                                 }
                                 .onTapGesture(perform: {

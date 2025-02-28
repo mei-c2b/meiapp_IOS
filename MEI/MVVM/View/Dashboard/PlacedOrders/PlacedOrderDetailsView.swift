@@ -22,9 +22,6 @@ struct PlacedOrderDetailsView: View {
     @State private var showingAlertRequestOnlinePayment: Bool = false
     @State private var toolTipDeliveryInfo: Bool = false
     @State private var scrollViewProxy: ScrollViewProxy?
-//    @State private var demoOrderStatus: Int = 0
-//    @State private var demoOrderStatusString: String = ""
-//    @State private var demoOrderStatusColor: Color = MeiColor.orange
     @State var infoSize: CGSize = CGSize.zero
     @State var isReviewPosted: Bool = false
     @State var showingAlertRaiseDisputePopUpView: Bool = false
@@ -149,37 +146,10 @@ struct PlacedOrderDetailsView: View {
 //                            }.padding(.horizontal,20)
                             
                             Spacer()
-//                            VStack(spacing:20) {
-//                                if demoOrderStatus == 0 {
-//                                    placedOrderCancelOrder
-//                                } else if demoOrderStatus == 1 {
-//                                    if isRequestOnlinePayment {
-//                                        placedOrderPayOnlineOrder
-//                                    }
-//                                    placedOrderCancelOrder
-//                                } else if demoOrderStatus == 2  {
-//                                    placedOrderCompleteThisOrder
-//                                    placedOrderNotCompleted
-//                                } else if demoOrderStatus == 6 {
-//                                    if isReviewPosted {
-//                                        placedOrderReviewPosted
-//                                    } else {
-//                                        placedOrderAddReview
-//                                    }
-//                                    placedOrderRaiseDispute
-//                                } else if demoOrderStatus == 8 || demoOrderStatus == 7 {
-//                                    if isReviewPosted {
-//                                        placedOrderReviewPosted
-//                                    } else {
-//                                        placedOrderAddReview
-//                                    }
-//                                }
-//                            }.padding(.horizontal,20)
                         }
                     }
                     .onAppear{
                         self.scrollViewProxy = proxy
-//                        self.demoStatusUpdate()
                     }
                 }
                 VStack(spacing:20) {
@@ -224,10 +194,13 @@ struct PlacedOrderDetailsView: View {
                             placedOrderReviewPosted
                         } else {
                             placedOrderAddReview
+                            if viewModel.orderDetails.payment_mode.lowercased() == PaymentMode.online.rawValue.lowercased() {
+                                placedOrderRaiseDispute
+                            }
                         }
-                        if viewModel.orderDetails.payment_mode.lowercased() == PaymentMode.online.rawValue.lowercased() {
-                            placedOrderRaiseDispute
-                        }
+//                        if viewModel.orderDetails.payment_mode.lowercased() == PaymentMode.online.rawValue.lowercased() {
+//                            placedOrderRaiseDispute
+//                        }
                     } else if orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted {
                         if viewModel.orderDetails.is_review_posted {
                             placedOrderReviewPosted
@@ -238,10 +211,31 @@ struct PlacedOrderDetailsView: View {
                 }.padding(.horizontal,20)
                 .padding(.vertical,20)
             }
+            .onAppear{
+                appData.currentScreen = .PlacedOrderDetailsView
+            }
+            .onDisappear{
+                appData.currentScreen = .None
+            }
             .onReceive(NotificationCenter.default.publisher(for: Notification.Name.refreshPlacedOrderDetails)) { notification in
-                if let status = notification.object as? Bool {
-                    print("received refreshPlacedOrderDetails")
+                if let userInfo = notification.object as? [String: Any] {
+                    print("placed pushNotificationTapped")
                     
+                    guard let orderID = userInfo["order_id"] as? Int else {
+                        return
+                    }
+                    self.orderID = orderID
+                    viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in
+                        print("order supplier id before update: \(orderSupplierID)")
+                        orderSupplierID = viewModel.orderDetails.supplier_id
+                        print("order supplier id after update: \(orderSupplierID)")
+                        print("order booking id before update: \(orderBookingID)")
+                        orderBookingID = viewModel.orderDetails.id
+                        print("order booking id after update: \(orderBookingID)")
+                        print("order booking no id before update: \(orderBookingNo)")
+                        orderBookingNo = viewModel.orderDetails.order_number
+                        print("order booking no id after update: \(orderBookingNo)")
+                    }
                 }
             }
             .task {
@@ -495,7 +489,7 @@ struct PlacedOrderDetailsView: View {
                     .stroke(MeiColor.red, lineWidth: 1)
                     .frame(width: 29, height: 29)
             }
-            VStack(alignment:.leading){
+            VStack(alignment:.leading, spacing: 10){
                 Text("\(order.item_name)")
                     .font(MeiFontMontserrat.semiBold(size: 15))
                     .foregroundColor(MeiColor.black)
@@ -505,9 +499,12 @@ struct PlacedOrderDetailsView: View {
                     .foregroundColor(MeiColor.gray)
             }
             Spacer()
-            Text("\(order.currency_symbol)\(order.item_price, specifier: "%.2f")")
-                .font(MeiFontMontserrat.semiBold(size: 13))
-                .foregroundColor(MeiColor.red)
+            VStack{
+                Text("\(order.currency_symbol)\(order.item_price, specifier: "%.2f")")
+                    .font(MeiFontMontserrat.semiBold(size: 13))
+                    .foregroundColor(MeiColor.red)
+                Spacer()
+            }
         }
         .padding(.all, 14)
         .background(MeiColor.lightPink)
@@ -723,7 +720,6 @@ struct PlacedOrderDetailsView: View {
         }
     }
     
-    
     var placedOrderPriceAdjustments: some View {
         VStack(alignment:.leading,spacing:10) {
             Text(LocalizedText.price_adjustments_colon.localized())
@@ -764,17 +760,6 @@ struct PlacedOrderDetailsView: View {
                             .foregroundColor(MeiColor.gray)
                             .multilineTextAlignment(.trailing)
                     }
-//                    if demoOrderStatus == 8 {
-//                        HStack(alignment:.top,spacing:10){
-//                            Text(LocalizedText.total+":")
-//                                .font(MeiFontMontserrat.bold(size: 13))
-//                                .foregroundColor(MeiColor.gray)
-//                            Spacer()
-//                            Text("-$\(5.00, specifier: "%.2f")")
-//                                .font(MeiFontMontserrat.medium(size: 13))
-//                                .foregroundColor(MeiColor.gray)
-//                        }
-//                    }
                 }
                 .padding(.all, 18)
                 .background(MeiColor.lightPink)
@@ -786,46 +771,6 @@ struct PlacedOrderDetailsView: View {
     
     //MARK: Function
     
-//    private func demoStatusUpdate() {
-//        switch demoOrderStatus {
-//        case 0:
-//            self.demoOrderStatusString = LocalizedText.pending.localized()
-//            self.demoOrderStatusColor = MeiColor.yellow
-//        case 1:
-//            if isRequestOnlinePayment && ispayedOnlinePayment == false {
-//                self.demoOrderStatusString = LocalizedText.pending_payment.localized()
-//            } else {
-//                self.demoOrderStatusString = LocalizedText.confirmed.localized()
-//            }
-//            self.demoOrderStatusColor = MeiColor.yellow
-//        case 2:
-//            print("Supplier: completed this order")
-//        case 3:
-//            self.demoOrderStatusString = LocalizedText.rejected.localized()
-//            self.demoOrderStatusColor = MeiColor.red
-//        case 4:
-//            print("Supplier: cancel order")
-//            self.demoOrderStatusString = LocalizedText.cancelled.localized()
-//            self.demoOrderStatusColor = MeiColor.red
-//        case 5:
-//            print("Supplier: add review to customer")
-//        case 6:
-//            self.demoOrderStatusString = LocalizedText.incomplete.localized()
-//            self.demoOrderStatusColor = MeiColor.yellow
-//        case 7:
-//            self.demoOrderStatusString = LocalizedText.in_dispute.localized()
-//            self.demoOrderStatusColor = MeiColor.red
-//        case 8:
-//            self.demoOrderStatusString = LocalizedText.completed.localized()
-//            self.demoOrderStatusColor = MeiColor.green
-//        case 9:
-//            self.demoOrderStatusString = LocalizedText.cancelled.localized()
-//            self.demoOrderStatusColor = MeiColor.red
-//        default:
-//            print("demoOrderStatus not matched.")
-//        }
-//    }
-    
     var additionalDeliveryFeeAlert: some View {
         AdditionalDeliveryFeePopUpView(message:LocalizedAlertText.additional_fees_for_administrative_and_payment_gateway_services_will_be_applied_to_your_account, actionYes: {
             self.isRequestOnlinePayment = true
@@ -836,86 +781,36 @@ struct PlacedOrderDetailsView: View {
         })
     }
     
-//    var testStripePaymeny: some View {
-//        VStack {
-//                   Text("Payment Example")
-//                       .font(.largeTitle)
-//                       .padding()
-//
-//                   Button("Pay Now") {
-//                       // Step 1: Fetch client secret from your backend
-//                       fetchClientSecret()
-//                   }
-//                   .padding()
-//                   .disabled(paymentSheet != nil)
-//
-//                   if isPaymentComplete {
-//                       Text("Payment Successful!")
-//                           .foregroundColor(.green)
-//                   }
-//               }
-//               .onAppear {
-//                   // Stripe initialization
-//                   StripeAPI.defaultPublishableKey = Constant.StripePublishingKey
-//               }
-//    }
-//
     func fetchClientSecret() {
-
-        //--------- Use this if payment-intent coming from backend
         DispatchQueue.main.async {
             var configuration = PaymentSheet.Configuration()
-//            configuration.merchantDisplayName = "MEI test stripe Payment"
-            //Configure shipping details and address
-//            let address = PaymentSheet.Address(city: "San Francisco", country: "US", line1: "123 Main St", postalCode: "94105", state: "CA")
-//           let address = PaymentSheet.Address(city: "", country: "", line1: "", postalCode: "", state: "")
-//           let shippingDetails = PaymentSheet.ShippingDetails(
-//               name: "Jane Doe",
-//               address: address
-//           )
-//           configuration.shippingDetails = shippingDetails
+            let billingAddress = PaymentSheet.Address(
+                city: "",
+                country: "",
+                line1: "",
+                postalCode: "",
+                state: ""
+            )
+            let defaultBillingDetails = PaymentSheet.BillingDetails(
+                address: billingAddress,
+                email: "", name: "",
+                phone: ""
+            )
+            configuration.defaultBillingDetails = defaultBillingDetails
+            configuration.allowsDelayedPaymentMethods = true
             configuration.allowsPaymentMethodsRequiringShippingAddress = true
-//            configuration.billingDetailsCollectionConfiguration
-            self.paymentSheet = PaymentSheet(paymentIntentClientSecret: viewModel.orderDetails.payment_intent, configuration: configuration)
+            configuration.billingDetailsCollectionConfiguration.attachDefaultsToPaymentMethod = true
+            configuration.billingDetailsCollectionConfiguration.name = .always
+            configuration.billingDetailsCollectionConfiguration.address = .full
+            configuration.billingDetailsCollectionConfiguration.email = .never
+            
+            self.paymentSheet = PaymentSheet(
+                paymentIntentClientSecret: viewModel.orderDetails.payment_intent,
+                configuration: configuration
+            )
             self.presentPaymentSheet()
         }
-        //________
-
-        /* //-- other vise use this for payment-intent
-          let url = URL(string: "https://your-backend.com/create-payment-intent")!  // Replace with your backend URL
-          var request = URLRequest(url: url)
-          request.httpMethod = "POST"
-          request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-          let body: [String: Any] = ["amount": 5000]  // Example amount in cents (i.e. $50.00)
-          request.httpBody = try? JSONSerialization.data(withJSONObject: body)
-
-          let task = URLSession.shared.dataTask(with: request) { data, response, error in
-              guard let data = data, error == nil else {
-                  print("Failed to fetch client secret: \(error?.localizedDescription ?? "")")
-                  return
-              }
-
-              let decoder = JSONDecoder()
-              if let response = try? decoder.decode([String: String].self, from: data),
-                 let clientSecret = response["clientSecret"] {
-
-                  // Step 2: Initialize PaymentSheet with the fetched client secret
-                  DispatchQueue.main.async {
-                      var configuration = PaymentSheet.Configuration()
-                      configuration.merchantDisplayName = "MEI test stripe Payment"  // Customize with your company name
-                      configuration.shippingDetails = (name: "Jane Doe", address: Address(line1: "123 Main St", city: "San Francisco", state: "CA", postalCode: "94105", country: "US"))
-
-                      // Initialize PaymentSheet with clientSecret and configuration
-                      self.paymentSheet = PaymentSheet(paymentIntentClientSecret: clientSecret, configuration: configuration)
-                      self.presentPaymentSheet()
-                  }
-              } else {
-                  print("Invalid response from backend")
-              }
-          }
-          task.resume()
-        */
-      }
+    }
 
       func presentPaymentSheet() {
           // Step 3: Present PaymentSheet
@@ -959,9 +854,8 @@ struct PlacedOrderDetailsView: View {
     }
     
     func actionChatButton() {
-        fetchClientSecret()
-//        participant = ChatList(conversation_id: -1, created_at: "", last_message: nil, profile_img: "", status: "", user_id: viewModel.orderDetails.supplier_user_id, user_name: "")
-//        self.isActiveChatView = true
+        participant = ChatList(conversation_id: -1, created_at: "", last_message: nil, profile_img: "", status: "", user_id: viewModel.orderDetails.supplier_user_id, user_name: "")
+        self.isActiveChatView = true
     }
     
     func actionPayOnlineButton() {
@@ -972,8 +866,6 @@ struct PlacedOrderDetailsView: View {
     }
     
     func actionCompleteThisOrderButton() {
-//        self.demoOrderStatus = 8
-//        self.demoStatusUpdate()
         viewModel.updateOrderDetail(orderID: orderID, status: .userCompleted) { status in
             if status {
                 viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
@@ -982,8 +874,6 @@ struct PlacedOrderDetailsView: View {
     }
     
     func actionCancelOrderButton() {
-//        self.demoOrderStatus = 9
-//        self.demoStatusUpdate()
         viewModel.updateOrderDetail(orderID: orderID, status: .cancelled) { status in
             if status {
                 viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
@@ -1001,8 +891,6 @@ struct PlacedOrderDetailsView: View {
     }
     
     func actionOrderNotCompletedButton() {
-//        self.demoOrderStatus = 6
-//        self.demoStatusUpdate()
         viewModel.updateOrderDetail(orderID: orderID, status: .uncomplete) { status in
             if status {
                 viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }

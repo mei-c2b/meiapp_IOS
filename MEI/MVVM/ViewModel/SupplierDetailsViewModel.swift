@@ -107,16 +107,17 @@ class SupplierDetailsViewModel: ObservableObject {
                         Prefs.shared.isSupplierAccount = self?.supplierInfo.is_supplier ?? false
                     }
                     self?.showAlert = !(response?.statusCode == 200)
+                    compilation(response?.statusCode == 200)
                 }
-                compilation(response?.statusCode == 200)
+               
             } failure: { error in
                 // Ensure error handling is done on the main thread
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = error
                     self?.showAlert = true
+                    compilation(false)
                 }
-                compilation(false)
             }
         }
     }
@@ -154,8 +155,8 @@ class SupplierDetailsViewModel: ObservableObject {
                 DispatchQueue.main.async { [weak self] in
                     self?.errorMessage = error
                     self?.showAlert = true
+                    compilation(false)
                 }
-                compilation(false)
             }
         }
     }

@@ -16,6 +16,9 @@ class ReaderFacade: ObservableObject {
     @Published
     var isInitialized: Bool = false
     
+//    @Published
+//    var isInitializedError: String = ""
+    
     @Published
     var isProcessing: Bool = false
     
@@ -66,20 +69,34 @@ class ReaderFacade: ObservableObject {
     }
     
     func start() {
+//        let regulalicense = "demo_regula.license"//"production_regula.license"
+//        var regulalicense = "regula.license"
+//        if ServerURL.constantKey == .production {
+//            regulalicense = "production_regula.license"
+//        } else {
+//            regulalicense = "regula.license"
+//        }
+//        isInitializedError = ""
         guard
             let dataPath = Bundle.main.path(forResource: "regula.license", ofType: nil),
+//            let dataPath = Bundle.main.path(forResource: regulalicense, ofType: nil),
             let data = try? Data(contentsOf: URL(fileURLWithPath: dataPath))
         else {
+//            isInitializedError = "error: regula.license path not found!"
             return
         }
-        
         let config = DocReader.Config(license: data)
         DocReader.shared.processParams.debugSaveLogs = false
 //        DocReader.shared.processParams.debugSaveCroppedImages = true
-        DocReader.shared.processParams.timeout = 50.0
         DocReader.shared.processParams.multipageProcessing = true
+        DocReader.shared.processParams.timeout = 50.0
+        DocReader.shared.processParams.timeoutFromFirstDetect = 5
+        DocReader.shared.processParams.timeoutFromFirstDocType = 5
+        DocReader.shared.customization.tintColor = UIColor(MeiColor.red)
+//        DocReader.shared.functionality.captureMode = CaptureMode.captureVideo
+        DocReader.shared.customization.activityIndicatorColor = UIColor(MeiColor.red)
 //        DocReader.shared.processParams.doublePageSpread = true
-        DocReader.shared.customization.showHelpAnimation = true
+//        DocReader.shared.customization.showHelpAnimation = true
         DocReader.shared.customization.activityIndicatorColor = UIColor(MeiColor.red)
         DocReader.shared.functionality.showSkipNextPageButton = true
         DocReader.shared.customization.multipageButtonBackgroundColor = UIColor(MeiColor.red)
@@ -87,24 +104,30 @@ class ReaderFacade: ObservableObject {
 //        DocReader.shared.customization.resultStatusTextFont = UIFont.italicSystemFont(ofSize: 14)
         DocReader.shared.customization.resultStatusTextColor = .white
         DocReader.shared.customization.resultStatusBackgroundColor = UIColor.red
-//        DocReader.shared.customization.showNextPageAnimation = true
+        DocReader.shared.customization.showNextPageAnimation = true
 //        DocReader.shared.customization.multipageAnimationFrontImage = UIImage(named: "icon_send")
 //        DocReader.shared.customization.multipageAnimationFrontImageContentMode = UIView.ContentMode.scaleAspectFit
 //        DocReader.shared.customization.multipageAnimationBackImageContentMode = UIView.ContentMode.scaleAspectFit
-        DocReader.shared.customization.nextPageAnimationStartDelay = 5.0//1500.0
-        DocReader.shared.customization.nextPageAnimationEndDelay = 5.0//1500.0
+//        DocReader.shared.customization.nextPageAnimationStartDelay = 1500.0
+//        DocReader.shared.customization.nextPageAnimationEndDelay = 1000.0
         
   
-        
-     
-        
+//        DocReader.shared.processParams.useFaceApi = true
 
         DocReader.shared.initializeReader(config: config)
             .replaceError(with: false)
             .assign(to: &$isInitialized)
         
-        DocReader.shared.functionality.captureMode = .auto
+//        DocReader.shared.functionality.captureMode = .auto
         DocReader.shared.functionality.showCaptureButton = true
+        
+        
+        
+        // Setup the scanning settings (optional, configure as needed)
+        
+            
+//        DocReader.shared.keyWindow?.bounds
+        
     
         DocReader.shared.localizationHandler = { localizationKey in
             // This will look up localization in `CustomLocalization.strings`.
@@ -126,7 +149,7 @@ class ReaderFacade: ObservableObject {
 //            } else if localizationKey == "strDocumentTooSmall" {
 //                return LocalizedText.regula_strDocumentTooSmall.localized()
             } else if localizationKey == "strPresentNextPage" {
-                return LocalizedText.regula_strPresentNextPage.localized()   
+                return LocalizedText.regula_strPresentNextPage.localized()
             } else if localizationKey == "strPlaceDocumentInFrame" {
                 return LocalizedText.regula_strPlaceDocumentInFrame.localized()
             } else if result != localizationKey {

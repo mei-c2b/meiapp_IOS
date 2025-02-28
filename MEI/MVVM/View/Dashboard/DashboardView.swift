@@ -107,14 +107,20 @@ struct DashboardView: View {
                                 print("receivedOrder")
 //                                topViewController?.view.openNewView(destination:
 //                                ReceivedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView))
-                               
-                                topViewController?.view.openNewView(destination:
-                                                                        NavigationStack{ ReceivedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView) })
+                                if appData.currentScreen == .ReceivedOrderDetailsView {
+                                    NotificationCenter.default.post(name: Notification.Name.refreshReceivedOrderDetails, object: ["order_id": orderID])
+                                } else {
+                                    topViewController?.view.openNewView(destination:
+                                                                            NavigationStack{ ReceivedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView) })
+                                }
                             case NotificationType.placedOrder.rawValue:
                                 print("placedOrder")
 //                                topViewController?.view.openNewView(destination:  PlacedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView))
-                               
-                                topViewController?.view.openNewView(destination: NavigationStack{ PlacedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView) })
+                                if appData.currentScreen == .PlacedOrderDetailsView {
+                                    NotificationCenter.default.post(name: Notification.Name.refreshReceivedOrderDetails, object: ["order_id": orderID])
+                                } else {
+                                    topViewController?.view.openNewView(destination: NavigationStack{ PlacedOrderDetailsView(orderID: .constant(orderID), comingFrom: .DashboardView) })
+                                }
                             default:
                                 print("default: notificationType not matched!")
                             }
@@ -175,11 +181,55 @@ struct DashboardView: View {
     
 }
 
-#Preview {
-    DashboardView()
-}
+//#Preview {
+//    DashboardView()
+//}
 
 
 extension Notification.Name {
     static let languageChanged = Notification.Name("languageChanged")
 }
+
+
+struct DashboardViewTest: View {
+    
+    @State var selectedTab = 0
+
+    var body: some View {
+        ZStack {
+            GeometryReader { geometryReader in
+                TabView(selection: $selectedTab) {
+                    HomeView()
+                        .tag(0)
+                        .tabItem {
+                            VStack(alignment: .center) {
+                                Image(.iconHome)
+                                    .renderingMode(.template)
+                                Text(LocalizedText.home.localized().prefix(15))
+                                    .lineLimit(1)
+                                    .frame(alignment: .center)
+                            }
+                            .background(.orange)
+                        }
+                    PlacedOrdersView()
+                        .tag(3)
+                        .tabItem {
+                            VStack(alignment: .center) {
+                                Image(.iconPlaceOrder).renderingMode(.template)
+                                Text(LocalizedText.placed_orders.localized().prefix(15))
+                                    .lineLimit(1)
+                                    .frame(alignment: .center)
+                            }
+                            .background(.cyan)
+                        }
+                }
+            }
+            .navigationBarHidden(true)
+            
+        }
+        
+    }
+    
+    
+}
+

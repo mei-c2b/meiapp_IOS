@@ -113,7 +113,7 @@ struct CompareResultsView: View {
                             .font(.caption)
                     }
                     
-                    if  let reference = (reader.lastGraphicResultFields.first?.fieldName ?? "") == "Portrait" ? reader.lastGraphicResultFields.first?.value : nil { // "Portrait"
+                    if  let reference = (reader.lastGraphicResultFields.first?.fieldName ?? "") == "Portrait" ? reader.lastGraphicResultFields.first?.value : nil { // "Portrait" //Document image
                         HStack{
                             Text("Reference")
                                 .font(.caption)

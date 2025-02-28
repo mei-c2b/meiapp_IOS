@@ -82,6 +82,12 @@ struct LocalizedText {
     static let regula_instruction5 = "regula_instruction5"//"- Do not wear glasses, caps or any head covering"
     static let regula_instruction_all = "regula_instruction_all"
     
+    
+    static let please_add_the_services_or_products_you_want_to_sell = "Please add the services or products you want to sell"
+    static let save_key_personal_info = "SaveKeyPersonalInfo"
+    static let close = "Close"
+    static let open = "Open"
+    
     static let as_described_in_your_id_card = "(as described in your ID card)"
     static let download_complete_ = "Download Complete!"
     static let download_failed_ = "Download Failed!"
@@ -339,7 +345,7 @@ struct LocalizedText {
     static let address = "Address"
 //    static let apartmentzone = "Apartment/Zone"
     static let apartmentzone_Number = "Apartment/Zone Number"
-    static let additional_direction = "Additional Direction"
+//    static let additional_direction = "Additional Direction" // not in use
     static let additional_directions = "Additional Directions"
     static let additional_directions_colon = "Additional Directions:"
     static let city = "City"
@@ -675,6 +681,9 @@ enum ViewIdentifier: Hashable {
     case DropServiceAddressView
     case SupplierAddInformationView
     case WindowGroup
+    case PlacedOrderDetailsView
+    case ReceivedOrderDetailsView
+    case None
 }
 
 enum Regex: String {
