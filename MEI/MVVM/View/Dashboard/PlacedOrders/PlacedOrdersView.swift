@@ -24,7 +24,17 @@ struct PlacedOrdersView: View {
     //MARK: View
     var body: some View {
         if networkMonitor.isConnected {
-            mainView
+            if #available(iOS 16, *) {
+                mainView
+                    .navigationDestination(isPresented: $isActivePlacedOrderDetailsView) {
+                        PlacedOrderDetailsView(orderID: $orderID)
+                    }
+            } else {
+                NavigationLink(destination: PlacedOrderDetailsView(orderID: $orderID), isActive: $isActivePlacedOrderDetailsView){
+                    EmptyView()
+                }
+                mainView
+            }
         } else {
             NoNetworkView()
         }
@@ -39,9 +49,9 @@ struct PlacedOrdersView: View {
                     //                }
                     guestUserPlacedOrdersView
                 } else {
-                    NavigationLink(destination: PlacedOrderDetailsView(orderID: $orderID), isActive: $isActivePlacedOrderDetailsView){
-                        EmptyView()
-                    }
+//                    NavigationLink(destination: PlacedOrderDetailsView(orderID: $orderID), isActive: $isActivePlacedOrderDetailsView){
+//                        EmptyView()
+//                    }
                     topHeaderView
                         .onAppear{
                             let sortby = Prefs.shared.sortbyPlacedOrders
@@ -403,6 +413,7 @@ struct PlacedOrdersView: View {
                 .padding(.vertical, 14)
             }
             .onTapGesture {
+                print("tapped on placed order: \(order.id)")
                 orderID = order.id
                 if orderID != -1 {
                     self.isActivePlacedOrderDetailsView = true

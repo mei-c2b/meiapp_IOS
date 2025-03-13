@@ -221,13 +221,14 @@ struct DashboardView: View {
                                 .frame(width: itemWidth)
             //                    Spacer()
                             }
-                            
+                            .frame(height: 49)
                             .padding(.horizontal, 5)
                             .background(.white)
             //                .padding()
             //                .background(Color.gray.opacity(0.2))
 //                            Spacer().frame(height: 1).background(.gray)
                         }
+                        .ignoresSafeArea(.keyboard)
                         
                     }
                     .onReceive(NotificationCenter.default.publisher(for: Notification.Name.pushNotificationTapped)) { notification in

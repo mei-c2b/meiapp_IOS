@@ -29,7 +29,7 @@ THE SOFTWARE.
 © 2024 RegulaForensics. All rights reserved.
 
 
-## DocumentReaderFullRFID
+## DocumentReaderFull
 
 © 2024 RegulaForensics. All rights reserved.
 

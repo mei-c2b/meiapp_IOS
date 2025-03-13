@@ -23,7 +23,7 @@ struct APIServices {
             do {
                 if let data = response.data {
                     let createLoginResponse = try JSONDecoder().decode(CreateLoginResponse.self, from: data)
-                    usersPrefsData(firstName: createLoginResponse.data?.first_name, lastName: createLoginResponse.data?.last_name, profileImage: nil, email: nil, currencySymbol: createLoginResponse.data?.currency_symbol, documentSessionID: nil)
+                    usersPrefsData(firstName: createLoginResponse.data?.first_name, lastName: createLoginResponse.data?.last_name, profileImage: nil, email: nil, currencySymbol: createLoginResponse.data?.currency_symbol, documentSessionID: nil, addressCountry: createLoginResponse.data?.address_country)
                     success(createLoginResponse)
                 }
             } catch {
@@ -184,7 +184,7 @@ struct APIServices {
             do {
                 if let data = response.data {
                     let createUpdateUserResponse = try JSONDecoder().decode(CreateUpdateUserResponse.self, from: data)
-                    usersPrefsData(firstName: createUpdateUserResponse.data?.first_name, lastName: createUpdateUserResponse.data?.last_name, profileImage: createUpdateUserResponse.data?.profile_img, email: nil, currencySymbol: createUpdateUserResponse.data?.currency?.symbol, documentSessionID: nil)
+                    usersPrefsData(firstName: createUpdateUserResponse.data?.first_name, lastName: createUpdateUserResponse.data?.last_name, profileImage: createUpdateUserResponse.data?.profile_img, email: nil, currencySymbol: createUpdateUserResponse.data?.currency?.symbol, documentSessionID: nil, addressCountry: createUpdateUserResponse.data?.address_country)
                     success(createUpdateUserResponse)
                 }
             } catch {
@@ -208,7 +208,7 @@ struct APIServices {
                 if let data = response.data {
                     let createProfileResponse = try JSONDecoder().decode(CreateProfileResponse.self, from: data)
                     
-                    usersPrefsData(firstName: createProfileResponse.data?.first_name, lastName: createProfileResponse.data?.last_name, profileImage: createProfileResponse.data?.profile_img, email: nil, currencySymbol: createProfileResponse.data?.currency?.symbol, documentSessionID: nil)
+                    usersPrefsData(firstName: createProfileResponse.data?.first_name, lastName: createProfileResponse.data?.last_name, profileImage: createProfileResponse.data?.profile_img, email: nil, currencySymbol: createProfileResponse.data?.currency?.symbol, documentSessionID: nil, addressCountry: createProfileResponse.data?.address_country)
                     
                     success(createProfileResponse)
                 }
@@ -232,7 +232,7 @@ struct APIServices {
             do {
                 if let data = response.data {
                     let createUpdateUserResponse = try JSONDecoder().decode(CreateUpdateUserResponse.self, from: data)
-                    usersPrefsData(firstName: createUpdateUserResponse.data?.first_name, lastName: createUpdateUserResponse.data?.last_name, profileImage: createUpdateUserResponse.data?.profile_img, email: nil, currencySymbol: createUpdateUserResponse.data?.currency?.symbol, documentSessionID: nil)
+                    usersPrefsData(firstName: createUpdateUserResponse.data?.first_name, lastName: createUpdateUserResponse.data?.last_name, profileImage: createUpdateUserResponse.data?.profile_img, email: nil, currencySymbol: createUpdateUserResponse.data?.currency?.symbol, documentSessionID: nil, addressCountry: createUpdateUserResponse.data?.address_country)
                     success(createUpdateUserResponse)
                 }
             } catch {
@@ -1466,17 +1466,37 @@ struct APIServices {
             failure(FailureMessage(error))
         })
     }
+    
+    //SupplierSubscription Api
+    func verifySubscriptionTransactionID(transactionIdentifier: String, success: @escaping (_ result: CreateSubscriptionTransactionIDResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.checkUserTransactionID+"\(transactionIdentifier)", headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createSubscriptionTransactionIDResponse = try JSONDecoder().decode(CreateSubscriptionTransactionIDResponse.self, from: data)
+                    success(createSubscriptionTransactionIDResponse)
+                }
+            } catch {
+                failure(LocalizedText.something_went_wrong.localized())
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
 }
 
 extension APIServices {
     
-    private func usersPrefsData(firstName: String?, lastName: String?, profileImage: String?, email: String?, currencySymbol:String?, documentSessionID: String?) {
+    private func usersPrefsData(firstName: String?, lastName: String?, profileImage: String?, email: String?, currencySymbol:String?, documentSessionID: String?, addressCountry: String?) {
         if let firstName = firstName { Prefs.shared.isFirstName = firstName }
         if let lastName = lastName { Prefs.shared.isLastName = lastName }
         if let profileImage = profileImage { Prefs.shared.isProfileImage = profileImage }
         if let email = email { Prefs.shared.isEmail = email }
         if let currencySymbol = currencySymbol { Prefs.shared.isCurrencySymbol = currencySymbol }
         if let documentSessionID = documentSessionID { Prefs.shared.isVeriffSessionID = documentSessionID }
+        if let addressCountry = addressCountry { Prefs.shared.isAddressCountry = addressCountry }
     }
     
     private func usersPrefsData(faq: String, sharelink:String, privacylink:String, termslink:String) {

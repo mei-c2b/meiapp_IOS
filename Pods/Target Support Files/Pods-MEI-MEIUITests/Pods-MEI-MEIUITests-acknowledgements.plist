@@ -59,7 +59,7 @@ THE SOFTWARE.
 			<key>License</key>
 			<string>commercial</string>
 			<key>Title</key>
-			<string>DocumentReaderFullRFID</string>
+			<string>DocumentReaderFull</string>
 			<key>Type</key>
 			<string>PSGroupSpecifier</string>
 		</dict>

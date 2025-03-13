@@ -43,6 +43,8 @@ struct DisputeConversationView: View {
     
     @State var isloaded: Bool = false
     
+    @StateObject private var cameraManager = CameraManager()
+    
     //MARK: View
     var body: some View {
         ZStack {
@@ -54,6 +56,14 @@ struct DisputeConversationView: View {
                 if dispute?.dispute_status == "0" {
                     disputeConversationBottomView
                 }
+            }
+            
+            .alert(isPresented: $viewModel.showAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
+                     if viewModel.errorMessage == LocalizedText.go_to_settings_and_allow_the_required_permissions.localized() {
+                       cameraManager.openAppSettings()
+                     }
+                })
             }
             .task {
                 if let id = dispute?.id {
@@ -580,10 +590,28 @@ struct DisputeConversationView: View {
                     }
                     Button("Camera", role: .destructive) {
                         if Utility().isCameraAvailable() == true {
-                            self.showCamera = true
+                            cameraManager.checkCameraPermission { isGranted, permissionStatus in
+                                if permissionStatus == .notDetermined {
+                                    if isGranted {
+                                        self.showCamera = true
+                                    }
+                                } else if permissionStatus != .notDetermined && isGranted {
+                                    self.showCamera = true
+                                } else {
+                                    viewModel.errorMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+                                    self.viewModel.showAlert = true
+                                }
+                            }
+//                            cameraManager.checkCameraPermission()
+//                            if cameraManager.cameraPermissionGranted {
+//                                self.showCamera = true
+//                            } else {
+//                                viewModel.errorMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+//                                self.viewModel.showAlert = true
+//                            }
                         } else {
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                self.viewModel.errorMessage = "Camera is not available."
+                                self.viewModel.errorMessage = LocalizedText.camera_is_not_available.localized()
                                 self.viewModel.showAlert = true
                             }
                         }

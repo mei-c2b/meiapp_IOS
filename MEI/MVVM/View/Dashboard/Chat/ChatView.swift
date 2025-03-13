@@ -37,6 +37,8 @@ struct ChatView: View {
     
     @State var isloaded: Bool = false
     
+    @StateObject private var cameraManager = CameraManager()
+    
     
     //select document
     @State private var selectedFileURL: URL?
@@ -64,6 +66,13 @@ struct ChatView: View {
                 socketManager.joinRoom()
                 isloaded = true
             }
+        }
+        .alert(isPresented: $viewModel.showAlert) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
+                 if viewModel.errorMessage == LocalizedText.go_to_settings_and_allow_the_required_permissions.localized() {
+                   cameraManager.openAppSettings()
+                 }
+            })
         }
         .onChange(of: socketManager.receivedMessages, perform: { messageData in
             print("conver the message to model data")
@@ -497,26 +506,44 @@ struct ChatView: View {
                         }
                     )
                 }
-                .alert("MEI-App", isPresented: $showPhotoPickerOption) {
-                    Button("Photo Library", role: .destructive) {
+                .alert(LocalizedText.app_name.localized(), isPresented: $showPhotoPickerOption) {
+                    Button(LocalizedText.photo_library.localized(), role: .destructive) {
                         self.showPhotoLibrary = true
                     }
-                    Button("Camera", role: .destructive) {
+                    Button(LocalizedText.document.localized(), role: .destructive) {
                         if Utility().isCameraAvailable() == true {
-                            self.showCamera = true
+                            cameraManager.checkCameraPermission { isGranted, permissionStatus in
+                                if permissionStatus == .notDetermined {
+                                    if isGranted {
+                                        self.showCamera = true
+                                    }
+                                } else if permissionStatus != .notDetermined && isGranted {
+                                    self.showCamera = true
+                                } else {
+                                    viewModel.errorMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+                                    self.viewModel.showAlert = true
+                                }
+                            }
+//                            cameraManager.checkCameraPermission()
+//                            if cameraManager.cameraPermissionGranted {
+//                                self.showCamera = true
+//                            } else {
+//                                viewModel.errorMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+//                                self.viewModel.showAlert = true
+//                            }
                         } else {
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                self.viewModel.errorMessage = "Camera is not available."
+                                self.viewModel.errorMessage = LocalizedText.camera_is_not_available.localized()
                                 self.viewModel.showAlert = true
                             }
                         }
                     }
-                    Button("Document", role: .destructive) {
+                    Button(LocalizedText.document.localized(), role: .destructive) {
                         showDocumentPicker.toggle()
                     }
                     Button(LocalizedText.cancel.localized(), role: .cancel) {}
                 } message: {
-                    Text("Choose Photo By")
+                    Text(LocalizedText.choose_photo_by.localized())
                 }
                 Button(action: { actionSendMessageButton() }) {
                     Image(.iconSend)

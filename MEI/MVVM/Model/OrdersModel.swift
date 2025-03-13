@@ -187,7 +187,7 @@ struct OrderDetails: Codable {
 
 struct OrderItem: Codable {
     let id: Int
-    let supplier_item_id: Int
+    let supplier_item_id: Int?
     let item_name: String
     let item_image: String
     let item_price: Double
@@ -201,7 +201,7 @@ struct OrderItem: Codable {
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try container.decode(Int.self, forKey: .id)
-        self.supplier_item_id = try container.decode(Int.self, forKey: .supplier_item_id)
+        self.supplier_item_id = try container.decode(Int?.self, forKey: .supplier_item_id)
         self.item_name = try container.decode(String.self, forKey: .item_name)
         self.item_price = try Double(container.decode(String.self, forKey: .item_price)) ?? 0.0 //wrong value formate type issue fixed with value conversion
         self.item_unit = try container.decode(String.self, forKey: .item_unit)

@@ -64,6 +64,7 @@ struct PaymentView: View {
                         })
                     }
                     .disabled(selectedProductIdentifier == nil)
+                restoreSubscription
             }
             .task {
                 checkActiveSubscription { status in
@@ -71,7 +72,7 @@ struct PaymentView: View {
                 }
             }
             .navigationBarHidden(true)
-            if viewModel.isLoading {
+            if viewModel.isLoading || iapManager.restorePurchaseInProgress {
                 SpinnerView()
             }
             if isUpdateTransaction {
@@ -86,7 +87,7 @@ struct PaymentView: View {
     
     var paymentHeaderView: some View {
         VStack {
-            HStack(spacing: 20) {
+            HStack(spacing: 0) {
                 Button {
                     actionBackButton()
                 } label: {
@@ -102,12 +103,12 @@ struct PaymentView: View {
                     .foregroundColor(MeiColor.black)
                     .padding(.horizontal, 20)
                     .lineLimit(1)
+                    .multilineTextAlignment(.center)
                 Spacer()
                Spacer()
                     .frame(width: 20)
                 
             }
-            .frame(height: 21)
             .padding(20)
         }
     }
@@ -225,7 +226,7 @@ struct PaymentView: View {
 //                        print("Device Apple ID already have an active subscription connected with other account. use other Apple ID")
 //                    } else {
                     
-                    inAppPurchaseEndProccess(transaction: transaction)
+                    inAppPurchaseEndProccess(transaction: transaction) // dav use when purchase on procced button tapped
 //                        if let receiptData = iapManager.getReceiptData() {
 //                            print("Receipt Data: \(receiptData)")
                             
@@ -254,6 +255,96 @@ struct PaymentView: View {
                     print("iapManager.isTransactionSuccess: \(iapManager.isTransactionSuccess), isUpdateTransaction: \(isUpdateTransaction), purchaseInProgress: \(iapManager.purchaseInProgress)")
                 }
             }
+        }
+    }
+    
+    var restoreSubscription: some View {
+        
+        Button {
+            print("restore in progress")
+//            Task {
+//                await actionRestorePurchases()
+//            }
+            iapManager.restorePurchaseInProgress = true
+            iapManager.restorePurchases()
+            
+        } label: {
+            Text(LocalizedText.restore.localized())
+                .padding()
+                .font(MeiFontMontserrat.bold(size: 14))
+                .foregroundColor(MeiColor.red)
+        }
+        .onChange(of: iapManager.restorePurchaseInProgress) { newValue in
+            if newValue == false {
+                print("Restore Purchase process end.")
+                
+                let isPurchased: Bool = Prefs.shared.isSupplierAccount
+                
+                guard let restorePurchaseTransaction = iapManager.restorePurchaseTransaction else {
+                    print("Restore Purchase transaction not found")
+//                    viewModel.alertMessage = "Restore Purchase transaction not found"
+                    viewModel.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+                    viewModel.isShowAlert = true
+                    return
+                }
+                
+                switch restorePurchaseTransaction.original?.transactionState {
+                case .purchased:
+                    print("Restore Purchase transactionState purchased")
+                    restorePurchaseEndProcess(appStore: true, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                    break;
+                case .restored:
+                    print("Restore Purchase transactionState restored")
+                    restorePurchaseEndProcess(appStore: true, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                    break;
+                case .failed:
+                    print("Restore Purchase transactionState failed")
+                    restorePurchaseEndProcess(appStore: false, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                    break;
+                case .deferred:
+                    print("Restore Purchase transactionState deferred")
+                    restorePurchaseEndProcess(appStore: false, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                    break;
+                case .purchasing:
+                    print("Restore Purchase transactionState purchasing")
+                    restorePurchaseEndProcess(appStore: false, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                    break;
+                default:
+                    print("Restore Purchase transactionState default")
+                    restorePurchaseEndProcess(appStore: false, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                    break;
+                }
+            }
+        }
+
+    }
+    
+    private func restorePurchaseEndProcess(appStore isRestored: Bool, server isPurchased: Bool, restorePurchaseTransaction: SKPaymentTransaction) {
+        if isRestored == true && isPurchased == true {
+            print("restore purchase succesfully")
+            inRestorePurchaseEndProccess(transaction: restorePurchaseTransaction)
+//            viewModel.alertMessage = "restore purchase succesfully"
+        } else if isRestored == false && isPurchased == true {
+            print("restore purchase: no data found in appstore")
+            inRestorePurchaseEndProccess(transaction: restorePurchaseTransaction)
+//            viewModel.alertMessage = "restore purchase: no data found in appstore"
+        } else if isRestored == true && isPurchased == false {
+            print("restore purchase: no data found in server")
+//            viewModel.alertMessage = "restore purchase: no data found in server"
+            inRestorePurchaseEndProccess(transaction: restorePurchaseTransaction)
+        } else {
+            print("restore purchase denied not any purchase found.")
+//            viewModel.alertMessage = "restore purchase denied not any purchase found."
+            viewModel.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+            viewModel.isShowAlert = true
+        }
+    }
+    
+    private func actionRestorePurchases() async {
+        do {
+            try await AppStore.sync()
+        } catch {
+            print(error)
         }
     }
     
@@ -323,7 +414,9 @@ struct PaymentView: View {
             .frame(height: 50)
             .background(LinearGradient.buttonGradient)
             .clipShape(RoundedRectangle(cornerRadius: 7.0))
-            .padding(20.0)
+//            .padding(20.0)
+            .padding(.horizontal, 20.0)
+            .padding(.top, 20.0)
     }
     
     
@@ -714,7 +807,7 @@ extension PaymentView {
             } else {
                 debugPrint("in app purchase failed empty product id")
                 isUpdateTransaction = false
-                viewModel.alertMessage = "Product ID not found!"
+                viewModel.alertMessage = LocalizedText.product_id_not_found.localized()//"Product ID not found!"
                 viewModel.isShowAlert = true
             }
 //            return
@@ -742,11 +835,53 @@ extension PaymentView {
         debugPrint("in app purchase end")
         isUpdateTransaction = false
         guard let receiptData = getReceiptData() else {
-            viewModel.alertMessage = "failed to fetch transaction receipt"
+            viewModel.alertMessage = LocalizedText.failed_to_fetch_transaction_receipt.localized()//"failed to fetch transaction receipt"
             viewModel.isShowAlert = true
             return
         }
         viewModel.addSubscription(transaction, receiptDatabase64EncodedString: receiptData)
+    }
+    
+    private func inRestorePurchaseEndProccess(transaction: SKPaymentTransaction) {
+        debugPrint("in app purchase end")
+        isUpdateTransaction = false
+        guard let receiptData = getReceiptData() else {
+//            viewModel.alertMessage = "failed to fetch transaction receipt"
+            viewModel.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+            viewModel.isShowAlert = true
+            return
+        }
+        viewModel.addSubscription(transaction, receiptDatabase64EncodedString: receiptData)
+        
+        guard let transactionIdentifier = transaction.original?.transactionIdentifier as? String else {
+//            viewModel.alertMessage = "failed to fetch transactionIdentifier"
+            viewModel.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+            viewModel.isShowAlert = true
+            return
+        }
+        
+        viewModel.appleReciptVerify(receiptData: receiptData) { status in
+            print("")
+            if status {
+                viewModel.verifyTransactionID(transactionIdentifier: transactionIdentifier) { status in
+                    print("transactionIdentifier matched with this user \(status)")
+                    if status {
+                        viewModel.addSubscription(transaction, receiptDatabase64EncodedString: receiptData)
+                    } else {
+        //                viewModel.alertMessage = "transactionIdentifier matched with other user: \(!status)"
+                        viewModel.alertMessage = LocalizedText.transaction_record_no_matched_with_current_user.localized()
+                        viewModel.isShowAlert = true
+                    }
+                }
+            } else {
+//                        viewModel.alertMessage = "transactionIdentifier purchase status: false"
+                viewModel.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+                viewModel.isShowAlert = true
+            }
+        }
+        
+        
+        
     }
     
 //    private func isActiveSubscription(receiptData: String, completion: @escaping (Bool) -> Void) {

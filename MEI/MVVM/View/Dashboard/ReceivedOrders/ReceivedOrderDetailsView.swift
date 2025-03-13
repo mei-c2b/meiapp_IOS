@@ -240,6 +240,7 @@ struct ReceivedOrderDetailsView: View {
                 }
             }
             .task {
+                print("received orderID: \(orderID)")
                 viewModel.fetchReceivedOrderDetail(orderID: orderID) { status in
                     print("order customer id before update: \(orderCustomerID)")
                     orderCustomerID = viewModel.orderDetails.user_id
@@ -446,9 +447,12 @@ struct ReceivedOrderDetailsView: View {
     
     var receivedOrderSummary: some View {
         VStack(alignment:.leading,spacing:10) {
-            Text(LocalizedText.order_summary_.localized())
-                .font(MeiFontMontserrat.semiBold(size: 15))
-                .foregroundColor(MeiColor.black)
+            HStack(spacing:0.0){
+                Text(LocalizedText.order_summary_.localized())
+                    .font(MeiFontMontserrat.semiBold(size: 15))
+                    .foregroundColor(MeiColor.black)
+                Spacer()
+            }
             VStack(spacing:1){
                 ForEach(Array(viewModel.orderDetails.booking_items.enumerated()), id: \.offset) { index, order in
                     self.order(index, order)
@@ -717,31 +721,38 @@ struct ReceivedOrderDetailsView: View {
     
     var receivedOrderRequestOnlinePayment: some View {
         VStack {
-            HStack(alignment: .top, spacing:10) {
+            VStack(alignment: .leading, spacing:10) {
                 if viewModel.orderDetails.bank_details_verified == BankDetailsVerifiedStatus.verified.rawValue {
-                    VStack(alignment:.leading,spacing:10){
+                    HStack(alignment:.top,spacing:10){
                         Text(LocalizedText.request_online_payment.localized())
                             .font(MeiFontMontserrat.medium(size: 13))
                             .foregroundColor(MeiColor.black)
-                        Text(BankDetailsVerifiedStatus.verified.textMessage)
-                            .font(MeiFontMontserrat.medium(size: 13))
-                            .foregroundColor(MeiColor.green)
-                    }
-                    Spacer()
-                    Button(action: {
-                        if isRequestOnlinePayment {
-                            self.isRequestOnlinePayment = false
-                            self.showingAlertRequestOnlinePayment = false
-                        } else {
-                            self.showingAlertRequestOnlinePayment.toggle()
+
+                        
+                        Spacer()
+                        Button(action: {
+    //                        if isRequestOnlinePayment {
+    //                            self.isRequestOnlinePayment = false
+    //                            self.showingAlertRequestOnlinePayment = false
+    //                        } else {
+    //                            self.showingAlertRequestOnlinePayment.toggle()
+    //                        }
+                        }) {
+                            Image(self.isRequestOnlinePayment ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 15,height: 15)
                         }
-                    }) {
-                        Image(self.isRequestOnlinePayment ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 15,height: 15)
                     }
+//                        Text(BankDetailsVerifiedStatus.verified.textMessage)
+//                            .font(MeiFontMontserrat.medium(size: 13))
+//                            .foregroundColor(MeiColor.green)
+                    Text(LocalizedText.online_payment_not_available_for_this_subscription_and_or_region.localized())
+                        .font(MeiFontMontserrat.medium(size: 13))
+                        .foregroundColor(MeiColor.red)
+
                 } else {
-                    Text(BankDetailsVerifiedStatus.unverified.textMessage)
+//                    Text(BankDetailsVerifiedStatus.unverified.textMessage)
+                    Text(LocalizedText.online_payment_not_available_for_this_subscription_and_or_region.localized())
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.red)
                     Spacer()

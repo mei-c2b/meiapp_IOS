@@ -87,4 +87,8 @@ struct ReceiptValidationResponse: Codable {
     }
 }
 
+struct TransactionIDResponse : Codable {
+    let is_supplier_transaction: Bool
+}
+
 

@@ -48,8 +48,6 @@ class LoginViewModel: ObservableObject {
         return (attributedString2 + attributedString + attributedString3)
     }
     
-   
-    
     func callLoginApi(compilation: @escaping (_ status: Bool) -> Void) {
         Task {
             isLoading = true
@@ -72,6 +70,9 @@ class LoginViewModel: ObservableObject {
                             Prefs.shared.isSendPushNotification = data.send_push_notification ?? false
                             Prefs.shared.isCurrencySymbol = data.currency_symbol ?? ""
                             Prefs.shared.isFCMToken = AppData.shared.fcmToken
+                            Prefs.shared.isFCMToken = AppData.shared.fcmToken
+                            Prefs.shared.isAddressCountry = data.address_country ?? ""
+                            if let profileImage = data.profile_img { Prefs.shared.isProfileImage = profileImage }
                         }
                     }
                 }
@@ -109,8 +110,8 @@ class LoginViewModel: ObservableObject {
         param["device_type"] = request.device_type ?? ""
         param["language_id"] = "\(request.language_id ?? 0)"
         param["ip_address"] = request.ip_address ?? ""
-
         return param
     }
+    
 }
 

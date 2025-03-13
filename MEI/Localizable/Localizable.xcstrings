@@ -473,7 +473,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accepté"
+            "value" : "Acceptée"
           }
         },
         "it" : {
@@ -2022,6 +2022,7 @@
       }
     },
     "Approved" : {
+      "comment" : "Aprovados",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2039,7 +2040,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Approuvé"
+            "value" : "Approuvée"
           }
         },
         "it" : {
@@ -2051,7 +2052,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aprovados"
+            "value" : "Aprovado"
           }
         }
       }
@@ -3146,6 +3147,41 @@
         }
       }
     },
+    "Camera is not available." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera ist nicht verfügbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara no está disponible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'appareil photo n'est pas disponible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fotocamera non è disponibile."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A câmera não está disponível."
+          }
+        }
+      }
+    },
     "Cancel" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3252,7 +3288,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Annulé"
+            "value" : "Annulée"
           }
         },
         "it" : {
@@ -3498,12 +3534,13 @@
       }
     },
     "Chats" : {
+      "comment" : "Konversationen",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konversationen"
+            "value" : "Chats"
           }
         },
         "en" : {
@@ -3515,7 +3552,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conversaciones"
+            "value" : "Chats"
           }
         },
         "fr" : {
@@ -4032,7 +4069,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Achevé - Fermé"
+            "value" : "Achevée - Fermée"
           }
         },
         "it" : {
@@ -4167,6 +4204,7 @@
       }
     },
     "Completed" : {
+      "comment" : "Complété",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4184,7 +4222,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Complété"
+            "value" : "Achevée"
           }
         },
         "it" : {
@@ -4219,7 +4257,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confirmé"
+            "value" : "Confirmée"
           }
         },
         "it" : {
@@ -6975,6 +7013,47 @@
         }
       }
     },
+    "Failed to fetch transaction receipt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Transaktionsbeleg konnte nicht abgerufen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to fetch transaction receipt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo obtener el recibo de la transacción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la récupération du reçu de transaction"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile recuperare la ricevuta della transazione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha ao obter o recibo da transação"
+          }
+        }
+      }
+    },
     "FAQs" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8547,7 +8626,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incomplet"
+            "value" : "Incomplète"
           }
         },
         "it" : {
@@ -8582,7 +8661,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incomplet - Fermé"
+            "value" : "Incomplète - Fermée"
           }
         },
         "it" : {
@@ -10877,6 +10956,47 @@
         }
       }
     },
+    "Online payment not available for this subscription and/or region" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online-Zahlung für dieses Abonnement und/oder diese Region nicht verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online payment not available for this subscription and/or region"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pago en línea no disponible para esta suscripción y/o región"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paiement en ligne non disponible pour cet abonnement et/ou cette région"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagamento online non disponibile per questo abbonamento e/o regione"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagamento online não disponível para esta assinatura e/ou região"
+          }
+        }
+      }
+    },
     "Open" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11821,6 +11941,47 @@
         }
       }
     },
+    "Payment transaction failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zahlungstransaktion fehlgeschlagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payment transaction failed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La transacción de pago falló"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La transaction de paiement a échoué"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transazione di pagamento non riuscita"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A transação de pagamento falhou"
+          }
+        }
+      }
+    },
     "Payment Type" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11944,6 +12105,47 @@
         }
       }
     },
+    "Payments are not allowed on this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zahlungen sind auf diesem Gerät nicht zulässig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payments are not allowed on this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se permiten pagos en este dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les paiements ne sont pas autorisés sur cet appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su questo dispositivo non sono consentiti pagamenti."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagamentos não são permitidos neste dispositivo."
+          }
+        }
+      }
+    },
     "Pending" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12009,7 +12211,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paiement En Attente"
+            "value" : "Paiement en attente"
           }
         },
         "it" : {
@@ -12068,12 +12270,13 @@
       }
     },
     "Personal Info" : {
+      "comment" : "Persönliche Infos",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Persönliche Infos"
+            "value" : "Persönliche Daten"
           }
         },
         "en" : {
@@ -14438,6 +14641,47 @@
         }
       }
     },
+    "Product ID not found!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produkt-ID nicht gefunden!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product ID not found!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡ID del producto no encontrado!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID du produit non trouvé !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID prodotto non trovato!"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID do produto não encontrado!"
+          }
+        }
+      }
+    },
     "Provider Name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14551,6 +14795,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puxe para atualizar"
+          }
+        }
+      }
+    },
+    "Purchase canceled by the user." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kauf vom Benutzer storniert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase canceled by the user."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra cancelada por la usuaria."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achat annulé par l'utilisateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acquisto annullato dall'utente."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra cancelada pelo usuário."
           }
         }
       }
@@ -15214,7 +15499,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rejeté"
+            "value" : "Rejetée"
           }
         },
         "it" : {
@@ -17880,6 +18165,7 @@
       }
     },
     "Supplier - Completed" : {
+      "comment" : "Fournisseur - Terminé",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -17897,7 +18183,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fournisseur - Terminé"
+            "value" : "Fournisseur - Terminée"
           }
         },
         "it" : {
@@ -18419,6 +18705,47 @@
         }
       }
     },
+    "The product is no longer available." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Produkt ist nicht mehr verfügbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The product is no longer available."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El producto ya no está disponible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le produit n'est plus disponible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il prodotto non è più disponibile."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O produto não está mais disponível."
+          }
+        }
+      }
+    },
     "The selected date and time must be in the future." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18583,6 +18910,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Total:"
+          }
+        }
+      }
+    },
+    "Transaction record no matched with current user" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Transaktionsdatensatz stimmt nicht mit dem aktuellen Benutzer überein"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transaction record no matched with current user"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El registro de transacción no coincide con el usuario actual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'enregistrement de la transaction ne correspond pas à l'utilisateur actuel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il record della transazione non corrisponde all'utente corrente"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O registro da transação não corresponde ao usuário atual"
           }
         }
       }
@@ -18770,6 +19138,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digite sua mensagem aqui…"
+          }
+        }
+      }
+    },
+    "Unable to fetch the records. Please contact the admin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transaktionsdatensätze konnten nicht abgerufen werden. Bitte kontaktieren Sie den Administrator."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to fetch the records. Please contact the admin"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pueden obtener los registros de transacciones. Contacte al administrador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de récupérer les enregistrements de transaction. Veuillez contacter l'administrateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile recuperare i record delle transazioni. Si prega di contattare l'amministratore."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível buscar os registros de transação. Entre em contato com o administrador"
           }
         }
       }
@@ -19189,6 +19598,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usuário e documento não correspondem"
+          }
+        }
+      }
+    },
+    "User does not have permission to access the store." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Zugriff auf Cloud-Service-Informationen wurde verweigert. Bitte überprüfen Sie Ihre Einstellungen, um den Zugriff zuzulassen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "User does not have permission to access the store."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ha denegado el acceso a la información del servicio en la nube. Revisa tu configuración para permitir el acceso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accès aux informations du service cloud a été refusé. Veuillez vérifier vos paramètres pour autoriser l'accès."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accesso alle informazioni del servizio cloud è stato negato. Controlla le tue impostazioni per consentire l'accesso."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso às informações do serviço de nuvem foi negado. Verifique suas configurações para permitir o acesso."
           }
         }
       }

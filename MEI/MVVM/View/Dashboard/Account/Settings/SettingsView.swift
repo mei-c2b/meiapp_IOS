@@ -8,6 +8,7 @@
 import SwiftUI
 import StoreKit
 import UserNotifications
+import Foundation
 
 struct SettingsView: View {
     
@@ -32,10 +33,13 @@ struct SettingsView: View {
 //    @State private var isActiveLoginView: Bool = false
 //    @State private var isVeriffView: Bool = false
     @State private var urlString: String = ""
-//    @State private var isActivePaymentView: Bool = false
+    @State private var isActivePaymentView: Bool = false
     
     private let face = FaceFacadee()
     private let reader = ReaderFacade()
+    @StateObject private var iapManager = IAPManager()
+    @StateObject var payment = PaymentViewModel()
+//    @StateObject private var signInManager = SignInWithAppleManager()
    
     //MARK: View
     
@@ -43,9 +47,9 @@ struct SettingsView: View {
 //        NavigationLink(destination: VeriffView(), isActive: $isVeriffView) {
 //            EmptyView()
 //        }
-//        NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
-//            EmptyView()
-//        }
+        NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
+            EmptyView()
+        }
         NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
             EmptyView()
         }
@@ -86,12 +90,15 @@ struct SettingsView: View {
                 viewModel.fetchSettings()
             }
             .navigationBarHidden(true)
-            if viewModel.isLoading || verificationService.isLoading {
+            if viewModel.isLoading || verificationService.isLoading || iapManager.restorePurchaseInProgress || payment.isLoading {
                 SpinnerView()
             }
         }
         .alert(isPresented: $viewModel.showAlert) {
-            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+        }
+        .alert(isPresented: $payment.isShowAlert) {
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(payment.alertMessage), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
         }
         .task {
 //            if Prefs.shared.isSupplierAccount {
@@ -174,8 +181,70 @@ struct SettingsView: View {
                     if Prefs.shared.isSupplierAccount == false && LocalizedText.bank_account_details.localized() == setting.title {
                         
                     } else if Prefs.shared.isSupplierAccount == false && LocalizedText.subscription.localized() == setting.title {
-//                    } else if viewModel.showVerification == false && LocalizedText.verify_your_identity.localized() == setting.title {
-                        
+                        //                    } else if viewModel.showVerification == false && LocalizedText.verify_your_identity.localized() == setting.title {
+                    } else if LocalizedText.restore.localized() == setting.title {
+                        if Prefs.shared.isSupplierAccount == false {
+                            self.setting(setting)
+                                .onChange(of: iapManager.restorePurchaseInProgress) { newValue in
+                                    if newValue == false {
+                                        print("Restore Purchase process end.")
+                                        
+                                        let isPurchased: Bool = Prefs.shared.isSupplierAccount
+                                        
+                                        guard let restorePurchaseTransaction = iapManager.restorePurchaseTransaction else {
+                                            print("Restore Purchase transaction not found")
+                                            //                                        payment.alertMessage = "No purchase found"
+                                            payment.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+                                            payment.isShowAlert = true
+                                            return
+                                        }
+                                        
+                                        switch restorePurchaseTransaction.original?.transactionState {
+                                        case .purchased:
+                                            print("Restore Purchase transactionState purchased")
+                                            restorePurchaseEndProcess(appStore: true, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                                            break;
+                                        case .restored:
+                                            print("Restore Purchase transactionState restored")
+                                            restorePurchaseEndProcess(appStore: true, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                                            break;
+                                        case .failed:
+                                            print("Restore Purchase transactionState failed")
+                                            restorePurchaseEndProcess(appStore: false, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                                            break;
+                                        case .deferred:
+                                            print("Restore Purchase transactionState deferred")
+                                            restorePurchaseEndProcess(appStore: false, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                                            break;
+                                        case .purchasing:
+                                            print("Restore Purchase transactionState purchasing")
+                                            restorePurchaseEndProcess(appStore: false, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                                            break;
+                                        default:
+                                            print("Restore Purchase transactionState default")
+                                            restorePurchaseEndProcess(appStore: false, server: isPurchased, restorePurchaseTransaction: restorePurchaseTransaction)
+                                            break;
+                                        }
+                                    }
+                                }
+                            //                            .onChange(of: signInManager.isAuthenticated) { newValue in
+                            //                                if newValue == true {
+                            //                                    iapManager.restorePurchaseInProgress = true
+                            //                                    iapManager.restorePurchases()
+                            //                                }
+                            //                            }
+                            //                            .onChange(of: signInManager.isAuthenticatError) { newValue in
+                            //                                if let errMsg = newValue {
+                            //                                    payment.alertMessage = errMsg
+                            //                                    payment.isShowAlert = true
+                            //                                } else {
+                            //                                    payment.alertMessage = "failed to fetch account"
+                            //                                    payment.isShowAlert = true
+                            //                                }
+                            //                            }
+                        } else {
+                            EmptyView()
+                        }
                     } else {
                         self.setting(setting)
                     }
@@ -371,6 +440,16 @@ struct SettingsView: View {
                 self.isActiveOpenLinkView = true
             }
             break;  
+        case LocalizedText.restore.localized():
+            debugPrint("-- restore subscription --")
+//            self.isActivePaymentView = true
+//            if signInManager.isAuthenticated {
+                self.iapManager.restorePurchaseInProgress = true
+                self.iapManager.restorePurchases()
+//            } else {
+//                signInManager.startSignInWithAppleFlow()
+//            }
+            break;
         case LocalizedText.subscription.localized():
             debugPrint("-- subscription --")
 //            let url = URL(string: "https://apps.apple.com/account/subscriptions")
@@ -471,6 +550,89 @@ struct SettingsView: View {
             print("Receipt exists: \(receiptURL)")
         } else {
             // If the receipt doesn't exist, request it
+        }
+    }
+    
+    //Restore Purchase
+    private func getReceiptData() -> String? {
+        guard let receiptURL = Bundle.main.appStoreReceiptURL else {
+            print("Receipt URL is nil, no receipt found.")
+            return nil
+        }
+
+        do {
+            let receiptData = try Data(contentsOf: receiptURL)
+            return receiptData.base64EncodedString(options: [])
+        } catch {
+            print("Failed to load receipt data: \(error.localizedDescription)")
+            return nil
+        }
+    }
+    
+    private func inAppPurchaseEndProccess(transaction: SKPaymentTransaction) {
+        debugPrint("in app purchase end")
+        guard let receiptData = getReceiptData() else {
+//            payment.alertMessage = "Failed to fetch transaction receipt"
+            payment.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+            payment.isShowAlert = true
+            return
+        }
+        
+        guard let transactionIdentifier = transaction.original?.transactionIdentifier as? String else {
+//            payment.alertMessage = "Failed to fetch transactionIdentifier"
+            payment.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+            payment.isShowAlert = true
+            return
+        }
+        
+        payment.appleReciptVerify(receiptData: receiptData) { status in
+            print("")
+            if status {
+                payment.verifyTransactionID(transactionIdentifier: transactionIdentifier) { status in //2000000872299387
+                    print("transactionIdentifier matched with this user \(status)")
+                    if status {
+                        payment.addSubscription(transaction, receiptDatabase64EncodedString: receiptData)
+                    } else {
+        //                payment.alertMessage = "transactionIdentifier matched with other user: \(!status)"
+                        payment.alertMessage = LocalizedText.transaction_record_no_matched_with_current_user.localized()
+                        payment.isShowAlert = true
+                    }
+                }
+            } else {
+//                        payment.alertMessage = "transactionIdentifier purchase status: false"
+                payment.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+                payment.isShowAlert = true
+            }
+        }
+        
+    }
+    
+    private func restorePurchaseEndProcess(appStore isRestored: Bool, server isPurchased: Bool, restorePurchaseTransaction: SKPaymentTransaction) {
+        if isRestored == true && isPurchased == true {
+            print("restore purchase succesfully")
+//            payment.alertMessage = "restore purchase succesfully"
+            inAppPurchaseEndProccess(transaction: restorePurchaseTransaction)
+        } else if isRestored == false && isPurchased == true {
+            print("restore purchase: no data found in appstore")
+//            payment.alertMessage = "restore purchase: no data found in appstore"
+            inAppPurchaseEndProccess(transaction: restorePurchaseTransaction)
+        } else if isRestored == true && isPurchased == false {
+            print("restore purchase: no data found in server")
+//            payment.alertMessage = "restore purchase: no data found in server"
+            inAppPurchaseEndProccess(transaction: restorePurchaseTransaction)
+        } else {
+            print("restore purchase denied not any purchase found.")
+//            payment.alertMessage = "restore purchase denied not any purchase found."
+            payment.alertMessage = LocalizedText.unable_to_fetch_the_record_Please_contac_the_admin.localized()
+            payment.isShowAlert = true
+        }
+    }
+    
+    private func actionRestorePurchases() async {
+        do {
+            try await AppStore.sync()
+        } catch {
+            print(error)
         }
     }
     

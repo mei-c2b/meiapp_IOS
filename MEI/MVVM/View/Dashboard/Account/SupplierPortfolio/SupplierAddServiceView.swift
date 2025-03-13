@@ -45,6 +45,8 @@ struct SupplierAddServiceView: View {
     @State private var showPhotoLibrary = false
     @State private var showCamera = false
     
+    @StateObject private var cameraManager = CameraManager()
+    
     var body: some View {
         ZStack {
             VStack{
@@ -62,6 +64,8 @@ struct SupplierAddServiceView: View {
                         } else {
                             dismiss()
                         }
+                    } else if viewModel.alertMessage == LocalizedText.go_to_settings_and_allow_the_required_permissions.localized() {
+                        cameraManager.openAppSettings()
                     }
                 })
             }
@@ -199,10 +203,30 @@ struct SupplierAddServiceView: View {
                                 }
                                 Button(LocalizedText.camera.localized(), role: .destructive) {
                                     if Utility().isCameraAvailable() == true {
-                                        self.showCamera = true
+                                      
+                                        
+                                        cameraManager.checkCameraPermission { isGranted, permissionStatus in
+                                            if permissionStatus == .notDetermined {
+                                                if isGranted {
+                                                    self.showCamera = true
+                                                }
+                                            } else if permissionStatus != .notDetermined && isGranted {
+                                                self.showCamera = true
+                                            } else {
+                                                viewModel.alertMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+                                                self.showingAlert = true
+                                            }
+                                        }
+//                                        cameraManager.checkCameraPermission()
+//                                        if cameraManager.cameraPermissionGranted {
+//                                            self.showCamera = true
+//                                        } else {
+//                                            viewModel.alertMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+//                                            self.showingAlert = true
+//                                        }
                                     } else {
                                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                            self.viewModel.alertMessage = "Camera is not available."
+                                            self.viewModel.alertMessage = LocalizedText.camera_is_not_available.localized()
                                             self.showingAlert = true
                                         }
                                     }

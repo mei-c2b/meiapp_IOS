@@ -491,7 +491,8 @@ struct AccountView: View {
                             .background(MeiColor.red)
                             .cornerRadius(5)
                             Text((isCustomerAccount ? LocalizedText.become_a_supplier.localized() : LocalizedText.business_info.localized()).underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
-                                .lineLimit(1)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.leading)
                         }
                     }
                     Spacer()
@@ -513,7 +514,8 @@ struct AccountView: View {
                             .background(MeiColor.red)
                             .cornerRadius(5)
                             Text(LocalizedText.personal_info.localized().underline(font: MeiFontMontserrat.medium(size: 12.0), underlineStyle: .single, color: MeiColor.black))
-                                .lineLimit(1)
+                                .lineLimit(2)
+                                .multilineTextAlignment(.leading)
                         }
                     }
                 }
@@ -886,6 +888,7 @@ struct AccountView: View {
     }
     
     func actionShareButton() {
+        print("profile image:\(ServerURL.imageUrl+Prefs.shared.isProfileImage)")
         debugPrint("account: action share")
 //        isActiveChooseServiceView = true
 //        isActiveSupplierDetailsView = true

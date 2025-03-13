@@ -2,7 +2,7 @@ ${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-framew
 ${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework
 ${BUILT_PRODUCTS_DIR}/TOCropViewController/TOCropViewController.framework
 ${PODS_XCFRAMEWORKS_BUILD_DIR}/DocumentReader/DocumentReader.framework/DocumentReader
-${PODS_XCFRAMEWORKS_BUILD_DIR}/DocumentReaderFullRFID/DocumentReaderCore.framework/DocumentReaderCore
+${PODS_XCFRAMEWORKS_BUILD_DIR}/DocumentReaderFull/DocumentReaderCore.framework/DocumentReaderCore
 ${PODS_XCFRAMEWORKS_BUILD_DIR}/FaceCoreBasic/Liveness.framework/Liveness
 ${PODS_XCFRAMEWORKS_BUILD_DIR}/FaceSDK/FaceSDK.framework/FaceSDK
 ${PODS_XCFRAMEWORKS_BUILD_DIR}/RegulaCommon/RegulaCommon.framework/RegulaCommon

@@ -7,15 +7,16 @@
 
 import SwiftUI
 import SwiftUITooltip
-import Stripe
+//import Stripe
 import StripePaymentSheet
+
 
 struct PlacedOrderDetailsView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appRootManager: AppRootManager
     @StateObject private var viewModel = PlacedOrderDetailsViewModel()
     @State private var isRequestOnlinePayment: Bool = false
-    @State private var ispayedOnlinePayment: Bool = false
+//    @State private var ispayedOnlinePayment: Bool = false
     @State private var isActiveChatView: Bool = false
     @State private var isActiveRaiseDisputeView: Bool = false
     @State private var isActiveRatingView: Bool = false
@@ -25,7 +26,7 @@ struct PlacedOrderDetailsView: View {
     @State var infoSize: CGSize = CGSize.zero
     @State var isReviewPosted: Bool = false
     @State var showingAlertRaiseDisputePopUpView: Bool = false
-    @State var isShowDemo: Bool = true
+//    @State var isShowDemo: Bool = true
     @Binding var orderID: Int
     
     //Stripe property
@@ -49,56 +50,94 @@ struct PlacedOrderDetailsView: View {
     
     var body: some View {
         ZStack {
-            VStack(spacing:0) {
-                // user_id or participate_id use for place order detail open chat = supplier_user_id
+            if #available(iOS 16, *) {
+                mainView
+                    .navigationDestination(isPresented: $isActiveChatView) {
+                        ChatView(participant: $participant)
+                    }
+                    .navigationDestination(isPresented: $isActiveRaiseDisputeView) {
+                        RaiseDisputeView(bookingID: $orderBookingID, orderBookingNo: $orderBookingNo)
+                    }
+                    .navigationDestination(isPresented: $isActiveRatingView) {
+                        RatingView(isSupplier: false, orderID: $orderID, reviewAdded: $isReviewPosted)
+                    }
+                    .navigationDestination(isPresented: $isActiveSupplierReviewView) {
+                        ReviewsView(isCustomerReviews: false, supplierID: $orderSupplierID)
+                    }
+            } else {
                 NavigationLink(destination: ChatView(participant: $participant), isActive: $isActiveChatView) {
                     EmptyView()
                 }
                 NavigationLink(destination: RaiseDisputeView(bookingID: $orderBookingID, orderBookingNo: $orderBookingNo)
-//                               (onSubmit: {
-//                    viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
-//                })
                                , isActive: $isActiveRaiseDisputeView) {
                     EmptyView()
                 }
                 NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, reviewAdded: $isReviewPosted), isActive: $isActiveRatingView) {
-//                NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, onAddReview: { isReview in
-//                    if isReview == true {
-//                        self.isReviewPosted = true
-////                        self.demoStatusUpdate()
-//                    }
-//                }), isActive: $isActiveRatingView) {
                     EmptyView()
                 }
-                if orderSupplierID != -1 {
-                    NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: $orderSupplierID), isActive: $isActiveSupplierReviewView){
-                        EmptyView()
-                    }
+                NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: $orderSupplierID), isActive: $isActiveSupplierReviewView){
+                    EmptyView()
                 }
-                
-                placedOrderHeader
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        VStack(spacing:20) {
-                            @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
-                            placedOrderAmount
-                            placedOrderPersonalDetails
-                            placedOrderDetails
-                            placedOrderSummary
-                            if viewModel.orderDetails.payment_mode != PaymentMode.offline.text || orderStatus == .cancelled {
-                                placedOrderPriceAdjustments
-                            } else
-                            if orderStatus != .pending {
-                                placedOrderPriceAdjustments
-                            }
-                            VStack(spacing:0.0) {
-                                placedOrderDelivery
-                                placedOrderPaymentMode
-                            }
-                            placedOrderAdditionalInformation
-                            if orderStatus == .confirmed || orderStatus == .supplierCompleted {
-                                onlinePaymentStatusInfo
-                            }
+                mainView
+            }
+           
+            if viewModel.isLoading {
+                SpinnerView()
+            }
+        }
+    }
+    
+    private var mainView: some View {
+        VStack(spacing:0) {
+//            // user_id or participate_id use for place order detail open chat = supplier_user_id
+//            NavigationLink(destination: ChatView(participant: $participant), isActive: $isActiveChatView) {
+//                EmptyView()
+//            }
+//            NavigationLink(destination: RaiseDisputeView(bookingID: $orderBookingID, orderBookingNo: $orderBookingNo)
+////                               (onSubmit: {
+////                    viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+////                })
+//                           , isActive: $isActiveRaiseDisputeView) {
+//                EmptyView()
+//            }
+//            NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, reviewAdded: $isReviewPosted), isActive: $isActiveRatingView) {
+////                NavigationLink(destination: RatingView(isSupplier: false, orderID: $orderID, onAddReview: { isReview in
+////                    if isReview == true {
+////                        self.isReviewPosted = true
+//////                        self.demoStatusUpdate()
+////                    }
+////                }), isActive: $isActiveRatingView) {
+//                EmptyView()
+//            }
+//            if orderSupplierID != -1 {
+//                NavigationLink(destination: ReviewsView(isCustomerReviews: false, supplierID: $orderSupplierID), isActive: $isActiveSupplierReviewView){
+//                    EmptyView()
+//                }
+//            }
+            
+            placedOrderHeader
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing:20) {
+                        @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
+                        placedOrderAmount
+                        placedOrderPersonalDetails
+                        placedOrderDetails
+                        placedOrderSummary
+                        if viewModel.orderDetails.payment_mode != PaymentMode.offline.text || orderStatus == .cancelled {
+                            placedOrderPriceAdjustments
+                        } else
+                        if orderStatus != .pending {
+                            placedOrderPriceAdjustments
+                        }
+                        VStack(spacing:0.0) {
+                            placedOrderDelivery
+                            placedOrderPaymentMode
+                        }
+                        placedOrderAdditionalInformation
+                        if orderStatus == .confirmed || orderStatus == .supplierCompleted {
+                            onlinePaymentStatusInfo
+                        }
 //                            VStack(spacing:20) {
 //                                if orderStatus == .pending {
 //                                    placedOrderCancelOrder
@@ -144,101 +183,87 @@ struct PlacedOrderDetailsView: View {
 //                                    }
 //                                }
 //                            }.padding(.horizontal,20)
-                            
-                            Spacer()
-                        }
-                    }
-                    .onAppear{
-                        self.scrollViewProxy = proxy
+                        
+                        Spacer()
                     }
                 }
-                VStack(spacing:20) {
-                    @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
-                    if orderStatus == .pending && viewModel.orderDetails.is_cancel_active {
+                .onAppear{
+                    self.scrollViewProxy = proxy
+                }
+            }
+            VStack(spacing:20) {
+                @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
+                if orderStatus == .pending && viewModel.orderDetails.is_cancel_active {
+                    placedOrderCancelOrder
+                } else if orderStatus == .cancelled {
+                    if viewModel.orderDetails.is_customer_review_posted {
+                        placedOrderReviewPosted
+                    } else {
+                        placedOrderAddReview
+                    }
+                } else if orderStatus == .accpeted && viewModel.orderDetails.is_cancel_active {
+                    placedOrderCancelOrder
+                } else if orderStatus == .supplierCompleted {
+                    placedOrderCompleteThisOrder
+                    placedOrderNotCompleted
+                } else if orderStatus == .userCompleted {
+                    if viewModel.orderDetails.is_customer_review_posted {
+                        placedOrderReviewPosted
+                    } else {
+                        placedOrderAddReview
+                    }
+                } else if orderStatus == .rejected {
+                    
+                } else if orderStatus == .paymentPending {
+                    placedOrderPayOnlineOrder
+                    if viewModel.orderDetails.is_cancel_active {
                         placedOrderCancelOrder
-                    } else if orderStatus == .cancelled {
-                        if viewModel.orderDetails.is_customer_review_posted {
-                            placedOrderReviewPosted
-                        } else {
-                            placedOrderAddReview
+                    }
+                } else if orderStatus == .complete  {
+                    
+                } else if orderStatus == .confirmed {
+                    placedOrderCancelOrder
+                } else if orderStatus == .confirmed || orderStatus == .accpeted || orderStatus == .supplierCompleted {
+                    placedOrderCompleteThisOrder
+                    placedOrderNotCompleted
+                } else if orderStatus == .dispute {
+                    
+                } else if orderStatus == .uncomplete {
+                    if viewModel.orderDetails.is_review_posted {
+                        placedOrderReviewPosted
+                    } else {
+                        placedOrderAddReview
+                        if viewModel.orderDetails.payment_mode.lowercased() == PaymentMode.online.rawValue.lowercased() {
+                            placedOrderRaiseDispute
                         }
-                    } else if orderStatus == .accpeted && viewModel.orderDetails.is_cancel_active {
-                        placedOrderCancelOrder
-                    } else if orderStatus == .supplierCompleted {
-                        placedOrderCompleteThisOrder
-                        placedOrderNotCompleted
-                    } else if orderStatus == .userCompleted {
-                        if viewModel.orderDetails.is_customer_review_posted {
-                            placedOrderReviewPosted
-                        } else {
-                            placedOrderAddReview
-                        }
-                    } else if orderStatus == .rejected {
-                        
-                    } else if orderStatus == .paymentPending {
-                        placedOrderPayOnlineOrder
-                        if viewModel.orderDetails.is_cancel_active {
-                            placedOrderCancelOrder
-                        }
-                    } else if orderStatus == .complete  {
-                        
-                    } else if orderStatus == .confirmed {
-                        placedOrderCancelOrder
-                    } else if orderStatus == .confirmed || orderStatus == .accpeted || orderStatus == .supplierCompleted {
-                        placedOrderCompleteThisOrder
-                        placedOrderNotCompleted
-                    } else if orderStatus == .dispute {
-                        
-                    } else if orderStatus == .uncomplete {
-                        if viewModel.orderDetails.is_review_posted {
-                            placedOrderReviewPosted
-                        } else {
-                            placedOrderAddReview
-                            if viewModel.orderDetails.payment_mode.lowercased() == PaymentMode.online.rawValue.lowercased() {
-                                placedOrderRaiseDispute
-                            }
-                        }
+                    }
 //                        if viewModel.orderDetails.payment_mode.lowercased() == PaymentMode.online.rawValue.lowercased() {
 //                            placedOrderRaiseDispute
 //                        }
-                    } else if orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted {
-                        if viewModel.orderDetails.is_review_posted {
-                            placedOrderReviewPosted
-                        } else {
-                            placedOrderAddReview
-                        }
-                    }
-                }.padding(.horizontal,20)
-                .padding(.vertical,20)
-            }
-            .onAppear{
-                appData.currentScreen = .PlacedOrderDetailsView
-            }
-            .onDisappear{
-                appData.currentScreen = .None
-            }
-            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.refreshPlacedOrderDetails)) { notification in
-                if let userInfo = notification.object as? [String: Any] {
-                    print("placed pushNotificationTapped")
-                    
-                    guard let orderID = userInfo["order_id"] as? Int else {
-                        return
-                    }
-                    self.orderID = orderID
-                    viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in
-                        print("order supplier id before update: \(orderSupplierID)")
-                        orderSupplierID = viewModel.orderDetails.supplier_id
-                        print("order supplier id after update: \(orderSupplierID)")
-                        print("order booking id before update: \(orderBookingID)")
-                        orderBookingID = viewModel.orderDetails.id
-                        print("order booking id after update: \(orderBookingID)")
-                        print("order booking no id before update: \(orderBookingNo)")
-                        orderBookingNo = viewModel.orderDetails.order_number
-                        print("order booking no id after update: \(orderBookingNo)")
+                } else if orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted {
+                    if viewModel.orderDetails.is_review_posted {
+                        placedOrderReviewPosted
+                    } else {
+                        placedOrderAddReview
                     }
                 }
-            }
-            .task {
+            }.padding(.horizontal,20)
+            .padding(.vertical,20)
+        }
+        .onAppear{
+            appData.currentScreen = .PlacedOrderDetailsView
+        }
+        .onDisappear{
+            appData.currentScreen = .None
+        }
+        .onReceive(NotificationCenter.default.publisher(for: Notification.Name.refreshPlacedOrderDetails)) { notification in
+            if let userInfo = notification.object as? [String: Any] {
+                print("placed pushNotificationTapped")
+                
+                guard let orderID = userInfo["order_id"] as? Int else {
+                    return
+                }
+                self.orderID = orderID
                 viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in
                     print("order supplier id before update: \(orderSupplierID)")
                     orderSupplierID = viewModel.orderDetails.supplier_id
@@ -251,31 +276,41 @@ struct PlacedOrderDetailsView: View {
                     print("order booking no id after update: \(orderBookingNo)")
                 }
             }
-            .navigationBarHidden(true)
-            .overlay {
-                if isActiveOnlinePaymentPopUpView == true {
-                    OnlinePaymentPopUpView {
-                        isActiveOnlinePaymentPopUpView = false
-                        fetchClientSecret()
-                    } actionNo: {
-                        isActiveOnlinePaymentPopUpView = false
-                    }
-                }
-                if showingAlertRequestOnlinePayment == true {
-                    additionalDeliveryFeeAlert
-                }
-                
-                if showingAlertRaiseDisputePopUpView {
-                    RaiseDisputePopUpView(actionYes: {
-                        self.showingAlertRaiseDisputePopUpView = false
-                        self.isActiveRaiseDisputeView = true
-                    }, actionNo: {
-                        self.showingAlertRaiseDisputePopUpView = false
-                    })
+        }
+        .task {
+            viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in
+                print("order supplier id before update: \(orderSupplierID)")
+                orderSupplierID = viewModel.orderDetails.supplier_id
+                print("order supplier id after update: \(orderSupplierID)")
+                print("order booking id before update: \(orderBookingID)")
+                orderBookingID = viewModel.orderDetails.id
+                print("order booking id after update: \(orderBookingID)")
+                print("order booking no id before update: \(orderBookingNo)")
+                orderBookingNo = viewModel.orderDetails.order_number
+                print("order booking no id after update: \(orderBookingNo)")
+            }
+        }
+        .navigationBarHidden(true)
+        .overlay {
+            if isActiveOnlinePaymentPopUpView == true {
+                OnlinePaymentPopUpView {
+                    isActiveOnlinePaymentPopUpView = false
+                    fetchClientSecret()
+                } actionNo: {
+                    isActiveOnlinePaymentPopUpView = false
                 }
             }
-            if viewModel.isLoading {
-                SpinnerView()
+            if showingAlertRequestOnlinePayment == true {
+                additionalDeliveryFeeAlert
+            }
+            
+            if showingAlertRaiseDisputePopUpView {
+                RaiseDisputePopUpView(actionYes: {
+                    self.showingAlertRaiseDisputePopUpView = false
+                    self.isActiveRaiseDisputeView = true
+                }, actionNo: {
+                    self.showingAlertRaiseDisputePopUpView = false
+                })
             }
         }
     }
@@ -782,7 +817,6 @@ struct PlacedOrderDetailsView: View {
     }
     
     func fetchClientSecret() {
-        DispatchQueue.main.async {
             var configuration = PaymentSheet.Configuration()
             let billingAddress = PaymentSheet.Address(
                 city: "",
@@ -809,32 +843,79 @@ struct PlacedOrderDetailsView: View {
                 configuration: configuration
             )
             self.presentPaymentSheet()
-        }
     }
 
       func presentPaymentSheet() {
           // Step 3: Present PaymentSheet
-          paymentSheet?.present(from: UIApplication.shared.windows.first!.rootViewController!) { paymentResult in
-              switch paymentResult {
-              case .completed:
-                  // Payment succeeded
-                  self.isPaymentComplete = true
-                  print("Payment complete")
-                  viewModel.updateOrderDetail(orderID: orderID, status: .confirmed) { status in
-                      if status {
-                          alertCompleteOnlinePayment = true
-//                          viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+          if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+             let rootViewController = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController {
+//              paymentSheet?.present(from: UIApplication.shared.windows.first!.rootViewController!) { paymentResult in
+//              paymentSheet?.present(from: UIApplication.shared.rootViewController!) { paymentResult in
+              paymentSheet?.present(from: rootViewController) { paymentResult in
+                  DispatchQueue.main.async {
+                      switch paymentResult {
+                      case .completed:
+                          // Payment succeeded
+                          self.isPaymentComplete = true
+                          print("Payment complete")
+                          viewModel.updateOrderDetail(orderID: orderID, status: .confirmed) { status in
+                              if status {
+                                  alertCompleteOnlinePayment = true
+                                  //                          viewModel.fetchPlaceOrderDetail(orderID: orderID) { status in }
+                              }
+                          }
+                      case .failed(let error):
+                          // Payment failed
+                          print("Payment failed: \(error.localizedDescription)")
+                      case .canceled:
+                          // Payment canceled
+                          print("Payment canceled")
                       }
+                      UIApplication.shared.windows.first?.isUserInteractionEnabled = true
                   }
-              case .failed(let error):
-                  // Payment failed
-                  print("Payment failed: \(error.localizedDescription)")
-              case .canceled:
-                  // Payment canceled
-                  print("Payment canceled")
               }
           }
       }
+    
+//    func presentPaymentSheetnew() {
+//        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+//              let window = scene.windows.first else { return }
+//        // Get the top-most presented ViewController
+//        var topController = window.rootViewController
+//        while let presentedViewController = topController?.presentedViewController {
+//            topController = presentedViewController
+//        }
+//        // Create a hosting controller
+//        let hostingController = UIHostingController(rootView: EmptyView())
+//        hostingController.view.backgroundColor = .clear
+//        // Present PaymentSheet from Hosting Controller
+//        hostingController.modalPresentationStyle = .overCurrentContext
+//        topController?.present(hostingController, animated: false) {
+//            self.paymentSheet?.present(from: hostingController) { paymentResult in
+//                DispatchQueue.main.async {
+//                    switch paymentResult {
+//                    case .completed:
+//                        self.isPaymentComplete = true
+//                        print("Payment complete")
+//                        viewModel.updateOrderDetail(orderID: orderID, status: .confirmed) { status in
+//                            if status {
+//                                alertCompleteOnlinePayment = true
+//                            }
+//                        }
+//                    case .failed(let error):
+//                        print("Payment failed: \(error.localizedDescription)")
+//                    case .canceled:
+//                        print("Payment canceled")
+//                    }
+//                    // :white_tick: Properly dismiss and restore Safe Area
+//                    hostingController.dismiss(animated: false) {
+////                        self.restoreSafeArea()
+//                    }
+//                }
+//            }
+//        }
+//    }
+ 
     
     //MARK: Action
     
@@ -853,15 +934,13 @@ struct PlacedOrderDetailsView: View {
         }
     }
     
+    
     func actionChatButton() {
         participant = ChatList(conversation_id: -1, created_at: "", last_message: nil, profile_img: "", status: "", user_id: viewModel.orderDetails.supplier_user_id, user_name: "")
         self.isActiveChatView = true
     }
     
     func actionPayOnlineButton() {
-//        self.ispayedOnlinePayment = true
-//        self.demoStatusUpdate()
-//        self.isShowDemo = true
         alertOnlinePayment = true
     }
     
@@ -906,4 +985,3 @@ struct PlacedOrderDetailsView: View {
 #Preview {
     PlacedOrderDetailsView(orderID: .constant(-1))
 }
-

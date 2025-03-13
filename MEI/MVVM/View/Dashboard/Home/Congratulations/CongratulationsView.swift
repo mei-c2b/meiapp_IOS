@@ -36,6 +36,8 @@ struct CongratulationsView: View {
             Text("\(LocalizedText.your_order.localized()) \(orderNumber) \(LocalizedText.has_been_placed.localized())")
                 .font(MeiFontMontserrat.medium(size: 17))
                 .foregroundColor(MeiColor.gray)
+                .padding(.horizontal,30)
+                .multilineTextAlignment(.center)
 //            Text(doctstr)
 //            Button(action: {
 //                doctstr = documentTypeResponse() ?? ""

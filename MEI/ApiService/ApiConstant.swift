@@ -5,6 +5,7 @@
 //  Created by Visions  IOS on 19/09/24.
 //
 
+
 import SwiftUI
 //import Stripe
 
@@ -61,9 +62,9 @@ enum AppURL: String {
         case .development:
             "https://ws-dev.meiapp.app"
         case .staging:
-            "wss://ws-stg.meiapp.app"
+            "https://ws-stg.meiapp.app" //wss:
         case .production:
-            "wss://ws-api.meiapp.app"
+            "https://ws.meiapp.app" //wss: 
         }
     }
     
@@ -172,6 +173,7 @@ struct ServerURL {
     static let updateSupplierStripe = baseUrl+"update_supplier_stripe"
     static let documentSession = baseUrl+"document-session"
     static let userUpdateApprovalStatus = baseUrl+"user/update-approval-status"
+    static let checkUserTransactionID = baseUrl+"check-user-transaction?transaction_id="
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -732,4 +734,10 @@ struct CreateUserUpdateApprovalStatusResponse: Codable {
   var status: Bool
   var statusCode: Int
   var message: String
+}
+struct CreateSubscriptionTransactionIDResponse: Codable {
+    var data : TransactionIDResponse
+    var message : String?
+    var status : Bool?
+    var statusCode : Int?
 }

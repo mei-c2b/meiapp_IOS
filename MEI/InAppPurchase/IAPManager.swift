@@ -4,6 +4,8 @@ import StoreKit
 class IAPManager: NSObject, ObservableObject {
     @Published var products: [SKProduct] = []
     @Published var purchaseInProgress: Bool = false
+    @Published var restorePurchaseInProgress: Bool = false
+    @Published var restorePurchaseTransaction: SKPaymentTransaction?
 
     private var productRequest: SKProductsRequest?
     
@@ -15,11 +17,15 @@ class IAPManager: NSObject, ObservableObject {
     private let userID = Prefs.shared.isUserID
     
     override init() {
-           super.init()
-           SKPaymentQueue.default().add(self) // Add transaction observer
-           fetchProducts()
-           refreshReceipt()
-       }
+        super.init()
+        SKPaymentQueue.default().add(self) // Add transaction observer
+        fetchProducts()
+        refreshReceipt()
+    }
+    
+    deinit { // Remove observer
+            SKPaymentQueue.default().remove(self)
+    }
     
     func refreshReceipt() {
         let request = SKReceiptRefreshRequest()
@@ -53,9 +59,6 @@ class IAPManager: NSObject, ObservableObject {
         SKPaymentQueue.default().restoreCompletedTransactions()
     }
     
-    deinit {
-           SKPaymentQueue.default().remove(self) // Remove observer
-       }
 }
 
 // Extend IAPManager to conform to SKProductsRequestDelegate and SKPaymentTransactionObserver
@@ -127,6 +130,24 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
     func paymentQueueRestoreCompletedTransactionsFinished(_ queue: SKPaymentQueue) {
         // Restore purchases if needed
         print("paymentQueueRestoreCompletedTransactionsFinished")
+        
+      let transactionResults =  queue.transactions
+    
+        if transactionResults.count > 1 && transactionResults.first?.original?.transactionDate != nil && transactionResults.last?.original?.transactionDate != nil {
+            let firstTransaction = transactionResults.first!
+            let lastTransaction = transactionResults.last!
+            if firstTransaction.original!.transactionDate! > lastTransaction.original!.transactionDate! {
+                restorePurchaseTransaction = firstTransaction
+                restorePurchaseInProgress = false
+            } else {
+                restorePurchaseTransaction = lastTransaction
+                restorePurchaseInProgress = false
+            }
+        } else {
+            restorePurchaseTransaction = transactionResults.first
+            restorePurchaseInProgress = false
+        }
+        
     }
 
     // Handle restore errors
@@ -139,6 +160,7 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
         // Return true if you want to allow the store payment, false if you want to reject it
         // For example, if you are using Apple Pay or another external payment method.
         // You can add custom logic here to check the payment method or product
+        print("shouldAddStorePayment: func paymentQueue ")
         return true
     }
     
@@ -196,23 +218,28 @@ extension IAPManager {
             switch error.code {
             case .paymentCancelled:
                 // User canceled the payment
-                failedWithError = "Purchase canceled by the user."
+                failedWithError = LocalizedText.purchase_canceled_by_the_user.localized()//"Purchase canceled by the user."
                 print("Purchase canceled by the user.")
            case .paymentInvalid:
-                failedWithError = "The payment was invalid. : \(error.localizedDescription)"
+//                failedWithError = "The payment was invalid. : \(error.localizedDescription)"
+                failedWithError = "\(LocalizedText.the_payment_was_invalid.localized())"
                print("The payment was invalid. : \(error.localizedDescription)")
            case .paymentNotAllowed:
-                failedWithError = "Payments are not allowed on this device. : \(error.localizedDescription)"
+//                failedWithError = "Payments are not allowed on this device. : \(error.localizedDescription)"
+                failedWithError = "\(LocalizedText.payments_are_not_allowed_on_this_device.localized())"
                print("Payments are not allowed on this device. : \(error.localizedDescription)")
            case .storeProductNotAvailable:
-                failedWithError = "The product is no longer available. : \(error.localizedDescription)"
+//                failedWithError = "The product is no longer available. : \(error.localizedDescription)"
+                failedWithError = "\(LocalizedText.the_product_is_no_longer_available.localized())"
                print("The product is no longer available. : \(error.localizedDescription)")
            case .cloudServicePermissionDenied:
-                failedWithError = "User does not have permission to access the store. : \(error.localizedDescription)"
+//                failedWithError = "User does not have permission to access the store. : \(error.localizedDescription)"
+                failedWithError = "\(LocalizedText.user_does_not_have_permission_to_access_the_store.localized())"
                print("User does not have permission to access the store. : \(error.localizedDescription)")
            default:
                 // Other errors
-                failedWithError = "Transaction failed with error: \(error.localizedDescription)"
+//                failedWithError = "Transaction failed with error: \(error.localizedDescription)"
+                failedWithError = "\(error.localizedDescription)"
                print("Transaction failed with error: \(error.localizedDescription)")
            }
         }

@@ -19,6 +19,8 @@ struct LoginModel: Codable {
     var currency_symbol: String?
     var currency: CurrencyModel?
     var document_session_id: String?
+    var profile_img: String?
+    var address_country: String?
 }
 
 struct CurrencyModel: Codable {

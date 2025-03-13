@@ -19,20 +19,10 @@
 		<string>googlechromes</string>
 		<string>comgooglemaps</string>
 	</array>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>wss://ws-dev.meiapp.app</key>
-			<array/>
-		</dict>
-	</dict>
 	<key>NSDocumentFolderUsageDescription</key>
-	<string>We need access to your documents for file picking.</string>
+	<string>App requires access to your documents to facilitate uploading and downloading, allowing you to easily manage and transfer your files within the app.</string>
 	<key>NSDocumentsUsageDescription</key>
-	<string>This app requires access to your documents for reading and writing files.</string>
+	<string>App requires access to your documents usage to facilitate uploading and downloading, allowing you to easily manage and transfer your files within the app.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Montserrat-SemiBold.ttf</string>

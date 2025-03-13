@@ -44,6 +44,7 @@ struct SupplierAddInformationView: View {
     @State private var isActiveHereAddressAutoCompleteView: Bool = false
     @State private var isLoaded: Bool = false
     @State private var isPersonalInfoFlowDismiss: Bool = false
+    @StateObject private var cameraManager = CameraManager()
 
     //MARK: View
     var body: some View {
@@ -206,10 +207,28 @@ struct SupplierAddInformationView: View {
                                 }
                                 Button(LocalizedText.camera.localized(), role: .destructive) {
                                     if Utility().isCameraAvailable() == true {
-                                        self.showCamera = true
+                                        cameraManager.checkCameraPermission { isGranted, permissionStatus in
+                                            if permissionStatus == .notDetermined {
+                                                if isGranted {
+                                                    self.showCamera = true
+                                                }
+                                            } else if permissionStatus != .notDetermined && isGranted {
+                                                self.showCamera = true
+                                            } else {
+                                                viewModel.alertMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+                                                self.showingAlert = true
+                                            }
+                                        }
+//                                        cameraManager.checkCameraPermission()
+//                                        if cameraManager.cameraPermissionGranted {
+//                                            self.showCamera = true
+//                                        } else {
+//                                            viewModel.alertMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+//                                            self.showingAlert = true
+//                                        }
                                     } else {
                                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                            self.viewModel.alertMessage = "Camera is not available."
+                                            self.viewModel.alertMessage = LocalizedText.camera_is_not_available.localized()
                                             self.showingAlert = true
                                         }
                                     }
@@ -553,7 +572,11 @@ struct SupplierAddInformationView: View {
         .background(LinearGradient.buttonGradient)
         .clipShape(RoundedRectangle(cornerRadius: 7.0))
         .alert(isPresented: $showingAlert) {
-            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
+                 if viewModel.alertMessage == LocalizedText.go_to_settings_and_allow_the_required_permissions.localized() {
+                   cameraManager.openAppSettings()
+                 }
+            })
         }
         .padding(20.0)
     }

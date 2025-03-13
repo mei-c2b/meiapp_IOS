@@ -34,8 +34,11 @@ class ServiceSupplierFilterViewModel: ObservableObject {
     
     func fetchOrganizations(countryName: String, compilation: @escaping (_ status: Bool)  -> Void) {
         self.isLoading = true
+        
+        let newCountryName = countryName == "" ? Prefs.shared.isAddressCountry : countryName
+        
         Task {
-            APIServices.shared.callOrganizationsApi(country_name: countryName) { response in
+            APIServices.shared.callOrganizationsApi(country_name: newCountryName) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message

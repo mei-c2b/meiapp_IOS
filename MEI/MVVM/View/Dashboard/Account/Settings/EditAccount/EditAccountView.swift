@@ -7,6 +7,7 @@
 
 import SwiftUI
 //import GooglePlaces
+import AVFoundation
 
 struct EditAccountView: View {
     
@@ -45,6 +46,7 @@ struct EditAccountView: View {
     @State private var isActiveHereAddressAutoCompleteView:Bool = false
     
     @State private var isLoaded: Bool = false
+    @StateObject private var cameraManager = CameraManager()
     
     
     //MARK: View
@@ -73,6 +75,8 @@ struct EditAccountView: View {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
                     if isDismiss {
                         actionBackButton()
+                    } else if viewModel.alertMessage == LocalizedText.go_to_settings_and_allow_the_required_permissions.localized() {
+                        cameraManager.openAppSettings()
                     }
                 })
             }
@@ -180,10 +184,29 @@ struct EditAccountView: View {
                                 }
                                 Button(LocalizedText.camera.localized(), role: .destructive) {
                                     if Utility().isCameraAvailable() == true {
-                                        self.showCamera = true
+                                        cameraManager.checkCameraPermission { isGranted, permissionStatus in
+                                            if permissionStatus == .notDetermined {
+                                                if isGranted {
+                                                    self.showCamera = true
+                                                }
+                                            } else if permissionStatus != .notDetermined && isGranted {
+                                                self.showCamera = true
+                                            } else {
+                                                viewModel.alertMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+                                                self.showingAlert = true
+                                            }
+                                        }
+//                                        cameraManager.checkCameraPermission()
+//                                        if cameraManager.cameraPermissionGranted {
+//                                                self.showCamera = true
+//                                            } else {
+//                                                self.viewModel.alertMessage = LocalizedText.go_to_settings_and_allow_the_required_permissions.localized()
+//                                                self.showingAlert = true
+//                                            }
+                                      
                                     } else {
                                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                            self.viewModel.alertMessage = "Camera is not available."
+                                            self.viewModel.alertMessage = LocalizedText.camera_is_not_available.localized()
                                             self.showingAlert = true
                                         }
                                     }
@@ -222,7 +245,7 @@ struct EditAccountView: View {
             }
         }
         
-    }
+    }    
     
     private var editAccountNextBottomButton: some View {
             Button {
@@ -385,6 +408,7 @@ struct EditAccountView: View {
                     Text(place.title)
                         .font(MeiFontMontserrat.medium(size: 13.0))
                         .onAppear{
+                            print("place.address.countryName\(place.address.countryName)")
                             viewModel.city = place.address.city
                             viewModel.latitude = place.position.lat
                             viewModel.longitude = place.position.lng

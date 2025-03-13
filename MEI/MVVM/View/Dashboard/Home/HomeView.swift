@@ -31,28 +31,33 @@ struct HomeView: View {
     var body: some View {
         VStack {
             if networkMonitor.isConnected {
-                if #available(iOS 16.0, *) {
-                    mainView
-                        .navigationDestination(isPresented: $isActiveServiceSupplierView) {
-                            ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
+                ZStack{
+                    if #available(iOS 16.0, *) {
+                        mainView
+                            .navigationDestination(isPresented: $isActiveServiceSupplierView) {
+                                ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
+                            }
+                            .navigationDestination(isPresented: $isActiveChoosebyCategoryView) {
+                                ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword)
+                            }
+                        //                        .navigationDestination(isPresented: $isActiveSettingsView) {
+                        //                            SettingsView()
+                        //                        }
+                    } else {
+                        NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
+                            EmptyView()
                         }
-                        .navigationDestination(isPresented: $isActiveChoosebyCategoryView) {
-                            ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword)
+                        NavigationLink(destination: ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword), isActive: $isActiveChoosebyCategoryView) {
+                            EmptyView()
                         }
-//                        .navigationDestination(isPresented: $isActiveSettingsView) {
-//                            SettingsView()
-//                        }
-                } else {
-                    NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
-                        EmptyView()
+                        //                    NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
+                        //                        EmptyView()
+                        //                    }
+                        mainView
                     }
-                    NavigationLink(destination: ChoosebyCategoryView(categories: $selectedCategories, searchKeyword: $searchKeyword), isActive: $isActiveChoosebyCategoryView) {
-                        EmptyView()
+                    if viewModel.isLoading {
+                        SpinnerView()
                     }
-//                    NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
-//                        EmptyView()
-//                    }
-                    mainView
                 }
             } else {
                 NoNetworkView()

@@ -43,6 +43,7 @@ class Prefs
     private let faqs = "faqs"
     private let fcmToken = "fcmToken"
     private let veriffSessionID = "veriffSessionID"
+    private let addressCountry = "address_country"
 //    private let isfromTerminatedState = "isfromTerminatedState"
 //    private let shareProfileSupplierID = "shareProfileSupplierID"
 //    private let openByURL = "openByURL"
@@ -405,6 +406,16 @@ class Prefs
         }
         get {
             return defaults.string(forKey: veriffSessionID) ?? ""
+        }
+    }
+    
+    var isAddressCountry: String {
+        set {
+            defaults.setValue(newValue, forKey: addressCountry)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.string(forKey: addressCountry) ?? ""
         }
     }
     

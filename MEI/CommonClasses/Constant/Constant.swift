@@ -16,13 +16,13 @@ struct Constant {
     static let supplierListMinRange: Double = 1.0
     static let supplierListMaxRange: Double = 10.0
     
-    static let HereApiKey = "dcNwwD8eirIXzAYZNWCEHV08DgBhOYfUZsBzktI0XTM" //NewKey
+    static let HereApiKey = "dcNwwD8eirIXzAYZNWCEHV08DgBhOYfUZsBzktI0XTM" //NewKey for production
     static let appSpecificSharedSecret = "5a63536d1a9048ea8b6c599a346b27a8"
     
     
 //    static let StripeSecretKey = "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
 //    static let StripePublishingKey = "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
-//    static let HereApiKey = "PwQRhHJyPjxWkau2GUJwjSo4gsOJrboepqLUW-ZTU04" //old Key
+//    static let HereApiKey = "PwQRhHJyPjxWkau2GUJwjSo4gsOJrboepqLUW-ZTU04" //old Key for testing
   
     static let VeriffApiKey = "3b639207-84a3-4069-ba7b-275bb16d646a" //Test
 //    static let VeriffApiKey = "783d95c9-345b-4e9a-86bb-605e98a02bed" //Live
@@ -34,6 +34,20 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    //restore subscription
+    static let product_id_not_found = "Product ID not found!"
+    static let purchase_canceled_by_the_user = "Purchase canceled by the user."
+    static let the_payment_was_invalid = "Payment transaction failed"
+    static let payments_are_not_allowed_on_this_device = "Payments are not allowed on this device."
+    static let the_product_is_no_longer_available = "The product is no longer available."
+    static let user_does_not_have_permission_to_access_the_store = "User does not have permission to access the store."
+//    static let transaction_failed_with_error = "Transaction failed with error:"
+    static let failed_to_fetch_transaction_receipt = "Failed to fetch transaction receipt"
+//    static let unable_to_fetch_the_transaction_record = "Unable to fetch the transaction record"
+    static let transaction_record_no_matched_with_current_user = "Transaction record no matched with current user"
+    static let unable_to_fetch_the_record_Please_contac_the_admin = "Unable to fetch the records. Please contact the admin"
+    
+    
     //Regula SDK
     static let regula_start_verification = "Start Verification"
     static let regula_try_again = "Try Again"
@@ -87,7 +101,7 @@ struct LocalizedText {
     static let save_key_personal_info = "SaveKeyPersonalInfo"
     static let close = "Close"
     static let open = "Open"
-    
+   
     static let as_described_in_your_id_card = "(as described in your ID card)"
     static let download_complete_ = "Download Complete!"
     static let download_failed_ = "Download Failed!"
@@ -118,10 +132,11 @@ struct LocalizedText {
     static let please_allow_access_to_camera_and_photo_library = "Please allow access to camera and photo library"
     
   
-
+    static let restore = "Restore Purchase"
     static let success = "Success"
     static let off = "Off"
     static let app_name = "MEI-App"
+    static let camera_is_not_available = "Camera is not available."
     
     // -- start
     static let please_add_your_review = "Please add your review"
@@ -189,6 +204,7 @@ struct LocalizedText {
     static let customer_completed = "Customer Completed"
     
     //new added
+    static let online_payment_not_available_for_this_subscription_and_or_region = "Online payment not available for this subscription and/or region"
     static let cancel = "Cancel"
     static let type_your_message_here = "Type your message here"
     static let select_the_language_of_your_app_from_the_list_below_ = "Select the language of your app from the list below."

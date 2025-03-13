@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		263F39E949400D0439E5F8B4 /* Pods_MEITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35EB6B2D5585C97BE5A688D6 /* Pods_MEITests.framework */; };
 		2A01C8F62CA130E500CD0DCF /* LanguageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A01C8F52CA130E500CD0DCF /* LanguageModel.swift */; };
+		2A03C27B2D75E20A0015343C /* paymentsheetPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A03C27A2D75E20A0015343C /* paymentsheetPresenter.swift */; };
 		2A05FF732CBFA8EF003CC775 /* OrdersModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A05FF722CBFA8EF003CC775 /* OrdersModel.swift */; };
 		2A084BF22C58B3450037D12B /* DropServiceAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF12C58B3450037D12B /* DropServiceAddressView.swift */; };
 		2A084BF52C58BA420037D12B /* PickServiceAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A084BF42C58BA420037D12B /* PickServiceAddressView.swift */; };
@@ -77,6 +78,7 @@
 		2A3982572C3FECE8009B98DD /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982562C3FECE8009B98DD /* HomeViewModel.swift */; };
 		2A39825A2C3FFAFF009B98DD /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3982592C3FFAFF009B98DD /* DashboardView.swift */; };
 		2A399D7D2C9D764B008013AF /* ApiResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A399D7C2C9D764B008013AF /* ApiResponse.swift */; };
+		2A39E2E22D7ECE40006FB31A /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A39E2E12D7ECE40006FB31A /* CameraManager.swift */; };
 		2A4462912C4634E700AAB719 /* PlacedOrdersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4462902C4634E700AAB719 /* PlacedOrdersView.swift */; };
 		2A4462932C46352100AAB719 /* PlacedOrdersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4462922C46352100AAB719 /* PlacedOrdersViewModel.swift */; };
 		2A4462952C4635AD00AAB719 /* OrderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A4462942C4635AD00AAB719 /* OrderModel.swift */; };
@@ -148,6 +150,8 @@
 		2A86FB702CAC25D00062DED6 /* SwiftyCrop in Frameworks */ = {isa = PBXBuildFile; productRef = 2A86FB6F2CAC25D00062DED6 /* SwiftyCrop */; };
 		2A8F70212D6845BF00F57EAD /* db.dat in Resources */ = {isa = PBXBuildFile; fileRef = 2A8F70202D6845BF00F57EAD /* db.dat */; };
 		2A8F70272D68525F00F57EAD /* regula.license in Resources */ = {isa = PBXBuildFile; fileRef = 2A8F70262D68525E00F57EAD /* regula.license */; };
+		2A9029BF2D815AD80022553E /* SignInWithAppleManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9029BE2D815AD80022553E /* SignInWithAppleManager.swift */; };
+		2A9029C22D816E9E0022553E /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9029C12D816E9E0022553E /* KeychainHelper.swift */; };
 		2A9237162CF0AD6300FD4A10 /* ChoosebyCategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9237152CF0AD6300FD4A10 /* ChoosebyCategoryView.swift */; };
 		2A93724A2C64CAD8003A9EEA /* TextFieldDropDownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9372492C64CAD8003A9EEA /* TextFieldDropDownView.swift */; };
 		2A93724D2C64E8BA003A9EEA /* DavSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A93724C2C64E8BA003A9EEA /* DavSlider.swift */; };
@@ -187,6 +191,7 @@
 		2AC22A982C3821DE00F8C929 /* SelectAppLanguageViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC22A972C3821DE00F8C929 /* SelectAppLanguageViewModel.swift */; };
 		2AC3B15E2CB6689A0052D01A /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC3B15D2CB6689A0052D01A /* WebView.swift */; };
 		2AC3B1602CB669440052D01A /* OpenLinkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC3B15F2CB669440052D01A /* OpenLinkView.swift */; };
+		2AC54BD82D781B9A00F0B464 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 2AC54BD72D781B9A00F0B464 /* FirebaseCrashlytics */; };
 		2AC55AC52C365A4E0066EB0C /* MEIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55AC42C365A4E0066EB0C /* MEIApp.swift */; };
 		2AC55AC72C365A4E0066EB0C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC55AC62C365A4E0066EB0C /* ContentView.swift */; };
 		2AC55AC92C365A4F0066EB0C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2AC55AC82C365A4F0066EB0C /* Assets.xcassets */; };
@@ -278,6 +283,7 @@
 
 /* Begin PBXFileReference section */
 		2A01C8F52CA130E500CD0DCF /* LanguageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageModel.swift; sourceTree = "<group>"; };
+		2A03C27A2D75E20A0015343C /* paymentsheetPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = paymentsheetPresenter.swift; sourceTree = "<group>"; };
 		2A05FF722CBFA8EF003CC775 /* OrdersModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersModel.swift; sourceTree = "<group>"; };
 		2A084BF12C58B3450037D12B /* DropServiceAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropServiceAddressView.swift; sourceTree = "<group>"; };
 		2A084BF42C58BA420037D12B /* PickServiceAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickServiceAddressView.swift; sourceTree = "<group>"; };
@@ -341,6 +347,7 @@
 		2A3982562C3FECE8009B98DD /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		2A3982592C3FFAFF009B98DD /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		2A399D7C2C9D764B008013AF /* ApiResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiResponse.swift; sourceTree = "<group>"; };
+		2A39E2E12D7ECE40006FB31A /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
 		2A4462902C4634E700AAB719 /* PlacedOrdersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacedOrdersView.swift; sourceTree = "<group>"; };
 		2A4462922C46352100AAB719 /* PlacedOrdersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacedOrdersViewModel.swift; sourceTree = "<group>"; };
 		2A4462942C4635AD00AAB719 /* OrderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderModel.swift; sourceTree = "<group>"; };
@@ -412,6 +419,8 @@
 		2A88BFEE2C9C62AB006DC82A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2A8F70202D6845BF00F57EAD /* db.dat */ = {isa = PBXFileReference; lastKnownFileType = file; path = db.dat; sourceTree = "<group>"; };
 		2A8F70262D68525E00F57EAD /* regula.license */ = {isa = PBXFileReference; lastKnownFileType = file; path = regula.license; sourceTree = "<group>"; };
+		2A9029BE2D815AD80022553E /* SignInWithAppleManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInWithAppleManager.swift; sourceTree = "<group>"; };
+		2A9029C12D816E9E0022553E /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		2A9237152CF0AD6300FD4A10 /* ChoosebyCategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoosebyCategoryView.swift; sourceTree = "<group>"; };
 		2A9372492C64CAD8003A9EEA /* TextFieldDropDownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldDropDownView.swift; sourceTree = "<group>"; };
 		2A93724C2C64E8BA003A9EEA /* DavSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DavSlider.swift; sourceTree = "<group>"; };
@@ -547,6 +556,7 @@
 				2AC7492D2CF998790012EEC3 /* StripeIdentity in Frameworks */,
 				2AC749252CF998790012EEC3 /* Stripe in Frameworks */,
 				2AC749872CFA06770012EEC3 /* StripePaymentSheet in Frameworks */,
+				2AC54BD82D781B9A00F0B464 /* FirebaseCrashlytics in Frameworks */,
 				2A105FC42D3A119800F25C8D /* StripePaymentsUI in Frameworks */,
 				2AC749272CF998790012EEC3 /* StripeApplePay in Frameworks */,
 			);
@@ -571,6 +581,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2A03C2792D75E1CF0015343C /* Stripe */ = {
+			isa = PBXGroup;
+			children = (
+				2A03C27A2D75E20A0015343C /* paymentsheetPresenter.swift */,
+			);
+			path = Stripe;
+			sourceTree = "<group>";
+		};
 		2A084BF02C58B1E50037D12B /* DropServiceAddress */ = {
 			isa = PBXGroup;
 			children = (
@@ -815,6 +833,7 @@
 			children = (
 				2A3817332CD89010004DD5D3 /* LocationManager.swift */,
 				2A3817352CD899DE004DD5D3 /* LocationInfo.swift */,
+				2A39E2E12D7ECE40006FB31A /* CameraManager.swift */,
 			);
 			path = LocationManager;
 			sourceTree = "<group>";
@@ -1099,6 +1118,22 @@
 			path = ImageCropPicker;
 			sourceTree = "<group>";
 		};
+		2A9029BD2D815ACC0022553E /* SignInWithAppleManager */ = {
+			isa = PBXGroup;
+			children = (
+				2A9029BE2D815AD80022553E /* SignInWithAppleManager.swift */,
+			);
+			path = SignInWithAppleManager;
+			sourceTree = "<group>";
+		};
+		2A9029C02D816E980022553E /* KeychainHelper */ = {
+			isa = PBXGroup;
+			children = (
+				2A9029C12D816E9E0022553E /* KeychainHelper.swift */,
+			);
+			path = KeychainHelper;
+			sourceTree = "<group>";
+		};
 		2A9237172CF0AD7F00FD4A10 /* ChoosebyCategory */ = {
 			isa = PBXGroup;
 			children = (
@@ -1244,6 +1279,9 @@
 		2AC55AC32C365A4E0066EB0C /* MEI */ = {
 			isa = PBXGroup;
 			children = (
+				2A9029C02D816E980022553E /* KeychainHelper */,
+				2A9029BD2D815ACC0022553E /* SignInWithAppleManager */,
+				2A03C2792D75E1CF0015343C /* Stripe */,
 				2A7AB0C22D34EF8700CE8A5A /* MEIRelease.entitlements */,
 				2A5CCA902CEC947F005E5C6E /* MEI.entitlements */,
 				2A8F70202D6845BF00F57EAD /* db.dat */,
@@ -1596,6 +1634,7 @@
 				2AC55ABF2C365A4E0066EB0C /* Resources */,
 				3315FE7C380C951A50A61C4F /* [CP] Embed Pods Frameworks */,
 				17D47254F42C383F80E1FF7A /* [CP] Copy Pods Resources */,
+				2AC54BD92D781C8100F0B464 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -1620,6 +1659,7 @@
 				2A99F18B2D3104170093A7C5 /* Veriff */,
 				2A105FC12D3A119800F25C8D /* StripePayments */,
 				2A105FC32D3A119800F25C8D /* StripePaymentsUI */,
+				2AC54BD72D781B9A00F0B464 /* FirebaseCrashlytics */,
 			);
 			productName = MEI;
 			productReference = 2AC55AC12C365A4E0066EB0C /* MEI.app */;
@@ -1796,6 +1836,23 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MEI/Pods-MEI-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		2AC54BD92D781C8100F0B464 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
+		};
 		3315FE7C380C951A50A61C4F /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1914,12 +1971,14 @@
 				2AA65F2E2C6234FB000C2D81 /* OrderFilterView.swift in Sources */,
 				2A5CCA8C2CEC754E005E5C6E /* DownloadManager.swift in Sources */,
 				2AB964232C4A2B3E00102DB4 /* SupplierAddInformationView.swift in Sources */,
+				2A03C27B2D75E20A0015343C /* paymentsheetPresenter.swift in Sources */,
 				2A7CE7642D007B7500386E06 /* HereAddressAutoCompleteView.swift in Sources */,
 				2AC22A842C37B0E400F8C929 /* SplashView.swift in Sources */,
 				2A3982572C3FECE8009B98DD /* HomeViewModel.swift in Sources */,
 				2AF2E1D52D5F40BE0038C1B0 /* RegulaVerificationPopUpView.swift in Sources */,
 				2AE870072C4E3C8E00E436AC /* SupplierAddServiceView.swift in Sources */,
 				2A69BFF72CA6E55000BD319C /* Extension_Date.swift in Sources */,
+				2A39E2E22D7ECE40006FB31A /* CameraManager.swift in Sources */,
 				2A85034D2C4F819700427F8B /* SubscriptionModel.swift in Sources */,
 				2A9489D92C6CD62E0077DAF8 /* PlacedOrdersSortbyView.swift in Sources */,
 				2AE8590A2C4938C4009767A5 /* ReviewsViewModel.swift in Sources */,
@@ -2001,6 +2060,7 @@
 				2ABD600C2CBE962000E6AAC4 /* ChooseServiceModel.swift in Sources */,
 				2AE859012C48F3AE009767A5 /* PaddingLabel.swift in Sources */,
 				2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */,
+				2A9029BF2D815AD80022553E /* SignInWithAppleManager.swift in Sources */,
 				2AC22A892C37B75A00F8C929 /* SelectAppLanguage.swift in Sources */,
 				2A76F23F2D01DE100095BBEB /* SelectNationality.swift in Sources */,
 				2ADA34682C90695F005AAB83 /* AppState.swift in Sources */,
@@ -2039,6 +2099,7 @@
 				2AE7ED532C9D3C56004ADE72 /* APIServices.swift in Sources */,
 				2AFD19CE2C52152D0056DE09 /* BankDetailModel.swift in Sources */,
 				2AD4C24A2C50D2A600E91ED7 /* SettingsViewModel.swift in Sources */,
+				2A9029C22D816E9E0022553E /* KeychainHelper.swift in Sources */,
 				2AE859032C48F431009767A5 /* PaddingLabelHtmlStringView.swift in Sources */,
 				2A7CE7672D007BF300386E06 /* HereAddressAutoCompleteViewModel.swift in Sources */,
 				2A39825A2C3FFAFF009B98DD /* DashboardView.swift in Sources */,
@@ -2280,7 +2341,8 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1.1;
+				CURRENT_PROJECT_VERSION = 1.9;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_ASSET_PATHS = "\"MEI/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = QFB63YC73L;
@@ -2288,12 +2350,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MEI/Info.plist;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NFCReaderUsageDescription = "MEI App required the NFC Scan permission to verify your identity";
-				INFOPLIST_KEY_NSCameraUsageDescription = "MEI App need access camera to take Photo.";
-				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "MEI App need your location to find nearby places.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MEI App need your location to find nearby places.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MEI App required the microphone permission to verify your identity";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MEI App need access photo library to take Photo.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "App requires access Camera Usage library to take picture for profile.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "App requires access your device's location to find and display suppliers near you";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "App requires access photo library usage to use photo for profile.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -2328,9 +2387,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = MEI/MEIRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1.1;
+				CURRENT_PROJECT_VERSION = 1.9;
 				DEVELOPMENT_ASSET_PATHS = "\"MEI/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = QFB63YC73L;
@@ -2339,12 +2398,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MEI/Info.plist;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_NFCReaderUsageDescription = "MEI App required the NFC Scan permission to verify your identity";
-				INFOPLIST_KEY_NSCameraUsageDescription = "MEI App need access camera to take Photo.";
-				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "MEI App need your location to find nearby places.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MEI App need your location to find nearby places.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "MEI App required the microphone permission to verify your identity";
-				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "MEI App need access photo library to take Photo.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "App requires access Camera Usage library to take picture for profile.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "App requires access your device's location to find and display suppliers near you";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "App requires access photo library usage to use photo for profile.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -2361,7 +2417,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.meiapp.c2b;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = MeiDevelopment;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = MEIAppDistributionCertificate;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -2625,6 +2681,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2A99F18A2D3104170093A7C5 /* XCRemoteSwiftPackageReference "veriff-ios-spm" */;
 			productName = Veriff;
+		};
+		2AC54BD72D781B9A00F0B464 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2A123D722D2BDD33002F523C /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
 		};
 		2AC749242CF998790012EEC3 /* Stripe */ = {
 			isa = XCSwiftPackageProductDependency;

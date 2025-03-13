@@ -10,7 +10,7 @@ target 'MEI' do
   pod 'GooglePlaces'
   pod 'TOCropViewController'
   pod 'DocumentReader', '~> 7.5.0'
-  pod 'DocumentReaderFullRFID', '~> 7.5.0'
+  pod 'DocumentReaderFull'
   pod 'FaceSDK', '~> 6.4'
   pod 'FaceCoreBasic', '~> 6.4'
 

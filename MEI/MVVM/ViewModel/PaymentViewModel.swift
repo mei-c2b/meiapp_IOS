@@ -61,13 +61,16 @@ class PaymentViewModel: ObservableObject {
         isLoading = true
 //        let transactionDate: String = transaction.transactionDate != nil ? transaction.transactionDate!.description : ""
         let productIdentifier: String = transaction.payment.productIdentifier.contains("monthly") ? "monthly" : "annually"
+        let transactionIdentifier: String = transaction.original != nil ? transaction.original!.transactionIdentifier ?? "" : ""
         Task {
+            
             let request = CreateSupplierSubscriptionRequest(
                 orderId: "",
                 productId: productIdentifier,//transaction.payment.productIdentifier,
                 purchaseTime: "\(transaction.transactionDate?.timeIntervalSince1970 ?? 0.0)",
                 purchaseState: transaction.transactionState.rawValue,
-                purchaseToken: transaction.transactionIdentifier ?? "",
+//                purchaseToken: transaction.transactionIdentifier ?? "",
+                purchaseToken: transactionIdentifier,
                 receiptDatabase64EncodedString: receiptDatabase64EncodedString,
                 quantity: transaction.payment.quantity,
                 autoRenewing: true,
@@ -200,12 +203,12 @@ class PaymentViewModel: ObservableObject {
   
     
     func appleReciptVerify(receiptData: String, compilation: @escaping (_ status: Bool) -> Void) {
-//        let buyitunesURL = "https://buy.itunes.apple.com/verifyReceipt"
-        let sandboxitunesURL = "https://sandbox.itunes.apple.com/verifyReceipt"
+        let buyitunesURL = "https://buy.itunes.apple.com/verifyReceipt"
+//        let sandboxitunesURL = "https://sandbox.itunes.apple.com/verifyReceipt"
         isLoading = true
-//        APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: buyitunesURL) { result, status, response in
+        APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: buyitunesURL) { result, status, response in
 //            if status == 21007 {
-                APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: sandboxitunesURL) { result, status, response in
+//                APIServices().appleReceiptVerify(encodedReceipt: receiptData,url: sandboxitunesURL) { result, status, response in
                     DispatchQueue.main.async {
                         self.isLoading = false
                         let isReceived = self.purchaseReceiptVerification(status)
@@ -251,27 +254,48 @@ class PaymentViewModel: ObservableObject {
         let latestReceiptInfo = result?["latest_receipt_info"] as? [NSDictionary]
         if let receipt = latestReceiptInfo?.first {
             let expires_date = receipt["expires_date"] //formate Etc/GMT
-            let original_purchase_date_ms = receipt["original_purchase_date_ms"] as? Double ?? 0.0
-            let expires_date_ms = Double(receipt["expires_date_ms"] as? String ?? "") ?? 0.0
-          
-            // Sample original purchase date in milliseconds (e.g., 1609459200000)
-            let expiresDateMs: Double = expires_date_ms
+            let dateFormatter = DateFormatter()
+            // Set the date format to match the provided string
+//            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm"
+            // Set the time zone to UTC since Etc/GMT uses UTC
+//            dateFormatter.timeZone = TimeZone(abbreviation: "UTC")
+            // Parse the date string into a Date object
+            var expireDate : Date?
+            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss VV"
+            if let expirationDate = dateFormatter.date(from: expires_date as! String) {
+                print("Expiration Date: \(expirationDate)")
+                expireDate = expirationDate
+            }
+            
+//            // Add 20 days to the current date
+//            let calendar = Calendar.current
+//            if let newExpiryDate = calendar.date(byAdding: .day, value: 20, to: expireDate!) {
+//                // Print the new date
+//                print("New date after adding 20 days: \(newExpiryDate)")
+//                expireDate = newExpiryDate
+//            } else {
+//                print("Error adding 20 days to the date.")
+//            }
 
-            // Convert milliseconds to seconds and create a Date object
-            let expiresPurchaseDate = Date(timeIntervalSince1970: expiresDateMs / 1000)
 
-            // Get the current date/time
-            let currentDate = Date()
-
+            let currentDateStr = dateFormatter.string(from: Date())
+            let currentDate : Date? = dateFormatter.date(from: currentDateStr)
+            
+            
+            
             // Compare the two dates
-            if currentDate > expiresPurchaseDate {
-                print("The current date is after the expires purchase date.")
-                return false
-            } else if currentDate < expiresPurchaseDate {
-                print("The current date is before the expires purchase date.")
-                return true
+            if currentDate != nil && expireDate != nil {
+                if currentDate! > expireDate! {
+                    print("The current date is after the expires purchase date. current date is \(currentDate) and expirydate \(expireDate)")
+                    return false
+                } else if currentDate! < expireDate! {
+                    print("The current date is before the expires purchase date.")
+                    return true
+                } else {
+                    print("The current date is the same as the expires purchase date.")
+                    return true
+                }
             } else {
-                print("The current date is the same as the expires purchase date.")
                 return false
             }
 //            // Optional: Calculate the time difference in seconds
@@ -403,6 +427,29 @@ class PaymentViewModel: ObservableObject {
             return (false, nil)
         }
         
+    }
+    
+    
+    // new added api
+    func verifyTransactionID(transactionIdentifier: String, compilation: @escaping (_ status: Bool) -> Void) {
+        APIServices.shared.verifySubscriptionTransactionID(transactionIdentifier: transactionIdentifier) { result in
+            DispatchQueue.main.async {
+                self.isLoading = false
+                if result?.data.is_supplier_transaction == true {
+                    compilation(true)
+                } else {
+                    compilation(false)
+                }
+            }
+            print(result)
+        } failure: { failureMsg in
+            DispatchQueue.main.async {
+                self.isLoading = false
+                compilation(false)
+            }
+            print(failureMsg)
+        }
+
     }
     
 }

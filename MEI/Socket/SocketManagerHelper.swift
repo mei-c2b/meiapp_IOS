@@ -24,16 +24,25 @@ class SocketManagerHelper: ObservableObject {
     ]
     
     private init() {
+//        let url = URL(string: ServerURL.socketURL)! // Replace with your server URL
+//        manager = SocketManager(socketURL: url, config: [.log(true), .compress,  .reconnectAttempts(5), .reconnectWait(3), .forceWebsockets(true), .extraHeaders(headers)])
+//        
+//   
+//        socket = manager.defaultSocket
+        
+//        setupSocketEvents()
+    }
+    
+    func initilize() {
         let url = URL(string: ServerURL.socketURL)! // Replace with your server URL
         manager = SocketManager(socketURL: url, config: [.log(true), .compress,  .reconnectAttempts(5), .reconnectWait(3), .forceWebsockets(true), .extraHeaders(headers)])
         
    
         socket = manager.defaultSocket
-        
-        setupSocketEvents()
     }
     
     func connect() {
+        initilize()
         reconnectSocket = true
         setupSocketEvents()
         socket.connect()
