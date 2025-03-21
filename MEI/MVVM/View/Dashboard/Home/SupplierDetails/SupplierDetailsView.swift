@@ -68,6 +68,9 @@ struct SupplierDetailsView: View {
                 .navigationDestination(isPresented: $isActiveChatView) {
                     ChatView(participant: $participant)
                 }
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .SupplierDetailsView)
+                }
         } else {
             NavigationLink(destination: ChooseServiceView(supplierID: supplierID, supplierInfo: viewModel.supplierInfo), isActive: $isActiveChooseServiceView) {
                 EmptyView()
@@ -85,6 +88,9 @@ struct SupplierDetailsView: View {
                 EmptyView()
             }
             mainView
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .SupplierDetailsView)
+                }
         }
     }
     
@@ -163,7 +169,7 @@ struct SupplierDetailsView: View {
                                 .renderingMode(.template)
                                 .tint(MeiColor.white)
                                 .aspectRatio(contentMode: .fit)
-                                .frame(width: 6, height: 11)
+                                .frame(width: 8, height: 13)
                                 .padding(.vertical, 9.5)
                                 .padding(.horizontal, 13.0)
                         }
@@ -867,7 +873,7 @@ struct SupplierDetailsView: View {
 //                                    .renderingMode(.template)
 //                                    .tint(MeiColor.white)
 //                                    .aspectRatio(contentMode: .fit)
-//                                    .frame(width: 6, height: 11)
+//                                    .frame(width: 8, height: 13)
 //                                    .padding(.vertical, 9.5)
 //                                    .padding(.horizontal, 13.0)
 //                        }

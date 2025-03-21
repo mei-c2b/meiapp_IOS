@@ -196,6 +196,16 @@
         }
       }
     },
+    "%@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@"
+          }
+        }
+      }
+    },
     "%lf" : {
 
     },
@@ -2057,6 +2067,47 @@
         }
       }
     },
+    "Approved Supplier" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugelassener Lieferant"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approved Supplier"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proveedor aprobado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fournisseur agréé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fornitore Approvato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fornecedor aprovado"
+          }
+        }
+      }
+    },
     "Are you sure you want to Cancel Request?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2646,6 +2697,7 @@
       }
     },
     "Become a Supplier" : {
+      "comment" : "Avis en tant que Fournisseur",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2669,7 +2721,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avis en tant que Fournisseur"
+            "value" : "Devenir fournisseur"
           }
         },
         "it" : {
@@ -2933,6 +2985,7 @@
       }
     },
     "Business Info" : {
+      "comment" : "Informazioni Aziendali",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2950,19 +3003,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Información del Negocio"
+            "value" : "Información comercial"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informations sur l’Entreprise"
+            "value" : "Informations commerciales"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Informazioni Aziendali"
+            "value" : "Informazioni commerciali"
           }
         },
         "pt" : {
@@ -3534,13 +3587,13 @@
       }
     },
     "Chats" : {
-      "comment" : "Konversationen",
+      "comment" : "Conversazioni",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chats"
+            "state" : "needs_review",
+            "value" : "Chat"
           }
         },
         "en" : {
@@ -3551,25 +3604,25 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chats"
+            "state" : "needs_review",
+            "value" : "Chat"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Conversations"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conversazioni"
+            "state" : "needs_review",
+            "value" : "Chat"
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Conversas"
           }
         }
@@ -3658,6 +3711,7 @@
       }
     },
     "Choose Photo By" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6131,6 +6185,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Endereço de E-mail:"
+          }
+        }
+      }
+    },
+    "Email Messages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail-Nachrichten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email Messages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensajes de Correo Electrónico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages E-mail"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggi E-mail"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensagens de E-mail"
+          }
+        }
+      }
+    },
+    "Enable/Disable order email messages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestell-E-Mail-Nachrichten aktivieren/deaktivieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable/Disable order email messages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Habilitar/Deshabilitar mensajes de correo electrónico de pedidos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activer/Désactiver les messages e-mail de commande"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abilitare/Disabilitare i messaggi e-mail degli ordini"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar/Desativar mensagens de e-mail de pedidos"
           }
         }
       }
@@ -9614,31 +9750,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MEI-App"
+            "value" : "MEIAPPLI"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MEIAPPLI"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MEI-App"
+            "value" : "MEIAPPLI"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MEI-App"
+            "value" : "MEIAPPLI"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MEI-App"
+            "value" : "MEIAPPLI"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MEI-App"
+            "value" : "MEIAPPLI"
           }
         }
       }
@@ -11032,9 +11174,6 @@
         }
       }
     },
-    "Open by url is: %@" : {
-
-    },
     "Or choose by Category" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12353,6 +12492,7 @@
       }
     },
     "Photo Library" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16929,6 +17069,7 @@
       }
     },
     "Selected Range: %lld - %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -18578,13 +18719,11 @@
         }
       }
     },
-    "test view" : {
-
-    },
     "Text" : {
 
     },
     "text sdfsf" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -18823,6 +18962,7 @@
       }
     },
     "toggle" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -20091,37 +20231,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Willkommen bei Mei-App"
+            "value" : "Willkommen bei MEIAPPLI"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welcome to Mei-App"
+            "value" : "Welcome to MEIAPPLI"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bienvenido a Mei-App"
+            "value" : "Bienvenido a MEIAPPLI"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bienvenue sur Mei-App"
+            "value" : "Bienvenue sur MEIAPPLI"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benvenuto su Mei-App"
+            "value" : "Benvenuto su MEIAPPLI"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bem-vindo ao Mei-App"
+            "value" : "Bem-vindo ao MEIAPPLI"
           }
         }
       }

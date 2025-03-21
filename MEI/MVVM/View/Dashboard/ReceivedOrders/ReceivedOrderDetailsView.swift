@@ -212,7 +212,7 @@ struct ReceivedOrderDetailsView: View {
                         completeOrderView
                     } else if orderStatus == .paymentPending {
                         receivedOrderCancelOrder
-                    } else if orderStatus == .cancelled || orderStatus == .supplierCompleted || orderStatus == .uncompleteClosed {
+                    } else if orderStatus == .supplierCompleted || orderStatus == .uncompleteClosed { // orderStatus == .cancelled 
                         completeOrderView
                     }
                 }.padding(.horizontal,20)
@@ -266,6 +266,9 @@ struct ReceivedOrderDetailsView: View {
                 SpinnerView()
             }
         }
+        .onAppear {
+            self.enableLightStatusBar(viewName: .PlacedOrderDetailsView)
+        }
     }
     
     var receivedOrderHeader: some View {
@@ -278,7 +281,7 @@ struct ReceivedOrderDetailsView: View {
                         .renderingMode(.template)
                         .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                        .frame(width: 8, height: 13)
                 }
                 .frame(width: 20)
                 Spacer()
@@ -356,7 +359,7 @@ struct ReceivedOrderDetailsView: View {
                     Text(LocalizedText.booking_address_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Text("\(viewModel.orderDetails.booking_address)")
+                    Text("\(viewModel.orderDetails.apartment_zone.isEmpty ? "" : viewModel.orderDetails.apartment_zone + ", ")\(viewModel.orderDetails.booking_address)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }

@@ -10,11 +10,11 @@ import UIKit
 
 extension String {
     
-    func localizedStr(language:String) -> String {
-        let path = Bundle.main.path(forResource: language, ofType: "lproj")
-        let bundleName = Bundle(path: path!)
-        return NSLocalizedString(self, tableName: nil, bundle: bundleName!, value: "", comment: "")
-    }
+//    func localizedStr(language:String) -> String {
+//        let path = Bundle.main.path(forResource: language, ofType: "lproj")
+//        let bundleName = Bundle(path: path!)
+//        return NSLocalizedString(self, tableName: nil, bundle: bundleName!, value: "", comment: "")
+//    }
     
     func localized() -> String {
         let language = Prefs.shared.isSelectedAppLanguage

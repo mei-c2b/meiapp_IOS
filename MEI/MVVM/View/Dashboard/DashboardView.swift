@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct DashboardView: View {
+struct DashboardViewDashboardView: View {
     
     @State var selectedTab = 0
 //    @State var networkMonitor = NetworkMonitor()

@@ -373,6 +373,7 @@ struct APIServices {
             do {
                 if let data = response.data {
                     let createCategoryResponse = try JSONDecoder().decode(CreateCategoryResponse.self, from: data)
+                    appLocalData(faq: createCategoryResponse.data?.faq, terms: createCategoryResponse.data?.terms_and_conditions, policy: createCategoryResponse.data?.privacy_policy)
                     success(createCategoryResponse)
                 }
             } catch {
@@ -597,6 +598,7 @@ struct APIServices {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+          print("parameters:", parameters)
         APIManager.shared.callPostAPI(serverURL: ServerURL.schedules, headers: headers, parameters: parameters, success: { response in
           do {
             if let data = response.data {
@@ -635,12 +637,12 @@ struct APIServices {
     }
     
     // update pushnotification
-    func callUpdatePushNotification(status: Bool, success: @escaping (_ result: CreateUpdateLanguageResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+    func callUpdateEmailOrPushNotification(push: Bool, email: Bool, success: @escaping (_ result: CreateUpdateLanguageResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
 
-        APIManager.shared.callPutAPI(serverURL: ServerURL.notificationStatus, headers: headers, parameters: ["send_push_notification": status], success: { response in
+        APIManager.shared.callRawParametersPutAPI(serverURL: ServerURL.notificationStatus, headers: headers, rowparameters: ["send_push_notification": push, "send_mail_notification": email], success: { response in
             print("response---- \(response)")
             do {
                 if let data = response.data {
@@ -655,6 +657,28 @@ struct APIServices {
             failure(FailureMessage(error))
         })
     }
+    
+//    // update pushnotification old
+//    func callUpdatePushNotification(status: Bool, success: @escaping (_ result: CreateUpdateLanguageResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+//        var headers = HTTPHeaders()
+//        headers["content-type"] = "application/json"
+//        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+//
+//        APIManager.shared.callPutAPI(serverURL: ServerURL.notificationStatus, headers: headers, parameters: ["send_push_notification": status], success: { response in
+//            print("response---- \(response)")
+//            do {
+//                if let data = response.data {
+//                    let createUpdateLanguageResponse = try JSONDecoder().decode(CreateUpdateLanguageResponse.self, from: data)
+//                    success(createUpdateLanguageResponse)
+//                }
+//            } catch {
+////                failure(FailureMessage(error.localizedDescription))
+//                failure(LocalizedText.something_went_wrong.localized())
+//            }
+//        }, failure: { error in
+//            failure(FailureMessage(error))
+//        })
+//    }
     
     // get review
     func callSupplierReview(supplier_id: Int, isSupplier: Bool, limit: Int, page:Int, success: @escaping (_ result: CreateSupplierReviewResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
@@ -1488,6 +1512,12 @@ struct APIServices {
 }
 
 extension APIServices {
+    
+    private func appLocalData(faq: String?, terms: String?, policy: String?) {
+        if let faq = faq { Prefs.shared.isFAQ = faq }
+        if let termsCondition = terms { Prefs.shared.isTermsCondition = termsCondition }
+        if let privacyPolicy = policy { Prefs.shared.isPrivacyPolicy = privacyPolicy }
+    }
     
     private func usersPrefsData(firstName: String?, lastName: String?, profileImage: String?, email: String?, currencySymbol:String?, documentSessionID: String?, addressCountry: String?) {
         if let firstName = firstName { Prefs.shared.isFirstName = firstName }

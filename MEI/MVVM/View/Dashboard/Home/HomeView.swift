@@ -26,7 +26,7 @@ struct HomeView: View {
 //    @State var isActiveSettingsView: Bool = false
     @StateObject private var locationManager = LocationPermissionManager()
     @EnvironmentObject var appData: AppData
-    
+ 
     //MARK: View
     var body: some View {
         VStack {
@@ -43,6 +43,9 @@ struct HomeView: View {
                         //                        .navigationDestination(isPresented: $isActiveSettingsView) {
                         //                            SettingsView()
                         //                        }
+                            .onAppear {
+                                self.enableLightStatusBar(viewName: .HomeView)
+                            }
                     } else {
                         NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
                             EmptyView()
@@ -54,6 +57,9 @@ struct HomeView: View {
                         //                        EmptyView()
                         //                    }
                         mainView
+                            .onAppear {
+                                self.enableLightStatusBar(viewName: .HomeView)
+                            }
                     }
                     if viewModel.isLoading {
                         SpinnerView()
@@ -61,8 +67,13 @@ struct HomeView: View {
                 }
             } else {
                 NoNetworkView()
+                    .onAppear {
+                        self.enableLightStatusBar(viewName: .None)
+                    }
             }
         }
+//        .toolbarColorScheme(.light, for: .navigationBar)
+        
     }
         
         var mainView: some View {
@@ -146,7 +157,7 @@ struct HomeView: View {
                                 .foregroundColor(MeiColor.black)
                                 .padding(.horizontal,20)
                             Spacer()
-                        }
+                         }
                         .padding(.vertical, 20)
                         if viewModel.categories.isEmpty && !viewModel.isLoading {
                             NoDataFoundView()

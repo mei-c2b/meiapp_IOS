@@ -89,6 +89,7 @@ struct SupplierAddInformationView: View {
 //                    viewModel.address = place.title
 //                    viewModel.city = place.address.city
 //                }
+                self.enableLightStatusBar(viewName: .SupplierAddInformationView)
             }
             .task {
                 if isLoaded == false {
@@ -124,7 +125,7 @@ struct SupplierAddInformationView: View {
                         .renderingMode(.template)
                         .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                        .frame(width: 8, height: 13)
                 }
                 .frame(width: 20)
                 Text(LocalizedText.add_information.localized())

@@ -26,11 +26,17 @@ struct ChoosebyCategoryView: View {
                 .navigationDestination(isPresented: $isActiveServiceSupplierView) {
                     ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword)
                 }
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .ChoosebyCategoryView)
+                }
         } else {
             NavigationLink(destination: ServiceSupplierView(categoriesIds: $categoriesIds, subCategoriesIds: $subCategoriesIds, searchKeyword: $searchKeyword), isActive: $isActiveServiceSupplierView) {
                 EmptyView()
             }
             mainView
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .ChoosebyCategoryView)
+                }
         }
     }
     
@@ -96,7 +102,7 @@ struct ChoosebyCategoryView: View {
                                     .renderingMode(.template)
                                     .tint(MeiColor.white)
                                     .aspectRatio(contentMode: .fit)
-                                    .frame(width: 6, height: 11)
+                                    .frame(width: 8, height: 13)
                                     .padding()
                             }
                             .frame(width: 30, height: 30)

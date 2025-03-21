@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import SwiftUI
 
 class ViewController: UIViewController {
     
@@ -15,6 +16,16 @@ class ViewController: UIViewController {
     @IBOutlet weak var actionButton: UIButton!
     
     private let tooltipManager: TooltipManager = TooltipManager()
+    
+    let contentView = UIHostingController (rootView: DashboardView())
+        
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view.
+        addChild (contentView)
+        view.addSubview(contentView.view)
+        UIApplication.shared.connectedScenes
+    }
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()

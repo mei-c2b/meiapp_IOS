@@ -156,7 +156,7 @@ struct OnboardingView: View {
                     Image(.iconBack)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                        .frame(width: 8, height: 13)
                     Text(LocalizedText.back.localized())
                         .font(MeiFontMontserrat.medium(size: 16.0))
                 }

@@ -66,7 +66,10 @@ struct ChatView: View {
                 socketManager.joinRoom()
                 isloaded = true
             }
+            self.enableLightStatusBar(viewName: .ChatView)
         }
+
+
         .alert(isPresented: $viewModel.showAlert) {
             Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())){
                  if viewModel.errorMessage == LocalizedText.go_to_settings_and_allow_the_required_permissions.localized() {
@@ -94,7 +97,7 @@ struct ChatView: View {
                         .renderingMode(.template)
                         .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                        .frame(width: 8, height: 13)
                 }
                 .frame(width: 20)
                 Spacer()

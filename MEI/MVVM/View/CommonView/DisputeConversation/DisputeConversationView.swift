@@ -584,11 +584,11 @@ struct DisputeConversationView: View {
                         }
                     )
                 }
-                .alert("MEI-App", isPresented: $showPhotoPickerOption) {
-                    Button("Photo Library", role: .destructive) {
+                .alert(LocalizedText.app_name.localized(), isPresented: $showPhotoPickerOption) {
+                    Button(LocalizedText.photo_library.localized(), role: .destructive) {
                         self.showPhotoLibrary = true
                     }
-                    Button("Camera", role: .destructive) {
+                    Button(LocalizedText.camera.localized(), role: .destructive) {
                         if Utility().isCameraAvailable() == true {
                             cameraManager.checkCameraPermission { isGranted, permissionStatus in
                                 if permissionStatus == .notDetermined {
@@ -616,12 +616,12 @@ struct DisputeConversationView: View {
                             }
                         }
                     }
-                    Button("Document", role: .destructive) {
+                    Button(LocalizedText.document.localized(), role: .destructive) {
                         showDocumentPicker.toggle()
                     }
                     Button(LocalizedText.cancel.localized(), role: .cancel) {}
                 } message: {
-                    Text("Choose Photo By")
+                    Text(LocalizedText.choose_photo_by.localized())
                 }
                 Button(action: { actionSendMessageButton() }) {
                     Image(.iconSend)

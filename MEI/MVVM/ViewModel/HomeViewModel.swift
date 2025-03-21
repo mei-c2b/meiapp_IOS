@@ -48,7 +48,7 @@ class HomeViewModel: ObservableObject {
                   DispatchQueue.main.async { [weak self] in
                       self?.errorMessage = response?.message ?? ""
                       self?.isLoading = false
-                      if let responseData = response?.data {
+                      if let responseData = response?.data?.categories {
                           self?.selectedCategoriesIds = []
 //                          self?.actualCategories = responseData
                           self?.categories = responseData

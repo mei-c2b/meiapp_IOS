@@ -84,6 +84,9 @@ struct EditAccountView: View {
                 SpinnerView()
             }
         }
+        .onAppear {
+            self.enableLightStatusBar(viewName: .EditAccountView)
+        }
     }
     
     private var editAccountHeader: some View {
@@ -93,9 +96,10 @@ struct EditAccountView: View {
                     actionBackButton()
                 } label: {
                     Image(.iconBack)
+//                        .frame(width: 20,height: 20)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                        .frame(width: 8, height: 13)
                 }
                 .frame(width: 20)
                 Spacer()

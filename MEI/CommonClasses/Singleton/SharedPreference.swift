@@ -47,6 +47,7 @@ class Prefs
 //    private let isfromTerminatedState = "isfromTerminatedState"
 //    private let shareProfileSupplierID = "shareProfileSupplierID"
 //    private let openByURL = "openByURL"
+    private let sendEmailNotification = "send_email_notification"
         
     var isUserID: Int {
         set {
@@ -451,6 +452,16 @@ class Prefs
 //            return defaults.string(forKey: openByURL) ?? ""
 //        }
 //    }
+    
+    var isSendEmailNotification: Bool {
+        set {
+            defaults.setValue(newValue, forKey: sendEmailNotification)
+            defaults.synchronize()
+        }
+        get {
+            return defaults.bool(forKey: sendEmailNotification)
+        }
+    }
     
     static func resetDefaults() {
         let lang = Prefs.shared.isSelectedAppLanguage

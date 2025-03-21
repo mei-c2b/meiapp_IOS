@@ -29,6 +29,9 @@ struct ReceivedOrdersView: View {
             mainView
         } else {
             NoNetworkView()
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .None)
+                }
         }
     }
     
@@ -41,6 +44,9 @@ struct ReceivedOrdersView: View {
                     //                    EmptyView()
                     //                }
                     guestUserReceivedOrdersView
+                        .onAppear {
+                            self.enableLightStatusBar(viewName: .None)
+                        }
                 } else {
                     NavigationLink(destination: ReceivedOrderDetailsView(orderID:$orderID), isActive: $isActiveReceivedOrderDetailsView){
                         EmptyView()
@@ -58,6 +64,9 @@ struct ReceivedOrdersView: View {
                             viewModel.bookingDate = filter.bookingDate
                         }
                     ordersList
+                        .onAppear {
+                            self.enableLightStatusBar(viewName: .ReceivedOrdersView)
+                        }
                 }
             }
             .onAppear {

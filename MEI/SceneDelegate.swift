@@ -12,8 +12,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
   var window: UIWindow?
     
-
-
      func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
          // This method is called when the scene is first created.
          // Set up the initial UI here.
@@ -24,7 +22,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
          if let windowScene = scene as? UIWindowScene {
              window = UIWindow(windowScene: windowScene)
-             let contentView = ContentView()
+             let contentView = DashboardView()
 
              window?.rootViewController = UIHostingController(rootView: contentView)
              window?.makeKeyAndVisible()

@@ -23,6 +23,9 @@ struct ChatListView: View {
             mainView
         } else {
             NoNetworkView()
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .None)
+                }
         }
     }
     
@@ -34,6 +37,9 @@ struct ChatListView: View {
                 //                    EmptyView()
                 //                }
                 guestUserChatView
+                    .onAppear {
+                        self.enableLightStatusBar(viewName: .None)
+                    }
             } else {
                 NavigationLink(destination: ChatView(participant: $viewModel.selectedChat), isActive: $isActiveChatView){
                     EmptyView()
@@ -42,6 +48,9 @@ struct ChatListView: View {
                 chatsList
                     .alert(isPresented: $viewModel.showAlert) {
                         Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+                    }
+                    .onAppear {
+                        self.enableLightStatusBar(viewName: .ChatListView)
                     }
             }
         }

@@ -69,6 +69,7 @@ struct DropServiceAddressView: View {
                 autocompleteAddress = completeAddress
                 viewModel.autocompleteAddress = completeAddress
             }
+            self.enableLightStatusBar(viewName: .DropServiceAddressView)
         }
     }
     
@@ -82,7 +83,7 @@ struct DropServiceAddressView: View {
                         .renderingMode(.template)
                         .tint(MeiColor.black)
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                        .frame(width: 8, height: 13)
                 }
                 .frame(width: 20)
                 Spacer()

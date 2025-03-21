@@ -53,7 +53,7 @@ struct PersonalDetailView: View {
                         Image(.iconBack)
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .frame(width: 6, height: 11)
+                            .frame(width: 8, height: 13)
                         Spacer()
                     }
                     .frame(height: 21, alignment: Alignment.leading)

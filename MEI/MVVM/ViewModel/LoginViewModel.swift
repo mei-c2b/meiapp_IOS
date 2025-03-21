@@ -68,6 +68,7 @@ class LoginViewModel: ObservableObject {
                             Prefs.shared.isAccessToken = data.access_token
                             Prefs.shared.isAccessTokenType = data.token_type
                             Prefs.shared.isSendPushNotification = data.send_push_notification ?? false
+                            Prefs.shared.isSendEmailNotification = data.send_mail_notification ?? false
                             Prefs.shared.isCurrencySymbol = data.currency_symbol ?? ""
                             Prefs.shared.isFCMToken = AppData.shared.fcmToken
                             Prefs.shared.isFCMToken = AppData.shared.fcmToken

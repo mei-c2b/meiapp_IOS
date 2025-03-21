@@ -23,6 +23,7 @@ struct AccountView: View {
     @State private var isActiveSupplierAddBusinessInformationView: Bool = false
     @State private var isActiveSupplierPortfolioView: Bool = false
     @State private var isActiveBusinessInfoSupplierPortfolioView: Bool = false
+    @State private var isActiveGuestSettingView: Bool = false
     @State private var isCustomerAccount: Bool = !Prefs.shared.isSupplierAccount
     @State private var isActiveSettingsView: Bool = false
 //    @State private var isActiveLoginView: Bool = false
@@ -76,6 +77,12 @@ struct AccountView: View {
                 }
                 .navigationDestination(isPresented: $isActiveBusinessInfoSupplierPortfolioView) {
                     SupplierPortfolioView(isBusinessInfoFlow: true)
+                } 
+                .navigationDestination(isPresented: $isActiveGuestSettingView) {
+                    GuestSettingView()
+                }
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .AccountView)
                 }
         } else {
             NavigationLink(destination: SettingsView(), isActive: $isActiveSettingsView) {
@@ -105,6 +112,9 @@ struct AccountView: View {
             NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: true), isActive: $isActiveBusinessInfoSupplierPortfolioView) {
                 EmptyView()
             }
+            NavigationLink(destination: GuestSettingView(), isActive: $isActiveGuestSettingView) {
+                EmptyView()
+            }
 //            if viewModel.userInfo != nil {
 //                NavigationLink(destination: ChooseServiceView(supplierID: Prefs.shared.isUserID, supplierInfo: viewModel.userInfo!), isActive: $isActiveChooseServiceView) {
 //                    EmptyView()
@@ -130,9 +140,15 @@ struct AccountView: View {
 //                EmptyView()
 //            }
             mainView
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .AccountView)
+                }
         }
                     } else {
                         NoNetworkView()
+                            .onAppear {
+                                self.enableLightStatusBar(viewName: .None)
+                            }
                     }
     }
     
@@ -244,10 +260,44 @@ struct AccountView: View {
     var guestUserAccountView: some View {
         GeometryReader { geometryReader in
             VStack {
-                Text(LocalizedText.account.localized())
-                    .font(MeiFontMontserrat.bold(size: 16))
-                    .foregroundColor(MeiColor.black)
-                    .padding(.top,20)
+                VStack(spacing: 0) {
+                    GeometryReader { proxy in
+                        VStack(spacing: 0) {
+                            HStack { }
+                                .frame(height: proxy.safeAreaInsets.top)
+                            HStack {
+                                Spacer()
+                                Button {
+                                    isActiveGuestSettingView.toggle()
+                                } label: {
+                                    Image(.iconSetting)
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fit)
+                                        .frame(width: 20, height: 20)
+                                }
+                                .padding(20)
+                            }
+                            Spacer()
+                        }
+                        .background(LinearGradient.gradient)
+                        .cornerRadius(30, corners: [.bottomLeft, .bottomRight])
+                        .ignoresSafeArea(edges: .top)
+                    }
+                }
+                .frame(height: 123)
+                
+//                VStack {
+//                    
+//                }
+//                .frame(height: 160.0)
+//                .background(LinearGradient.gradient)
+//                .ignoresSafeArea()
+               
+                
+//                Text(LocalizedText.account.localized())
+//                    .font(MeiFontMontserrat.bold(size: 16))
+//                    .foregroundColor(MeiColor.black)
+//                    .padding(.top,20)
                 VStack {
                     Spacer()
                     Image(.placeholderAccount)
@@ -426,7 +476,8 @@ struct AccountView: View {
                 } else if userStatus == .approved {
                   
                     if viewModel.userInfo?.supplier_status == UserStatus.approved.rawValue {
-                        Text(LocalizedText.approved.localized())
+//                        Text(LocalizedText.approved.localized())
+                        Text(LocalizedText.approved_supplier.localized())
                             .font(MeiFontMontserrat.medium(size: 12.0))
                             .foregroundColor(MeiColor.green)
                             .padding(.horizontal, 20)

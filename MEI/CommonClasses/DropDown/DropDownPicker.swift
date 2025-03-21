@@ -7,32 +7,6 @@
 
 import SwiftUI
 
-struct ContentView: View {
-    
-    @State var selection1: String? = nil
-    @State var surl: String = ""
-    
-    var body: some View {
-        VStack {
-            Text("test view")
-            Text("Open by url is: \(surl)")
-        }
-        .onOpenURL { url in
-            surl = url.absoluteString
-        }
-//            DropDownPicker(
-//                selection: $selection1,
-//                options: [
-//                    "Apple",
-//                    "Google",
-//                    "Amazon",
-//                    "Facebook",
-//                    "Instagram"
-//                ]
-//            )
-    }
-}
-
 enum DropDownPickerState {
     case top
     case bottom

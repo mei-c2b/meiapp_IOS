@@ -7,6 +7,14 @@
 
 import Foundation
 
+
+struct CategoryModel: Codable{
+    var categories: [Category]?
+    var faq : String?
+    var privacy_policy : String?
+    var terms_and_conditions : String?
+}
+
 struct Category: Codable{
     var id : Int?
     var parent_id : Int?

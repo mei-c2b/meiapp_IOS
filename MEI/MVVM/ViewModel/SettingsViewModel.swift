@@ -15,8 +15,8 @@ class SettingsViewModel: ObservableObject {
     @Published var showVerification = false
     @Published var errorMessage: String = ""
     @Published var settings : [Setting] = []
+    @Published var guestSettings : [Setting] = []
     private var stripeInfo: UpdateSupplierStripeModel?
-    
     
     func fetchSettings() {
         settings = [
@@ -26,7 +26,8 @@ class SettingsViewModel: ObservableObject {
             Setting(title: LocalizedText.verify_your_identity.localized(), subTitle: LocalizedText.add_change_identity_details.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
 //            Setting(title: LocalizedText.bank_account_details.localized(), subTitle: LocalizedText.add_change_bank_details.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.push_notifications.localized(), subTitle: LocalizedText.set_up_push_notifications.localized(), rightImage: .iconRightArrow, showToggle: true, toggleStatus: false),
-            Setting(title: LocalizedText.disputes.localized(), subTitle: LocalizedText.view_disputes_conversation.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.emails_messages.localized(), subTitle: LocalizedText.enable_disable_order_email_messages.localized(), rightImage: .iconRightArrow, showToggle: true, toggleStatus: false),
+//            Setting(title: LocalizedText.disputes.localized(), subTitle: LocalizedText.view_disputes_conversation.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.faqs.localized(), subTitle: LocalizedText.frequently_asked_questions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.privacy_policy.localized(), subTitle: LocalizedText.view_privacy_policy.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.subscription.localized(), subTitle: LocalizedText.manage_your_subscription.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
@@ -34,6 +35,16 @@ class SettingsViewModel: ObservableObject {
             Setting(title: LocalizedText.terms_and_conditions.localized(), subTitle: LocalizedText.view_terms_and_conditions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.logout.localized(), subTitle: LocalizedText.in_case_you_want_to_switch_account.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.delete_account.localized(), subTitle: LocalizedText.delete_your_account.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false)
+        ]
+    }
+    
+    func fetchGuestSettings() {
+        guestSettings = [
+            Setting(title: LocalizedText.change_language.localized(), subTitle: LocalizedText.change_app_language.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.faqs.localized(), subTitle: LocalizedText.frequently_asked_questions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.privacy_policy.localized(), subTitle: LocalizedText.view_privacy_policy.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.terms_and_conditions.localized(), subTitle: LocalizedText.view_terms_and_conditions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.login.localized(), subTitle: LocalizedText.login_required.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
         ]
     }
     
@@ -114,33 +125,33 @@ class SettingsViewModel: ObservableObject {
         return param
     }
     
-    func callUpdatePushNotificationApi(toggle: Bool, compilation: @escaping (_ status: Bool) -> Void) {
-        DispatchQueue.main.async {
-            self.isLoading = true
-        }
-        Task {
-            APIServices.shared.callUpdatePushNotification(status: toggle) { response in
-                DispatchQueue.main.async {
-                    self.errorMessage = response?.message ?? ""
-                    self.isLoading = false
-                    self.showAlert = true
-                    if response?.statusCode == 200 {
-                        Prefs.shared.isSendPushNotification = toggle
-                    }
-                }
-                compilation(response?.statusCode == 200 ? true : false)
-            }
-            failure: { error in
-                print(error)
-                DispatchQueue.main.async {
-                    self.errorMessage = error
-                    self.isLoading = false
-                    self.showAlert = true
-                }
-                compilation(false)
-            }
-        }
-    }
+//    func callUpdatePushNotificationApi(toggle: Bool, compilation: @escaping (_ status: Bool) -> Void) { //old method for handle notification on/Off
+//        DispatchQueue.main.async {
+//            self.isLoading = true
+//        }
+//        Task {
+//            APIServices.shared.callUpdatePushNotification(status: toggle) { response in
+//                DispatchQueue.main.async {
+//                    self.errorMessage = response?.message ?? ""
+//                    self.isLoading = false
+//                    self.showAlert = true
+//                    if response?.statusCode == 200 {
+//                        Prefs.shared.isSendPushNotification = toggle
+//                    }
+//                }
+//                compilation(response?.statusCode == 200 ? true : false)
+//            }
+//            failure: { error in
+//                print(error)
+//                DispatchQueue.main.async {
+//                    self.errorMessage = error
+//                    self.isLoading = false
+//                    self.showAlert = true
+//                }
+//                compilation(false)
+//            }
+//        }
+//    }
        func getUpdateSupplierStripe(compilation: @escaping (_ status: Bool) -> Void) {
         DispatchQueue.main.async {
             self.isLoading = true
@@ -206,6 +217,39 @@ class SettingsViewModel: ObservableObject {
             }
         } else {
             return (LocalizedText.action_required.localized(), MeiColor.red,.action_required)
+        }
+    }
+    
+    func callUpdateEmailOrPushNotificationApi(pushNotification: Bool, emailNotification: Bool, updateEmail: Bool, compilation: @escaping (_ status: Bool) -> Void) {
+        compilation(true)
+        DispatchQueue.main.async {
+            self.isLoading = true
+        }
+        Task {
+            APIServices.shared.callUpdateEmailOrPushNotification(push: pushNotification, email: emailNotification) { response in
+                DispatchQueue.main.async {
+                    self.errorMessage = response?.message ?? ""
+                    self.isLoading = false
+                    self.showAlert = true
+                    if response?.statusCode == 200 {
+                        if updateEmail {
+                            Prefs.shared.isSendEmailNotification = emailNotification
+                        } else {
+                            Prefs.shared.isSendPushNotification = pushNotification
+                        }
+                    }
+                }
+                compilation(response?.statusCode == 200 ? true : false)
+            }
+            failure: { error in
+                print(error)
+                DispatchQueue.main.async {
+                    self.errorMessage = error
+                    self.isLoading = false
+                    self.showAlert = true
+                }
+                compilation(false)
+            }
         }
     }
     

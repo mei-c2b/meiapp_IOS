@@ -32,6 +32,9 @@ struct HereAddressAutoCompleteView: View {
                 SpinnerView()
             }
         }
+        .onAppear {
+            self.enableLightStatusBar(viewName: .HereAddressAutoCompleteView)
+        }
     }
     
     private var searchView: some View {
@@ -45,7 +48,7 @@ struct HereAddressAutoCompleteView: View {
                             .renderingMode(.template)
                             .tint(MeiColor.white)
                             .aspectRatio(contentMode: .fit)
-                            .frame(width: 6, height: 11)
+                            .frame(width: 8, height: 13)
                             .padding()
                     }
                     .frame(width: 30, height: 30)
@@ -103,7 +106,7 @@ struct HereAddressAutoCompleteView: View {
 //                                    .renderingMode(.template)
 //                                    .tint(MeiColor.white)
 //                                    .aspectRatio(contentMode: .fit)
-//                                    .frame(width: 6, height: 11)
+//                                    .frame(width: 8, height: 13)
 //                                    .padding()
 //                            }
 //                            .frame(width: 30, height: 30)

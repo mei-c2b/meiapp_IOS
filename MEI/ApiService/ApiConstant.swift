@@ -415,7 +415,7 @@ struct CreateProfileResponse: Codable {
 }
 
 struct CreateCategoryResponse: Codable {
-    var data: [Category]?
+    var data: CategoryModel?
     var message : String?
     var status : Bool?
     var statusCode : Int?

@@ -20,6 +20,7 @@ struct SettingsView: View {
     @State var email = Prefs.shared.isEmail.isEmpty ? "" : Prefs.shared.isEmail
     @State var openLinkViewTitle = "OpenLink Title"
     @State private var pushnotification: Bool = Prefs.shared.isSendPushNotification
+    @State private var emailnotification: Bool = Prefs.shared.isSendEmailNotification
     @State private var showDeleteAccountAlert: Bool = false
     @State private var showLogoutAlert: Bool = false
     @State private var isActiveEditAccountView: Bool = false
@@ -93,6 +94,9 @@ struct SettingsView: View {
             if viewModel.isLoading || verificationService.isLoading || iapManager.restorePurchaseInProgress || payment.isLoading {
                 SpinnerView()
             }
+        }
+        .onAppear {
+            self.enableLightStatusBar(viewName: .SettingsView)
         }
         .alert(isPresented: $viewModel.showAlert) {
             Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
@@ -264,7 +268,7 @@ struct SettingsView: View {
                 Text(data.subTitle)
                     .font(MeiFontMontserrat.medium(size: 13))
                     .foregroundColor(MeiColor.gray)
-                    .lineLimit(1)
+//                    .lineLimit(1)
                 if LocalizedText.bank_account_details.localized() == data.title {
                     let stripeinfo = viewModel.getStipeStatusText()
                     Text(stripeinfo.0)
@@ -288,22 +292,44 @@ struct SettingsView: View {
             }
             Spacer()
             if data.showToggle == true {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 25.0)
-                        .frame(width:50, height: 30)
-                        .background(.black)
-                        .cornerRadius(25)
-                        .offset(x:5)
-                    Toggle("", isOn: $pushnotification)
-                        .tint(MeiColor.green)
-                        .frame(width:50, height: 30)
-                        .onTapGesture {
-                            viewModel.callUpdatePushNotificationApi(toggle: !pushnotification) { status in
-                                if status == false {
-                                    pushnotification.toggle()
+                if data.title == LocalizedText.emails_messages.localized() {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 25.0)
+                            .frame(width:50, height: 30)
+                            .background(.black)
+                            .cornerRadius(25)
+                            .offset(x:5)
+                        Toggle("", isOn: $emailnotification)
+                            .tint(MeiColor.green)
+                            .frame(width:50, height: 30)
+                            .onTapGesture {
+//                                viewModel.callUpdateEmailNotificationApi(toggle: !emailnotification) { status in
+                                viewModel.callUpdateEmailOrPushNotificationApi(pushNotification: pushnotification, emailNotification: !emailnotification, updateEmail: true) { status in
+                                    if status == false {
+                                        emailnotification.toggle()
+                                    }
                                 }
                             }
-                        }
+                    }
+                } else {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 25.0)
+                            .frame(width:50, height: 30)
+                            .background(.black)
+                            .cornerRadius(25)
+                            .offset(x:5)
+                        Toggle("", isOn: $pushnotification)
+                            .tint(MeiColor.green)
+                            .frame(width:50, height: 30)
+                            .onTapGesture {
+//                                viewModel.callUpdatePushNotificationApi(toggle: !pushnotification) { status in
+                                viewModel.callUpdateEmailOrPushNotificationApi(pushNotification: !pushnotification, emailNotification: emailnotification, updateEmail: true) { status in
+                                    if status == false {
+                                        pushnotification.toggle()
+                                    }
+                                }
+                            }
+                    }
                 }
             } else {
                 Button { } label: {

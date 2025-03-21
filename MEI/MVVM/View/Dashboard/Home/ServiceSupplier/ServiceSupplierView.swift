@@ -73,6 +73,9 @@ struct ServiceSupplierView: View {
                        //            viewModel.callSupplierListApi(categoriesIds: categoriesIds, subCategoriesIds: subCategoriesIds, searchKeyword: searchKeyword) {status in }
                    })
                 }
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .ServiceSupplierView)
+                }
         } else {
             NavigationLink(destination: SupplierDetailsView(supplierID: $supplierID), isActive: $isActiveSupplierDetailsView) {
                 EmptyView()
@@ -95,6 +98,9 @@ struct ServiceSupplierView: View {
                 EmptyView()
             }
             mainView
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .ServiceSupplierView)
+                }
         }
     }
     
@@ -236,7 +242,7 @@ struct ServiceSupplierView: View {
                             .renderingMode(.template)
                             .tint(MeiColor.white)
                             .aspectRatio(contentMode: .fit)
-                            .frame(width: 6, height: 11)
+                            .frame(width: 8, height: 13)
                             .padding()
                     }
                     .frame(width: 30, height: 30)
@@ -259,7 +265,7 @@ struct ServiceSupplierView: View {
                         ZStack {
                             Image(.iconClose2)
                                 .aspectRatio(contentMode: .fit)
-                                .frame(width: 6, height: 11)
+                                .frame(width: 8, height: 13)
                         }
                         .frame(width: 20, height: 20)
                     }
@@ -320,7 +326,7 @@ struct ServiceSupplierView: View {
                         viewModel.range = newValue
                     }
                     HStack {
-                        Text("\(minRange) " + LocalizedText.km.localized())
+                        Text("\(Int(minRange)) " + LocalizedText.km.localized())
                             .foregroundColor(MeiColor.white)
                             .font(MeiFontMontserrat.medium(size: 12.0))
                         Spacer()
@@ -791,7 +797,7 @@ struct ServiceSupplierView: View {
 //                            .renderingMode(.template)
 //                            .tint(MeiColor.white)
 //                            .aspectRatio(contentMode: .fit)
-//                            .frame(width: 6, height: 11)
+//                            .frame(width: 8, height: 13)
 //                            .padding()
 //                    }
 //                    .frame(width: 30, height: 30)
@@ -814,7 +820,7 @@ struct ServiceSupplierView: View {
 //                        ZStack {
 //                            Image(.iconClose2)
 //                                .aspectRatio(contentMode: .fit)
-//                                .frame(width: 6, height: 11)
+//                                .frame(width: 8, height: 13)
 //                        }
 //                        .frame(width: 20, height: 20)
 //                    }

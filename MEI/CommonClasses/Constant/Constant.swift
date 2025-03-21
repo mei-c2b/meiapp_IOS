@@ -12,9 +12,9 @@ struct Constant {
     static let deviceType = "iOS"
     static let ipAddress = "0.0.0.0"
     static let supplierListFilterMinPrice: Double = 0.0
-    static let supplierListFilterMaxPrice: Double = 2000.0
+    static let supplierListFilterMaxPrice: Double = 10000.0
     static let supplierListMinRange: Double = 1.0
-    static let supplierListMaxRange: Double = 10.0
+    static let supplierListMaxRange: Double = 50.0
     
     static let HereApiKey = "dcNwwD8eirIXzAYZNWCEHV08DgBhOYfUZsBzktI0XTM" //NewKey for production
     static let appSpecificSharedSecret = "5a63536d1a9048ea8b6c599a346b27a8"
@@ -34,6 +34,9 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let enable_disable_order_email_messages = "Enable/Disable order email messages"
+    static let emails_messages = "Email Messages"
+    static let approved_supplier = "Approved Supplier"
     //restore subscription
     static let product_id_not_found = "Product ID not found!"
     static let purchase_canceled_by_the_user = "Purchase canceled by the user."
@@ -135,7 +138,7 @@ struct LocalizedText {
     static let restore = "Restore Purchase"
     static let success = "Success"
     static let off = "Off"
-    static let app_name = "MEI-App"
+    static let app_name = "MEIAPPLI"
     static let camera_is_not_available = "Camera is not available."
     
     // -- start
@@ -699,6 +702,15 @@ enum ViewIdentifier: Hashable {
     case WindowGroup
     case PlacedOrderDetailsView
     case ReceivedOrderDetailsView
+    case GuestSettingView
+    case ChatView
+    case ServiceSupplierFilterView
+    case SupplierDetailsView
+    case ChoosebyCategoryView
+    case HereAddressAutoCompleteView
+    case ChooseServiceView
+    case ServiceSupplierView
+    case EditAccountView
     case None
 }
 

@@ -26,7 +26,6 @@ struct LoginView: View {
     @State private var alertMessage: String?
     @State private var scrollViewProxy: ScrollViewProxy?
     
-    
     //MARK: View
     var body: some View {
         //ContentView
@@ -249,6 +248,9 @@ struct LoginView: View {
                         })
                         .navigationBarHidden(true)
                         .frame(minHeight: gr_main.size.height)
+                        .onAppear {
+                            self.enableLightStatusBar(viewName: .LoginView)
+                        }
                     }
                     .onAppear{
                         scrollViewProxy = reader
@@ -262,6 +264,7 @@ struct LoginView: View {
             if viewModel.isLoading {
                 SpinnerView()
             }
+                
         }
     }
     

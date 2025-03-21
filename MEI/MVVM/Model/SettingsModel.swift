@@ -25,7 +25,6 @@ struct Setting {
    
 }
 
-
 struct UpdateSupplierStripeModel : Codable {
     let user_id: Int?
     let status: String?

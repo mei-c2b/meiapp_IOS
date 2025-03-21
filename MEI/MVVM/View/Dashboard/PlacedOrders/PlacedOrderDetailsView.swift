@@ -85,6 +85,9 @@ struct PlacedOrderDetailsView: View {
                 SpinnerView()
             }
         }
+        .onAppear {
+            self.enableLightStatusBar(viewName: .PlacedOrderDetailsView)
+        }
     }
     
     private var mainView: some View {
@@ -195,12 +198,12 @@ struct PlacedOrderDetailsView: View {
                 @State var orderStatus = OrderStatus(rawValue: viewModel.orderDetails.status) ?? OrderStatus.pending
                 if orderStatus == .pending && viewModel.orderDetails.is_cancel_active {
                     placedOrderCancelOrder
-                } else if orderStatus == .cancelled {
-                    if viewModel.orderDetails.is_customer_review_posted {
-                        placedOrderReviewPosted
-                    } else {
-                        placedOrderAddReview
-                    }
+//                } else if orderStatus == .cancelled {
+//                    if viewModel.orderDetails.is_customer_review_posted {
+//                        placedOrderReviewPosted
+//                    } else {
+//                        placedOrderAddReview
+//                    }
                 } else if orderStatus == .accpeted && viewModel.orderDetails.is_cancel_active {
                     placedOrderCancelOrder
                 } else if orderStatus == .supplierCompleted {
@@ -240,7 +243,7 @@ struct PlacedOrderDetailsView: View {
 //                        if viewModel.orderDetails.payment_mode.lowercased() == PaymentMode.online.rawValue.lowercased() {
 //                            placedOrderRaiseDispute
 //                        }
-                } else if orderStatus == .rejected || orderStatus == .cancelled || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted {
+                } else if orderStatus == .rejected || orderStatus == .completeClosed || orderStatus == .uncompleteClosed || orderStatus == .userCompleted { //orderStatus == .cancelled ||
                     if viewModel.orderDetails.is_review_posted {
                         placedOrderReviewPosted
                     } else {
@@ -324,7 +327,7 @@ struct PlacedOrderDetailsView: View {
                     Image(.iconBack)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                        .frame(width: 8, height: 13)
                 }
                 .frame(width: 20)
                 Spacer()
@@ -402,7 +405,7 @@ struct PlacedOrderDetailsView: View {
                     Text(LocalizedText.booking_address_colon.localized())
                         .font(MeiFontMontserrat.bold(size: 13))
                         .foregroundColor(MeiColor.black)
-                    Text("\(viewModel.orderDetails.booking_address)")
+                    Text("\(viewModel.orderDetails.apartment_zone.isEmpty ? "" : viewModel.orderDetails.apartment_zone + ", ")\(viewModel.orderDetails.booking_address)")
                         .font(MeiFontMontserrat.medium(size: 13))
                         .foregroundColor(MeiColor.gray)
                 }
@@ -845,7 +848,7 @@ struct PlacedOrderDetailsView: View {
             self.presentPaymentSheet()
     }
 
-      func presentPaymentSheet() {
+      func presentPaymentSheetold() {
           // Step 3: Present PaymentSheet
           if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
              let rootViewController = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController {
@@ -877,44 +880,44 @@ struct PlacedOrderDetailsView: View {
           }
       }
     
-//    func presentPaymentSheetnew() {
-//        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-//              let window = scene.windows.first else { return }
-//        // Get the top-most presented ViewController
-//        var topController = window.rootViewController
-//        while let presentedViewController = topController?.presentedViewController {
-//            topController = presentedViewController
-//        }
-//        // Create a hosting controller
-//        let hostingController = UIHostingController(rootView: EmptyView())
-//        hostingController.view.backgroundColor = .clear
-//        // Present PaymentSheet from Hosting Controller
-//        hostingController.modalPresentationStyle = .overCurrentContext
-//        topController?.present(hostingController, animated: false) {
-//            self.paymentSheet?.present(from: hostingController) { paymentResult in
-//                DispatchQueue.main.async {
-//                    switch paymentResult {
-//                    case .completed:
-//                        self.isPaymentComplete = true
-//                        print("Payment complete")
-//                        viewModel.updateOrderDetail(orderID: orderID, status: .confirmed) { status in
-//                            if status {
-//                                alertCompleteOnlinePayment = true
-//                            }
-//                        }
-//                    case .failed(let error):
-//                        print("Payment failed: \(error.localizedDescription)")
-//                    case .canceled:
-//                        print("Payment canceled")
-//                    }
-//                    // :white_tick: Properly dismiss and restore Safe Area
-//                    hostingController.dismiss(animated: false) {
-////                        self.restoreSafeArea()
-//                    }
-//                }
-//            }
-//        }
-//    }
+    func presentPaymentSheet() {
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+              let window = scene.windows.first else { return }
+        // Get the top-most presented ViewController
+        var topController = window.rootViewController
+        while let presentedViewController = topController?.presentedViewController {
+            topController = presentedViewController
+        }
+        // Create a hosting controller
+        let hostingController = UIHostingController(rootView: EmptyView())
+        hostingController.view.backgroundColor = .clear
+        // Present PaymentSheet from Hosting Controller
+        hostingController.modalPresentationStyle = .overCurrentContext
+        topController?.present(hostingController, animated: false) {
+            self.paymentSheet?.present(from: hostingController) { paymentResult in
+                DispatchQueue.main.async {
+                    switch paymentResult {
+                    case .completed:
+                        self.isPaymentComplete = true
+                        print("Payment complete")
+                        viewModel.updateOrderDetail(orderID: orderID, status: .confirmed) { status in
+                            if status {
+                                alertCompleteOnlinePayment = true
+                            }
+                        }
+                    case .failed(let error):
+                        print("Payment failed: \(error.localizedDescription)")
+                    case .canceled:
+                        print("Payment canceled")
+                    }
+                    // :white_tick: Properly dismiss and restore Safe Area
+                    hostingController.dismiss(animated: false) {
+//                        self.restoreSafeArea()
+                    }
+                }
+            }
+        }
+    }
  
     
     //MARK: Action

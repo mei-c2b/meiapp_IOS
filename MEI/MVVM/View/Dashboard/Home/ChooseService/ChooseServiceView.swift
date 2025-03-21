@@ -177,6 +177,9 @@ struct ChooseServiceView: View {
                 SpinnerView()
             }
         }
+        .onAppear {
+            self.enableLightStatusBar(viewName: .ChooseServiceView)
+        }
     }
     
     var chooseServiceHeader: some View {
@@ -188,7 +191,7 @@ struct ChooseServiceView: View {
                     .renderingMode(.template)
                     .tint(MeiColor.black)
                     .aspectRatio(contentMode: .fit)
-                    .frame(width: 6, height: 11)
+                    .frame(width: 8, height: 13)
             }
             .frame(height: 20)
             Text(LocalizedText.select_what_you_need.localized())
@@ -755,7 +758,7 @@ struct ChooseServiceView: View {
         
     }
     
-    var chooseServiceAddress: some View {
+    var chooseServiceAddressold: some View {
         VStack {
             VStack(spacing:10) {
                 HStack {
@@ -829,6 +832,58 @@ struct ChooseServiceView: View {
             .padding(.all, 20)
             .background(MeiColor.pink)
             .cornerRadius(20)
+        }
+        .padding(.horizontal, 20)
+    }
+    
+    var chooseServiceAddress: some View {
+        VStack {
+            VStack(spacing:20) {
+                HStack {
+                    Text(LocalizedText.date_time.localized())
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundColor(MeiColor.black)
+                        .lineLimit(1)
+                        .padding(.horizontal,2)
+                    Spacer()
+                    Text(viewModel.selectedServiceDate != nil ? dateToString(viewModel.selectedServiceDate!, formate: DateFormate.bookingDateRequest) : LocalizedText.select_date_slash_Time.localized())
+                        .font(MeiFontMontserrat.semiBold(size: 13.0))
+                        .foregroundColor(viewModel.selectedServiceDate != nil ? MeiColor.black : Color(uiColor: .placeholderText))
+                        .lineLimit(1)
+                        .padding(.horizontal,2)
+                        .onTapGesture {
+                            isDateTimePickerView.toggle()
+                        }
+                }
+                .padding(.all, 20)
+                .background(MeiColor.pink)
+                .cornerRadius(20)
+                HStack {
+                    Text(LocalizedText.delivery_at_your_address.localized())
+                        .font(MeiFontMontserrat.medium(size: 13.0))
+                        .foregroundColor(MeiColor.black)
+                        .lineLimit(1)
+                        .padding(.horizontal,2)
+                    Spacer()
+                    Button(action: {
+//                        AdditionalDeliveryFeePopUpView
+                        hideKeyboard()
+                        if self.agreeWithAdditionalFee == false {
+                            self.showingAlert = true
+                        } else {
+                            self.agreeWithAdditionalFee = false
+                            self.viewModel.isDeliveryAtYourAddress = false
+                        }
+                    }) {
+                        Image(agreeWithAdditionalFee ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: 15,height: 15)
+                    }
+                }
+                .padding(.all, 20)
+                .background(MeiColor.pink)
+                .cornerRadius(20)
+            }
         }
         .padding(.horizontal, 20)
     }

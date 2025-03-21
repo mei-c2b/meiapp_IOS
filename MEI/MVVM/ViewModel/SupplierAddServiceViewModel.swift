@@ -112,7 +112,7 @@ class SupplierAddServiceViewModel: ObservableObject {
                     self?.alertMessage = response?.message ?? ""
                     self?.isLoading = false
                     if let responseData = response?.data {
-                        self?.updateCategories(categories: response?.data ?? [])
+                        self?.updateCategories(categories: response?.data?.categories ?? [])
                     }
                 }
                 compilation(response?.statusCode == 200)

@@ -63,7 +63,7 @@ struct SplashView: View {
                 Image(.splashAppicon)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: 25))
+//                    .clipShape(RoundedRectangle(cornerRadius: 25))
                     .padding()
                     .frame(width: 200, height: 200)
             }

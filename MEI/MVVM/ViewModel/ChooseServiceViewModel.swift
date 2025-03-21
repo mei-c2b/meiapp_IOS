@@ -164,8 +164,8 @@ class ChooseServiceViewModel: ObservableObject {
             }
 //        } else if chooseService.totalPrice < minimumPrice { // not in use discussion with abhishek soni
 //            errorMessage = "minimum price \(minimumPrice) required"
-        } else if isDeliveryAtYourAddress == true && selectedServiceDate == nil {
-            errorMessage = LocalizedAlertText.please_select_the_booking_date.localized()
+//        } else if isDeliveryAtYourAddress == true && selectedServiceDate == nil {
+//            errorMessage = LocalizedAlertText.please_select_the_booking_date.localized()
         } else {
             status = true
         }

@@ -37,6 +37,9 @@ struct PlacedOrdersView: View {
             }
         } else {
             NoNetworkView()
+                .onAppear {
+                    self.enableLightStatusBar(viewName: .None)
+                }
         }
     }
     
@@ -48,6 +51,9 @@ struct PlacedOrdersView: View {
                     //                    EmptyView()
                     //                }
                     guestUserPlacedOrdersView
+                        .onAppear {
+                            self.enableLightStatusBar(viewName: .None)
+                        }
                 } else {
 //                    NavigationLink(destination: PlacedOrderDetailsView(orderID: $orderID), isActive: $isActivePlacedOrderDetailsView){
 //                        EmptyView()
@@ -65,6 +71,9 @@ struct PlacedOrdersView: View {
                             viewModel.bookingDate = filter.bookingDate
                         }
                     ordersList
+                        .onAppear {
+                            self.enableLightStatusBar(viewName: .PlacedOrdersView)
+                        }
                 }
             }
             .onTapGesture {

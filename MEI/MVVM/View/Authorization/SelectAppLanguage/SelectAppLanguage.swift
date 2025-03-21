@@ -48,13 +48,13 @@ struct SelectAppLanguage: View {
 ////                        EmptyView()
 ////                    }
 //                }
-                if isComingFrom == .SettingsView {
+                if isComingFrom == .SettingsView || isComingFrom == .GuestSettingView {
                     changeLanguageHeader
                 } else {
                     selectAppLanguageHeader
                 }
                 VStack(spacing: 0){
-                    Text("").frame(height: isComingFrom == .SettingsView ? 10 : 0)
+                    Text("").frame(height: isComingFrom == .SettingsView ? 10 : isComingFrom == .GuestSettingView ? 10 : 0)
                     GeometryReader { scrollContainerGeometryReader in
                         ScrollView(showsIndicators: false) {
                             LazyVGrid(columns: Array(repeating: GridItem(.fixed((scrollContainerGeometryReader.size.width-20)/2), spacing: 20), count: 2), spacing: 20) {
@@ -120,7 +120,7 @@ struct SelectAppLanguage: View {
                         }
                         .frame(width: scrollContainerGeometryReader.size.width)
                         //                    .frame(minHeight: scrollContainerGeometryReader.size.height)
-                        .padding(.vertical, isComingFrom == .SettingsView ? 0 : 30)
+                        .padding(.vertical, isComingFrom == .SettingsView ? 0 : isComingFrom == .GuestSettingView ? 0 : 30)
                     }
                 }
                 //            Spacer().frame(height: 20)
@@ -128,7 +128,7 @@ struct SelectAppLanguage: View {
                     Button {
                         isComingFrom == .SettingsView ? actionUpdateLanguage() : actionSelectLanguage()
                     } label: {
-                        Text(isComingFrom == .SettingsView ? LocalizedText.update.localized() : LocalizedText.select.localized().uppercased())
+                        Text(isComingFrom == .SettingsView ? LocalizedText.update.localized() : isComingFrom == .GuestSettingView ? LocalizedText.update.localized().uppercased() : LocalizedText.select.localized().uppercased())
                             .font(MeiFontMontserrat.extraBold(size: 16.0))
                             .foregroundColor(MeiColor.white)
                             .frame(maxWidth: .infinity)
@@ -185,7 +185,7 @@ struct SelectAppLanguage: View {
                     Image(.iconBack)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 6, height: 11)
+                        .frame(width: 8, height: 13)
                 }
                 .frame(width: 20)
                 Text(LocalizedText.change_language.localized())
@@ -205,7 +205,7 @@ struct SelectAppLanguage: View {
         Prefs.shared.isSelectedAppLanguage = viewModel.languages[index]
         self.selectedLanguageIndex = nil
     
-        if isComingFrom == .SettingsView {
+        if isComingFrom == .SettingsView || isComingFrom == .GuestSettingView {
             //back to previous view
 //             dismiss()
 //            isActiveDashboardView = true

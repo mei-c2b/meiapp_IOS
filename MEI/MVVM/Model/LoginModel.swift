@@ -6,7 +6,6 @@
 //
 
 import Foundation
-
 struct LoginModel: Codable {
     var access_token: String
     var token_type: String
@@ -21,6 +20,7 @@ struct LoginModel: Codable {
     var document_session_id: String?
     var profile_img: String?
     var address_country: String?
+    var send_mail_notification: Bool?
 }
 
 struct CurrencyModel: Codable {

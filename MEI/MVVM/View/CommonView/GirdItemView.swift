@@ -9,7 +9,6 @@ import SwiftUI
 
 struct GirdItemView: View {
     
-    
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 10)
@@ -29,6 +28,7 @@ struct GirdItemView: View {
         }
         .navigationBarBackButtonHidden(false)
     }
+    
 }
 
 #Preview {
