@@ -206,9 +206,6 @@
         }
       }
     },
-    "%lf" : {
-
-    },
     "%lld" : {
 
     },
@@ -224,6 +221,9 @@
           }
         }
       }
+    },
+    "A new version (%@) is available. Please update the app." : {
+
     },
     "A temporary hold has been placed on your funds on " : {
       "extractionState" : "manual",
@@ -1989,6 +1989,9 @@
           }
         }
       }
+    },
+    "App Update Available" : {
+
     },
     "Apply" : {
       "extractionState" : "manual",

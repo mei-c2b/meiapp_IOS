@@ -69,8 +69,8 @@ struct DownloadView: View {
 //
 //import SwiftUI
 //import UserNotifications
-//struct ContenfftView: View {
-//    
+//struct ScheduleNotification: View {
+//
 //
 //    var body: some View {
 //        VStack {

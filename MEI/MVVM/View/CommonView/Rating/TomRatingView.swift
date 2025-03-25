@@ -87,27 +87,6 @@ struct TomRatingView: View {
     }
 }
 
-
-//struct ContentView: View {
-//    @State private var rating: Double = 0  // Store the current rating value
-//    
-//    var body: some View {
-//        VStack {
-//            Text("Rate this product")
-//                .font(.title)
-//                .padding()
-//            
-//            RatingView(rating: $rating)  // Pass the rating binding to allow changes
-//                .padding()
-//            
-//            Text("Your Rating: \(String(format: "%.1f", rating))")  // Display the current rating
-//                .font(.title2)
-//                .padding()
-//        }
-//    }
-//}
-
-
 //#Preview {
 //    TomRatingView()
 //}

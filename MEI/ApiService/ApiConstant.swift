@@ -121,7 +121,7 @@ enum AppURL: String {
 }
 
 struct ServerURL {
-    static private var serverBaseURL: AppURL = .development
+    static private var serverBaseURL: AppURL = .production
     static let constantKey: AppURL = serverBaseURL
     static let imageUrl = serverBaseURL.image
     static let baseUrl = serverBaseURL.base
@@ -134,7 +134,7 @@ struct ServerURL {
     static let logout = baseUrl+"auth/logout"
 //    static let updateUser = baseUrl+"auth/update-user" //old url
     static let updateUser = baseUrl+"user/update-user"
-    static let categories = baseUrl+"categories"
+    static let categories = baseUrl+"categories_v1" //categories
     static let countries = baseUrl+"countries"
     static let documentTypes = baseUrl+"user/document_types"
     static let organizations = baseUrl+"user/organizations"
@@ -143,7 +143,7 @@ struct ServerURL {
     static let items = baseUrl+"items" // this api use for delete, update, create and retrive portfolio item
     static let schedules = baseUrl+"schedules" // this api use for create and update schedules
     static let language = baseUrl+"user/language"
-    static let notificationStatus = baseUrl+"user/notification-status"
+    static let notificationStatus = baseUrl+"user/notification-status_v1" //user/notification-status
     static let userInfo = baseUrl+"user-info" // this api use for get supplier and user info
 //    static let supplierReviews = baseUrl+"supplier-reviews" //old url
     static let reviews = baseUrl+"reviews"

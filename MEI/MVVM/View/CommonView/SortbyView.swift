@@ -36,7 +36,6 @@ struct SortbyView: View {
     
     @State var isSelectedID: Int?
     
-    
     var body: some View {
         GeometryReader { proxy in
             VStack {
@@ -46,66 +45,9 @@ struct SortbyView: View {
                     .foregroundColor(MeiColor.black)
                 Spacer().frame(height: 15)
                 Divider()
-                
                 ScrollView {
                     VStack {
-                        
                         Spacer().frame(height: 26)
-                        //                    sort(by: LocalizedText.order_number, array: sortbyOrderNo)
-                        //                    sort(by: LocalizedText.order_status, array: sortbyOrderStatus)
-                        //                    sort(by: LocalizedText.creation_date, array: sortbyCreationDate)
-                        //                    sort(by: LocalizedText.booking_date, array: sortbyBookingDate)
-                        //                    sort(by: LocalizedText.customer_name, array: sortbyCustomerName)
-                        //                    sort(by: LocalizedText.amount, array: sortbyAmount)
-                        
-                        //                HStack {
-                        //                    LazyVGrid(columns: [GridItem()]) {  // 1
-                        //                        HStack {
-                        //                            Text(sortbyOrderNo[0])
-                        //                                .font(MeiFontMontserrat.medium(size: 13.0))
-                        //                                .foregroundColor(MeiColor.gray)
-                        //                                .padding(.horizontal, 9)
-                        //                                .padding(.vertical, 5)
-                        //                                .overlay {
-                        //                                    RoundedRectangle(cornerRadius: 4.0)
-                        //                                        .stroke(MeiColor.lightGray,lineWidth: 1.0)
-                        //                                }
-                        //                            Text(sortbyOrderNo[1])
-                        //                                .font(MeiFontMontserrat.medium(size: 13.0))
-                        //                                .foregroundColor(MeiColor.gray)
-                        //                                .padding(.horizontal, 9)
-                        //                                .padding(.vertical, 5)
-                        //                                .overlay {
-                        //                                    RoundedRectangle(cornerRadius: 4.0)
-                        //                                        .stroke(MeiColor.lightGray,lineWidth: 1.0)
-                        //                                }
-                        //                            Text(sortbyOrderNo[0])
-                        //                                .font(MeiFontMontserrat.medium(size: 13.0))
-                        //                                .foregroundColor(MeiColor.gray)
-                        //                                .padding(.horizontal, 9)
-                        //                                .padding(.vertical, 5)
-                        //                                .overlay {
-                        //                                    RoundedRectangle(cornerRadius: 4.0)
-                        //                                        .stroke(MeiColor.lightGray,lineWidth: 1.0)
-                        //                                }
-                        //                            Text(sortbyOrderNo[1])
-                        //                                .font(MeiFontMontserrat.medium(size: 13.0))
-                        //                                .foregroundColor(MeiColor.gray)
-                        //                                .padding(.horizontal, 9)
-                        //                                .padding(.vertical, 5)
-                        //                                .overlay {
-                        //                                    RoundedRectangle(cornerRadius: 4.0)
-                        //                                        .stroke(MeiColor.lightGray,lineWidth: 1.0)
-                        //                                }
-                        //                            Spacer()
-                        //                        }
-                        //                        .padding(.horizontal, 20)
-                        //                  }
-                        //                  Spacer()
-                        //                }
-                        
-                        
-                        
                         sortoptions()
                         Spacer()
                     }
@@ -358,7 +300,6 @@ struct SortbyView: View {
                 }
         }
     }
-    
     
     func sort(by title: String, array items: [String])-> some View {
         return VStack {

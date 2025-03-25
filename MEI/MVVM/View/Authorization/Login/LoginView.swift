@@ -328,7 +328,11 @@ struct LoginView: View {
                         DispatchQueue.main.async {
                             viewModel.email = ""
                             viewModel.password = ""
-                            appRootManager.currentRoot = .dashboard
+                            if appRootManager.currentRoot == .dashboard {
+                                appRootManager.currentRoot = .showDashboard
+                            } else {
+                                appRootManager.currentRoot = .dashboard
+                            }
                         }
                     } else {
                         alertMessage = viewModel.errorMessage ?? ""

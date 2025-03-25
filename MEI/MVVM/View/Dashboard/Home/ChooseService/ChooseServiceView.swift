@@ -36,7 +36,6 @@ import SwiftUI
 //    }
 //}
 
-
 struct ChooseServiceView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel = ChooseServiceViewModel()
