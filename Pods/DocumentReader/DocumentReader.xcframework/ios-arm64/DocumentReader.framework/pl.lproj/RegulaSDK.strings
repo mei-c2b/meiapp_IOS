@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Błąd parametrów kodu kreskowego";
 "chd_ContactChipTypeMismatch" = "Niezgodność typu chipa kontaktowego";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Wykryto czarno-białą kopię";
+"chd_DocLiveness_DocumentNotLive" = "Weryfikacja nie powiodła się";
 "chd_DocLiveness_ElectronicDeviceDetected" = "W obrazie wykryto ślady korzystania z urządzenia elektronicznego";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Nieprawidłowe tło kodu kreskowego";
 "chd_DocumentIsCancelling" = "Dokument jest anulowany";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Numer administracyjny";
 "strAge" = "Wiek";
 "strAgeAtIssue" = "Wiek przy wydaniu";
+"strAirlineCode" = "Kod linii lotniczych";
 "strAirlineDesignatorofboardingpassissuer" = "Oznaczenie linii lotniczej wydawcy karty pokładowej";
 "strAirlineName" = "Nazwa linii lotniczej";
 "strAirlineNameFrequentFlyer" = "Program lojalnościowy linii lotniczych dla osób często podróżujących";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Farba optycznie zmienna (OVI)";
 "strOVICheck" = "Weryfikacja OVI";
 "strObservations" = "Obserwacje";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Stara data wydania";
 "strOldDocumentNumber" = "Stary numer dokumentu";
 "strOldPlaceOfIssue" = "Stare miejsce wydania";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Numer kolejny";
 "strSerialNumber" = "Numer seryjny";
 "strSex" = "Płeć";
+"strShortFlightNumber" = "Krótki numer lotu";
 "strSignature" = "Podpis";
 "strSkinColor" = "Kolor skóry";
 "strSocialSecurityNumber" = "Numer ubezpieczenia społecznego";

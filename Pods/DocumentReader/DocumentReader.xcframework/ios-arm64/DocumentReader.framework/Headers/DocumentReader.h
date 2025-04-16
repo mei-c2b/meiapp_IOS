@@ -109,6 +109,7 @@ FOUNDATION_EXPORT const unsigned char DocumentReaderVersionString[];
 #import <DocumentReader/RGLFieldType.h>
 #import <DocumentReader/eLDS_ParsingErrorCodes.h>
 #import <DocumentReader/eLDS_ParsingNotificationCodes.h>
+#import <DocumentReader/eRFID_BaudRate.h>
 #import <DocumentReader/RGLImageInput.h>
 #import <DocumentReader/RGLReprocParams.h>
 #import <DocumentReader/RGLOnlineProcessingConfig.h>

@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "条形码参数错误";
 "chd_ContactChipTypeMismatch" = "接触芯片类型不匹配";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "检测到黑白副本";
+"chd_DocLiveness_DocumentNotLive" = "验证失败";
 "chd_DocLiveness_ElectronicDeviceDetected" = "图像中发现了电子设备的痕迹";
 "chd_DocLiveness_InvalidBarcodeBackground" = "条形码背景无效";
 "chd_DocumentIsCancelling" = "证件已取消";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "管理号码";
 "strAge" = "年龄";
 "strAgeAtIssue" = "证件发行时的年龄";
+"strAirlineCode" = "航空公司代码";
 "strAirlineDesignatorofboardingpassissuer" = "登机牌发行的航空代码";
 "strAirlineName" = "航空公司名称";
 "strAirlineNameFrequentFlyer" = "“常旅客计划”名称";
@@ -1183,6 +1185,7 @@
 "strOVI" = "光学变色油墨（OVI）";
 "strOVICheck" = "OVI 检查";
 "strObservations" = "观察";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "旧发行日期";
 "strOldDocumentNumber" = "旧证件编号";
 "strOldPlaceOfIssue" = "旧发行地";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "序号";
 "strSerialNumber" = "序列号";
 "strSex" = "性别";
+"strShortFlightNumber" = "短航班号";
 "strSignature" = "签名";
 "strSkinColor" = "皮肤颜色";
 "strSocialSecurityNumber" = "社保号";

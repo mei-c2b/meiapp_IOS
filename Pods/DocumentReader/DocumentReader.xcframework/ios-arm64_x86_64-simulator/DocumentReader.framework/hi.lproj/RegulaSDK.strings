@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "बारकोड पैरामीटर त्रुटि";
 "chd_ContactChipTypeMismatch" = "कॉन्टैक्ट चिप प्रकार मेल नहीं खा रहा";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "बलैक एंड वाइट कॉपी डिटेक्ट हुआ";
+"chd_DocLiveness_DocumentNotLive" = "सत्यापन विफल रहा";
 "chd_DocLiveness_ElectronicDeviceDetected" = "इस छवि में किसी इलेक्ट्रॉनिक डिवाइस के उपयोग के संकेत मिले हैं";
 "chd_DocLiveness_InvalidBarcodeBackground" = "अमान्य बारकोड बैकग्राउंड";
 "chd_DocumentIsCancelling" = "डॉक्यूमेंट रद्द कर दिया गया है";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "प्रशासनिक संख्या";
 "strAge" = "आयु";
 "strAgeAtIssue" = "जारी होने के समय आयु";
+"strAirlineCode" = "एयरलाइन कोड";
 "strAirlineDesignatorofboardingpassissuer" = "बोर्डिंग पास जारीकर्ता का एयरलाइन";
 "strAirlineName" = "एयरलाइन का नाम";
 "strAirlineNameFrequentFlyer" = "फ्रीक्वेंट फ्लायर के लिए एयरलाइन लॉयल्टी योजना";
@@ -1183,6 +1185,7 @@
 "strOVI" = "ऑप्टिकली वेरिएबल इंक (OVI)";
 "strOVICheck" = "OVI जाँच";
 "strObservations" = "टिप्पणियां";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "जारी करने की पुरानी तारिख";
 "strOldDocumentNumber" = "पुराने दस्तावेज़ संख्या";
 "strOldPlaceOfIssue" = "जारी करने का पूर्व स्थान";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "क्रम संख्या";
 "strSerialNumber" = "क्रम संख्या";
 "strSex" = "लिंग";
+"strShortFlightNumber" = "छोटी उड़ान संख्या";
 "strSignature" = "हस्ताक्षर";
 "strSkinColor" = "त्वचा का रंग";
 "strSocialSecurityNumber" = "सामाजिक बीमा संख्या";

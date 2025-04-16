@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Shtrix-kod parametrlari xatosi";
 "chd_ContactChipTypeMismatch" = "Kontakt chipining turi mos kelmasligi";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Oq-qora nusxa topildi";
+"chd_DocLiveness_DocumentNotLive" = "Tekshirish muvaffaqiyatsiz tugadi";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Rasmda elektron qurilmadan foydalanish izlari ko'rsatilgan";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Shtrix-kod foni noto‘g‘ri";
 "chd_DocumentIsCancelling" = "Hujjat bekor qilindi";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Mamuriy raqam";
 "strAge" = "Yosh";
 "strAgeAtIssue" = "Berishdagi yosh";
+"strAirlineCode" = "Aviakompaniya kodi";
 "strAirlineDesignatorofboardingpassissuer" = "Bortga chiqish talonini bergan aviakompaniyaning kodi";
 "strAirlineName" = "Aviakompaniya";
 "strAirlineNameFrequentFlyer" = "Muntazam yo'lovchilar uchun aviakompaniya bonus dasturi";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optik o'zgaruvchan siyoh (OVI)";
 "strOVICheck" = "OVI tekshiruvi";
 "strObservations" = "Izohlar";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Eski chiqarilgan sana";
 "strOldDocumentNumber" = "Eski hujjat raqami";
 "strOldPlaceOfIssue" = "Eski berish joyi";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Ishlab chiqarish raqami";
 "strSerialNumber" = "Ishlab chiqarish raqami";
 "strSex" = "Qavat";
+"strShortFlightNumber" = "Qisqa parvoz raqami";
 "strSignature" = "Imzo";
 "strSkinColor" = "Teri rangi";
 "strSocialSecurityNumber" = "Ijtimoiy sug'urta raqami";

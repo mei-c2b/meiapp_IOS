@@ -9,10 +9,10 @@ target 'MEI' do
   pod 'Alamofire'
   pod 'GooglePlaces'
   pod 'TOCropViewController'
-  pod 'DocumentReader', '~> 7.5.0'
-  pod 'DocumentReaderFull'
-  pod 'FaceSDK', '~> 6.4'
-  pod 'FaceCoreBasic', '~> 6.4'
+  pod 'DocumentReader', '~> 7.6.4456'
+  pod 'DocumentReaderFull', '~> 7.6.11793'
+  pod 'FaceSDK', '~> 6.4.2453'
+  pod 'FaceCoreBasic', '~> 6.4.1111'
 
   target 'MEITests' do
     inherit! :search_paths

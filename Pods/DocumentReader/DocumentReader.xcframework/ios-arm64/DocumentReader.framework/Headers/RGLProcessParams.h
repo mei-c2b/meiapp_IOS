@@ -97,7 +97,7 @@ NS_SWIFT_NAME(ProcessParams)
 @property (nonatomic, strong, nullable) NSArray<NSNumber *> *documentIDList;
 
 /// The path to the logs folder of the last session.
-@property (readonly, nonatomic, strong, nullable) NSString *sessionLogFolder;
+@property (readonly, nonatomic, strong, nullable) NSString *sessionLogFolder RGL_DEPRECATED(7.6, "Use `DocumentReaderResults.transactionInfo.sessionLogFolder` instead.");;
 
 /// If you recognize the MRZ of documents, all fields will be extracted.
 /// If you recognize the Visual zone of documents, you can set the list of field types that you wish to extract, other fields will be skipped during processing.
@@ -166,7 +166,7 @@ NS_SWIFT_NAME(ProcessParams)
 
 /// Allows you to set the maximum value of the deviation of the corners of the document from the value of `90` degrees.
 /// Type: Integer.
-@property (nonatomic, strong, nullable) NSNumber *perspectiveAngle;
+@property (nonatomic, strong, nullable) NSNumber *perspectiveAngle RGL_DEPRECATED(7.6, "Deprecated property.");
 
 /// If set to `true`, allows you to manually set the document's bounds after it is detected.
 /// Type: Bool.
@@ -378,5 +378,10 @@ NS_SWIFT_NAME(ProcessParams)
 /// such as given name, surname, surname and given name, middle name and etc.
 /// Type: Bool.
 @property (nonatomic, strong, nullable) NSNumber *selectLongestNames;
+
+/// Set to force DL categories expiry date status to either valid or not. By default,
+/// if the DL category expiry date is correct, its status will be wasNotDone, otherwise error.
+/// Type: Bool.
+@property (nonatomic, strong, nullable) NSNumber *strictDLCategoryExpiry;
 
 @end

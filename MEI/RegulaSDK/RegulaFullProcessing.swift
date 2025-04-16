@@ -43,7 +43,11 @@ struct RegulaFullProcessing: View {
     @StateObject private var viewModel = FullProccessingViewModel()
     @State private var showingAlert = false
     
-
+    var destinationURL: URL {
+        // Save the file in the Documents directory
+        let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        return documentsDirectory.appendingPathComponent("regula_sdk_logs")
+    }
     
     var body: some View {
 //        NavigationStack {
@@ -684,9 +688,9 @@ struct RegulaFullProcessing: View {
         
         let dict: NSMutableDictionary = [:]
         
+    
         for field in reader.lastTextResultFields {
-            dict[field.fieldName] = field.value
-        }
+            dict[field.fieldName] = field.value        }
         
         // Convert the dictionary to JSON data
         if let data = try? JSONSerialization.data(withJSONObject: dict, options: .prettyPrinted) {
@@ -880,7 +884,6 @@ struct RegulaFullProcessing: View {
             }
             
             
-            
 //            if docFullNameWithOutSpace == userFullNameWithOutSpace || docFullSurnameGivenNameWithOutSpace == userFullNameWithOutSpace || docFullSurnameGivenNameWithOutSpace == (lname + fname) {
             if set2.isSubset(of: set1) && userFullNameWithOutSpace.lowercased().count == docFullSurnameGivenNameWithOutSpace.lowercased().count {
                 if faceResult.liveness == LivenessStatus.passed {
@@ -1041,21 +1044,21 @@ struct RegulaFullProcessing: View {
 //          let path = DocReader.shared.processParams.sessionLogFolder
 //          print("Path: \(path ?? "nil")")
 //          if let fileURL = path {
-//              do {
-//                  if let url = URL(string: fileURL) {
-//                      UIApplication.shared.open(url)
-//                  }
-//
-//                  let logContent = try String(contentsOf: fileURL.asURL(), encoding: .utf8)
-//                  print("start doc reader log:\n")
-//                  print(logContent)
-//                  print("\nend doc reader log:")
-//              } catch {
-//                  print("Error reading file: \(error)")
-//              }
+//              print("fileURL: \(fileURL)")
+//              let folder = URL(fileURLWithPath: fileURL)
+//              exportLogs(from: folder, to: destinationURL)
 //          }
       })
     }
+    
+//    private func exportLogs(from location: URL, to destinationURL: URL) {
+//        do {
+//            // Move the downloaded file to the desired destination
+//            try FileManager.default.moveItem(at: location, to: destinationURL)
+//        } catch {
+//            print("failed to export")
+//        }
+//    }
     
     private func handleMatchButtonPressGhostToPortrait() {
         

@@ -1825,6 +1825,44 @@
 			};
 			name = Debug;
 		};
+		11078DDCE6AE3A2ED7B2FB3F7170111A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8BCE2A23BB8946091C639168C7DCE1ED /* RegulaCommon.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1894B4A655BD3C716BF54D0A4981090A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4154A400B2CC9E1AF8E54AA0A210CCF1 /* DocumentReaderFull.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		23F6A3FFF45AEC6211F189D1F24025F3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A10084EE91C55038CEBD8E066D513811 /* TOCropViewController.debug.xcconfig */;
@@ -1839,24 +1877,6 @@
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = bundle;
-			};
-			name = Debug;
-		};
-		2871F191CBEEAB82D780FF4D93D688A5 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = D649AADFD195851FD06AD0BB572C0C2E /* DocumentReader.debug.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1921,24 +1941,6 @@
 				SYMROOT = "${SRCROOT}/../build";
 			};
 			name = Release;
-		};
-		3464F09C054D82B9E0FB23A3023444C6 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = B8432EB7CFC77D39DB7FC7363E2A229F /* FaceSDK.debug.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
 		};
 		43E6F219681645AA6A1DC48E87B56284 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -2093,33 +2095,15 @@
 			};
 			name = Debug;
 		};
-		71A232683B354D46A2D637EC86231C2B /* Debug */ = {
+		79B3366BB1C0FA2D40D62379F12D5CB3 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9E0E184CB5608ABACC9559D133E23FB0 /* DocumentReaderFull.debug.xcconfig */;
+			baseConfigurationReference = 3C0CE3303E11D0F6B38A215B2509EA1E /* DocumentReader.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		77150C7EF5A1EBD41835EFDB84640014 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8BCE2A23BB8946091C639168C7DCE1ED /* RegulaCommon.release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2208,6 +2192,24 @@
 			};
 			name = Debug;
 		};
+		856552F1C288C768DA1D83DB295D4DCE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9E0E184CB5608ABACC9559D133E23FB0 /* DocumentReaderFull.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		8F86526A59100AB68BC750D9511D9D91 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 05DC02984FC9B58303DF3F28F5206170 /* GooglePlaces.release.xcconfig */;
@@ -2264,26 +2266,7 @@
 			};
 			name = Debug;
 		};
-		9BB2DA18B0CD927E5B4168F57F4E5B54 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3C0CE3303E11D0F6B38A215B2509EA1E /* DocumentReader.release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		A91BE5A8B4118FC1614BDFC4A82D7BFD /* Debug */ = {
+		9C44ED161D1205282ECB32E1EE10C933 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A13C63842144D03DBDCE6DE6D8D54867 /* RegulaCommon.debug.xcconfig */;
 			buildSettings = {
@@ -2291,7 +2274,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2300,25 +2283,6 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
-		};
-		A950D89B3E9F6CB7503B53F3BD9F4E3B /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2CDEF0B4F223C202CA89019D6DFE1A43 /* FaceSDK.release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
 		};
 		B2FD5BE6E80519D303458B6FF91DAE12 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -2357,25 +2321,6 @@
 				VALIDATE_PRODUCT = YES;
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
-		};
-		B7A38DA9C23CC66B0D200DA00F7345D7 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4154A400B2CC9E1AF8E54AA0A210CCF1 /* DocumentReaderFull.release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -2438,6 +2383,24 @@
 			};
 			name = Release;
 		};
+		C447C1896FF2562207799CB32AFE771E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B8432EB7CFC77D39DB7FC7363E2A229F /* FaceSDK.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		C62D65440C0A38B3B8A8E48EB98E4976 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = B1FE177E24B364921846E927B0E5FFDA /* Alamofire.debug.xcconfig */;
@@ -2492,6 +2455,43 @@
 				VALIDATE_PRODUCT = YES;
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		D5AC2ED95E80765A3A9DEAB14A6FD516 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D649AADFD195851FD06AD0BB572C0C2E /* DocumentReader.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D7C0F6E9980A128273DDF225B586CCE4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2CDEF0B4F223C202CA89019D6DFE1A43 /* FaceSDK.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -2677,8 +2677,8 @@
 		755A5DD37C4E7E115866A9F1DA9A9044 /* Build configuration list for PBXAggregateTarget "RegulaCommon" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				A91BE5A8B4118FC1614BDFC4A82D7BFD /* Debug */,
-				77150C7EF5A1EBD41835EFDB84640014 /* Release */,
+				9C44ED161D1205282ECB32E1EE10C933 /* Debug */,
+				11078DDCE6AE3A2ED7B2FB3F7170111A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -2731,8 +2731,8 @@
 		D5F976AEE2133F967B8DEA9B20E6A07F /* Build configuration list for PBXAggregateTarget "DocumentReader" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				2871F191CBEEAB82D780FF4D93D688A5 /* Debug */,
-				9BB2DA18B0CD927E5B4168F57F4E5B54 /* Release */,
+				D5AC2ED95E80765A3A9DEAB14A6FD516 /* Debug */,
+				79B3366BB1C0FA2D40D62379F12D5CB3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -2749,8 +2749,8 @@
 		D876DB424425B9F7D221B341EA98CD03 /* Build configuration list for PBXAggregateTarget "FaceSDK" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				3464F09C054D82B9E0FB23A3023444C6 /* Debug */,
-				A950D89B3E9F6CB7503B53F3BD9F4E3B /* Release */,
+				C447C1896FF2562207799CB32AFE771E /* Debug */,
+				D7C0F6E9980A128273DDF225B586CCE4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -2758,8 +2758,8 @@
 		DEDA2469BE234D2894DB2EA8FD2A1605 /* Build configuration list for PBXAggregateTarget "DocumentReaderFull" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				71A232683B354D46A2D637EC86231C2B /* Debug */,
-				B7A38DA9C23CC66B0D200DA00F7345D7 /* Release */,
+				856552F1C288C768DA1D83DB295D4DCE /* Debug */,
+				1894B4A655BD3C716BF54D0A4981090A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

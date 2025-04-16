@@ -6,11 +6,11 @@
 	<dict>
 		<key>Assets.car</key>
 		<data>
-		/9x7fLjp1zSp08oFU5loc5lE5yo=
+		3uoF9tp6sdpplFADcYredj9MA2c=
 		</data>
 		<key>Headers/DocumentReader.h</key>
 		<data>
-		VtRUhJ5vpxYKxINcbB1Y7hGwmEw=
+		dP/5Tc6Y1+fV0uc2t5rAu0dDBNU=
 		</data>
 		<key>Headers/RGLAccessControlProcedureType.h</key>
 		<data>
@@ -38,7 +38,7 @@
 		</data>
 		<key>Headers/RGLAuthenticityParams.h</key>
 		<data>
-		Lzh6xIrakl5153QMkAN74zgfAs8=
+		pHasrNozUOmMJwK6s8CJY5GN0dw=
 		</data>
 		<key>Headers/RGLAuthority.h</key>
 		<data>
@@ -102,7 +102,7 @@
 		</data>
 		<key>Headers/RGLDTCDataGroup.h</key>
 		<data>
-		eaazD7R6KpFLv7fcyAsbL2x16dE=
+		BdRx3uW9c1ypaz2AdBtUniqNTeA=
 		</data>
 		<key>Headers/RGLDataField.h</key>
 		<data>
@@ -134,7 +134,7 @@
 		</data>
 		<key>Headers/RGLDocumentReaderAuthenticityResult.h</key>
 		<data>
-		+By1IknVe36mg8/qywfPWiE77x8=
+		KqDYuG5jwi2oRhlUyv9BFCc9goQ=
 		</data>
 		<key>Headers/RGLDocumentReaderBarcodeField.h</key>
 		<data>
@@ -142,7 +142,7 @@
 		</data>
 		<key>Headers/RGLDocumentReaderBarcodeResult.h</key>
 		<data>
-		GE3DgtfJ+lrh8ofOpwLV6r1T7/o=
+		X5RUDOMFFU/BE6icelLRJmzAgNs=
 		</data>
 		<key>Headers/RGLDocumentReaderCameraViewController.h</key>
 		<data>
@@ -170,7 +170,7 @@
 		</data>
 		<key>Headers/RGLDocumentReaderResults.h</key>
 		<data>
-		1BFfeGkcFCmYIzlNIIPxCN05ECY=
+		gQpRsE7t9OwBs6D2UUxL3sTihAc=
 		</data>
 		<key>Headers/RGLDocumentReaderResultsStatus.h</key>
 		<data>
@@ -230,7 +230,7 @@
 		</data>
 		<key>Headers/RGLFieldType.h</key>
 		<data>
-		XCzwnkN/QYouogPD3v/hFUt49GM=
+		pYrxqqjfHp2BJM0hcr2joyGADRQ=
 		</data>
 		<key>Headers/RGLFile.h</key>
 		<data>
@@ -242,7 +242,7 @@
 		</data>
 		<key>Headers/RGLFunctionality.h</key>
 		<data>
-		yLq86UzwisIMEd2n1JoNny7mE2M=
+		xvRzmRc87YESx/SdZLgT8uyCW3w=
 		</data>
 		<key>Headers/RGLGlaresCheckParams.h</key>
 		<data>
@@ -258,7 +258,7 @@
 		</data>
 		<key>Headers/RGLImageQA.h</key>
 		<data>
-		F6o2b1PPDtzioHetvpXDpaPqt+o=
+		CMRsByLebfIFPUECdhGYU5VGkCE=
 		</data>
 		<key>Headers/RGLImageQuality.h</key>
 		<data>
@@ -266,7 +266,7 @@
 		</data>
 		<key>Headers/RGLImageQualityCheckType.h</key>
 		<data>
-		PMOACRasz3th1KreFmL2/K0nHws=
+		HA1HFot/xnSzUdGh8OSDLqqgn8g=
 		</data>
 		<key>Headers/RGLImageQualityGroup.h</key>
 		<data>
@@ -282,7 +282,7 @@
 		</data>
 		<key>Headers/RGLLivenessParams.h</key>
 		<data>
-		Wgipu9fuEf76BMgTCCQmW76aN3A=
+		Nc3SDPWOh25f6OoLUCT38qB4Yug=
 		</data>
 		<key>Headers/RGLLogLevel.h</key>
 		<data>
@@ -350,7 +350,7 @@
 		</data>
 		<key>Headers/RGLProcessParams.h</key>
 		<data>
-		pa4QzwFn7uiPLCg6qU542ezJJKk=
+		FBmic8qPzaQ96rQYrXhhKWuGJ9Y=
 		</data>
 		<key>Headers/RGLRFIDNotify.h</key>
 		<data>
@@ -362,7 +362,7 @@
 		</data>
 		<key>Headers/RGLRFIDScenario.h</key>
 		<data>
-		mlsvVuDpZqzVaQ2aAQO+TmRwMEc=
+		fR3x2rWaGKlh4SeoGZCobh4LFEw=
 		</data>
 		<key>Headers/RGLRFIDSessionData.h</key>
 		<data>
@@ -426,7 +426,7 @@
 		</data>
 		<key>Headers/RGLTransactionInfo.h</key>
 		<data>
-		Bn6QHxPb3sUhWM/oz9amc8AoS/w=
+		/3js88bWYQ0uNoyDu4DxSy1Vjq8=
 		</data>
 		<key>Headers/RGLUIConfiguration.h</key>
 		<data>
@@ -468,9 +468,13 @@
 		<data>
 		45Z2KDuz9kKlWz6xefbOAHzbE3I=
 		</data>
+		<key>Headers/eRFID_BaudRate.h</key>
+		<data>
+		Mg2w9lTtv8jXpAiVdWMFLNyy854=
+		</data>
 		<key>Info.plist</key>
 		<data>
-		mzcwOfLk/wxfnEhYm+KH3242d3w=
+		qiUgpUxU2h8/ZZKYTW9MPOfZlhI=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -501,7 +505,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			I1yv2j/tVeqQaPsvGd1SBbNmCSg=
+			rQAFDcEHJLVjl0YGdDYzJx5Arj8=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -519,7 +523,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			2xHgJFTWhpCveXMMF2wmMPj4AvI=
+			EqnFmqz5JgXta1W07HvV/XCYhNo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -537,7 +541,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			2xHgJFTWhpCveXMMF2wmMPj4AvI=
+			EqnFmqz5JgXta1W07HvV/XCYhNo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -555,7 +559,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			2xHgJFTWhpCveXMMF2wmMPj4AvI=
+			EqnFmqz5JgXta1W07HvV/XCYhNo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -573,7 +577,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			9lfUKLl1zpXDz5HtvCiXbt2QKZc=
+			UeH1wdH3g781T8I2tsc1zxI+dvw=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -591,7 +595,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			5hEiWy23wfFYF336+iQLBTnkCvQ=
+			f8zQJ/ybgq63F/TfjEk6BoZI8pU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -609,7 +613,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Ax2yeuuEVJ9Mc+MAR02M5N7fKdk=
+			2wLqFkDCdF9GwIh7AUJawrIQSfA=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -627,7 +631,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			14k/FWbF2UmYVm/WTBie19Tzm3Q=
+			PG62HAamnaW9Ah6nJKgXtGlwI6A=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -645,7 +649,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			4nSpTZ1H7rELDK93jdLChOcG9xM=
+			V88Hu4/xEWMY68CcQmi2Cm+eR/o=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -663,7 +667,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			TlH4t6M5tyZVMbbchrENZGhAxT8=
+			RdYvHf67iPXMJinU2mykTK2b19I=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -681,7 +685,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			kyxdxv4Go6h6mQUPp5KBKNVFILw=
+			qRDuou3jRZZNzXt2dOyedB3zHlo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -699,7 +703,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Vot3itnhml7tDjTODu8KpEdnFY0=
+			y1jmBV9Ke39gt+lESc5wxEy0AvU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -717,7 +721,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			uCaTtV8ElZu6PJxJn9Gw0m1Q6Gg=
+			wueaxpOIofDbwXamcRthZTU32Io=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -735,7 +739,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			fDWPIvzNyj5EICFjK0SpFJBCVOA=
+			rc5SOY/SclYuhoO9ipNYtpZWwYQ=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -753,7 +757,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			4+LCsJluPLlTRA8Klt3A/rlb/q8=
+			82hjl7BJyS/qtYID4JXKVpIBOg0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -771,7 +775,25 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			4Q0J1Yq/SyJr03WU1jEfrrnvCjU=
+			8zzPD4gi8ZwYCMrWsBbkdcAFUC0=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>hy.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			saQ8s8Dd6k4rux5CbKGtBs51qOo=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>hy.lproj/RegulaSDK.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			fNDVXMP4jrVfuGceiYiboDPbNqg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -789,7 +811,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			82fDt1+jvRlh1fj7tztTjJOdd4o=
+			soPfEdKSdquJXkJIyBpvXPP2ED0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -807,7 +829,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			VUjjF1zjNF6FOmFShe1J81Vawz0=
+			NF7zqwC/p2cZ6QSz04nScTAUnRU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -825,7 +847,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			dO5lQfrs3LfSrgwCohLr14fDwEk=
+			U6HpojyVcCWRcd6GUHB3uKUWzwc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -843,7 +865,25 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			fOUTf2mKAHtj44ttDsfrJD8G/P4=
+			jZIRF8hnZOCK6HVXdUL2cJr1Uno=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>ky.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			saQ8s8Dd6k4rux5CbKGtBs51qOo=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>ky.lproj/RegulaSDK.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			xnNYd7MksshgSRSigILgH+wXL6Y=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -861,7 +901,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			+dI0sjkpviwXdH5r6xdkLKrJBdM=
+			W+xjTxNIm3brP2fUjzAR03vb4BI=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -879,7 +919,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			hOEU1iP3rCeuu8tmK8c7gdulMTY=
+			WLr/nDnKoJmib1cmp7iTKwJb9xc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -897,7 +937,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			ptkCdAoYio2dgRAnpmbaDNYPiik=
+			coSInq109wtGop0ZPnlL43fXD0o=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -915,7 +955,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			fofAIylgfVp99JixDHAXb6H3ylc=
+			Cjv4zczx/tl8zu86vvpJevBlyjc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -933,7 +973,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			BZsxQfrtj0T0vaNPulCzHnQB/mI=
+			aVU1i0OinseBkmE5sCHCsXkiDpc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -951,7 +991,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			BZsxQfrtj0T0vaNPulCzHnQB/mI=
+			aVU1i0OinseBkmE5sCHCsXkiDpc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -969,7 +1009,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			di8eatfYBK+21cG9XLFr53jhfUA=
+			KgVgapCazUidqzcbUXFda5faDbo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -987,7 +1027,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WhsobrT5qT6aT+70UKrlTDggWbs=
+			EjJaSDkHEM9oGcNS+y0lAL/abtc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1005,7 +1045,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			EPILPSSmTN83RubrdVG47pTJNZg=
+			0PreabtiGrM96lq68VrtFirF31Q=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1027,7 +1067,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			QTkytT/OFOes5b+RCDSrHpQy678=
+			L4UKSZ1lQtazLO0ZYRhtxoqlsDo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1045,7 +1085,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WgTaoyQA1BxosckDSYcnL9sKGQA=
+			b72xrj4N1c5g4mnIxtuWkl9D7Hs=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1063,7 +1103,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			muLGjmuga7x7o5jhGWBCciSv3bY=
+			DYz/TGrjbk+0wU0eo3rpu60/bBU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1081,7 +1121,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			tvgp/L5/0XE1P5D2UHLx5fMKcFQ=
+			T+RCJIYOyoSLnBnmGfzbYSJjPc4=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1099,7 +1139,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			kbjJZ11W4mUTWO2ecuvclGYtUOo=
+			oWgMMtOMaDJvE0Su2oo4E0WB0Zg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1117,7 +1157,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			fcOM5MmLdoUtRJD8MY7qjevH45g=
+			rniWYgEIwvTIEHLA3ys5QtGsVDg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1135,7 +1175,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			J5QzqKDTTgF64xztjWWi8Ic4OYI=
+			WGeLx+RVzWKGxNxLqzUwiZBtHPM=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -1147,14 +1187,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			0NbTuUFGHIUg2d1ZBZPTLsyMFdvwFZwSsj3W+YxEnZQ=
+			NZZXHJeSFqKW27eASqVo25/0bsSzI61CE+jdAaQ72ks=
 			</data>
 		</dict>
 		<key>Headers/DocumentReader.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3BQ/1IVJFLpKCMl+gGMQMVcvhqdxuXaHeDXmiMWQzJY=
+			aAyjxsC7yifja8xc9mI7DLQ0N/s11D9p9CEjd9KoI3E=
 			</data>
 		</dict>
 		<key>Headers/RGLAccessControlProcedureType.h</key>
@@ -1203,7 +1243,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			06jTT2fjKkcQ+kuktWQhwD/8Z1jHGPXpxdbVP/0/fe0=
+			MjhSGjAN+BKbM4mp5Pb2aRVOW+zoN099M8Jziu3N6II=
 			</data>
 		</dict>
 		<key>Headers/RGLAuthority.h</key>
@@ -1315,7 +1355,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			825sQ/rYwoyqP5Woy5AieZ9Yx8CMSDId3Lm1V24Kl/M=
+			qWs7XvNBb69jqdeoVxD8F85fWI678psYJLkrdCoUxCs=
 			</data>
 		</dict>
 		<key>Headers/RGLDataField.h</key>
@@ -1371,7 +1411,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			UQdi7Hk4sGAB09hoCFGeZokudPRqvOQIK06+bnYRj+Y=
+			k1S23keKToWnoWNjLxmrIWuH4xwpgtuzwFq7MhXadSY=
 			</data>
 		</dict>
 		<key>Headers/RGLDocumentReaderBarcodeField.h</key>
@@ -1385,7 +1425,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			wvHe42xFe/YdywdxhvqOw2rhn0lTUsjX/rcC/l3X2RI=
+			bki5+DsAEprCB3hX6FHssZLXwVi+s74lJ1vwjCbixMk=
 			</data>
 		</dict>
 		<key>Headers/RGLDocumentReaderCameraViewController.h</key>
@@ -1434,7 +1474,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			PdSEtHpcZk6r3Q3ao1RtcW5P/+xI2o+PtNdpzuOCcg8=
+			9gxkoOZZitr17bckBDGnGuMRUIYHJpK2/fiCVAByZkk=
 			</data>
 		</dict>
 		<key>Headers/RGLDocumentReaderResultsStatus.h</key>
@@ -1539,7 +1579,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Bt3j7j21H9XRs7v+Ct9CaCejKaOyaI4yunBiYUjJPzI=
+			jVFLykvUd4hqzip0apix/lGZ02maEbffgeOyeD9bb24=
 			</data>
 		</dict>
 		<key>Headers/RGLFile.h</key>
@@ -1560,7 +1600,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			YtCwMuOJZCvtAORIeH24PxJg0n1EEOo07Ed5KDgp71A=
+			f6t5Bp9cAF7hAN5Gi+Tq9rOP7LfAAjy3YixpQrju1OY=
 			</data>
 		</dict>
 		<key>Headers/RGLGlaresCheckParams.h</key>
@@ -1588,7 +1628,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			u11J0rYyUoKZnl+tdFQwqVI0QvCBD4fYl0Ujs94FF+A=
+			gmEQZKYRamZGNoZb0UMnXDrcwAfRTssJ6DOsakHaofA=
 			</data>
 		</dict>
 		<key>Headers/RGLImageQuality.h</key>
@@ -1602,7 +1642,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			AdEhi5zBhR88tacokBO/16JxDDah9r07Vzxd9jS0jqo=
+			I1bJU/V5W5ICjOcw4cc/kZegY0ZBPT4m2ei8tAJ6D/w=
 			</data>
 		</dict>
 		<key>Headers/RGLImageQualityGroup.h</key>
@@ -1630,7 +1670,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			KFkN/Iv3KiPhMJ/ju5FJKJ3NXPWFyBIdExvJagmjzy8=
+			wYLrb9nBGZ+IHN5OTvlyjzyMILBGgjHE1pYc2FBh3iU=
 			</data>
 		</dict>
 		<key>Headers/RGLLogLevel.h</key>
@@ -1749,7 +1789,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			oNkE4/n4k7AmJrrvaHhUx2b0HBphBrnFAqQUSruIo2A=
+			tif8yCcYbmr0hxqM/MEpDvR/B+Iwn3P9TkGOUIJcZxI=
 			</data>
 		</dict>
 		<key>Headers/RGLRFIDNotify.h</key>
@@ -1770,7 +1810,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			nnsAE3r6w9ppDmPSZlINqO3WyBjfaxC2FaSdbXdc9Qs=
+			Pq83DG452yoE/JFg608psvqpujf/Vx3oOwQX2QmcvyE=
 			</data>
 		</dict>
 		<key>Headers/RGLRFIDSessionData.h</key>
@@ -1882,7 +1922,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Vi+Yh2elckKFC0GcT7Lp+7VsEESQZ2G9T/ELWy1xB1I=
+			hJfx91izLZTzeA9FQAb/Et0f1Xw8wTj88KeNTm4XDag=
 			</data>
 		</dict>
 		<key>Headers/RGLUIConfiguration.h</key>
@@ -1955,6 +1995,13 @@
 			o1CvgYukTs7caL2OeGB1V4oYE495oIFKzk3gcmBMuoE=
 			</data>
 		</dict>
+		<key>Headers/eRFID_BaudRate.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			BrROekbQVqOw4GcTU3XrZExVzN0Hv1LAZO35PiDXIY4=
+			</data>
+		</dict>
 		<key>Modules/module.modulemap</key>
 		<dict>
 			<key>hash2</key>
@@ -1996,7 +2043,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			EARs1e7prFpYG39LwEb7uPwO+oMOlHZEBIl35EA5r68=
+			N0giyCoGGm4VPJdSdnqTsmZYexdyPmdRSMLcPJn3GJM=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2014,7 +2061,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6fB2uKoTie588GxlJqyV0+IjGvOgt4qH7jx/Za9+l8c=
+			0PZjQDWLeqVTKYL3P3uq/exyET40svzhSQtA2QkB0Gs=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2032,7 +2079,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6fB2uKoTie588GxlJqyV0+IjGvOgt4qH7jx/Za9+l8c=
+			0PZjQDWLeqVTKYL3P3uq/exyET40svzhSQtA2QkB0Gs=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2050,7 +2097,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6fB2uKoTie588GxlJqyV0+IjGvOgt4qH7jx/Za9+l8c=
+			0PZjQDWLeqVTKYL3P3uq/exyET40svzhSQtA2QkB0Gs=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2068,7 +2115,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			wcHxUOimQJoP5KubE5rkm8epkA3GJTRquMA0uP0ZZW8=
+			ocFAwKxotrN3UherZvN9znsTcR67RddUbYUcTRSu2m8=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2086,7 +2133,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			j7TVJD1U10OshV8kEbW3RQagxVPrKS4uQI54es79ihw=
+			j1Oe/q+zV6ouE9SsmnSJirhKQcyKDae0FXeLOgE9mjU=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2104,7 +2151,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			1U2CULH1tZY0b3XfFNURIBjeUdZuSArq1nIlBH527CA=
+			MGFEBU91UvukkRgPEjjXk7R+30kYO20Kujx2Ho+9PLI=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2122,7 +2169,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			A0NKYSbsujeDuR9fjmZBYwIP+V1FzFr+WtQN75o7Jqo=
+			N/UrAsaGUWOHO0aCsT4j/pDM8FpOLdztrUBqQcou+bo=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2140,7 +2187,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZssxeYHANAPUbxR8hfiDVi0HyEGCg7h3lsfqXr4/mT8=
+			zskDhhkgmeyBOz1iWPvKPPvXWk8oMexbx9YdOe8opIQ=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2158,7 +2205,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			8vX6SFIndFPCPAePx7enMIOJYy7v/2TBBP8/lUdTEE8=
+			MhLSMi2QcQEU6lH1CoErWr/RiAKT7eQpcVDO5e9RuBY=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2176,7 +2223,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			zvMfQkXHiZuElJ/nf3Z8Hj23nbrzbzWXyhEyeTxDiuk=
+			L8QSZIopAMLH7quVHJMAd4mcDBlUCaI4nM8+huMawpk=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2194,7 +2241,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			2aNk9tz6Dp9NSaARUse0iKBkqDJa0BKdFPCGz3OicEQ=
+			mai31UlwNfsL6PUPX58DtnWY7u6aExwHizk34BvpfI4=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2212,7 +2259,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			w9PFV4pI0orQ+NeTiTnPL2TmrNdgVO4ry6hIRjIDJnU=
+			/fujzeA5pQH4VOH3TecpPUcd6NWzN0cXT3rTsfLYJPg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2230,7 +2277,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			XnjkghOCnQzKywMEVfF3t1WjzuVIZv95mtCkfiFvhnc=
+			Dp4eOi+aAl4W9zL1qxKbxbxkJKs2uTzvG4RxZOhfJ5s=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2248,7 +2295,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			jKVMuycSs6nrkStL1K4oJSRr8IvGXSipTxr1M21p2zc=
+			o2enzSJ9tLe0/HISs5Xq1eP6X36A9NrPVjWsBS5AJRA=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2266,7 +2313,25 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Uj0uYRgv0W4QSlOPg10zGLv3m4DPyrIkXCplQ1ydDhE=
+			3mH4Ff93DpTn3eTsn/gHAUBVzh9M03XPkm5PXApnf74=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>hy.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QGc++opWmjdS2kM6kZgMJcAhVGw+O2b9xQuxQCJSTHs=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>hy.lproj/RegulaSDK.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ybTswoK2PIrqm1eKiuL+G7+qyvuI94VzzyO/nYQPBhk=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2284,7 +2349,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Jw6WDQ2AslPUS/B0b/jmfdsi/1cYdpmETXmaRLL0Rw4=
+			JroqU5mS1OlCNbcToD2ml/7RD6F1wkQXVd3ZJTGnF1Q=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2302,7 +2367,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			H4prGuEHzZwgbB1Ljlc/5G9sqiibdZszUPNy8mpBVCg=
+			/fSH7drrTPGUiDp7yA/rFNEcU+ck9h+N82PnuBJaTWk=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2320,7 +2385,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7RjCjgBqJcBMVkf7S30a3gh6+4XG9emyDZ1UGj7fq1g=
+			Keu/IFUcGK00bh9v5/JAYk5b0y5K96qc8mSYL+D28hk=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2338,7 +2403,25 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			5gUE41Rz1Z3KlMC+o45PwL4L/OZFNy4mPtycQXhT2TI=
+			xgw63t9KPEMXcL7iir9cOTvMxGH0WGBkL+r7XL8Q9Rg=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>ky.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QGc++opWmjdS2kM6kZgMJcAhVGw+O2b9xQuxQCJSTHs=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>ky.lproj/RegulaSDK.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fsOUs0LUSQ13rSHxtUaw7R4P+WAjN/Bf0IOB7uvZHkc=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2356,7 +2439,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3skqs/DGwRTV/fL8v2ycj4QbaHygfdNxMAndSpkmg/Q=
+			ZJPsVwvwFsjd/nUM0pKqMXvWvChctzXqvlo2gPX/1Pg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2374,7 +2457,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rTGWl0gd3mNOAFjdJAxGLC8wL+u2wsHNAuyAmgjFphA=
+			Q1Gu+rxawMR/SZqQIccQPAVbUzvuMkwEexXoso0LixY=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2392,7 +2475,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			jUOderUITrHSq2NibBtb2tRJwmTLYyRa6yWMJlmMjCE=
+			QL1WfM+vmDPKPF+ERgHlhqIHfremljZ1l8AynRDOSes=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2410,7 +2493,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			L2Au01fknfBC/Muf8bPyFVTyoqSseiaRkyCE9memUVg=
+			nvwpLIOQrdqMCHssO+P9w+E4a/FiC2kpIdvSh84Psm4=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2428,7 +2511,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3NrJzsgBWoPjzfMcJ64xBtaaM15ITePnC2rrvnLUc6g=
+			hGkG02Nu3pg3pHrT2NoqIPC6oU1trQc8bC+EwvRqcpg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2446,7 +2529,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3NrJzsgBWoPjzfMcJ64xBtaaM15ITePnC2rrvnLUc6g=
+			hGkG02Nu3pg3pHrT2NoqIPC6oU1trQc8bC+EwvRqcpg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2464,7 +2547,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Rbc++xIHRp9lrygQ/OAIVE16GDRqoOc70Fny9bZSrhQ=
+			Qqn81fqY7jzgD8GhuoNWB6M5D3qj4t8TuV6xzNA5gU0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2482,7 +2565,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			NQ4Xq6EECKqL/XORjYbJEpFiA+oS8gdUXpBnptr27NI=
+			aS1IjDkETkcG39T2FvlC150oXqIK7OnE4+VYY8L1pY4=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2500,7 +2583,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			leEcSD3QLrlg2mqrvtS4XTck155vI9To2Leb8Z93Vr0=
+			7Q9x2rr092YlCJLTpltERuvSyRFs1RGRV3cyfLRO0No=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2525,7 +2608,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			sPPD81+ZArwBDQybSrt/O1PqPuxz8kWUqmPAQYGqlTg=
+			lBDT4mVKPx6oeI4k7+Mmek/s9v74OUqihHu0ehP5BWI=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2543,7 +2626,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			eWA1vDfrJXHDkHHZUWFdUytc6usDxpllD/lOi1fc/zs=
+			Y0KkUCXDK2FhCX6DB7Utnb0JzxzK1oMZnrkGG8pUcr0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2561,7 +2644,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			qcRVohAK8tsZYzGsPAi012TK1ljl8khH3htBoEuh+L0=
+			JtWp6iG22lnX+m4q/z9RocPpCUSYHBBp8UtSLY/NeP0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2579,7 +2662,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			8jKQuTn27uW3Ga0pHUcpQxDjgybuP6eOsQ/qPyQU2c8=
+			LNTSKGDB0XDdHj7dpV1Nw9nSWg6aooLFFOZDGuf3d7w=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2597,7 +2680,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ab5utMJcsypI8Vkm+ZuvLlubGkVRZLbOl2NEjTgU4SA=
+			QcHo5cTVpM9y16LL54o2G1wVflOFACGNiWvPW9Gvjb0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2615,7 +2698,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			tH2Bs9Llpj6vjAZplxodBefkPdUlk4uAhQwufwOJrsk=
+			XpY/Aowha7y1MBMMjxbfnjtogTndRTfaQGbfgYEE4oE=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -2633,7 +2716,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			raK42sPzZ5T2hSc+180O+RFAnE20WLhVPxGQKi8K6aY=
+			3EjUTUbF+WoHC1Mfv3Xf8YCtrUheSEwqgNWfPkRXahI=
 			</data>
 			<key>optional</key>
 			<true/>

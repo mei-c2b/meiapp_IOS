@@ -1308,7 +1308,11 @@ typedef NS_ENUM(NSInteger, RGLFieldType) {
     // Date of first positive test result
     RGLFieldTypeFt_Date_of_First_Positive_Test_Result = 691,
   
-    RGLFieldTypeFt_EF_CardAccess = 692  
+    RGLFieldTypeFt_EF_CardAccess = 692,
+    
+    RGLFieldTypeFt_Short_Flight_Number = 693,
+    
+    RGLFieldTypeFt_Airline_Code = 694
 
 } NS_SWIFT_NAME(FieldType);
 

@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Ralat kod bar parameter";
 "chd_ContactChipTypeMismatch" = "Jenis cip hubungan tidak padan";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Salinan hitam putih dikesan";
+"chd_DocLiveness_DocumentNotLive" = "Pengesahan gagal";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Kesan peranti elektronik ditemui dalam imej";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Latar belakang kod bar tidak sah";
 "chd_DocumentIsCancelling" = "Dokumen dibatalkan";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Nombor pentadbiran";
 "strAge" = "Umur";
 "strAgeAtIssue" = "Umur apabila dikeluarkan";
+"strAirlineCode" = "Kod syarikat penerbangan";
 "strAirlineDesignatorofboardingpassissuer" = "Penunjuk syarikat penerbangan penerbit pas masuk";
 "strAirlineName" = "Nama syarikat kapal terbang";
 "strAirlineNameFrequentFlyer" = "Program Kesetiaan Syarikat Penerbangan untuk penerbangan kerap";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Dakwat pembolehubah optik (OVI)";
 "strOVICheck" = "Semakan OVI";
 "strObservations" = "Pemerhatian";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Tarikh penerbitan yang lama";
 "strOldDocumentNumber" = "Nombor dokumen yang lama";
 "strOldPlaceOfIssue" = "Tempat penerbitan yang lama";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Nombor urutan";
 "strSerialNumber" = "Nombor Siri";
 "strSex" = "Gantina";
+"strShortFlightNumber" = "Nombor penerbangan pendek";
 "strSignature" = "Tandatangan";
 "strSkinColor" = "Warna kulit";
 "strSocialSecurityNumber" = "Nombor insurans sosial";

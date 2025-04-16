@@ -50,10 +50,11 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     
     func validate() -> Bool {
         var isValid: Bool = false
-        if information.isEmpty {
-            focusedField = .informationField
-            alertMessage = LocalizedAlertText.add_something_about_you_and_your_experience.localized()
-        } else if (nationality ?? "").isEmpty {
+//        if information.isEmpty {
+//            focusedField = .informationField
+//            alertMessage = LocalizedAlertText.add_something_about_you_and_your_experience.localized()
+//        } else 
+        if (nationality ?? "").isEmpty {
             focusedField = .nationalityField
             alertMessage = LocalizedAlertText.please_select_your_nationality.localized()
 //        } else if (documentType ?? "").isEmpty {
@@ -221,11 +222,11 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                 }
                 compilation(response?.statusCode == 200)
             } failure: { error in
-                DispatchQueue.main.async { [weak self] in
-                    self?.isLoading = false
-                    self?.errorMessage = error
-                    self?.alertMessage = error
-                }
+//                DispatchQueue.main.async { [weak self] in
+//                    self?.isLoading = false
+//                    self?.errorMessage = error
+//                    self?.alertMessage = error
+//                }
                 compilation(false)
             }
         }

@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Barcode parameters error";
 "chd_ContactChipTypeMismatch" = "Contact chip type mismatch";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Black and white copy detected";
+"chd_DocLiveness_DocumentNotLive" = "Verification failed";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Traces of using an electronic device were found in the image";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Invalid barcode background";
 "chd_DocumentIsCancelling" = "Document is cancelled";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Administrative number";
 "strAge" = "Age";
 "strAgeAtIssue" = "Age at issue";
+"strAirlineCode" = "Airline code";
 "strAirlineDesignatorofboardingpassissuer" = "Airline designator of boarding pass issuer";
 "strAirlineName" = "Airline name";
 "strAirlineNameFrequentFlyer" = "Airline loyalty program for frequent flyers";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optically variable ink (OVI)";
 "strOVICheck" = "OVI check";
 "strObservations" = "Observations";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Old date of issue";
 "strOldDocumentNumber" = "Old document number";
 "strOldPlaceOfIssue" = "Old place of issue";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Sequence number";
 "strSerialNumber" = "Serial number";
 "strSex" = "Sex";
+"strShortFlightNumber" = "Short flight number";
 "strSignature" = "Signature";
 "strSkinColor" = "Skin color";
 "strSocialSecurityNumber" = "Social insurance number";

@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Hibás vonalkód paraméter";
 "chd_ContactChipTypeMismatch" = "Kapcsolódási chip típusa eltér";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Fekete-fehér másolatot észleltünk";
+"chd_DocLiveness_DocumentNotLive" = "Hitelesítés sikertelen";
 "chd_DocLiveness_ElectronicDeviceDetected" = "A képen elektronikus készülék használatának nyomai észlelhetők";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Érvénytelen vonalkódháttér";
 "chd_DocumentIsCancelling" = "Az okirat törlésre került";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Nyilvántartási szám";
 "strAge" = "Kor";
 "strAgeAtIssue" = "Kiállításkori életkor";
+"strAirlineCode" = "Légitársaság kódja";
 "strAirlineDesignatorofboardingpassissuer" = "A beszállókártya kiállítójának légitársasági jelölése";
 "strAirlineName" = "Légitársaság neve";
 "strAirlineNameFrequentFlyer" = "Légitársaság hűségprogramja repülő törzsutasoknak";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optikailag változó tulajdonságú festék (OVI)";
 "strOVICheck" = "OVI-ellenőrzés";
 "strObservations" = "Észrevételek";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Régi kiállítási idő";
 "strOldDocumentNumber" = "Régi okiratszám";
 "strOldPlaceOfIssue" = "Régi kiállítási hely";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Sorozatszám";
 "strSerialNumber" = "Sorozatszám";
 "strSex" = "Nem";
+"strShortFlightNumber" = "Rövid járatszám";
 "strSignature" = "Aláírás";
 "strSkinColor" = "Bőrszín";
 "strSocialSecurityNumber" = "Társadalombiztosítási azonosító";

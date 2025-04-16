@@ -1,21 +1,21 @@
 PODS:
   - Alamofire (5.9.1)
-  - DocumentReader (7.5.4221):
-    - RegulaCommon (= 7.5.935)
-  - DocumentReaderFull (7.5.11015)
+  - DocumentReader (7.6.4456):
+    - RegulaCommon (= 7.6.1074)
+  - DocumentReaderFull (7.6.11793)
   - FaceCoreBasic (6.4.1111)
-  - FaceSDK (6.4.2321):
-    - RegulaCommon (= 7.5.935)
+  - FaceSDK (6.4.2453):
+    - RegulaCommon (= 7.6.1074)
   - GooglePlaces (9.0.0)
-  - RegulaCommon (7.5.935)
+  - RegulaCommon (7.6.1074)
   - TOCropViewController (2.7.4)
 
 DEPENDENCIES:
   - Alamofire
-  - DocumentReader (~> 7.5.0)
-  - DocumentReaderFull
-  - FaceCoreBasic (~> 6.4)
-  - FaceSDK (~> 6.4)
+  - DocumentReader (~> 7.6.4456)
+  - DocumentReaderFull (~> 7.6.11793)
+  - FaceCoreBasic (~> 6.4.1111)
+  - FaceSDK (~> 6.4.2453)
   - GooglePlaces
   - TOCropViewController
 
@@ -32,14 +32,14 @@ SPEC REPOS:
 
 SPEC CHECKSUMS:
   Alamofire: f36a35757af4587d8e4f4bfa223ad10be2422b8c
-  DocumentReader: 972979da2ff7c8122c7a1c926127e84877c5b24d
-  DocumentReaderFull: f52f0c298975069764aefdbbe91ca8f432c56b90
+  DocumentReader: d846f670d5c3fbfaae632575bb061f0715ae9a95
+  DocumentReaderFull: 01908b0e0ad84c6188f4d021a4cc55cb39da9ff0
   FaceCoreBasic: a2ff9ed108c4d9d67e892df6be5ccc4729f3cda5
-  FaceSDK: e96016e36d5507ad9d9ee3b011d735f5fe51829f
+  FaceSDK: ad0c3bd9f95a3decbbad5e90e8b44ede22b751f0
   GooglePlaces: cf1f5b61297da7ac64bcb147cfa7b435d74ed6d9
-  RegulaCommon: 2a6406d2d3ebbd720b66a9cfa5b9631701d343eb
+  RegulaCommon: 54f82928f414e73365df1f6ed3473e7a7055b3e7
   TOCropViewController: 80b8985ad794298fb69d3341de183f33d1853654
 
-PODFILE CHECKSUM: eb6441db87d265e91622fd96ba325a2290508e96
+PODFILE CHECKSUM: 4ff82e69ef4710d6282510161d9ad3dbd526c9b7
 
 COCOAPODS: 1.16.2

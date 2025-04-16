@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Barkod parametre hatası";
 "chd_ContactChipTypeMismatch" = "İletişim çipi türü uyumsuzluğu";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Siyah beyaz kopya algılandı";
+"chd_DocLiveness_DocumentNotLive" = "Doğrulama başarısız";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Resimde elektronik cihaz kullanımına dair izler bulundu";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Geçersiz barkod arka planı";
 "chd_DocumentIsCancelling" = "Belge iptal edildi";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "İdari numara";
 "strAge" = "Yaş";
 "strAgeAtIssue" = "Belge verildiğindeki yaş";
+"strAirlineCode" = "Hava yolu şirketi kodu";
 "strAirlineDesignatorofboardingpassissuer" = "Uçuş kartını düzenleyen havayolunun kodu";
 "strAirlineName" = "Havayolu adı";
 "strAirlineNameFrequentFlyer" = "Sık uçan yolcular için havayolu sadakat programı";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optik değişken mürekkep (OVI)";
 "strOVICheck" = "OVI kontrolü";
 "strObservations" = "İncelemeler";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Eski çıkarma tarihi";
 "strOldDocumentNumber" = "Eski belge numarası";
 "strOldPlaceOfIssue" = "Eski çıkarma yeri";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Sıra numarası";
 "strSerialNumber" = "Seri No";
 "strSex" = "Cinsiyet";
+"strShortFlightNumber" = "Kısa uçuş numarası";
 "strSignature" = "İmza";
 "strSkinColor" = "Ten rengi";
 "strSocialSecurityNumber" = "Sosyal güvenlik no";

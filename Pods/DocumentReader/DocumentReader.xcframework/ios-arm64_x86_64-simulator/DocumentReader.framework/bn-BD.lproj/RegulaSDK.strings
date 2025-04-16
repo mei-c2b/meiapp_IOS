@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "বারকোড প্যারামিটার ত্রুটি";
 "chd_ContactChipTypeMismatch" = "কন্ট্রাক্ট চিপের ধরন মিলেনি";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "কালো এবং সাদা কপি শনাক্ত করা হয়েছে";
+"chd_DocLiveness_DocumentNotLive" = "যাচাইকরণ ব্যর্থ হয়েছে";
 "chd_DocLiveness_ElectronicDeviceDetected" = "ছবিতে একটি ইলেকট্রনিক ডিভাইস ব্যবহারের চিহ্ন পাওয়া গেছে";
 "chd_DocLiveness_InvalidBarcodeBackground" = "বারকোড ব্যাকগ্রাউন্ড অকার্যকর";
 "chd_DocumentIsCancelling" = "ডকুমেন্ট বাতিল করা হয়েছে";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "প্রশাসনিক নম্বর";
 "strAge" = "বয়স";
 "strAgeAtIssue" = "ইস্যু করার সময় বয়স";
+"strAirlineCode" = "এয়ারলাইন কোড";
 "strAirlineDesignatorofboardingpassissuer" = "বোর্ডিং পাস ইস্যুকারীর এয়ারলাইন ডিজাইনার";
 "strAirlineName" = "এয়ারলাইনের নাম";
 "strAirlineNameFrequentFlyer" = "নিয়মিত ভ্রমণকারীদের জন্য এয়ারলাইনের লয়ালিটি প্রোগ্রাম";
@@ -1183,6 +1185,7 @@
 "strOVI" = "অপটিক্যালি পরিবর্তনশীল কালি (OVI)";
 "strOVICheck" = "OVI যাচাই";
 "strObservations" = "পর্যবেক্ষণ";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "পূর্ববর্তী ইস্যুর তারিখ";
 "strOldDocumentNumber" = "পূর্ববর্তী ডকুমেন্ট নম্বর";
 "strOldPlaceOfIssue" = "পূর্ববর্তী ইস্যুর স্থান";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "ক্রমিক নম্বর";
 "strSerialNumber" = "ক্রমিক সংখ্যা";
 "strSex" = "লিঙ্গ";
+"strShortFlightNumber" = "সংক্ষিপ্ত ফ্লাইট নাম্বার";
 "strSignature" = "সাক্ষর";
 "strSkinColor" = "গায়ের রং";
 "strSocialSecurityNumber" = "সামাজিক বীমার নম্বর";

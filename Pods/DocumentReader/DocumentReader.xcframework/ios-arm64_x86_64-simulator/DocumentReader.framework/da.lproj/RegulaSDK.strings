@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Stregkode-parametre fejl";
 "chd_ContactChipTypeMismatch" = "Uoverensstemmelse i kontaktchip type";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Sort/hvid kopi opdaget";
+"chd_DocLiveness_DocumentNotLive" = "Godkendelse fejlede";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Spor fra en elektronisk enhed blev fundet i billedet";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Ugyldig stregkodebaggrund";
 "chd_DocumentIsCancelling" = "Dokumentet er annulleret";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Administrativt nummer";
 "strAge" = "Alder";
 "strAgeAtIssue" = "Alder ved udstedelse";
+"strAirlineCode" = "Flyselskabets kode";
 "strAirlineDesignatorofboardingpassissuer" = "Flyselskabets navngiver for udstedelse af boardingpas";
 "strAirlineName" = "Flyselskabs navn";
 "strAirlineNameFrequentFlyer" = "Flyselskabs loyalitetsprogram for stamkunder";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optically variable ink (OVI)";
 "strOVICheck" = "OVI-kontrol";
 "strObservations" = "Observationer";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Gammel udstedelsesdato";
 "strOldDocumentNumber" = "Gammelt dokumentnummer";
 "strOldPlaceOfIssue" = "Gammelt udstedelsessted";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Sekvensnummer";
 "strSerialNumber" = "Serienummer";
 "strSex" = "Sex";
+"strShortFlightNumber" = "Kort flynummer";
 "strSignature" = "Underskrift";
 "strSkinColor" = "Hudfarve";
 "strSocialSecurityNumber" = "CPR-nummer";

@@ -26,12 +26,12 @@ THE SOFTWARE.
 
 ## DocumentReader
 
-© 2024 RegulaForensics. All rights reserved.
+© 2025 RegulaForensics. All rights reserved.
 
 
 ## DocumentReaderFull
 
-© 2024 RegulaForensics. All rights reserved.
+© 2025 RegulaForensics. All rights reserved.
 
 
 ## FaceCoreBasic
@@ -41,7 +41,7 @@ THE SOFTWARE.
 
 ## FaceSDK
 
-© 2024 RegulaForensics. All rights reserved.
+© 2025 RegulaForensics. All rights reserved.
 
 
 ## GooglePlaces
@@ -50,7 +50,7 @@ Copyright 2024 Google LLC
 
 ## RegulaCommon
 
-© 2024 RegulaForensics. All rights reserved.
+© 2025 RegulaForensics. All rights reserved.
 
 
 ## TOCropViewController

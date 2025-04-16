@@ -6,7 +6,7 @@
 	<dict>
 		<key>ios-arm64/DocumentReaderCore.framework/DocumentReaderCore</key>
 		<data>
-		WULkb2zkL2LiFdetQi4wS5w0YEY=
+		39RiB8WsLQ7dBlZxIunfpkMn6LM=
 		</data>
 		<key>ios-arm64/DocumentReaderCore.framework/Headers/DocumentReader.h</key>
 		<data>
@@ -14,7 +14,7 @@
 		</data>
 		<key>ios-arm64/DocumentReaderCore.framework/Info.plist</key>
 		<data>
-		gl7gkLVhElQpueP3nOFkLmBJo1o=
+		lzZe8yfIbcF7AHMgBLSSP0mjngM=
 		</data>
 		<key>ios-arm64/DocumentReaderCore.framework/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -22,11 +22,11 @@
 		</data>
 		<key>ios-arm64/DocumentReaderCore.framework/_CodeSignature/CodeResources</key>
 		<data>
-		EX8igkHkHEhCbuNGhTdOGAMhKI4=
+		HhW89ChdmZoFDwX8bYXgJzmCs1A=
 		</data>
 		<key>ios-arm64/DocumentReaderCore.framework/resource.dat</key>
 		<data>
-		4hBUWPbA/qFzXo+PT09dECA3tYE=
+		5Hw4VOmFg8z8ynsux3VV3VvxjcA=
 		</data>
 		<key>ios-arm64/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -34,15 +34,15 @@
 		</data>
 		<key>ios-arm64/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Resources/DWARF/DocumentReaderCore</key>
 		<data>
-		1kjBBjRePSmh8/jctT1eo6MbMbU=
+		esOT82p1DOl8FCmsvsb6RI/vziw=
 		</data>
 		<key>ios-arm64/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Resources/Relocations/aarch64/DocumentReaderCore.yml</key>
 		<data>
-		o0nXVvV8BjElMjpyXsRXkGmZYs4=
+		zLPC99zAIA9K4oAlqO7dXBjU2wg=
 		</data>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/DocumentReaderCore</key>
 		<data>
-		v6X9mEAWE5AAb8J/0Vwn/hDnhzs=
+		O/gBbHpJjbGhlW7zHjWUEZBlb2g=
 		</data>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/Headers/DocumentReader.h</key>
 		<data>
@@ -50,7 +50,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/Info.plist</key>
 		<data>
-		LL6YDlQqWTL0mMO2YXGcnF5qAYs=
+		lcs9ta9WbVlY5CivDSxYh0EMeZw=
 		</data>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -58,11 +58,11 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/_CodeSignature/CodeResources</key>
 		<data>
-		oRu5JTl/cpEfp0HBGvq1DpnIKaU=
+		maGbXydfiF05Tdg2bf7u3v4T9C8=
 		</data>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/resource.dat</key>
 		<data>
-		pV1sgizl5wgPajglJW6yfON6wXs=
+		XLJZCiu25hthtIUKcAVDzNtvp5s=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -70,15 +70,15 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Resources/DWARF/DocumentReaderCore</key>
 		<data>
-		0MREPu2OAp37CuK1MFicgbTcjIY=
+		FfCqx00Ur01YAezRItOGNFMggdY=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Resources/Relocations/aarch64/DocumentReaderCore.yml</key>
 		<data>
-		Oagf+Ss3uS0Jg6q63CGb0sm5y/c=
+		pw5byRY3f3C93kQ7wyDDpr2LS80=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Resources/Relocations/x86_64/DocumentReaderCore.yml</key>
 		<data>
-		0T0cYMdjZ31gIZCc169iESWPcvo=
+		T30QnHwAWDMlXpuajJ1q9HvKlW0=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -87,11 +87,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WULkb2zkL2LiFdetQi4wS5w0YEY=
+			39RiB8WsLQ7dBlZxIunfpkMn6LM=
 			</data>
 			<key>hash2</key>
 			<data>
-			d/csbKab6tJJ0Waes+EIuzYFE+Iv4qyOAUnWlZ+REZ8=
+			QFvUKXIYT6XlPjwNwk4ALt7qNDTJAQ5ubN+dbSS9VRI=
 			</data>
 		</dict>
 		<key>ios-arm64/DocumentReaderCore.framework/Headers/DocumentReader.h</key>
@@ -109,11 +109,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			gl7gkLVhElQpueP3nOFkLmBJo1o=
+			lzZe8yfIbcF7AHMgBLSSP0mjngM=
 			</data>
 			<key>hash2</key>
 			<data>
-			YLqZfYJ3jxj/bASlPknoE1ICMRNeITUrnqHhZDvfjag=
+			Jj4xPB/vlh8pfNjcmYZQ8OpmwWtyunfjQpuCeHR2fUo=
 			</data>
 		</dict>
 		<key>ios-arm64/DocumentReaderCore.framework/PrivacyInfo.xcprivacy</key>
@@ -131,22 +131,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			EX8igkHkHEhCbuNGhTdOGAMhKI4=
+			HhW89ChdmZoFDwX8bYXgJzmCs1A=
 			</data>
 			<key>hash2</key>
 			<data>
-			yQhJN1bxOuHhGZaGhMq/BPT6CoMRzF0kxivemxXoumc=
+			83T0X8ToEoQ90mMou7jm6itQ3u5fIdCpmMp8SY0071g=
 			</data>
 		</dict>
 		<key>ios-arm64/DocumentReaderCore.framework/resource.dat</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			4hBUWPbA/qFzXo+PT09dECA3tYE=
+			5Hw4VOmFg8z8ynsux3VV3VvxjcA=
 			</data>
 			<key>hash2</key>
 			<data>
-			QY+7SBmYWCooKzR64SNoV+bFYJEGJO5aCUppK0BydKw=
+			0s1UpSkUHxRiq9E96UVhZ8XjmkaG8TY4X54Y1ny+pAk=
 			</data>
 		</dict>
 		<key>ios-arm64/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Info.plist</key>
@@ -164,33 +164,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			1kjBBjRePSmh8/jctT1eo6MbMbU=
+			esOT82p1DOl8FCmsvsb6RI/vziw=
 			</data>
 			<key>hash2</key>
 			<data>
-			fbN4viKZAykJrkOrzlOCKFOyWGavRK7Vo35YnK256hI=
+			qecCsq+Cht5k4alATpjLCnLHLBXSeqlKpo6PG9iMu8Q=
 			</data>
 		</dict>
 		<key>ios-arm64/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Resources/Relocations/aarch64/DocumentReaderCore.yml</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			o0nXVvV8BjElMjpyXsRXkGmZYs4=
+			zLPC99zAIA9K4oAlqO7dXBjU2wg=
 			</data>
 			<key>hash2</key>
 			<data>
-			+lHlj858rHfwieEyQB2dT6BeuVk5P+gXhohuJ2TUGO8=
+			SYrjQBdZO08N1ovihpeUf3OVqRY03+9eNB0SA2B98GU=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/DocumentReaderCore</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			v6X9mEAWE5AAb8J/0Vwn/hDnhzs=
+			O/gBbHpJjbGhlW7zHjWUEZBlb2g=
 			</data>
 			<key>hash2</key>
 			<data>
-			WuBSzS9IJ9YVaPxXmNzAvPvIXZ5ZH6BiBJTFrDeIz7o=
+			g753Abzzjtc8e0XG2vHMd2EQKwMAkBwhk4WBPFW6BsY=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/Headers/DocumentReader.h</key>
@@ -208,11 +208,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			LL6YDlQqWTL0mMO2YXGcnF5qAYs=
+			lcs9ta9WbVlY5CivDSxYh0EMeZw=
 			</data>
 			<key>hash2</key>
 			<data>
-			B2duTAY18UFwfr/UNJX5IW5G6cwM8S8TxH+nH07Jo7M=
+			g9QsklOHLq8xVj9Y7v5ytBWu3kIDLbAXfeaP4b9S2JA=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/PrivacyInfo.xcprivacy</key>
@@ -230,22 +230,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			oRu5JTl/cpEfp0HBGvq1DpnIKaU=
+			maGbXydfiF05Tdg2bf7u3v4T9C8=
 			</data>
 			<key>hash2</key>
 			<data>
-			TQOJZyRpguHYgpIC+t/Ql/TBaQcnxi03bzxiiXZyS9k=
+			wi+eU1J9GESzUI7upKRUc6OwTLoqStuFoLT5J2qS6oI=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/DocumentReaderCore.framework/resource.dat</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			pV1sgizl5wgPajglJW6yfON6wXs=
+			XLJZCiu25hthtIUKcAVDzNtvp5s=
 			</data>
 			<key>hash2</key>
 			<data>
-			9oYahpIq2ZptRHE9YSWDBJN223S3YgTUBudC3f8MD8A=
+			DN173CjiwqnX6Byf59zg8e9pvTD9qXXUEN41Q9FVu4M=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Info.plist</key>
@@ -263,33 +263,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			0MREPu2OAp37CuK1MFicgbTcjIY=
+			FfCqx00Ur01YAezRItOGNFMggdY=
 			</data>
 			<key>hash2</key>
 			<data>
-			2fCxpRN4g+2wtq634GwZiKZSlJrjfLQ6h8Fcn1IrCA4=
+			HyDERQhx4m42cq9TcVuOH4M61xQB7+tpLobfbLE3DU4=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Resources/Relocations/aarch64/DocumentReaderCore.yml</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			Oagf+Ss3uS0Jg6q63CGb0sm5y/c=
+			pw5byRY3f3C93kQ7wyDDpr2LS80=
 			</data>
 			<key>hash2</key>
 			<data>
-			T4+iu+38k91NTBAaYLLhI5+VQjhSVK14QwG8rULOPc8=
+			O1uvlfRdcqHijr1s0vH7rAgIkVX1j3kQe1qysoIsk78=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/DocumentReaderCore.framework.dSYM/Contents/Resources/Relocations/x86_64/DocumentReaderCore.yml</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			0T0cYMdjZ31gIZCc169iESWPcvo=
+			T30QnHwAWDMlXpuajJ1q9HvKlW0=
 			</data>
 			<key>hash2</key>
 			<data>
-			odHxwAQ7j12gZNvepOMjHcLINJ4T3SrPcTriba4NiNk=
+			A/btNRxlJUiarEeWiG9dZKelfPp1pIR6BHtD84uG43w=
 			</data>
 		</dict>
 	</dict>

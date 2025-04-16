@@ -86,6 +86,7 @@ class ReaderFacade: ObservableObject {
             return
         }
         let config = DocReader.Config(license: data)
+        DocReader.shared.processParams.selectLongestNames = true // new added
         DocReader.shared.processParams.debugSaveLogs = false
 //        DocReader.shared.processParams.debugSaveCroppedImages = true
         DocReader.shared.processParams.multipageProcessing = true
@@ -127,7 +128,6 @@ class ReaderFacade: ObservableObject {
         
             
 //        DocReader.shared.keyWindow?.bounds
-        
     
         DocReader.shared.localizationHandler = { localizationKey in
             // This will look up localization in `CustomLocalization.strings`.

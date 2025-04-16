@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "바코드 매개변수 오류";
 "chd_ContactChipTypeMismatch" = "컨택트 칩 유형 일치하지 않음";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "흑백 사본 감지됨";
+"chd_DocLiveness_DocumentNotLive" = "인증 실패";
 "chd_DocLiveness_ElectronicDeviceDetected" = "이미지에서 전자 장치를 사용한 흔적이 발견되었습니다";
 "chd_DocLiveness_InvalidBarcodeBackground" = "잘못된 바코드 배경";
 "chd_DocumentIsCancelling" = "문서가 최소되었습니다";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "관리 번호";
 "strAge" = "연령";
 "strAgeAtIssue" = "발급 시 연령";
+"strAirlineCode" = "항공사 코드";
 "strAirlineDesignatorofboardingpassissuer" = "탑승권 발급자의 항공사 지정자";
 "strAirlineName" = "항공사 이름";
 "strAirlineNameFrequentFlyer" = "상용 고객을 위한 항공사 로열티 프로그램";
@@ -1183,6 +1185,7 @@
 "strOVI" = "광학 가변 잉크(OVI)";
 "strOVICheck" = "OVI 검사";
 "strObservations" = "관찰";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "기존 발급일";
 "strOldDocumentNumber" = "오래된 문서 번호";
 "strOldPlaceOfIssue" = "기존 발급지";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "시퀀스 번호";
 "strSerialNumber" = "일련 번호";
 "strSex" = "성별";
+"strShortFlightNumber" = "단거리 편명";
 "strSignature" = "서명";
 "strSkinColor" = "피부색";
 "strSocialSecurityNumber" = "사회보장번호";

@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Kesalahan parameter kode batang";
 "chd_ContactChipTypeMismatch" = "Jenis chip kontak tidak sesuai";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Salinan hitam putih terdeteksi";
+"chd_DocLiveness_DocumentNotLive" = "Verifikasi gagal";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Pelacakan perangkat elektronik ditemukan di gambar";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Latar belakang kode batang tidak valid";
 "chd_DocumentIsCancelling" = "Dokumen dibatalkan";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Nomor administratif";
 "strAge" = "Umur";
 "strAgeAtIssue" = "Umur pada saat penerbitan";
+"strAirlineCode" = "Kode maskapai";
 "strAirlineDesignatorofboardingpassissuer" = "Penunjuk maskapai untuk penerbit tiket pesawat";
 "strAirlineName" = "Nama maskapai";
 "strAirlineNameFrequentFlyer" = "Program loyalitas maskapai untuk penumpang pesawat rutin";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Tinta variabel optikal (OVI)";
 "strOVICheck" = "Pemeriksaan OVI";
 "strObservations" = "Observasi";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Tanggal penerbitan lama";
 "strOldDocumentNumber" = "Nomor dukumen lama";
 "strOldPlaceOfIssue" = "Tempat penerbitan lama";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Nomor urut";
 "strSerialNumber" = "Nomor seri";
 "strSex" = "Jenis kelamin";
+"strShortFlightNumber" = "Nomor penerbangan singkat";
 "strSignature" = "Tanda tangan";
 "strSkinColor" = "Warna kulit";
 "strSocialSecurityNumber" = "Nomor jaminan sosial";

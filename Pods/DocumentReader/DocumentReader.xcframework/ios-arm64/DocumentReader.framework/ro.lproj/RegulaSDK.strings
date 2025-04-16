@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Eroare în parametrii codului de bare";
 "chd_ContactChipTypeMismatch" = "Tip nepotrivit de cip de contact";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "A fost detectată o copie alb-negru";
+"chd_DocLiveness_DocumentNotLive" = "Verificare eșuată";
 "chd_DocLiveness_ElectronicDeviceDetected" = "În imagine au fost găsite urme ale unui dispozitiv electronic";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Fundal invalid pentru codul de bare";
 "chd_DocumentIsCancelling" = "Documentul este anulat";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Număr administrativ";
 "strAge" = "Vârsta";
 "strAgeAtIssue" = "Vârsta la emitere";
+"strAirlineCode" = "Codul companiei aeriene";
 "strAirlineDesignatorofboardingpassissuer" = "Codul companiei aeriene emitente a cărții de îmbarcare";
 "strAirlineName" = "Nume companie aeriană";
 "strAirlineNameFrequentFlyer" = "Program de fidelizare al companiei aeriene pentru călătorii frecvenți";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Cerneală variabilă optic (OVI)";
 "strOVICheck" = "Verificare OVI";
 "strObservations" = "Observații";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Data de eliberare veche";
 "strOldDocumentNumber" = "Numărul documentului vechi";
 "strOldPlaceOfIssue" = "Locul de emitere vechi";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Număr de ordine";
 "strSerialNumber" = "Număr de serie";
 "strSex" = "Sex";
+"strShortFlightNumber" = "Număr scurt al zborului";
 "strSignature" = "Semnătură";
 "strSkinColor" = "Culoarea pielii";
 "strSocialSecurityNumber" = "Număr de asigurare socială";

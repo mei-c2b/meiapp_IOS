@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Fel i streckkodens parametrar";
 "chd_ContactChipTypeMismatch" = "Olika kontaktchipstyper";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Svartvit kopia upptäckt";
+"chd_DocLiveness_DocumentNotLive" = "Verifikation misslyckades";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Spår från en elektrisk enheter hittade i bilden";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Ogiltig barkodsbakgrund";
 "chd_DocumentIsCancelling" = "Dokumentet är inte längre giltigt";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Administrativt nummer";
 "strAge" = "Ålder";
 "strAgeAtIssue" = "Ålder vid utfärdande";
+"strAirlineCode" = "Flygbolagskod";
 "strAirlineDesignatorofboardingpassissuer" = "Flygbolagets beteckning för boardingkortets utfärdare";
 "strAirlineName" = "Flygbolagsnamn";
 "strAirlineNameFrequentFlyer" = "Flygbolags bonusprogram för kunder som flyger ofta";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optiskt variabelt bläck (OVI)";
 "strOVICheck" = "OVI-kontroll";
 "strObservations" = "Observationer";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Gammalt utfärdandedatum";
 "strOldDocumentNumber" = "Gammalt dokumentnummer";
 "strOldPlaceOfIssue" = "Gammal utfärdandeplats";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Sekvensnummer";
 "strSerialNumber" = "Serienummer";
 "strSex" = "Kön";
+"strShortFlightNumber" = "Kort flygnummer";
 "strSignature" = "Signatur";
 "strSkinColor" = "Hudfärg";
 "strSocialSecurityNumber" = "Personnummer";

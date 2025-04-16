@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Viivakoodin parametrien virhe";
 "chd_ContactChipTypeMismatch" = "Kosketussirun tyypin vastaavuusvirhe";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Mustavalkoinen kopio havaittu";
+"chd_DocLiveness_DocumentNotLive" = "Todennus epäonnistui";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Kuvassa havaittiin jälkiä elektronisen laitteen käyttämisestä.";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Väärä viivakoodin tausta";
 "chd_DocumentIsCancelling" = "Asiakirja on peruutettu";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Hallinnollinen numero";
 "strAge" = "Ikä";
 "strAgeAtIssue" = "Ikä myönnettäessä";
+"strAirlineCode" = "Lentoyhtiön tunnus";
 "strAirlineDesignatorofboardingpassissuer" = "Tarkastuskortin myöntäjän lentoyhtiön tunnus";
 "strAirlineName" = "Lentoyhtiön nimi";
 "strAirlineNameFrequentFlyer" = "Lentoyhtiön kanta-asiakasohjelma paljon lentäville";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optisesti vaihteleva muste (OVI)";
 "strOVICheck" = "OVI-tarkistus";
 "strObservations" = "Havainnot";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Vanha myöntämispäivä";
 "strOldDocumentNumber" = "Vanha asiakirjan numero";
 "strOldPlaceOfIssue" = "Vanha myöntämispaikka";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Sarjanumero";
 "strSerialNumber" = "Sarjanumero";
 "strSex" = "Sukupuoli";
+"strShortFlightNumber" = "Lennon lyhyt numero";
 "strSignature" = "Allekirjoitus";
 "strSkinColor" = "Ihonväri";
 "strSocialSecurityNumber" = "Henkilötunnus";

@@ -380,44 +380,44 @@ public class APIManager {
         }
     }
     
-    func callPutAPIDavidNew(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
-      
-      guard var url = URLComponents(string: "\(serverURL)") else {
-        failure("Invalid URL")
-        return
-      }
-        
-        //Set the Cookie header in Alamofire request
-        let headers: HTTPHeaders = cookie(headers)
-        
-        print("URL: \(url)")
-        print("header: \(headers)")
-        print("Parameters: \(parameters ?? [:])")
-        
-        let mutableDictionary = NSMutableDictionary()
-      // Network request
-        AF.request(url, method: .put, parameters: mutableDictionary as! Parameters, encoding: JSONEncoding.default, headers: headers)
-        .responseJSON { response in
-            print("Put Api response: \(response)")
-            if response.response?.statusCode == 401 {
-                self.openLoginView()
-                var failureMsg = "Token has been expired"
-                if let data = response.data {
-                    if let msg = String(data: data, encoding: .utf8) {
-                        failureMsg = msg
-                    }
-                }
-                failure(failureMsg)
-            } else {
-                switch response.result {
-                case .success:
-                    success(response)
-                case let .failure(error):
-                    failure(error.localizedDescription)
-                }
-            }
-        }
-    }
+//    func callPutAPIDavidNew(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+//      
+//      guard var url = URLComponents(string: "\(serverURL)") else {
+//        failure("Invalid URL")
+//        return
+//      }
+//        
+//        //Set the Cookie header in Alamofire request
+//        let headers: HTTPHeaders = cookie(headers)
+//        
+//        print("URL: \(url)")
+//        print("header: \(headers)")
+//        print("Parameters: \(parameters ?? [:])")
+//        
+//        let mutableDictionary = NSMutableDictionary()
+//      // Network request
+//        AF.request(url, method: .put, parameters: mutableDictionary as! Parameters, encoding: JSONEncoding.default, headers: headers)
+//        .responseJSON { response in
+//            print("Put Api response: \(response)")
+//            if response.response?.statusCode == 401 {
+//                self.openLoginView()
+//                var failureMsg = "Token has been expired"
+//                if let data = response.data {
+//                    if let msg = String(data: data, encoding: .utf8) {
+//                        failureMsg = msg
+//                    }
+//                }
+//                failure(failureMsg)
+//            } else {
+//                switch response.result {
+//                case .success:
+//                    success(response)
+//                case let .failure(error):
+//                    failure(error.localizedDescription)
+//                }
+//            }
+//        }
+//    }
     
 
     

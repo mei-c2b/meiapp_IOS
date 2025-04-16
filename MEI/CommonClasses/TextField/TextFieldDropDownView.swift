@@ -52,6 +52,7 @@ struct TextFieldDropDownView: View {
                             .font(MeiFontMontserrat.medium(size: 13.0))
                             .foregroundColor(selectedOption != nil ? Color.black : Color.gray)
                             .lineLimit(1)
+      
                         Spacer()
                         Image(.iconDown)
                             .renderingMode(.template)

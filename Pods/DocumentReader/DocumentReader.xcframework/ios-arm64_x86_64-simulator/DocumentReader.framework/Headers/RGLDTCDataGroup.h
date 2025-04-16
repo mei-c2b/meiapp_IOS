@@ -11,15 +11,17 @@
 @class RGLDataGroup;
 
 NS_SWIFT_NAME(DTCDataGroup)
-@interface RGLDTCDataGroup : RGLDataGroup
+@interface RGLDTCDataGroup : NSObject
 
-@property(nonatomic, assign) BOOL dG15;
-@property(nonatomic, assign) BOOL dG16;
 @property(nonatomic, assign) BOOL dG17;
 @property(nonatomic, assign) BOOL dG18;
 @property(nonatomic, assign) BOOL dG22;
 @property(nonatomic, assign) BOOL dG23;
 @property(nonatomic, assign) BOOL dG24;
+
+- (instancetype _Nonnull)initWithJSON:(NSDictionary *_Nonnull)json;
+- (NSDictionary *_Nonnull)dataGroupsDictionary;
++ (instancetype _Nonnull)initWithJSON:(NSDictionary * _Nonnull)json;
 
 @end
 

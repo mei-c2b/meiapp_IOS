@@ -1150,7 +1150,7 @@ typedef NS_ENUM(NSInteger, RGLCheckDiagnose) {
     RGLCheckDiagnoseOCRQualityInvalidFont = 221,
     RGLCheckDiagnoseOCRQualityInvalidBackground = 222,
     RGLCheckDiagnoseLasInkInvalidLinesFrequency = 230,
-    
+    RGLCheckDiagnoseDocumentNotLive = 238,
     RGLCheckDiagnoseDocLivenessBlackAndWhiteCopyDetected = 239,
     /**
     Traces of an electronic device were found in the image

@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Σφάλμα παραμέτρων γραμμικού κώδικα";
 "chd_ContactChipTypeMismatch" = "Μη αντιστοιχία τύπου τσιπ επαφής";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Εντοπίστηκε ασπρόμαυρο αντίγραφο";
+"chd_DocLiveness_DocumentNotLive" = "Η επαλήθευση απέτυχε";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Στην εικόνα βρέθηκαν ίχνη χρήσης ηλεκτρονικής συσκευής.";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Μη έγκυρο φόντο γραμμωτού κώδικα";
 "chd_DocumentIsCancelling" = "Το έγγραφο ακυρώθηκε";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Διοικητικός αριθμός";
 "strAge" = "Ηλικία";
 "strAgeAtIssue" = "Ηλικία κατά την έκδοση";
+"strAirlineCode" = "Κωδικός αεροπορικής εταιρείας";
 "strAirlineDesignatorofboardingpassissuer" = "Κωδ. προσ/μού αεροπορικής εταιρείας εκδότη κάρτας επιβίβασης";
 "strAirlineName" = "Επωνυμία αεροπορικής εταιρείας";
 "strAirlineNameFrequentFlyer" = "Πρόγραμμα αφοσίωσης αεροπορικής εταιρείας για τακτικούς επιβάτες";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Οπτικώς μεταβλητή μελάνη (OVI)";
 "strOVICheck" = "Έλεγχος OVI";
 "strObservations" = "Παρατηρήσεις";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Παλαιά ημερομηνία έκδοσης";
 "strOldDocumentNumber" = "Αριθμός παλαιού εγγράφου";
 "strOldPlaceOfIssue" = "Παλαιός τόπος έκδοσης";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Αύξων αριθμός";
 "strSerialNumber" = "Σειριακός αριθμός";
 "strSex" = "Φύλο";
+"strShortFlightNumber" = "Σύντομος αριθμός πτήσης";
 "strSignature" = "Υπογραφή";
 "strSkinColor" = "Χρώμα δέρματος";
 "strSocialSecurityNumber" = "Αριθμός κοινωνικής ασφάλισης";

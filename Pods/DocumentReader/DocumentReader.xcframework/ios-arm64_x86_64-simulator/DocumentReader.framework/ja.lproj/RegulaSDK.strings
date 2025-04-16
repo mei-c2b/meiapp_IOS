@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "バーコードのパラメータエラー";
 "chd_ContactChipTypeMismatch" = "コンタクトチップタイプのミスマッチ";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "白黒のコピーが検出されました";
+"chd_DocLiveness_DocumentNotLive" = "照合できませんでした";
 "chd_DocLiveness_ElectronicDeviceDetected" = "この画像で電子機器が使用された痕跡が検出されました";
 "chd_DocLiveness_InvalidBarcodeBackground" = "無効なバーコード背景";
 "chd_DocumentIsCancelling" = "文書がキャンセルされています";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "管理番号";
 "strAge" = "年齢";
 "strAgeAtIssue" = "発行時の年齢";
+"strAirlineCode" = "航空会社コード";
 "strAirlineDesignatorofboardingpassissuer" = "搭乗券発行者の航空会社番号";
 "strAirlineName" = "航空会社名";
 "strAirlineNameFrequentFlyer" = "フリークエントフライヤーのための航空会社のロイヤルティプログラム";
@@ -1183,6 +1185,7 @@
 "strOVI" = "光学可変インク(OVI)";
 "strOVICheck" = "OVIチェック";
 "strObservations" = "観察";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "旧発行日";
 "strOldDocumentNumber" = "旧文書番号";
 "strOldPlaceOfIssue" = "旧発行地";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "シーケンス番号";
 "strSerialNumber" = "シリアル番号";
 "strSex" = "性別";
+"strShortFlightNumber" = "短縮フライト番号";
 "strSignature" = "署名";
 "strSkinColor" = "肌の色";
 "strSocialSecurityNumber" = "社会保障番号";

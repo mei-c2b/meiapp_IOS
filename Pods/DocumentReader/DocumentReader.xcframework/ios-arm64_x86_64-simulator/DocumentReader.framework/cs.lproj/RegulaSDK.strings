@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Chyba parametrů čárového kódu";
 "chd_ContactChipTypeMismatch" = "Neshoda typu kontaktního čipu";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Byla zjištěna černobílá kopie";
+"chd_DocLiveness_DocumentNotLive" = "Ověření se nezdařilo";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Na snímku byly nalezeny známky využití elektronického zařízení.";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Neplatné pozadí čárového kódu";
 "chd_DocumentIsCancelling" = "Dokument je zrušen";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Administrativní číslo";
 "strAge" = "Věk";
 "strAgeAtIssue" = "Věk v době vydání";
+"strAirlineCode" = "Kód letecké společnosti";
 "strAirlineDesignatorofboardingpassissuer" = "Standardizovaný kód letecké společnosti, která vydala palubní lístek";
 "strAirlineName" = "Název letecké společnosti";
 "strAirlineNameFrequentFlyer" = "Věrnostní program dané letecké společnosti pro ty, kteří často cestují (frequent flyers)";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Opticky proměnlivá barva (OPI)";
 "strOVICheck" = "Kontrola OVI";
 "strObservations" = "Poznámky";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Staré datum vydání";
 "strOldDocumentNumber" = "Číslo starého dokumentu";
 "strOldPlaceOfIssue" = "Staré místo vydání";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Pořadové číslo";
 "strSerialNumber" = "Sériové číslo";
 "strSex" = "Pohlaví";
+"strShortFlightNumber" = "Krátká verze čísla letu";
 "strSignature" = "Podpis";
 "strSkinColor" = "Barva kůže";
 "strSocialSecurityNumber" = "Číslo sociálního pojištění";

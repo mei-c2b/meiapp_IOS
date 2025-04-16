@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "שגיאה בפרמטרים של הברקוד";
 "chd_ContactChipTypeMismatch" = "אין התאמה בסוג של שבב יצירת קשר";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "זוהה עותק בשחור-לבן";
+"chd_DocLiveness_DocumentNotLive" = "האימות נכשל";
 "chd_DocLiveness_ElectronicDeviceDetected" = "בתמונה נמצאו עקבות לשימוש במכשיר דיגיטלי";
 "chd_DocLiveness_InvalidBarcodeBackground" = "רקע לא תקין של הברקוד";
 "chd_DocumentIsCancelling" = "המסמך מבוטל";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "מספר מנהלי";
 "strAge" = "גיל הבוחר/ת";
 "strAgeAtIssue" = "גיל במועד ההנפקה";
+"strAirlineCode" = "קוד חברת תעופה";
 "strAirlineDesignatorofboardingpassissuer" = "סימן חברת התעופה בכרטיס עלייה למטוס";
 "strAirlineName" = "שם חברת התעופה";
 "strAirlineNameFrequentFlyer" = "מועדון הנוסע המתמיד של חברת תעופה";
@@ -1183,6 +1185,7 @@
 "strOVI" = "דיו משנה צבע (OVI)";
 "strOVICheck" = "בדיקת OVI";
 "strObservations" = "הערות";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "תאריך הנפקה קודם";
 "strOldDocumentNumber" = "מספר מסמך קודם";
 "strOldPlaceOfIssue" = "מקום הנפקה קודם";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "מספר בסדרה";
 "strSerialNumber" = "מספר סידורי";
 "strSex" = "מין";
+"strShortFlightNumber" = "מס' טיסה מקוצר";
 "strSignature" = "חתימה";
 "strSkinColor" = "צבע עור";
 "strSocialSecurityNumber" = "מספר ביטוח סוציאלי";

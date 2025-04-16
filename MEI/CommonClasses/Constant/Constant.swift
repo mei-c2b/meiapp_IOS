@@ -34,6 +34,8 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let id_not_verified_click_here = "Id not verified (click here)"
+    static let id_verified = "Id verified"
     static let enable_disable_order_email_messages = "Enable/Disable order email messages"
     static let emails_messages = "Email Messages"
     static let approved_supplier = "Approved Supplier"
@@ -1111,9 +1113,11 @@ enum UserStatus: String {
     var textMessage: String {
         switch self {
         case .approved:
-            LocalizedText.documents_approved.localized()
+//            LocalizedText.documents_approved.localized()
+            LocalizedText.id_verified.localized()
         case .incomplete:
-            LocalizedText.incomplete_document_approval.localized()
+//            LocalizedText.incomplete_document_approval.localized()
+            LocalizedText.id_not_verified_click_here.localized()
         case .pending:
             "Pending"//LocalizedText.incomplete_document_approval.localized()
         case .deleted:
@@ -1130,7 +1134,7 @@ enum UserStatus: String {
         case .approved:
             MeiColor.green
         case .incomplete:
-            MeiColor.yellow//MeiColor.orange
+            MeiColor.red//MeiColor.orange
         case .pending:
             MeiColor.red
         case .deleted:

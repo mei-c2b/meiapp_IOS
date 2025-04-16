@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "พารามิเตอร์บาร์โค้ดผิดพลาด";
 "chd_ContactChipTypeMismatch" = "ประเภทคอนแทคชิปไม่ตรงกัน";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "พบเอกสารขาวดำ";
+"chd_DocLiveness_DocumentNotLive" = "การยืนยันล้มเหลว";
 "chd_DocLiveness_ElectronicDeviceDetected" = "พบการใช้อุปกรณ์อิเล็กทรอนิกส์ในรูปภาพ";
 "chd_DocLiveness_InvalidBarcodeBackground" = "พื้นหลังบาร์โค้ดไม่ถูกต้อง";
 "chd_DocumentIsCancelling" = "เอกสารถูกยกเลิก";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "หมายเลขประจำตัว";
 "strAge" = "อายุ";
 "strAgeAtIssue" = "อายุเมื่อออกเอกสาร";
+"strAirlineCode" = "รหัสสายการบิน";
 "strAirlineDesignatorofboardingpassissuer" = "รหัสผู้ให้บริการสายการบินของผู้ออกบัตรผ่านขึ้นเครื่อง";
 "strAirlineName" = "ชื่อสายการบิน";
 "strAirlineNameFrequentFlyer" = "โปรแกรมสร้างความภักดีของสายการบินสำหรับผู้ที่เดินทางบ่อยครั้ง";
@@ -1183,6 +1185,7 @@
 "strOVI" = "หมึกเปลี่ยนสี (OVI)";
 "strOVICheck" = "ตรวจสอบ OVI";
 "strObservations" = "ข้อสังเกต";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "วันที่ออกเอกสารครั้งเก่า";
 "strOldDocumentNumber" = "หมายเลขเอกสารเก่า";
 "strOldPlaceOfIssue" = "สถานที่ออกเอกสารที่เก่า";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "หมายเลขลำดับ";
 "strSerialNumber" = "หมายเลขประจำ";
 "strSex" = "เพศ";
+"strShortFlightNumber" = "หมายเลขเที่ยวบินสั้น";
 "strSignature" = "ลายเซ็น";
 "strSkinColor" = "สีผิว";
 "strSocialSecurityNumber" = "เลขที่ประกันสังคม";

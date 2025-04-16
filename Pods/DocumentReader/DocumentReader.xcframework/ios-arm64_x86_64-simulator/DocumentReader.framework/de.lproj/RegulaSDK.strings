@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Fehler der Barcodeparameter";
 "chd_ContactChipTypeMismatch" = "Falscher Typ Kontakt-Chip";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Schwarz-Weiß-Kopie erkannt";
+"chd_DocLiveness_DocumentNotLive" = "Verifizierung fehlgeschlagen";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Auf dem Bild wurden Spuren der Benutzung eines elektronischen Geräts gefunden";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Ungültiger Barcode-Hintergrund";
 "chd_DocumentIsCancelling" = "Dokument wurde abgebrochen";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Verwaltungsnummer";
 "strAge" = "Alter";
 "strAgeAtIssue" = "Alter bei Ausstellung";
+"strAirlineCode" = "Code der Fluggesellschaft";
 "strAirlineDesignatorofboardingpassissuer" = "Airline-Kennung, die die Bordkarte ausgestellt hat";
 "strAirlineName" = "Fluggesellschaft";
 "strAirlineNameFrequentFlyer" = "Treueprogramm der Fluggesellschaft für Vielflieger";
@@ -705,7 +707,7 @@
 "strCustodyInfo" = "Informationen zum Vormund";
 "strDFTAppDirectory" = "Applikationsverzeichnis";
 "strDFTCertificate" = "Zertifikat";
-"strDG1" = "Maschinenlesbare Zone (DG1)";
+"strDG1" = "MRZ (DG1)";
 "strDG10" = "nicht definiert (DG10)";
 "strDG11" = "Zusätzliche persönliche Daten (DG11)";
 "strDG12" = "Zusätzliche Dokumentdetails (DG12)";
@@ -986,7 +988,7 @@
 "strEDLDG10" = "nicht definiert (DG10)";
 "strEDLDG11" = "Optionale Daten (DG11)";
 "strEDLDG12" = "Mismatch-Meldedaten (DG12)";
-"strEDLDG13" = "Active Authentication Info (DG13)";
+"strEDLDG13" = "Info Aktive Authentifizierung (DG13)";
 "strEDLDG14" = "EAC Info (DG14)";
 "strEDLDG2" = "Informationen zum Lizenzinhaber (DG2)";
 "strEDLDG3" = "Angaben zur ausstellenden Behörde (DG3)";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optically variable ink (OVI)";
 "strOVICheck" = "OVI-Prüfung";
 "strObservations" = "Beobachtungen";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Altes Ausstellungsdatum";
 "strOldDocumentNumber" = "Alte Dokumentnummer";
 "strOldPlaceOfIssue" = "Alter Ausstellungsort";
@@ -1261,7 +1264,7 @@
 "strPowerWeightRatio" = "Leistungsgewicht";
 "strPrecinct" = "Wahlbezirk";
 "strPrepareCamera" = "Kamera wird vorbereitet...";
-"strPresentNextPage" = "Bitte nächste Seite bereitstellen";
+"strPresentNextPage" = "Bitte nächste Seite vorlegen";
 "strPreviousType" = "Typ/Nummer des vorherigen Dokuments";
 "strProcessingDocument" = "Dokument wird bearbeitet...";
 "strProfession" = "Beruf";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Laufende Nummer";
 "strSerialNumber" = "Seriennummer";
 "strSex" = "Geschlecht";
+"strShortFlightNumber" = "Kurze Flugnummer";
 "strSignature" = "Signatur";
 "strSkinColor" = "Hautfarbe";
 "strSocialSecurityNumber" = "Sozialversicherungsnummer";

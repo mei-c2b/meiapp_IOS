@@ -57,6 +57,10 @@ NS_SWIFT_NAME(Functionality)
  */
 @property(nonatomic, assign) RGLDocReaderFrame cameraFrame;
 /**
+ If set, torch (if available) will turn on immediately on camera preview start. Default: false.
+ */
+@property(nonatomic, assign) BOOL torchTurnedOn;
+/**
  If it's set to true, the button that allows you to turn on/off the torch will be displayed. Default: true.
  */
 @property(nonatomic, assign) BOOL showTorchButton;

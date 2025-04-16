@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "خطأ في معلمات الباركود";
 "chd_ContactChipTypeMismatch" = "عدم تطابق نوع الشريحة التلامسية";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "تم اكتشاف نسخة بالأبيض والأسود";
+"chd_DocLiveness_DocumentNotLive" = "تعذّر إتمام التحقق";
 "chd_DocLiveness_ElectronicDeviceDetected" = "تم العثور في الصورة على آثار لاستخدام جهاز إلكتروني";
 "chd_DocLiveness_InvalidBarcodeBackground" = "خلفية الباركود غير صالحة";
 "chd_DocumentIsCancelling" = "تم إلغاء الوثيقة";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "الرقم الإداري";
 "strAge" = "العمر";
 "strAgeAtIssue" = "العمر عند الإصدار";
+"strAirlineCode" = "رمز شركة الطيران";
 "strAirlineDesignatorofboardingpassissuer" = "رمز شركة الطيران التي أصدرت بطاقة الصعود إلى الطائرة";
 "strAirlineName" = "اسم شركة الطيران";
 "strAirlineNameFrequentFlyer" = "برنامج ولاء شركات الطيران للمسافرين الدائمين";
@@ -1183,6 +1185,7 @@
 "strOVI" = "حبر متغير بصريًا (OVI)";
 "strOVICheck" = "فحص OVI";
 "strObservations" = "ملاحظات";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "تاريخ الإصدار القديم";
 "strOldDocumentNumber" = "رقم المستند القديم";
 "strOldPlaceOfIssue" = "مكان الإصدار القديم";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "الرقم المتسلسل";
 "strSerialNumber" = "الرقم المسلسل";
 "strSex" = "الجنس";
+"strShortFlightNumber" = "رقم رحلة مختصر";
 "strSignature" = "التوقيع";
 "strSkinColor" = "لون الجلد";
 "strSocialSecurityNumber" = "رقم التأمين الاجتماعي";

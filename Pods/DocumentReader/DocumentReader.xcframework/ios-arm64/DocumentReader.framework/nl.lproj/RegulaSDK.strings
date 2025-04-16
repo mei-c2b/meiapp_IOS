@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Fout in de barcodeparameters";
 "chd_ContactChipTypeMismatch" = "Type contactchip komt niet overeen";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Zwart-wit kopie gedetecteerd";
+"chd_DocLiveness_DocumentNotLive" = "Verificatie mislukt";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Er werden sporen van een elektronisch apparaat gevonden in de afbeelding";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Ongeldige barcode-achtergrond";
 "chd_DocumentIsCancelling" = "Document is geannuleerd";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Administratief nummer";
 "strAge" = "Leeftijd";
 "strAgeAtIssue" = "Leeftijd bij uitgifte";
+"strAirlineCode" = "Code van de luchtvaartmaatschappij";
 "strAirlineDesignatorofboardingpassissuer" = "Aanduiding van de luchtvaartmaatschappij van de verstrekker van de instapkaart";
 "strAirlineName" = "Naam luchtvaartmaatschappij";
 "strAirlineNameFrequentFlyer" = "Loyaliteitsprogramma van luchtvaartmaatschappijen voor frequent flyers";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optisch variabele inkt (OVI)";
 "strOVICheck" = "OVI-check";
 "strObservations" = "Observaties";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Oude datum van afgifte";
 "strOldDocumentNumber" = "Oude documentnummer";
 "strOldPlaceOfIssue" = "Oude plaats van afgifte";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Volgnummer";
 "strSerialNumber" = "Serienummer";
 "strSex" = "Geslacht";
+"strShortFlightNumber" = "Korte Vluchtnummer";
 "strSignature" = "Handtekening";
 "strSkinColor" = "Huidskleur";
 "strSocialSecurityNumber" = "Sociaal verzekeringsnummer";

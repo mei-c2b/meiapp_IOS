@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Помилка параметрів штрихкоду";
 "chd_ContactChipTypeMismatch" = "Невідповідність типу контактного чіпа";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Виявлено чорно-білу копію";
+"chd_DocLiveness_DocumentNotLive" = "Перевірку не пройдено";
 "chd_DocLiveness_ElectronicDeviceDetected" = "На зображенні виявлено познаки використання електронного пристрою";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Неправильне тло штрих-коду";
 "chd_DocumentIsCancelling" = "Документ скасовано";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Адміністративний номер";
 "strAge" = "Вік";
 "strAgeAtIssue" = "Вік під час видачі";
+"strAirlineCode" = "Код авіакомпанії";
 "strAirlineDesignatorofboardingpassissuer" = "Код авіакомпанії, що видала посадковий талон";
 "strAirlineName" = "Авіакомпанія";
 "strAirlineNameFrequentFlyer" = "Бонусна програма авіакомпанії для постійних пасажирів";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Оптично змінне чорнило (OVI)";
 "strOVICheck" = "Перевірка OVI";
 "strObservations" = "Спостереження";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Стара дата видачі";
 "strOldDocumentNumber" = "Старий номер документа";
 "strOldPlaceOfIssue" = "Старе місце видачі";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Порядковий номер";
 "strSerialNumber" = "Серійний номер";
 "strSex" = "Стать";
+"strShortFlightNumber" = "Короткий номер рейсу";
 "strSignature" = "Підпис";
 "strSkinColor" = "Колір шкіри";
 "strSocialSecurityNumber" = "Номер соціального страхування";

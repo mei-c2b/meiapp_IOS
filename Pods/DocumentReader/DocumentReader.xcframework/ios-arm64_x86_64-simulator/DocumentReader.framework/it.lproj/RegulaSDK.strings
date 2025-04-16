@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Errore dei parametri del codice a barre";
 "chd_ContactChipTypeMismatch" = "Tipo di chip di contatto non corrispondente";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Rilevata copia in bianco e nero";
+"chd_DocLiveness_DocumentNotLive" = "Verifica non riuscita";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Nell'immagine sono state trovate tracce dell'utilizzo di un dispositivo elettronico";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Sfondo del codice a barre non valido";
 "chd_DocumentIsCancelling" = "Il documento è stato annullato";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Numero amministrativo";
 "strAge" = "Età";
 "strAgeAtIssue" = "Età all'emissione";
+"strAirlineCode" = "Codice compagnia aerea";
 "strAirlineDesignatorofboardingpassissuer" = "Designatore della compagnia aerea dell'emittente della carta d'imbarco";
 "strAirlineName" = "Nome della compagnia aerea";
 "strAirlineNameFrequentFlyer" = "Programma fedeltà compagnia aerea per viaggiatori abituali";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Inchiostro otticamente variabile (OVI)";
 "strOVICheck" = "Controllo OVI";
 "strObservations" = "osservazioni";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Data dell'emissione precedente";
 "strOldDocumentNumber" = "Numero documento precedente";
 "strOldPlaceOfIssue" = "Luogo dell'emissione precedente";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Sequenza Numerica";
 "strSerialNumber" = "Numero di serie";
 "strSex" = "Sesso";
+"strShortFlightNumber" = "Numero volo breve";
 "strSignature" = "Firma";
 "strSkinColor" = "Colore della pelle";
 "strSocialSecurityNumber" = "Numero di sicurezza sociale";

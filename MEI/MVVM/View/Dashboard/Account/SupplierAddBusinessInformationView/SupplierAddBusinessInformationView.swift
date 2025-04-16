@@ -85,7 +85,7 @@ struct SupplierAddBusinessInformationView: View {
                                     //                                showingAlert = !statusOrganizations
 //                                    if !statusOrganizations || !statusPersonalizeUser || !statusDocument || !statusNationalities {
                                     if !statusOrganizations || !statusPersonalizeUser || !statusNationalities {
-                                        showingAlert = true
+//                                        showingAlert = true
                                     }
                                 }
                             }

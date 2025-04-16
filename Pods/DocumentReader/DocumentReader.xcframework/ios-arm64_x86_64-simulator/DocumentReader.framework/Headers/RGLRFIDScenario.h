@@ -149,11 +149,17 @@ NS_SWIFT_NAME(RFIDScenario)
 /// If set to true, continue RFID chip processing, despite ICAO critical errors
 /// Default: false.
 @property(nonatomic, assign) BOOL proceedReadingAlways;
+/// If enabled, Certificate Revoke List(s) (CRL) will be loaded from remote and verified
+/// Default: false
+@property(nonatomic, assign) BOOL loadCRLFromRemote;
 
 /// Perform check MRZ according to standard described in
 /// BSI TR - 03105: ePassport Conformity Testing(v 1.0 04.04.2008)
 /// Type: Bool
 @property(nonatomic, strong, nullable) NSNumber *mrzStrictCheck;
+
+
+@property(nonatomic, strong, nullable) NSNumber *independentSODStatus;
 
 - (instancetype _Nonnull)initWithJSON:(NSDictionary *_Nonnull)json;
 - (NSDictionary *_Nonnull)rfidScenarioDictionary;

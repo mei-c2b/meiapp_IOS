@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Lỗi thông số mã vạch";
 "chd_ContactChipTypeMismatch" = "Loại chip tiếp xúc không khớp";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Đã phát hiện bản sao đen và trắng";
+"chd_DocLiveness_DocumentNotLive" = "Xác minh không thành công";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Phát hiện dấu vết của thiết bị điện tử trong hình ảnh";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Nền mã vạch không hợp lệ";
 "chd_DocumentIsCancelling" = "Giấy tờ bị hủy";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Số quản trị";
 "strAge" = "Tuổi";
 "strAgeAtIssue" = "Tuổi vào lúc cấp";
+"strAirlineCode" = "Mã hàng không";
 "strAirlineDesignatorofboardingpassissuer" = "Mã hãng hàng không của bên cấp vé máy bay";
 "strAirlineName" = "Tên hãng hàng không";
 "strAirlineNameFrequentFlyer" = "Chương trình khách hàng thân thiết của hãng hàng không cho khách bay thường xuyên";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Mực biến đổi quang học (OVI)";
 "strOVICheck" = "Nhận diện OVI";
 "strObservations" = "Quan sát";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Ngày cấp cũ";
 "strOldDocumentNumber" = "Số giấy tờ cũ";
 "strOldPlaceOfIssue" = "Nơi cấp cũ";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Số thứ tự";
 "strSerialNumber" = "Số sê-ri";
 "strSex" = "Giới tính";
+"strShortFlightNumber" = "Số hiệu chuyến bay ngắn";
 "strSignature" = "Chữ ký";
 "strSkinColor" = "Màu da";
 "strSocialSecurityNumber" = "Số bảo hiểm xã hội";

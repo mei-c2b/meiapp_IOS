@@ -130,6 +130,7 @@
 "chd_BarcodeSizeParamsError" = "Pogreška parametara crtičnog koda";
 "chd_ContactChipTypeMismatch" = "Neusklađenost tipa kontaktnog čipa";
 "chd_DocLiveness_BlackAndWhiteCopyDetected" = "Otkrivena crno-bijela kopija";
+"chd_DocLiveness_DocumentNotLive" = "Provjera neuspješna";
 "chd_DocLiveness_ElectronicDeviceDetected" = "Na slici su pronađeni tragovi elektroničkog uređaja";
 "chd_DocLiveness_InvalidBarcodeBackground" = "Pozadina kod nevažećeg crtičnog koda";
 "chd_DocumentIsCancelling" = "Dokument je poništen";
@@ -637,6 +638,7 @@
 "strAdministrativeNumber" = "Administrativni broj";
 "strAge" = "Starost";
 "strAgeAtIssue" = "Dob pri izdavanju";
+"strAirlineCode" = "Kôd zrakoplovne kompanije";
 "strAirlineDesignatorofboardingpassissuer" = "Oznaka zračnog prijevoznika izdavatelja ukrcajne karte";
 "strAirlineName" = "Naziv zrakoplovne kompanije";
 "strAirlineNameFrequentFlyer" = "Program vjernosti zrakoplovnih kompanija za česte putnike";
@@ -1183,6 +1185,7 @@
 "strOVI" = "Optički promjenjiva tinta (OVI)";
 "strOVICheck" = "OVI provjera";
 "strObservations" = "Zapažanja";
+"strOcclusion" = "Occlusion";
 "strOldDateOfIssue" = "Stari datum izdavanja";
 "strOldDocumentNumber" = "Stari broj dokumenta";
 "strOldPlaceOfIssue" = "Staro mjesto izdavanja";
@@ -1317,6 +1320,7 @@
 "strSequenceNumber" = "Redni broj";
 "strSerialNumber" = "Serijski broj";
 "strSex" = "Spol";
+"strShortFlightNumber" = "Skraćeni broj leta";
 "strSignature" = "Potpis";
 "strSkinColor" = "Boja kože";
 "strSocialSecurityNumber" = "Broj socijalnog osiguranja";
