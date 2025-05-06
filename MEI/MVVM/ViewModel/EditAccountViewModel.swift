@@ -115,7 +115,7 @@ class EditAccountViewModel: ObservableObject {
             
             let img = UIImage(named: "placeholder_profile")! == image ? nil : image
             
-            APIServices().callUpdateUserWithProfile(parameters: reqestDict as! [String: Any], profileImage: img) { response in
+            APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: img) { response in
                 //        APIServices().callUpdateUser(parameters: reqestDict) { response in
                 DispatchQueue.main.async { [self] in
                     isLoading = false

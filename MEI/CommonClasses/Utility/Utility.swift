@@ -190,8 +190,8 @@ extension NSAttributedString {
 //        attributedString.font = MeiFontMontserrat.medium(size: 13.0)
         
         let newAttributedString = attributedString
-        let color = UIColor(named: "Gray")
-        let font = UIFont(name: "Montserrat-SemiBold", size: 13.0)
+        let color: UIColor = UIColor(named: "Gray") ?? .gray
+        let font: UIFont = UIFont(name: "Montserrat-SemiBold", size: 13.0) ?? UIFont()
         let attributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.font: font, NSAttributedString.Key.foregroundColor: color]
         
         newAttributedString.addAttributes(attributes, range: NSRange(location: 0, length: newAttributedString.length))

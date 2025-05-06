@@ -39,7 +39,7 @@ struct OrderModel: Codable {
         self.order_number = try container.decode(String.self, forKey: .order_number)
         self.booking_date_time = try container.decode(String?.self, forKey: .booking_date_time) ?? "" //null issue fixed with optional value
         self.customer_name = try container.decode(String.self, forKey: .customer_name)
-        self.total_price = try Double(container.decode(String.self, forKey: .total_price) ?? "") ?? 0.0
+        self.total_price = try Double(container.decode(String.self, forKey: .total_price)) ?? 0.0
         self.order_date_time = try container.decode(String.self, forKey: .order_date_time)
         self.supplier_name = try container.decode(String.self, forKey: .supplier_name)
         self.status = try container.decode(String.self, forKey: .status)

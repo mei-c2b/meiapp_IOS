@@ -209,6 +209,16 @@
     "%lld" : {
 
     },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
     "%lld%%" : {
 
     },
@@ -221,6 +231,9 @@
           }
         }
       }
+    },
+    "1,1563" : {
+
     },
     "A new version (%@) is available. Please update the app." : {
 
@@ -19855,6 +19868,9 @@
           }
         }
       }
+    },
+    "User Name" : {
+      "extractionState" : "manual"
     },
     "Verification" : {
       "extractionState" : "stale",

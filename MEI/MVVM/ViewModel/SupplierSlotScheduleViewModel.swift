@@ -27,7 +27,7 @@ class SupplierSlotScheduleViewModel: ObservableObject {
     
     func validation() -> Bool {
         var status: Bool = false
-        var daySelected = false
+//        var daySelected = false
         var allAvailabilityDayScheduleSelectedArr: [Bool] = []
         var allAvailabilityDayScheduleSelected = false
         var invaledTime = false
@@ -35,7 +35,7 @@ class SupplierSlotScheduleViewModel: ObservableObject {
         allAvailabilityDayScheduleSelectedArr.removeAll()
         for i in 0..<schedulesDaysArr.count {
             if schedulesDaysArr[i].day_on {
-                daySelected = true
+//                daySelected = true
                 var scheduleSelected = false
                 for j in 0..<schedulesDaysArr[i].schedules.count {
                     if schedulesDaysArr[i].schedules[j].availability {
@@ -104,8 +104,7 @@ class SupplierSlotScheduleViewModel: ObservableObject {
         
         if scheduleInsideArrayObject.day_on == true {
             
-            if scheduleInsideArrayObject.schedules == nil || scheduleInsideArrayObject.schedules.count == 0 {
-                
+            if scheduleInsideArrayObject.schedules.isEmpty == false || scheduleInsideArrayObject.schedules.count == 0 {
                 scheduleInsideArrayObject.schedules.append(SchedulesInnerDataModel.init(id: 0, day_id: scheduleInsideArrayObject.day_id, availability: true, start_time: "00:00", end_time: "00:00"))
                 self.schedulesDaysArr[mainIndex] = scheduleInsideArrayObject
             }
@@ -117,7 +116,7 @@ class SupplierSlotScheduleViewModel: ObservableObject {
     func checkAndAddInsideSchedule(mainIndex:Int) {
         var scheduleInsideArrayObject = self.schedulesDaysArr[mainIndex]
         print(scheduleInsideArrayObject.schedules.last!.end_date.compare(scheduleInsideArrayObject.schedules.last!.start_date))
-        if scheduleInsideArrayObject.schedules != nil && scheduleInsideArrayObject.schedules.count != 0 {
+        if scheduleInsideArrayObject.schedules.isEmpty == false && scheduleInsideArrayObject.schedules.count != 0 {
             if (scheduleInsideArrayObject.schedules.last!.start_date.timeIntervalSince1970) >= (scheduleInsideArrayObject.schedules.last!.end_date.timeIntervalSince1970)   {
 //                alertMessage = "start date should less than end date"
                 alertMessage = LocalizedText.start_time_should_be_less_than_end_time.localized()
@@ -138,8 +137,9 @@ class SupplierSlotScheduleViewModel: ObservableObject {
     }
     
     func postScheduleData(compilation: @escaping(_ status:Bool) -> Void){
+        isLoading = true
         Task {
-            var params = NSMutableDictionary()
+            let params = NSMutableDictionary()
             do {
                 let encoder = JSONEncoder()
                 encoder.outputFormatting = .prettyPrinted // Optional: for pretty printed JSON
@@ -156,7 +156,6 @@ class SupplierSlotScheduleViewModel: ObservableObject {
                 }
             }
             print("schedule params: \(params)")
-            self.isLoading = true
             APIServices.shared.postScheduleApi(parameters: params as! [String : Any]) { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.alertMessage = response?.message ?? ""

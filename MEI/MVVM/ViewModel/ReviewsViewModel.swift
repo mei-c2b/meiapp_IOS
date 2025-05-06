@@ -23,9 +23,9 @@ class ReviewsViewModel: ObservableObject {
        }
     
     func callSupplierReview(supplierID: Int, isSupplier: Bool, compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
+        page = 0
         Task {
-            isLoading = true
-            page = 0
             APIServices.shared.callSupplierReview(supplier_id: supplierID, isSupplier: isSupplier, limit: limit, page: page, success: { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false

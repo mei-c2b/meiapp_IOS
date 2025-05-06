@@ -79,19 +79,37 @@ struct ChooseServiceView: View {
     
 //
     var body: some View {
-        NavigationLink(destination: DropServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActiveDropServiceAddressView) {
-            EmptyView()
-        }
-        NavigationLink(destination: PickServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActivePickServiceAddressView) {
-            EmptyView()
-        }
+//        NavigationLink(destination: DropServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActiveDropServiceAddressView) {
+//            EmptyView()
+//        }
+//        NavigationLink(destination: PickServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActivePickServiceAddressView) {
+//            EmptyView()
+//        }
         ZStack {
             VStack {
-                chooseServiceHeader
-                chooseServiceList
-                chooseServiceAddress
-                chooseServiceInfo
-                chooseServiceProceedBottomButton
+//                chooseServiceHeader
+//                chooseServiceList
+//                chooseServiceAddress
+//                chooseServiceInfo
+//                chooseServiceProceedBottomButton
+                
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActiveDropServiceAddressView) {
+                            DropServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService)
+                        }
+                        .navigationDestination(isPresented: $isActivePickServiceAddressView) {
+                            PickServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService)
+                        }
+                } else {
+                    NavigationLink(destination: DropServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActiveDropServiceAddressView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: PickServiceAddressView(supplierInfo:supplierInfo, chooseService: viewModel.chooseService), isActive: $isActivePickServiceAddressView) {
+                        EmptyView()
+                    }
+                    mainView
+                }
 
             }
             .onAppear{
@@ -178,6 +196,17 @@ struct ChooseServiceView: View {
         }
         .onAppear {
             self.enableLightStatusBar(viewName: .ChooseServiceView)
+        }
+    }
+    
+    private var mainView: some View {
+        VStack {
+            chooseServiceHeader
+            chooseServiceList
+            chooseServiceAddress
+            chooseServiceInfo
+            chooseServiceProceedBottomButton
+
         }
     }
     
@@ -284,7 +313,6 @@ struct ChooseServiceView: View {
                         
     
     func service(_ index: Int, _ service: PortfolioItem) -> some View {
-        return 
         ZStack {
             VStack {
                 Button(action: {
@@ -639,7 +667,7 @@ struct ChooseServiceView: View {
                                 scrollPosition = hourIndex!
                             }
                         }
-                        .background( RoundedRectangle(cornerRadius: 4).fill(.lightGray) )
+                        .background( RoundedRectangle(cornerRadius: 4).fill(.customLightGray) )
                     }
                 }
             }
@@ -829,7 +857,7 @@ struct ChooseServiceView: View {
                 }
             }
             .padding(.all, 20)
-            .background(MeiColor.pink)
+            .background(MeiColor.customPink)
             .cornerRadius(20)
         }
         .padding(.horizontal, 20)
@@ -855,7 +883,7 @@ struct ChooseServiceView: View {
                         }
                 }
                 .padding(.all, 20)
-                .background(MeiColor.pink)
+                .background(MeiColor.customPink)
                 .cornerRadius(20)
                 HStack {
                     Text(LocalizedText.delivery_at_your_address.localized())
@@ -880,7 +908,7 @@ struct ChooseServiceView: View {
                     }
                 }
                 .padding(.all, 20)
-                .background(MeiColor.pink)
+                .background(MeiColor.customPink)
                 .cornerRadius(20)
             }
         }

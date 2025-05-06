@@ -11,6 +11,7 @@ import Network
 class SignupViewModel: ObservableObject {
     @Published var email: String = ""
     @Published var password: String = ""
+    @Published var referralCode: String = ""
     
 
      @Published var isLoading = false
@@ -59,6 +60,25 @@ class SignupViewModel: ObservableObject {
         freeifaddrs(ifaddr)
         return addresses
     }
+    
+    var useCodeAttributedString: AttributedString {
+        let string = LocalizedText.use_code.localized()
+        var attributedString = AttributedString(string)
+        attributedString.foregroundColor = MeiColor.black
+        attributedString.font = MeiFontMontserrat.semiBold(size: 13.0)
+        attributedString.underlineStyle = .single
+        return attributedString
+    }
+    
+    var removeCodeAttributedString: AttributedString {
+        let string = LocalizedText.remove_code.localized()
+        var attributedString = AttributedString(string)
+        attributedString.foregroundColor = MeiColor.black
+        attributedString.font = MeiFontMontserrat.semiBold(size: 13.0)
+        attributedString.underlineStyle = .single
+        return attributedString
+    }
+    
     
     
     private var alreadyHaveAccountAttributedString: AttributedString {

@@ -29,7 +29,7 @@ struct KeyboardAwareModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.bottom, keyboardHeight)
-            .animation(.easeOut(duration: keyboardAnimationDuration))
+//            .animation(.easeOut(duration: keyboardAnimationDuration))
             .onReceive(keyboardWillShow.merge(with: keyboardWillHide)) { height in
                 withAnimation {
                     keyboardHeight = height

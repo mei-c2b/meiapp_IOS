@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 63;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -23,6 +23,9 @@
 		2A123D762D2BDD33002F523C /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2A123D752D2BDD33002F523C /* FirebaseCore */; };
 		2A123D782D2BDD33002F523C /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 2A123D772D2BDD33002F523C /* FirebaseMessaging */; };
 		2A1249312CBE37FC001C9A15 /* DropDownMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */; };
+		2A1A59202DC89E6C003AB205 /* RewardAndEarningModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1A591F2DC89E6C003AB205 /* RewardAndEarningModel.swift */; };
+		2A1A59222DC8B877003AB205 /* ReferAndEarnViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1A59212DC8B877003AB205 /* ReferAndEarnViewModel.swift */; };
+		2A1A59242DC8BBC1003AB205 /* TestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1A59232DC8BBC1003AB205 /* TestView.swift */; };
 		2A1BEF262CD249CD00DE2657 /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1BEF252CD249CD00DE2657 /* IAPManager.swift */; };
 		2A1E7DD62C59F1C000118486 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD52C59F1C000118486 /* RatingView.swift */; };
 		2A1E7DD82C5A1C0300118486 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A1E7DD72C5A1C0300118486 /* ChatView.swift */; };
@@ -136,6 +139,7 @@
 		2A7CE7642D007B7500386E06 /* HereAddressAutoCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7CE7632D007B7500386E06 /* HereAddressAutoCompleteView.swift */; };
 		2A7CE7672D007BF300386E06 /* HereAddressAutoCompleteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7CE7662D007BF300386E06 /* HereAddressAutoCompleteViewModel.swift */; };
 		2A7CE7692D007C0500386E06 /* HereAddressAutoCompleteModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A7CE7682D007C0500386E06 /* HereAddressAutoCompleteModel.swift */; };
+		2A80E2122DCA248E005EDFDD /* ReferalCodePopUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A80E2112DCA248E005EDFDD /* ReferalCodePopUpView.swift */; };
 		2A8503492C4F7CF500427F8B /* PaymentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A8503482C4F7CF500427F8B /* PaymentView.swift */; };
 		2A85034B2C4F815A00427F8B /* PaymentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A85034A2C4F815A00427F8B /* PaymentViewModel.swift */; };
 		2A85034D2C4F819700427F8B /* SubscriptionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A85034C2C4F819700427F8B /* SubscriptionModel.swift */; };
@@ -289,6 +293,9 @@
 		2A0FD7752D06F4520055EA7A /* AppData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppData.swift; sourceTree = "<group>"; };
 		2A123D702D2BDA00002F523C /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2A1249302CBE37FC001C9A15 /* DropDownMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropDownMenu.swift; sourceTree = "<group>"; };
+		2A1A591F2DC89E6C003AB205 /* RewardAndEarningModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewardAndEarningModel.swift; sourceTree = "<group>"; };
+		2A1A59212DC8B877003AB205 /* ReferAndEarnViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferAndEarnViewModel.swift; sourceTree = "<group>"; };
+		2A1A59232DC8BBC1003AB205 /* TestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestView.swift; sourceTree = "<group>"; };
 		2A1BEF252CD249CD00DE2657 /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		2A1E7DD52C59F1C000118486 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		2A1E7DD72C5A1C0300118486 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
@@ -403,6 +410,7 @@
 		2A7CE7632D007B7500386E06 /* HereAddressAutoCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HereAddressAutoCompleteView.swift; sourceTree = "<group>"; };
 		2A7CE7662D007BF300386E06 /* HereAddressAutoCompleteViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HereAddressAutoCompleteViewModel.swift; sourceTree = "<group>"; };
 		2A7CE7682D007C0500386E06 /* HereAddressAutoCompleteModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HereAddressAutoCompleteModel.swift; sourceTree = "<group>"; };
+		2A80E2112DCA248E005EDFDD /* ReferalCodePopUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferalCodePopUpView.swift; sourceTree = "<group>"; };
 		2A8503482C4F7CF500427F8B /* PaymentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentView.swift; sourceTree = "<group>"; };
 		2A85034A2C4F815A00427F8B /* PaymentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentViewModel.swift; sourceTree = "<group>"; };
 		2A85034C2C4F819700427F8B /* SubscriptionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionModel.swift; sourceTree = "<group>"; };
@@ -527,6 +535,11 @@
 		F4C1E4F80CD12EFD3612DF77 /* Pods-MEI.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MEI.debug.xcconfig"; path = "Target Support Files/Pods-MEI/Pods-MEI.debug.xcconfig"; sourceTree = "<group>"; };
 		FD0C6F07E8939CB3D7E46E1A /* Pods-MEI-MEIUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MEI-MEIUITests.release.xcconfig"; path = "Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		2A1A58DB2DC8770D003AB205 /* ReferAndEarnView */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ReferAndEarnView; sourceTree = "<group>"; };
+		2A1A58E02DC87753003AB205 /* RewardAndEarningsView */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = RewardAndEarningsView; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		2AC55ABE2C365A4E0066EB0C /* Frameworks */ = {
@@ -764,6 +777,7 @@
 				2AA65F2B2C622B3A000C2D81 /* AdditionalInformationPopUpView.swift */,
 				2A1F0B582D0AD756007C8B25 /* OnlinePaymentPopUpView.swift */,
 				2AF2E1D42D5F40BE0038C1B0 /* RegulaVerificationPopUpView.swift */,
+				2A80E2112DCA248E005EDFDD /* ReferalCodePopUpView.swift */,
 			);
 			path = Dialogs;
 			sourceTree = "<group>";
@@ -834,8 +848,8 @@
 		2A3982532C3FC0CA009B98DD /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				2A9237172CF0AD7F00FD4A10 /* ChoosebyCategory */,
 				2A3982542C3FC0EB009B98DD /* HomeView.swift */,
+				2A9237172CF0AD7F00FD4A10 /* ChoosebyCategory */,
 				2AFD19D72C52538D0056DE09 /* ServiceSupplier */,
 				2A5CE75E2C53C85600B8948D /* SupplierDetails */,
 				2ADDEC582C576FDC009495C2 /* ChooseService */,
@@ -849,8 +863,8 @@
 		2A3982582C3FFAEF009B98DD /* Dashboard */ = {
 			isa = PBXGroup;
 			children = (
-				2A62898C2C3EABD900717869 /* PersonalDetail */,
 				2A3982592C3FFAFF009B98DD /* DashboardView.swift */,
+				2A62898C2C3EABD900717869 /* PersonalDetail */,
 				2A3982532C3FC0CA009B98DD /* Home */,
 				2AE714C12C44DAAA000F9898 /* ReceivedOrders */,
 				2A4462992C464FC600AAB719 /* Chat */,
@@ -1226,6 +1240,7 @@
 				2AE714C72C452C3A000F9898 /* SortbyView.swift */,
 				2ADDEC562C5760A2009495C2 /* customeSlide.swift */,
 				2AA65F2D2C6234FB000C2D81 /* OrderFilterView.swift */,
+				2A1A59232DC8BBC1003AB205 /* TestView.swift */,
 			);
 			path = CommonView;
 			sourceTree = "<group>";
@@ -1359,6 +1374,7 @@
 				2A05FF722CBFA8EF003CC775 /* OrdersModel.swift */,
 				2A1F0B5A2D0AF19E007C8B25 /* RaiseDispute.swift */,
 				2ACDB4442D54A0A700DC56D5 /* PaymentModel.swift */,
+				2A1A591F2DC89E6C003AB205 /* RewardAndEarningModel.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -1413,6 +1429,7 @@
 				2A647DE72CCBCB7900875424 /* DisputeConversationViewModel.swift */,
 				2A1F0B5C2D0AF2E7007C8B25 /* RaiseDisputeViewModel.swift */,
 				2A6DCB732D5B746C00663958 /* FullProccessingViewModel.swift */,
+				2A1A59212DC8B877003AB205 /* ReferAndEarnViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -1428,6 +1445,8 @@
 		2AD4C2442C50CF7600E91ED7 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				2A1A58E02DC87753003AB205 /* RewardAndEarningsView */,
+				2A1A58DB2DC8770D003AB205 /* ReferAndEarnView */,
 				2AA277902D8A888500EBB9E7 /* GuestSettingView.swift */,
 				2AD4C2472C50CFBD00E91ED7 /* SettingsView.swift */,
 				2A99F18D2D3104450093A7C5 /* VeriffView */,
@@ -1631,6 +1650,10 @@
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				2A1A58DB2DC8770D003AB205 /* ReferAndEarnView */,
+				2A1A58E02DC87753003AB205 /* RewardAndEarningsView */,
+			);
 			name = MEI;
 			packageProductDependencies = (
 				2A4F4E212C5CA69C001BF261 /* SwiftUITooltip */,
@@ -1801,9 +1824,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1818,9 +1845,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-MEI/Pods-MEI-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-MEI/Pods-MEI-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1852,9 +1883,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-MEI/Pods-MEI-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-MEI/Pods-MEI-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1891,9 +1926,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-MEI-MEIUITests/Pods-MEI-MEIUITests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1953,6 +1992,7 @@
 			files = (
 				2A6DCB742D5B746C00663958 /* FullProccessingViewModel.swift in Sources */,
 				2AFD19D32C522A3D0056DE09 /* EditAccountViewModel.swift in Sources */,
+				2A1A59242DC8BBC1003AB205 /* TestView.swift in Sources */,
 				2A5CE7622C53C8A200B8948D /* SupplierDetailsViewModel.swift in Sources */,
 				2AE870102C4E66E400E436AC /* FlexibleView.swift in Sources */,
 				2A339B4E2D4D032600AAAD05 /* RegulaImagePicker.swift in Sources */,
@@ -2056,6 +2096,7 @@
 				2A76F23F2D01DE100095BBEB /* SelectNationality.swift in Sources */,
 				2ADA34682C90695F005AAB83 /* AppState.swift in Sources */,
 				2AA65F282C61EE95000C2D81 /* DisputeConversationView.swift in Sources */,
+				2A80E2122DCA248E005EDFDD /* ReferalCodePopUpView.swift in Sources */,
 				2A339B4A2D4D032600AAAD05 /* DocReader+Combine.swift in Sources */,
 				2A32BF0A2CB957F2007799B3 /* SupplierModel.swift in Sources */,
 				2A1249312CBE37FC001C9A15 /* DropDownMenu.swift in Sources */,
@@ -2074,6 +2115,7 @@
 				2AA61D8A2C5B4E6C00EDD297 /* ReceivedOrderDetailsViewModel.swift in Sources */,
 				2A44629D2C46501A00AAB719 /* ChatListViewModel.swift in Sources */,
 				2AE870092C4E44C300E436AC /* SupplierAddServiceViewModel.swift in Sources */,
+				2A1A59202DC89E6C003AB205 /* RewardAndEarningModel.swift in Sources */,
 				2AF9AD652C3BF74E003A3F5E /* LoginViewModel.swift in Sources */,
 				2A084BF82C59069D0037D12B /* CongratulationsView.swift in Sources */,
 				2AC22A962C38052900F8C929 /* Extension_string.swift in Sources */,
@@ -2097,6 +2139,7 @@
 				2A4F4E382C5CB209001BF261 /* PlacedOrderDetailsView.swift in Sources */,
 				2AA65F2A2C6205B4000C2D81 /* DavRangeSlider.swift in Sources */,
 				2A27DEE12C3678B900BF3006 /* NetworkMonitor.swift in Sources */,
+				2A1A59222DC8B877003AB205 /* ReferAndEarnViewModel.swift in Sources */,
 				2A3109932C60DA86009B2BBA /* DropDownPicker.swift in Sources */,
 				2ACDB4452D54A0A700DC56D5 /* PaymentModel.swift in Sources */,
 				2AA61D882C5B4E5200EDD297 /* ReceivedOrderDetailsView.swift in Sources */,

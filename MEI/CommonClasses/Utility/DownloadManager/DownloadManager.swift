@@ -12,6 +12,8 @@ class DownloadManager: ObservableObject {
     @Published var isDownloading: Bool = false
     @Published var downloadComplete: Bool = false
     @Published var errorMessage: String? = nil
+    
+    var observations: [URLSessionTask: NSKeyValueObservation] = [:]
 
     func downloadFile(from url: URL, to destinationURL: URL) {
         let task = URLSession.shared.downloadTask(with: url) { [weak self] (location, response, error) in
@@ -51,10 +53,20 @@ class DownloadManager: ObservableObject {
         }
         
         // Observe progress if desired
-        task.observe(\.countOfBytesReceived) { task, _ in
+//        task.observe(\.countOfBytesReceived) { task, _ in
+//            DispatchQueue.main.async {
+//                let progress = Double(task.countOfBytesReceived) / Double(task.countOfBytesExpectedToReceive)
+//                self.progress = progress
+//            }
+//        }
+        
+        
+        observations[task] = task.observe(\.countOfBytesReceived, options: [.new]) { [weak self] task, _ in
+            guard let self = self else { return }
             DispatchQueue.main.async {
-                let progress = Double(task.countOfBytesReceived) / Double(task.countOfBytesExpectedToReceive)
-                self.progress = progress
+                let expected = Double(task.countOfBytesExpectedToReceive)
+                let received = Double(task.countOfBytesReceived)
+                self.progress = expected > 0 ? received / expected : 0
             }
         }
         
@@ -81,11 +93,26 @@ class DownloadManager: ObservableObject {
         return fileManager.fileExists(atPath: path.path)
     }
     
+//    func openDownloadedFile(at path: String) { //old
+//           let fileURL = URL(fileURLWithPath: path)
+//
+//           // Open the file using UIDocumentInteractionController or any method based on file type
+//           let documentController = UIDocumentInteractionController(url: fileURL)
+//           documentController.presentOptionsMenu(from: CGRect.zero, in: UIApplication.shared.windows.first!, animated: true)
+//       }
+    
     func openDownloadedFile(at path: String) {
-           let fileURL = URL(fileURLWithPath: path)
+        let fileURL = URL(fileURLWithPath: path)
+        let documentController = UIDocumentInteractionController(url: fileURL)
 
-           // Open the file using UIDocumentInteractionController or any method based on file type
-           let documentController = UIDocumentInteractionController(url: fileURL)
-           documentController.presentOptionsMenu(from: CGRect.zero, in: UIApplication.shared.windows.first!, animated: true)
-       }
+        // Find the top window's root view for presentation
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let window = windowScene.windows.first,
+           let rootView = window.rootViewController?.view {
+            
+            documentController.presentOptionsMenu(from: CGRect.zero, in: rootView, animated: true)
+        } else {
+            print("Unable to find a valid window or root view.")
+        }
+    }
 }

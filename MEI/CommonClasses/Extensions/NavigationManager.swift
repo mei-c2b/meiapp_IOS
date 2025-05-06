@@ -35,12 +35,26 @@ extension UIApplication {
 //        return controller
 //    }
     
+//    func windowsTopViewControllerold() -> UIViewController? {
+//        guard var topVC = UIApplication.shared.windows.first?.rootViewController else {
+//            return nil
+//        }
+//        // iterate til we find the topmost presented view controller
+//        // if you don't you'll get an error since you can't present 2 vcs from the same level
+//        while let presentedVC = topVC.presentedViewController {
+//            topVC = presentedVC
+//        }
+//        return topVC
+//    }
     func windowsTopViewController() -> UIViewController? {
-        guard var topVC = UIApplication.shared.windows.first?.rootViewController else {
+        guard let windowScene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive }),
+              let rootVC = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
             return nil
         }
-        // iterate til we find the topmost presented view controller
-        // if you don't you'll get an error since you can't present 2 vcs from the same level
+
+        var topVC = rootVC
         while let presentedVC = topVC.presentedViewController {
             topVC = presentedVC
         }

@@ -26,7 +26,17 @@ struct ReceivedOrdersView: View {
     //MARK: View
     var body: some View {
         if networkMonitor.isConnected {
-            mainView
+            if #available(iOS 16.0, *) {
+                mainView
+                    .navigationDestination(isPresented: $isActiveReceivedOrderDetailsView) {
+                        ReceivedOrderDetailsView(orderID:$orderID)
+                    }
+            } else {
+                NavigationLink(destination: ReceivedOrderDetailsView(orderID:$orderID), isActive: $isActiveReceivedOrderDetailsView){
+                    EmptyView()
+                }
+                mainView
+            }
         } else {
             NoNetworkView()
                 .onAppear {
@@ -48,9 +58,6 @@ struct ReceivedOrdersView: View {
                             self.enableLightStatusBar(viewName: .None)
                         }
                 } else {
-                    NavigationLink(destination: ReceivedOrderDetailsView(orderID:$orderID), isActive: $isActiveReceivedOrderDetailsView){
-                        EmptyView()
-                    }
                     topHeaderView
                         .onAppear{
                             let sortby = Prefs.shared.sortbyReceivedOrders

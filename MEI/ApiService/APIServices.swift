@@ -15,7 +15,7 @@ struct APIServices {
     func callCreateLogin(parameters: Parameters? = nil, success: @escaping (_ result: CreateLoginResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
-        print("Parameters---- \(parameters)")
+        print("Parameters---- \(parameters ?? [:])")
         print("API Name---- \(ServerURL.login)")
 //        APIManager.shared.callPostAPI(serverURL: ServerURL.login, headers: headers, parameters: parameters, success: { response in
         APIManager.shared.callMultipartFormDataPostAPI(serverURL: ServerURL.login, headers: headers, parameters: parameters, success: { response in
@@ -39,11 +39,11 @@ struct APIServices {
     func callCreateSignup(parameters: Parameters? = nil, success: @escaping (_ result: CreateSignupResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
-        print("Parameters---- \(parameters)")
+        print("Parameters---- \(parameters ?? [:])")
         print("API Name---- \(ServerURL.signup)")
         
         APIManager.shared.callPostAPI(serverURL: ServerURL.signup, headers: headers, parameters: parameters, success: { response in
-            var message = "msg"
+//            var message = "msg"
             do {
                 if let data = response.data {
                     print("come in response data")
@@ -81,7 +81,7 @@ struct APIServices {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         APIManager.shared.callGetAPI(serverURL: ServerURL.languages, headers: headers, parameters: parameters, success: { response in
-            var message = "msg"
+//            var message = "msg"
             do {
                 if let data = response.data {
 //                    debugPrint("Language Api Response is \(response)")
@@ -109,7 +109,7 @@ struct APIServices {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         APIManager.shared.callPostAPI(serverURL: ServerURL.languages, headers: headers, parameters: parameters, success: { response in
-            var message = "msg"
+//            var message = "msg"
             do {
                 if let data = response.data {
 //                    debugPrint("CreateChangeLanguageResponse")
@@ -131,7 +131,7 @@ struct APIServices {
     func callCreateForgotPassword(parameters: Parameters? = nil, success: @escaping (_ result: CreateForgotPasswordResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
-        print("Parameters---- \(parameters)")
+        print("Parameters---- \(parameters ?? [:])")
         print("API Name---- \(ServerURL.forgotPassword)")
 
         APIManager.shared.callPostAPI(serverURL: ServerURL.forgotPassword, headers: headers, parameters: parameters, success: { response in
@@ -154,7 +154,7 @@ struct APIServices {
     func callCreateLogout(parameters: Parameters? = nil, success: @escaping (_ result: CreateLogoutResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
         headers["content-type"] = "application/json"
-        print("Parameters---- \(parameters)")
+        print("Parameters---- \(parameters ?? [:])")
         print("API Name---- \(ServerURL.login)")
 
         APIManager.shared.callPostAPI(serverURL: ServerURL.logout, headers: headers, parameters: parameters, success: { response in
@@ -227,7 +227,7 @@ struct APIServices {
         headers["content-type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
 
-        APIManager.shared.callMultipartFormDataPutAPI(serverURL: ServerURL.updateUser, headers: headers, parameters: parameters, files: ["profile_img": profileImage], success: { response in
+        APIManager.shared.callMultipartFormDataPutAPI(serverURL: ServerURL.updateUser, headers: headers, parameters: parameters, files: profileImage != nil ? ["profile_img": profileImage!] : [:], success: { response in
             print("response---- \(response)")
             do {
                 if let data = response.data {
@@ -762,11 +762,11 @@ struct APIServices {
                     
                     if let dict = try JSONSerialization.jsonObject(with: data, options: []) as? [String: Any] {
                         if let detail = dict["detail"] as? [[String: Any]] {
-                            if let msg = detail as? String {
-                                customizeResponse.message = msg
-                                customizeResponse.status = false
-                                customizeResponse.statusCode = 429
-                            }
+//                            if let msg = detail as? String {
+//                                customizeResponse.message = msg
+//                                customizeResponse.status = false
+//                                customizeResponse.statusCode = 429
+//                            }
                         } else if let accountLink = dict["account_link"] as? String {
                             customizeResponse.account_link = accountLink
                             customizeResponse.status = true
@@ -801,12 +801,12 @@ struct APIServices {
                             customizeResponse.status = false
                             customizeResponse.statusCode = 401
                         } else if let detail = dict["detail"] as? [[String: Any]] {
-                            if let msg = detail as? String {
-                                customizeResponse.message = msg
-                                customizeResponse.status = false
-                                customizeResponse.statusCode = 429
-                            }
-                        } else if let accountLink = dict["account_link"] as? String {
+//                            if let msg = detail as? String {
+//                                customizeResponse.message = msg
+//                                customizeResponse.status = false
+//                                customizeResponse.statusCode = 429
+//                            }
+                        } else if dict["account_link"] is String {
 
                             customizeResponse.status = true
                             customizeResponse.statusCode = 200
@@ -934,7 +934,7 @@ struct APIServices {
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
         APIManager.shared.callPostAPI(serverURL: ServerURL.createBookings, headers: headers, parameters: parameters, success: { response in
-            var message = "msg"
+//            var message = "msg"
             do {
                 if let data = response.data {
 //                    debugPrint("CreateChangeLanguageResponse")
@@ -1408,7 +1408,7 @@ struct APIServices {
         headers["Content-Type"] = "Content-Type: application/json"
       
         APIManager.shared.callPostAPI(serverURL: "https://api.veriff.me/v1/sessions", headers: headers, parameters: nil, success: { response in
-            var message = "msg"
+//            var message = "msg"
             do {
                 if let data = response.data {
                     let createVeriffSessionResponse = try JSONDecoder().decode(CreateVeriffSessionResponse.self, from: data)
@@ -1447,7 +1447,7 @@ struct APIServices {
     
     //Apple Receiptverify
     func appleReceiptVerify(encodedReceipt: String, url:String, success: @escaping (_ result: [String:Any], _ statusCode: Int,_ response: Data) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
-        let base64Encode = Constant.appSpecificSharedSecret.base64Encoded() ?? ""
+//        let base64Encode = Constant.appSpecificSharedSecret.base64Encoded() ?? ""
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
 //        headers["Authorization"] = "Basic " + base64Encode // Replace with your shared secret

@@ -201,6 +201,7 @@ struct HereAddressAutoCompleteView: View {
                                     HStack {
                                         Text(addressAutoCompleteItem.title)
                                             .font(MeiFontMontserrat.medium(size: 13.0))
+                                            .multilineTextAlignment(.leading)
                                             .foregroundColor(MeiColor.black)
                                             .padding(.horizontal, 20)
                                             .padding(.vertical, 10)

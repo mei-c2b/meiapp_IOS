@@ -63,7 +63,7 @@ class ReaderFacade: ObservableObject {
             if success {
                 print(success) // Success state
             } else {
-                print(error) // Error status
+                print(error as Any) // Error status
             }
         })
     }
@@ -247,7 +247,7 @@ class ReaderFacade: ObservableObject {
                 switch action {
                 case .complete:
                     debugPrint(result!)
-                    print("result?.status overallStatus :", result?.status.overallStatus)
+                    print("result?.status overallStatus :", result?.status.overallStatus as Any)
                     print("result?.status overallStatus success :", result?.status.overallStatus == CheckResult.ok)
                     promise(.success(result!))
                     dismiss()

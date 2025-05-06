@@ -27,6 +27,7 @@ struct Constant {
     static let VeriffApiKey = "3b639207-84a3-4069-ba7b-275bb16d646a" //Test
 //    static let VeriffApiKey = "783d95c9-345b-4e9a-86bb-605e98a02bed" //Live
     
+    static let safeArea: UIEdgeInsets = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.windows.first?.safeAreaInsets ?? .zero
 }
 
 struct WebViewCallbackKey {
@@ -34,6 +35,33 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let referral_code = "Referral code"
+    static let enter_your_code = "Enter Your Code"
+    static let use_code = "Use code"
+    static let remove_code = "Remove Code"
+    static let have_a_referral_code = "Have a Referral code?"
+    static let referral_code_is_applied = "Referral code is applied."
+    static let overview = "Overview"
+    static let available_points = "Available Points"
+    static let claimed_points = "Claimed Points"
+    static let referred_user_list = "Referred User List"
+    static let points = "Points"
+    static let total_points = "Total Points"
+    static let user_name = "User Name"
+    static let subscription_type = "Subscription Type"
+    static let date = "Date"
+    static let refer_and_earn = "Refer & Earn"
+    static let refer_friends = "Refer Friends"
+    static let earn_external_rewards = "Earn external Rewards"
+    static let how_it_works = "How it works"
+    static let tap_the_refer_now_button_on_this_page_to_send_your_personalized_referral_code_to_friends_via_your_favorite_apps = "Tap the \"Refer Now\" button on this page to send your personalized referral code to friends via your favorite apps."
+    static let once_they_sign_up_and_purchase_an_annual_subscription_for_the_first_time = "Once they Sign Up and Purchase an annual subscription for the first time."
+    static let referral_bonus_will_be_credited_to_your_account = "Referral bonus will be credited to your account."
+    static let refer_now = "Refer Now"
+    static let view_refer_and_earn = "View  refer and earn"
+    static let reward_and_earnings = "Reward & earnings"
+    static let view_rewards_and_earning = "View rewards and earning"
+    
     static let id_not_verified_click_here = "Id not verified (click here)"
     static let id_verified = "Id verified"
     static let enable_disable_order_email_messages = "Enable/Disable order email messages"
@@ -713,6 +741,7 @@ enum ViewIdentifier: Hashable {
     case ChooseServiceView
     case ServiceSupplierView
     case EditAccountView
+    case ReferAndEarnView
     case None
 }
 

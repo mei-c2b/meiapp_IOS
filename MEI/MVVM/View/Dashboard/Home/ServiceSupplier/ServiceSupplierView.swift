@@ -485,7 +485,7 @@ struct ServiceSupplierView: View {
                 )
             .onTapGesture {
                 //navigate to SupplierDetailsView
-                print("action supplier on tapped id: \(serviceSupplier.supplier_id)")
+                print("action supplier on tapped id: \(serviceSupplier.supplier_id ?? -1)")
                 supplierID = serviceSupplier.supplier_id ?? -1
                 if supplierID != -1 {
                     self.isActiveSupplierDetailsView = true

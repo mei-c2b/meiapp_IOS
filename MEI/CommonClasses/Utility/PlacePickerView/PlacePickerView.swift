@@ -51,10 +51,22 @@ struct PlacePickerView: UIViewControllerRepresentable {
         // No need to update the controller
     }
 
+//    func dismissold() {
+//        if let rootViewController = UIApplication.shared.windows.first?.rootViewController {
+//            rootViewController.dismiss(animated: true, completion: nil)
+//        }
+//    }
+    
     func dismiss() {
-        if let rootViewController = UIApplication.shared.windows.first?.rootViewController {
-            rootViewController.dismiss(animated: true, completion: nil)
+        guard let windowScene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive }),
+              let rootViewController = windowScene.windows
+            .first(where: { $0.isKeyWindow })?.rootViewController else {
+            return
         }
+
+        rootViewController.dismiss(animated: true, completion: nil)
     }
 }
 

@@ -159,27 +159,27 @@ extension AppDelegate {
     
     private func handleNotificationType(_ userInfo: [AnyHashable: Any], _ backgroundFetchResult: Bool = false, _ isTerminated: Bool = false) {
         
-        let notificationType = userInfo["type"] as? String
+        let notificationType = userInfo["type"] as? String ?? ""
         let orderID = Int(userInfo["order_id"] as? String ?? "")
-        let apsInfo = userInfo["aps"] as? [String: Any] ?? [:]
-        let badge = apsInfo["badge"] as? Int
-        let sound = apsInfo["sound"] as? String
+//        let apsInfo = userInfo["aps"] as? [String: Any] ?? [:]
+//        let badge = apsInfo["badge"] as? Int
+//        let sound = apsInfo["sound"] as? String
         
 //        let notificationType: String? = "received_order"
 //        let orderID: Int = 253
         
-        let state = UIApplication.shared.applicationState
+//        let state = UIApplication.shared.applicationState
         
         print("backgroundFetchResult: \(backgroundFetchResult)")
         
-        if notificationType != nil {
-            switch notificationType! {
+        if notificationType.isEmpty == false {
+            switch notificationType {
             case NotificationType.receivedOrder.rawValue:
                 print("receivedOrder")
                 
                 if isTerminated {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
-                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                     }
                 } else {
                     
@@ -189,11 +189,11 @@ extension AppDelegate {
                         //                    AppData().notificationOrderID = orderID
                         //                    AppData().notificationType = notificationType!
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                         }
                     case .inactive:
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                         }
                     case .active:
                         // foreground
@@ -202,14 +202,14 @@ extension AppDelegate {
                             //                        AppData.shared.notificationOrderID = 253
                             //                        AppData.shared.notificationType = "receivedOrder"
                             DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                             }
                         } else {
                             
                             //                        let timeOut = AppRootManager.shared.currentRoot == .splash ? 3.0 : AppRootManager.shared.currentRoot == .dashboard || AppRootManager.shared.currentRoot == .showDashboard ? 1.0 : 0.5
                             print("test on tapped notification")
                             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                             }
                             
                         }
@@ -223,7 +223,7 @@ extension AppDelegate {
                 print("placedOrder")
                 if isTerminated {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
-                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                        NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                     }
                 } else {
                     switch UIApplication.shared.applicationState {
@@ -232,11 +232,11 @@ extension AppDelegate {
                         //                    AppData().notificationOrderID = orderID
                         //                    AppData().notificationType = notificationType!
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                         }
                     case .inactive:
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                            NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                         }
                     case .active:
                         // foreground
@@ -247,16 +247,16 @@ extension AppDelegate {
                                 //                        AppData.shared.notificationType = "receivedOrder"
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-                                    NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                                    NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                                 }
                             } else {
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                                    NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                                    NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                                 }
                             }
                         } else {
                             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID, "type": notificationType])
+                                NotificationCenter.default.post(name: Notification.Name.pushNotificationTapped, object: ["order_id": orderID as Any, "type": notificationType])
                             }
                         }
                     default:

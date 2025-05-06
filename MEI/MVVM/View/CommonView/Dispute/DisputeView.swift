@@ -17,12 +17,25 @@ struct DisputeView: View {
     //MARK: View
     var body: some View {
         ZStack {
-            VStack(spacing:0) {
-                NavigationLink(destination: DisputeConversationView(dispute:$selectedDispute), isActive: $isActiveDisputeConversationView) {
-                    EmptyView()
+//            VStack(spacing:0) {
+//                NavigationLink(destination: DisputeConversationView(dispute:$selectedDispute), isActive: $isActiveDisputeConversationView) {
+//                    EmptyView()
+//                }
+//                disputeHeader
+//                disputeList
+//            }
+            VStack {
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActiveDisputeConversationView) {
+                            DisputeConversationView(dispute:$selectedDispute)
+                        }
+                } else {
+                    NavigationLink(destination: DisputeConversationView(dispute:$selectedDispute), isActive: $isActiveDisputeConversationView) {
+                        EmptyView()
+                    }
+                    mainView
                 }
-                disputeHeader
-                disputeList
             }
             .task {
                 viewModel.fetchDisputies { status in }
@@ -31,6 +44,13 @@ struct DisputeView: View {
             if viewModel.isLoading {
                 SpinnerView()
             }
+        }
+    }
+    
+    private var mainView: some View {
+        VStack(spacing:0) {
+            disputeHeader
+            disputeList
         }
     }
     

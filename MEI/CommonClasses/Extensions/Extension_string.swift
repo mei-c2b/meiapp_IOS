@@ -52,7 +52,7 @@ extension String {
         let text = self
 
         // Define the font and other attributes
-        let font = UIFont(name: name, size: size)
+        let font: UIFont = UIFont(name: name, size: size) ?? UIFont()
         let attributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key.font: font]
 
         // Calculate the size of the text

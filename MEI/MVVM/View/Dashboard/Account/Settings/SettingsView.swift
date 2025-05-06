@@ -27,6 +27,8 @@ struct SettingsView: View {
     @State private var isActiveChangeLanguageView: Bool = false
     @State private var isActiveBankDetailsView: Bool = false
     @State private var isActiveDisputeView: Bool = false
+    @State private var isActiveReferAndEarnView: Bool = false
+    @State private var isActiveRewardAndEarningsView: Bool = false
     @State private var isActiveOpenLinkView: Bool = false
     @State private var isRegulaFullProcessing: Bool = false
     @State private var isRegulaVerificationPopUpView: Bool = false
@@ -45,36 +47,89 @@ struct SettingsView: View {
     //MARK: View
     
     var body: some View {
-//        NavigationLink(destination: VeriffView(), isActive: $isVeriffView) {
+////        NavigationLink(destination: VeriffView(), isActive: $isVeriffView) {
+////            EmptyView()
+////        }
+//        NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
 //            EmptyView()
 //        }
-        NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
-            EmptyView()
-        }
-        NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
-            EmptyView()
-        }
-        NavigationLink(destination: BankDetailsView(), isActive: $isActiveBankDetailsView) {
-            EmptyView()
-        }
-        NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
-            EmptyView()
-        }
-//                    NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
-//                        EmptyView()
-//                    }
-        NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
-            EmptyView()
-        }
-        NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle, urlString: $urlString), isActive:$isActiveOpenLinkView) {
-            EmptyView()
-        }
+//        NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
+//            EmptyView()
+//        }
+//        NavigationLink(destination: BankDetailsView(), isActive: $isActiveBankDetailsView) {
+//            EmptyView()
+//        }
+//        NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
+//            EmptyView()
+//        }
+////                    NavigationLink(destination: LoginView(), isActive: $isActiveLoginView) {
+////                        EmptyView()
+////                    }
+//        NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
+//            EmptyView()
+//        }
+//        NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle, urlString: $urlString), isActive:$isActiveOpenLinkView) {
+//            EmptyView()
+//        }
         
         ZStack{
             VStack {
-                settingsHeader
-                settingsSubHeader
-                settingList
+//                settingsHeader
+//                settingsSubHeader
+//                settingList
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActivePaymentView) {
+                            PaymentView()
+                        }
+                        .navigationDestination(isPresented: $isActiveEditAccountView) {
+                            EditAccountView()
+                        }
+                        .navigationDestination(isPresented: $isActiveBankDetailsView) {
+                            BankDetailsView()
+                        }
+                        .navigationDestination(isPresented: $isActiveChangeLanguageView) {
+                            SelectAppLanguage(isComingFrom: .SettingsView)
+                        }
+                        .navigationDestination(isPresented: $isActiveDisputeView) {
+                            DisputeView()
+                        }
+                        .navigationDestination(isPresented: $isActiveReferAndEarnView) {
+                            ReferAndEarnView()
+                        }
+                        .navigationDestination(isPresented: $isActiveRewardAndEarningsView) {
+                            RewardAndEarningsView()
+                        }
+                        .navigationDestination(isPresented: $isActiveOpenLinkView) {
+                            OpenLinkView(titleString: openLinkViewTitle, urlString: $urlString)
+                        }
+                } else {
+                    NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView){
+                        EmptyView()
+                    }
+                    NavigationLink(destination: EditAccountView(), isActive: $isActiveEditAccountView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: BankDetailsView(), isActive: $isActiveBankDetailsView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: SelectAppLanguage(isComingFrom: .SettingsView), isActive: $isActiveChangeLanguageView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: DisputeView(), isActive: $isActiveDisputeView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: ReferAndEarnView(), isActive: $isActiveReferAndEarnView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: RewardAndEarningsView(), isActive: $isActiveRewardAndEarningsView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: OpenLinkView(titleString: openLinkViewTitle, urlString: $urlString), isActive:$isActiveOpenLinkView) {
+                        EmptyView()
+                    }
+                    mainView
+                }
             }
             .overlay(content: {
                 if isRegulaVerificationPopUpView {
@@ -113,6 +168,15 @@ struct SettingsView: View {
             RegulaFullProcessing(reader: reader, face: face)
 //            MainView(reader: reader)
 //            FaceMainView(face: face)
+        }
+    }
+    
+    
+    private var mainView: some View {
+        VStack {
+            settingsHeader
+            settingsSubHeader
+            settingList
         }
     }
     
@@ -385,7 +449,7 @@ struct SettingsView: View {
             Text(LocalizedText.are_you_sure_you_want_to_logout_.localized())
         }
         .alert(isPresented: $verificationService.showAlert) {
-            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(verificationService.message ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
+            Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(verificationService.message), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
         }
         
     }
@@ -437,6 +501,18 @@ struct SettingsView: View {
             debugPrint("-- dispute --")
             DispatchQueue.main.async {
                 self.isActiveDisputeView = true
+            }
+            break;
+        case LocalizedText.refer_and_earn.localized(): //Refer & Earn
+            debugPrint("-- Refer & Earn --")
+            DispatchQueue.main.async {
+                self.isActiveReferAndEarnView = true
+            }
+            break;
+        case LocalizedText.reward_and_earnings.localized(): //Reward & Earnings
+            debugPrint("-- Reward & Earnings --")
+            DispatchQueue.main.async {
+                self.isActiveRewardAndEarningsView = true
             }
             break;
         case LocalizedText.faqs.localized():

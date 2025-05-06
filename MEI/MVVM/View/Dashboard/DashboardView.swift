@@ -40,9 +40,9 @@ struct DashboardView: View {
                                 .background(.orange)
                             }
                         //                    .foregroundColor(selectedTab == 0 ? MeiColor.red : MeiColor.gray)
-                            .onAppear {
-                                UIApplication.shared.setStatusBarStyle(.darkContent, animated: false)
-                            }
+//                            .onAppear {
+//                                UIApplication.shared.setStatusBarStyle(.darkContent, animated: false)
+//                            }
                         ReceivedOrdersView()
                             .tag(1)
                             .tabItem {
@@ -54,9 +54,9 @@ struct DashboardView: View {
                                 }
                                 .background(.green)
                             }
-                            .onAppear {
-                                UIApplication.shared.setStatusBarStyle(.darkContent, animated: false)
-                            }
+//                            .onAppear {
+//                                UIApplication.shared.setStatusBarStyle(.darkContent, animated: false)
+//                            }
                         //                    .foregroundColor(selectedTab == 1 ? MeiColor.red : MeiColor.gray)
                         ChatListView()
                             .tag(2)

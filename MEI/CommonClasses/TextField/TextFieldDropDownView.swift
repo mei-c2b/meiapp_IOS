@@ -128,7 +128,7 @@ struct TextFieldDropDownView: View {
                     Image(.iconDown)
                         .renderingMode(.template)
                         .aspectRatio(contentMode: .fit)
-                        .tint(Color.lightGray)
+                        .tint(Color.customLightGray)
                         .frame(width: 9, height: 4)
                         .rotationEffect(Angle(degrees: showingDropDown ? 180 : 0))
                 }

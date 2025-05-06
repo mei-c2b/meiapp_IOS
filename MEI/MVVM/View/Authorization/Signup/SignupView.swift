@@ -22,6 +22,7 @@ struct SignupView: View {
     @FocusState private var focusedView: FocusedView?
     @State var isComingFrom: ViewIdentifier?
     @State private var showingAlert = false
+    @State private var isReferalCodePopUpView = false
     @State private var isSuccess = false
     @State private var alertMessage: String?
     @State private var scrollViewProxy: ScrollViewProxy?
@@ -180,6 +181,39 @@ struct SignupView: View {
                                     .onTapGesture { focusedField = .passwordField; scrollViewProxy?.scrollTo(Field.passwordField)}
                                 }
                                 .padding(.horizontal,20.0)
+                                //referal code
+                                if viewModel.referralCode.isEmpty {
+                                    HStack(spacing: 2.0) {
+                                        Spacer()
+                                        Text(LocalizedText.have_a_referral_code.localized())
+                                            .font(MeiFontMontserrat.medium(size: 13.0))
+                                            .foregroundColor(MeiColor.black)
+                                        Button {
+                                            self.isReferalCodePopUpView.toggle()
+                                        } label: {
+                                            Text(viewModel.useCodeAttributedString)
+                                                .font(MeiFontMontserrat.semiBold(size: 13.0))
+                                                .foregroundColor(MeiColor.black)
+                                        }
+                                    }
+                                    .padding(.horizontal, 20)
+                                } else {
+                                    HStack(spacing: 2.0) {
+                                        Image("code_applied")
+                                        Text(LocalizedText.referral_code_is_applied.localized())
+                                            .font(MeiFontMontserrat.medium(size: 13.0))
+                                            .foregroundColor(MeiColor.green)
+                                        Spacer()
+                                        Button {
+                                            actionRemoveCodeButton()
+                                        } label: {
+                                            Text(viewModel.removeCodeAttributedString)
+                                                .font(MeiFontMontserrat.semiBold(size: 13.0))
+                                                .foregroundColor(MeiColor.red)
+                                        }
+                                    }
+                                    .padding(.horizontal, 20)
+                                }
                                 Spacer()
                                     .frame(minHeight: 100.0)
                             }
@@ -227,6 +261,13 @@ struct SignupView: View {
             }
             if viewModel.isLoading {
                 SpinnerView()
+            } else if isReferalCodePopUpView {
+                ReferalCodePopUpView(referalCode: $viewModel.referralCode) { code in
+                    isReferalCodePopUpView = false
+                } actionCancel: {
+                    isReferalCodePopUpView = false
+                }
+
             }
         }
         
@@ -294,6 +335,10 @@ struct SignupView: View {
         }
     }
     
+    //this function called when remove code text button on tapped.
+    func actionRemoveCodeButton() {
+        self.viewModel.referralCode = ""
+    }
     
 }
 

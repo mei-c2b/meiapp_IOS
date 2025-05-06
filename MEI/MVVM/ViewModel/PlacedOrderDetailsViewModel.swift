@@ -28,8 +28,8 @@ class PlacedOrderDetailsViewModel: ObservableObject {
     }
     
     func fetchPlaceOrderDetail(orderID: Int, compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
         Task {
-            isLoading = true
             APIServices.shared.getBooking(orderID: orderID, success: { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
@@ -56,8 +56,8 @@ class PlacedOrderDetailsViewModel: ObservableObject {
     
     func updateOrderDetail(orderID: Int, status: OrderStatus, compilation: @escaping (_ status: Bool) -> Void) {
         let requestDict: [String : Any] = ["additional_fee":orderDetails.additional_fee,"discount":orderDetails.discount,"additional_fee_reason":orderDetails.additional_fee_reason,"payment_mode":orderDetails.payment_mode,"status":status.rawValue]
+        isLoading = true
         Task {
-            isLoading = true
             APIServices.shared.callUpdateBooking(orderID: orderID, parameters: requestDict, success: { response in
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false

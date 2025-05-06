@@ -52,16 +52,29 @@ struct EditAccountView: View {
     //MARK: View
     var body: some View {
         ZStack{
-            NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {
-                EmptyView()
-            }
+//            NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {
+//                EmptyView()
+//            }
+//            VStack {
+//                editAccountHeader
+//                editAccountTextFields
+//                if keyboardObserver.isKeyboardVisible == false {
+//                    editAccountNextBottomButton
+//                }
+//            }
             VStack {
-                editAccountHeader
-                editAccountTextFields
-                if keyboardObserver.isKeyboardVisible == false {
-                    editAccountNextBottomButton
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActiveHereAddressAutoCompleteView) { HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView)
+                        }
+                } else {
+                    NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {
+                        EmptyView()
+                    }
+                    mainView
                 }
             }
+            
             .navigationBarHidden(true)
             .task {
                 if isLoaded == false {
@@ -86,6 +99,17 @@ struct EditAccountView: View {
         }
         .onAppear {
             self.enableLightStatusBar(viewName: .EditAccountView)
+        }
+    }
+    
+    
+    private var mainView: some View {
+        VStack {
+            editAccountHeader
+            editAccountTextFields
+            if keyboardObserver.isKeyboardVisible == false {
+                editAccountNextBottomButton
+            }
         }
     }
     

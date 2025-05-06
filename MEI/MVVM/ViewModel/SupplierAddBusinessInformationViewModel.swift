@@ -209,7 +209,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                     if response?.statusCode == 200 {
                         self?.selectionOrganization = response?.data ?? []
                         self?.selectionOrganizationString = (self?.selectionOrganization ?? []).map({ $0.org_name ?? ""})
-                        if let index = self?.nationalityIndex {
+                        if (self?.nationalityIndex) != nil {
 //                            if (self?.selectionOrganization ?? []).count > index {
 //                                self?.updateOrganization(id: (self?.selectionOrganization ?? [])[index].id ?? -1)
 //                            }
@@ -217,7 +217,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                                 self?.updateOrganization(id: id)
                             }
                         }
-                        print("selectionOrganizationString: \(self?.selectionOrganizationString)")
+                        print("selectionOrganizationString: \(self?.selectionOrganizationString ?? [])")
                     }
                 }
                 compilation(response?.statusCode == 200)
@@ -411,7 +411,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
             selectedOrganizationDocumentURL = URL(string: ServerURL.imageUrl + endUrl!)
         }
         
-        if let image = selectedOrganizationDocument {
+        if selectedOrganizationDocument != nil {
             organizationDocument = "ORGDOC001"
         } else if let url = selectedOrganizationDocumentURL {
             organizationDocument = String(url.absoluteString.split(separator: "/").last ?? "")

@@ -99,10 +99,10 @@ class SupplierAddInformationViewModel: ObservableObject {
     
     private func callUpdateUserApi(compilation: @escaping (_ status: Bool) -> Void) {
         isLoading = true
-        let bookingAddress = userInfo?.booking_address_response ?? BookingAddress(city: "", countryCode: "", countryName: "", county: "", district: "", label: "", postalCode: "", state: "", stateCode: "")
+//        let bookingAddress = userInfo?.booking_address_response ?? BookingAddress(city: "", countryCode: "", countryName: "", county: "", district: "", label: "", postalCode: "", state: "", stateCode: "")
         
         let updateBookingAddress = BookingAddress(city: autocompleteAddress?.address.city, countryCode: autocompleteAddress?.address.countryCode, countryName: autocompleteAddress?.address.countryName, county: autocompleteAddress?.address.county, district: autocompleteAddress?.address.district, label: autocompleteAddress?.address.label, postalCode: autocompleteAddress?.address.postalCode, state: autocompleteAddress?.address.state, stateCode: autocompleteAddress?.address.stateCode)
-        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: "\(latitude)", longitude: "\(longitude)", address_country: addressCountry,booking_address_response: updateBookingAddress != nil ? updateBookingAddress : bookingAddress,state: state, district: district)
+        let params = CreateUpdateUserRequest(first_name: firstName, last_name: lastName, gender: "\(genderIndex != nil ? "\(genderIndex ?? 0)" : "")", company_name: companyName, address: address, apartment_zone: apartmentzone, additional_direction: additionalDirection, city: city, latitude: "\(latitude)", longitude: "\(longitude)", address_country: addressCountry,booking_address_response: updateBookingAddress,state: state, district: district)
         let reqestDict = updateUserParams(request: params)
         
         let img = UIImage(named: "placeholder_profile")! == image ? nil : image
@@ -110,7 +110,7 @@ class SupplierAddInformationViewModel: ObservableObject {
        
         print("schedule params: \(params)")
 //        APIServices().callUpdateUser(parameters: reqestDict) { response in
-        APIServices().callUpdateUserWithProfile(parameters: reqestDict as! [String : Any], profileImage: img) { response in
+        APIServices().callUpdateUserWithProfile(parameters: reqestDict, profileImage: img) { response in
             DispatchQueue.main.async { [self] in
                 isLoading = false
                 errorMessage = response?.message ?? ""

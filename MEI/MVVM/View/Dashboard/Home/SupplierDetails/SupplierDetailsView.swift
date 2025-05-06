@@ -117,7 +117,7 @@ struct SupplierDetailsView: View {
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: Notification.Name.taskBackToBuyProcess)) { notification in
-                if let status = notification.object as? Bool {
+                if let status = notification.object as? Bool, status == true {
                     print("received taskBackToBuyProcess")
                     withAnimation(.none) {
                         isActiveSupplierAddInformationView = false
@@ -125,7 +125,7 @@ struct SupplierDetailsView: View {
                 }
             }
             .alert(isPresented: $viewModel.showAlert) {
-                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
                     
                 })
             }

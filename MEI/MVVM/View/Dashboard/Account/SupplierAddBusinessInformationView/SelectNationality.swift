@@ -100,7 +100,7 @@ struct SelectNationality: View {
                 }
             } else {
                 ScrollView{
-                    ForEach(0..<selectionOption.count) { index in
+                    ForEach(selectionOption.indices, id: \.self) { index in
                         if selectionOption[index].lowercased().contains(searchText.removeWhitespaces().lowercased()) || searchText.isEmpty {
                             Button {
                                 print("tapped nationality")

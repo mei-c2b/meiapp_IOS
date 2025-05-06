@@ -204,7 +204,7 @@ struct BankDetailsView: View {
         }
         .frame(height: 105)
         .padding(14)
-        .background(MeiColor.pink)
+        .background(MeiColor.customPink)
         .clipShape(RoundedCorner(radius: 20))
     }
     
@@ -245,7 +245,7 @@ struct BankDetailsView: View {
         }
         .frame(height: 105)
         .padding(14)
-        .background(MeiColor.pink)
+        .background(MeiColor.customPink)
         .clipShape(RoundedCorner(radius: 20))
         .padding(20)
     }

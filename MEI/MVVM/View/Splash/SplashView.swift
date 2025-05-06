@@ -109,7 +109,7 @@ struct SplashView: View {
         .alert(isPresented: $showVersionAlert) {
             Alert(title: Text("App Update Available"), message: Text("A new version (\(isAppUpdateAvailable.1 ?? "")) is available. Please update the app."), dismissButton: .default(Text(LocalizedText.update.localized().uppercased())) {
                 print("user tapped on version alert")
-                if let url = URL(string: appStoreURL ?? "") {
+                if let url = URL(string: appStoreURL) {
                     UIApplication.shared.open(url)
                 }
             })

@@ -53,7 +53,7 @@ struct PaymentView: View {
                 }
                 paymentProceedButton
                     .alert(isPresented: $viewModel.isShowAlert) {
-                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
+                        Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
                             if viewModel.isDismiss == true {
                                 if appRootManager.currentRoot == .dashboard {
                                     appRootManager.currentRoot = .showDashboard
@@ -526,7 +526,7 @@ struct PaymentView: View {
                 if isUpdateTransaction == false {
                     print("start proceed action")
                     isUpdateTransaction = true
-                    if let product = selectedProduct, let productIdentifier = selectedProductIdentifier {
+                    if let product = selectedProduct, let _ = selectedProductIdentifier {
                         //            self.isActiveDashboardView = true
                         //            appRootManager.currentRoot = .dashboard
                         iapManager.purchaseProduct(product)
@@ -802,7 +802,7 @@ extension PaymentView {
 //        //task 1
 //        let receiptData = getReceiptData()
 //        guard let receiptData = receiptData else {
-            if let product = selectedProduct, let productIdentifier = selectedProductIdentifier {
+        if let product = selectedProduct, selectedProductIdentifier?.isEmpty == false {
                 iapManager.purchaseProduct(product)
             } else {
                 debugPrint("in app purchase failed empty product id")

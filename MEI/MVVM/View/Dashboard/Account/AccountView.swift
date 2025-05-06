@@ -191,7 +191,7 @@ struct AccountView: View {
                     }
                 }
                 .onReceive(NotificationCenter.default.publisher(for: Notification.Name.taskOpenLoginView)) { notification in
-                    if let status = notification.object as? Bool {
+                    if let status = notification.object as? Bool, status == true {
                         print("received taskOpenLoginView")
                         openLoginView()
                     }
@@ -212,7 +212,7 @@ struct AccountView: View {
             
         }
         .onReceive(NotificationCenter.default.publisher(for: Notification.Name.taskBackAccountScreen)) { notification in
-            if let status = notification.object as? Bool {
+            if let status = notification.object as? Bool, status == true {
                 print("received taskBackAccountScreen")
                 withAnimation(.none) {
                     isActiveBusinessInfoSupplierPortfolioView = false
@@ -1014,11 +1014,22 @@ struct AccountView: View {
             }
         }
 
-        func openFileInApp(_ fileURL: URL) {
-            // Use UIDocumentInteractionController to open the file in other apps if possible
-            let documentController = UIDocumentInteractionController(url: fileURL)
-            documentController.presentOptionsMenu(from: CGRect.zero, in: UIApplication.shared.windows.first!, animated: true)
+//        func openFileInAppold(_ fileURL: URL) {
+//            // Use UIDocumentInteractionController to open the file in other apps if possible
+//            let documentController = UIDocumentInteractionController(url: fileURL)
+//            documentController.presentOptionsMenu(from: CGRect.zero, in: UIApplication.shared.windows.first!, animated: true)
+//        }
+    func openFileInApp(_ fileURL: URL) {
+        guard let windowScene = UIApplication.shared.connectedScenes
+            .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene,
+            let window = windowScene.windows.first else {
+                print("No active window scene found.")
+                return
         }
+
+        let documentController = UIDocumentInteractionController(url: fileURL)
+        documentController.presentOptionsMenu(from: CGRect.zero, in: window, animated: true)
+    }
   
 }
 

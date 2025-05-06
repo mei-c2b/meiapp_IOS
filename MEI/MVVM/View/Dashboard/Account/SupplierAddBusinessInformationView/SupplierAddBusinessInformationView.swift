@@ -48,22 +48,41 @@ struct SupplierAddBusinessInformationView: View {
     var body: some View {
         //ContentView
         ZStack {
-            if isPersonalInfoFlow == false {
-                NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
-                    EmptyView()
-                }
-            }
-            NavigationLink(destination: SelectNationality(selectionOption: $selectionNationalityString, selectedOption: $nationality, tag: $nationalityIndex), isActive: $isActiveSelectNationality) {
-                EmptyView()
-            }
+//            if isPersonalInfoFlow == false {
+//                NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
+//                    EmptyView()
+//                }
+//            }
+//            NavigationLink(destination: SelectNationality(selectionOption: $selectionNationalityString, selectedOption: $nationality, tag: $nationalityIndex), isActive: $isActiveSelectNationality) {
+//                EmptyView()
+//            }
             VStack {
-                supplierAddInfoView
-                supplierAddInfoTextFields
-                if keyboardObserver.isKeyboardVisible == false {
-                    if viewModel.documentStatus.isEmpty == false {
-                        supplierDocumentStatus
+//                supplierAddInfoView
+//                supplierAddInfoTextFields
+//                if keyboardObserver.isKeyboardVisible == false {
+//                    if viewModel.documentStatus.isEmpty == false {
+//                        supplierDocumentStatus
+//                    }
+//                    supplierNextBottomButton
+//                }
+                if #available(iOS 16.0, *) {
+                    mainview
+                        .navigationDestination(isPresented: $isActiveSupplierPortfolioView) {
+                            SupplierPortfolioView()
+                        }
+                        .navigationDestination(isPresented: $isActiveSelectNationality) {
+                            SelectNationality(selectionOption: $selectionNationalityString, selectedOption: $nationality, tag: $nationalityIndex)
+                        }
+                } else {
+                    if isPersonalInfoFlow == false {
+                        NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
+                            EmptyView()
+                        }
                     }
-                    supplierNextBottomButton
+                    NavigationLink(destination: SelectNationality(selectionOption: $selectionNationalityString, selectedOption: $nationality, tag: $nationalityIndex), isActive: $isActiveSelectNationality) {
+                        EmptyView()
+                    }
+                    mainview
                 }
             }
             .task {
@@ -108,6 +127,19 @@ struct SupplierAddBusinessInformationView: View {
             }
             if viewModel.isLoading {
                 SpinnerView()
+            }
+        }
+    }
+    
+    private var mainview: some View {
+        VStack {
+            supplierAddInfoView
+            supplierAddInfoTextFields
+            if keyboardObserver.isKeyboardVisible == false {
+                if viewModel.documentStatus.isEmpty == false {
+                    supplierDocumentStatus
+                }
+                supplierNextBottomButton
             }
         }
     }

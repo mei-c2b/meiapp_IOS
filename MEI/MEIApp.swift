@@ -53,11 +53,14 @@ struct MEIApp: App {
                 case .dashboard:
                     NavigationStack{
                         DashboardView()
+                        
                     }
+                    .id(appRootManager.refreshID) // forces full reload
                 case .showDashboard:
                     NavigationStack{
                         DashboardView()
                     }
+                    .id(appRootManager.refreshID) // forces full reload
 //                case .placedOrderDetails:
 //                    NavigationStack{
 //                        PlacedOrderDetailsView(orderID: .constant(appData.notificationOrderID!), comingFrom: .WindowGroup)

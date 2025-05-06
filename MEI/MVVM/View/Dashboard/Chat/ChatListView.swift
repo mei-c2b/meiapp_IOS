@@ -20,7 +20,17 @@ struct ChatListView: View {
     //MARK: View
     var body: some View {
         if networkMonitor.isConnected {
-            mainView
+            if #available(iOS 16.0, *) {
+                mainView
+                    .navigationDestination(isPresented: $isActiveChatView) {
+                        ChatView(participant: $viewModel.selectedChat)
+                    }
+            } else {
+                NavigationLink(destination: ChatView(participant: $viewModel.selectedChat), isActive: $isActiveChatView){
+                    EmptyView()
+                }
+                mainView
+            }
         } else {
             NoNetworkView()
                 .onAppear {
@@ -41,9 +51,9 @@ struct ChatListView: View {
                         self.enableLightStatusBar(viewName: .None)
                     }
             } else {
-                NavigationLink(destination: ChatView(participant: $viewModel.selectedChat), isActive: $isActiveChatView){
-                    EmptyView()
-                }
+//                NavigationLink(destination: ChatView(participant: $viewModel.selectedChat), isActive: $isActiveChatView){
+//                    EmptyView()
+//                }
                 chatHeaderView
                 chatsList
                     .alert(isPresented: $viewModel.showAlert) {

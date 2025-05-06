@@ -49,8 +49,8 @@ class LoginViewModel: ObservableObject {
     }
     
     func callLoginApi(compilation: @escaping (_ status: Bool) -> Void) {
+        isLoading = true
         Task {
-            isLoading = true
             let requestDict = loginParams(request: CreateLoginRequest(username: email.lowercased(), password: password, time_zone: "\(TimeZone.current.identifier)".lowercased(), fcm_token:  AppData.shared.fcmToken, device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
             
 //            ["fcm_token": "testv", "username": "h@g.com", "password": "Testgshs", "time_zone": "asia/kolkata", "language_id": "1", "ip_address": "0.0.0.0", "device_type": "iOS"]

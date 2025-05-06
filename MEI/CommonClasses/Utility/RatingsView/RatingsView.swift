@@ -78,25 +78,25 @@ struct RatingsBindingView: View {
         }
     }
   
-    func imageName(for starIndex: Int, value: Double) -> String {
-      // Version A
-      if value >= Double(starIndex + 1) {
-        return "star.fill"
-      }
-      else if value >= Double(starIndex) + 0.5 {
-        return "star.leadinghalf.filled"
-      }
-      else {
-        return "star"
-      }
-            
-      // Version B
-      switch value {
-      case ..<0.5: return "star"
-      case 0.5..<1.0: return "star.leadinghalf.filled"
-      default: return "star.fill"
-      }
-    }
+//    func imageName(for starIndex: Int, value: Double) -> String {
+//      // Version A
+//      if value >= Double(starIndex + 1) {
+//        return "star.fill"
+//      }
+//      else if value >= Double(starIndex) + 0.5 {
+//        return "star.leadinghalf.filled"
+//      }
+//      else {
+//        return "star"
+//      }
+//            
+//      // Version B
+//      switch value {
+//      case ..<0.5: return "star"
+//      case 0.5..<1.0: return "star.leadinghalf.filled"
+//      default: return "star.fill"
+//      }
+//    }
     
     func imageResource(for starIndex: Int, value: Double) -> ImageResource {
       // Version A
@@ -110,12 +110,12 @@ struct RatingsBindingView: View {
           return .iconStar
       }
             
-      // Version B
-      switch value {
-      case ..<0.5: return .iconStar
-      case 0.5..<1.0: return .iconHalfStar
-      default: return .iconFillStar
-      }
+//      // Version B
+//      switch value {
+//      case ..<0.5: return .iconStar
+//      case 0.5..<1.0: return .iconHalfStar
+//      default: return .iconFillStar
+//      }
     }
 }
 
@@ -189,25 +189,25 @@ struct RatingsView: View {
         }
     }
   
-    func imageName(for starIndex: Int, value: Double) -> String {
-      // Version A
-      if value >= Double(starIndex + 1) {
-        return "star.fill"
-      }
-      else if value >= Double(starIndex) + 0.5 {
-        return "star.leadinghalf.filled"
-      }
-      else {
-        return "star"
-      }
-            
-      // Version B
-      switch value {
-      case ..<0.5: return "star"
-      case 0.5..<1.0: return "star.leadinghalf.filled"
-      default: return "star.fill"
-      }
-    }
+//    func imageName(for starIndex: Int, value: Double) -> String {
+//      // Version A
+//      if value >= Double(starIndex + 1) {
+//        return "star.fill"
+//      }
+//      else if value >= Double(starIndex) + 0.5 {
+//        return "star.leadinghalf.filled"
+//      }
+//      else {
+//        return "star"
+//      }
+//            
+//      // Version B
+//      switch value {
+//      case ..<0.5: return "star"
+//      case 0.5..<1.0: return "star.leadinghalf.filled"
+//      default: return "star.fill"
+//      }
+//    }
     
     func imageResource(for starIndex: Int, value: Double) -> ImageResource {
       // Version A
@@ -221,12 +221,12 @@ struct RatingsView: View {
           return .iconStar
       }
             
-      // Version B
-      switch value {
-      case ..<0.5: return .iconStar
-      case 0.5..<1.0: return .iconHalfStar
-      default: return .iconFillStar
-      }
+//      // Version B
+//      switch value {
+//      case ..<0.5: return .iconStar
+//      case 0.5..<1.0: return .iconHalfStar
+//      default: return .iconFillStar
+//      }
     }
 }
 

@@ -42,6 +42,9 @@ struct MyPortfolioView: View {
                     )
                 )
             }
+            .onAppear() {
+                enableLightStatusBar(viewName: .None)
+            }
             if viewModel.isLoading {
                 SpinnerView()
             }

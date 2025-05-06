@@ -57,18 +57,25 @@ struct SupplierAddInformationView: View {
                 //            NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierAddBusinessInformationView) {
                 //                EmptyView()
                 //            }
-                NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? "", isBuyServiceFlow: isBuyServiceFlow), isActive: $isActiveSupplierAddBusinessInformationView){
-                    EmptyView()
+               
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActiveSupplierAddBusinessInformationView) {
+                            SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? "", isBuyServiceFlow: isBuyServiceFlow)
+                        }
+                        .navigationDestination(isPresented: $isActiveHereAddressAutoCompleteView) {
+                            HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView)
+                        }
+                } else {
+                    NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? "", isBuyServiceFlow: isBuyServiceFlow), isActive: $isActiveSupplierAddBusinessInformationView){
+                        EmptyView()
+                    }
+                    NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {
+                        EmptyView()
+                    }
+                    mainView
                 }
-                NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {
-                    EmptyView()
-                }
-                
-                supplierAddInfoView
-                supplierAddInfoTextFields
-                if keyboardObserver.isKeyboardVisible == false {
-                    supplierNextBottomButton
-                }
+               
             }
 //            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.taskBackToBuyProcess)) { notification in
 //                if let status = notification.object as? Bool {
@@ -112,6 +119,16 @@ struct SupplierAddInformationView: View {
             }
             if viewModel.isLoading {
                 SpinnerView()
+            }
+        }
+    }
+    
+    private var mainView: some View {
+        VStack{
+            supplierAddInfoView
+            supplierAddInfoTextFields
+            if keyboardObserver.isKeyboardVisible == false {
+                supplierNextBottomButton
             }
         }
     }

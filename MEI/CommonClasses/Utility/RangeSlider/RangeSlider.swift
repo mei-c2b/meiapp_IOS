@@ -91,7 +91,7 @@ struct RangeSliderView: View {
                             if value.location.x >= 0 && value.location.x <= scaleMaxValue {
                                 scaleMinValue = value.location.x
                                 print("scaleMinValue :",scaleMinValue)
-                                minRange()
+                                _ = minRange()
                             }
                         })
                         )
@@ -115,7 +115,7 @@ struct RangeSliderView: View {
                             if value.location.x <= barWidth && value.location.x >= scaleMinValue {
                                 scaleMaxValue = value.location.x
                                 print("scaleMaxValue :",scaleMaxValue)
-                                maxRange()
+                                _ = maxRange()
                             }
                         })
                         )

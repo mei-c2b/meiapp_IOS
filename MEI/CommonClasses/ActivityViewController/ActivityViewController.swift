@@ -19,3 +19,4 @@ struct ActivityViewController: UIViewControllerRepresentable {
         // No need to update the UIActivityViewController, it's shown when presented
     }
 }
+

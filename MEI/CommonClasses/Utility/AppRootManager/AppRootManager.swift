@@ -14,6 +14,8 @@ class AppRootManager: ObservableObject {
     
     @Published var currentRoot: RootView = .splash
     
+    @Published var refreshID = UUID()
+    
     enum RootView {
         case splash
         case firstTimeFlow
@@ -23,5 +25,9 @@ class AppRootManager: ObservableObject {
 //        case placedOrderDetails
 //        case receivedOrderDetails
     }
+    
+    func refreshRoot() {
+           refreshID = UUID()
+       }
 
 }

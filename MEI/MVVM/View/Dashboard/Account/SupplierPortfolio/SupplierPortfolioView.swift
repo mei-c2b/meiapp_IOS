@@ -25,15 +25,32 @@ struct SupplierPortfolioView: View {
     var body: some View {
         ZStack{
             VStack(spacing: 0) {
-                NavigationLink(destination: SupplierAddServiceView(updateItemId: $updateItemId), isActive: $isActiveSupplierAddServiceView) {
-                    EmptyView()
+//                NavigationLink(destination: SupplierAddServiceView(updateItemId: $updateItemId), isActive: $isActiveSupplierAddServiceView) {
+//                    EmptyView()
+//                }
+//                NavigationLink(destination: SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow), isActive: $isActiveSupplierSlotsScheduleView) {
+//                    EmptyView()
+//                }
+//                portfolioHeaderView
+//                supplierServiceList
+//                portfolioNextBottomButton
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActiveSupplierAddServiceView) {
+                            SupplierAddServiceView(updateItemId: $updateItemId)
+                        }
+                        .navigationDestination(isPresented: $isActiveSupplierSlotsScheduleView) {
+                            SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow)
+                        }
+                } else {
+                    NavigationLink(destination: SupplierAddServiceView(updateItemId: $updateItemId), isActive: $isActiveSupplierAddServiceView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow), isActive: $isActiveSupplierSlotsScheduleView) {
+                        EmptyView()
+                    }
+                    mainView
                 }
-                NavigationLink(destination: SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow), isActive: $isActiveSupplierSlotsScheduleView) {
-                    EmptyView()
-                }
-                portfolioHeaderView
-                supplierServiceList
-                portfolioNextBottomButton
             }
             .task {
                 viewModel.callPortfolioItemsApi { status in
@@ -80,6 +97,15 @@ struct SupplierPortfolioView: View {
             }
         }
         
+    }
+    
+    
+    private var mainView: some View {
+        VStack(spacing: 0) {
+            portfolioHeaderView
+            supplierServiceList
+            portfolioNextBottomButton
+        }
     }
     
     var portfolioHeaderView: some View {

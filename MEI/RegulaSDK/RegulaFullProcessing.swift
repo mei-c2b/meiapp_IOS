@@ -952,7 +952,7 @@ struct RegulaFullProcessing: View {
 //        }
         
         var pickedImage: UIImage? = nil
-        var selectedPickedImage: Int = 0
+//        var selectedPickedImage: Int = 0
         
 //        if let portrait = reader.lastGraphicResultFields.filter({ $0.fieldName == "Ghost portrait"}).last?.value {
 //            pickedImage = portrait
@@ -1126,7 +1126,7 @@ struct RegulaFullProcessing: View {
         similarityLabel = "Face Similarity Result: \(actualPercantage)"
         similarityDouble = actualPercantage
         
-        print("similarity facesdk: \(response.results.first?.similarity)")
+        print("similarity facesdk: \(String(describing: response.results.first?.similarity))")
         print("similarity actualPercantage: \(actualPercantage)")
         print("similarity actualPercantage to Double: \(Double(actualPercantage) ?? 0.0)")
         
@@ -1184,7 +1184,7 @@ struct RegulaFullProcessing: View {
         similarityLabel = "Face Similarity Result: \(actualPercantage)"
         similarityDouble = actualPercantage
         
-        print("similarity facesdk: \(response.results.first?.similarity)")
+        print("similarity facesdk: \(String(describing: response.results.first?.similarity))")
         print("similarity actualPercantage: \(actualPercantage)")
         print("similarity actualPercantage to Double: \(Double(actualPercantage) ?? 0.0)")
         

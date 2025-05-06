@@ -20,6 +20,22 @@ struct MainView: View {
 
     var body: some View {
         NavigationView {
+            if #available(iOS 16.0, *) {
+                mainView
+                    .navigationDestination(isPresented: $reader.areResultsReady) {
+                        ResultsView(reader: reader)
+                    }
+            } else {
+                NavigationLink("", isActive: $reader.areResultsReady) {
+                    ResultsView(reader: reader)
+                }.hidden()
+                mainView
+            }
+        }.navigationViewStyle(.stack)
+    }
+    
+    private var mainView: some View {
+        VStack {
             if reader.isInitialized && !reader.isProcessing {
                 VStack {
                     Picker("Scenarios", selection: $reader.selectedScenario) {
@@ -50,9 +66,9 @@ struct MainView: View {
                             GalleryView(reader: reader)
                         })
                     }
-                    NavigationLink("", isActive: $reader.areResultsReady) {
-                        ResultsView(reader: reader)
-                    }.hidden()
+//                    NavigationLink("", isActive: $reader.areResultsReady) {
+//                        ResultsView(reader: reader)
+//                    }.hidden()
                 }
             } else if reader.isProcessing {
                 ProgressView().progressViewStyle(.circular)
@@ -62,6 +78,7 @@ struct MainView: View {
                         reader.updateDB()
                     }
             }
-        }.navigationViewStyle(.stack)
+        }
     }
+    
 }

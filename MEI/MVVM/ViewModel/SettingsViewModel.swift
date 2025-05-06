@@ -28,6 +28,8 @@ class SettingsViewModel: ObservableObject {
             Setting(title: LocalizedText.push_notifications.localized(), subTitle: LocalizedText.set_up_push_notifications.localized(), rightImage: .iconRightArrow, showToggle: true, toggleStatus: false),
             Setting(title: LocalizedText.emails_messages.localized(), subTitle: LocalizedText.enable_disable_order_email_messages.localized(), rightImage: .iconRightArrow, showToggle: true, toggleStatus: false),
 //            Setting(title: LocalizedText.disputes.localized(), subTitle: LocalizedText.view_disputes_conversation.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.refer_and_earn.localized(), subTitle: LocalizedText.view_refer_and_earn.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
+            Setting(title: LocalizedText.reward_and_earnings.localized(), subTitle: LocalizedText.view_rewards_and_earning.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.faqs.localized(), subTitle: LocalizedText.frequently_asked_questions.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.privacy_policy.localized(), subTitle: LocalizedText.view_privacy_policy.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),
             Setting(title: LocalizedText.subscription.localized(), subTitle: LocalizedText.manage_your_subscription.localized(), rightImage: .iconRightArrow, showToggle: false, toggleStatus: false),

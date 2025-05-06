@@ -26,22 +26,37 @@ struct SupplierSlotsScheduleView: View {
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
-                if isBusinessInfoFlow == false {
-                    NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView) {
-                        EmptyView()
+//                if isBusinessInfoFlow == false {
+//                    NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView) {
+//                        EmptyView()
+//                    }
+//                }
+//                supplierSlotsScheduleHeaderView
+//                ScrollView(showsIndicators: false) {
+//                    VStack(spacing:20) {
+//                        supplierSlotsScheduleSubHeaderView
+//                        getDaysDataMainView
+//                    }
+//                }
+//                .refreshable {
+//                    viewModel.getSchedulesApiHit()
+//                }
+//                supplierSlotScheduleNextBottomButton
+                
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActivePaymentView) {
+                            PaymentView()
+                        }
+                } else {
+                    if isBusinessInfoFlow == false {
+                        NavigationLink(destination: PaymentView(), isActive: $isActivePaymentView) {
+                            EmptyView()
+                        }
                     }
+                    mainView
                 }
-                supplierSlotsScheduleHeaderView
-                ScrollView(showsIndicators: false) {
-                    VStack(spacing:20) {
-                        supplierSlotsScheduleSubHeaderView
-                        getDaysDataMainView
-                    }
-                }
-                .refreshable {
-                    viewModel.getSchedulesApiHit()
-                }
-                supplierSlotScheduleNextBottomButton
+                
             }.task {
                 viewModel.getSchedulesApiHit()
             }
@@ -68,6 +83,22 @@ struct SupplierSlotsScheduleView: View {
             if viewModel.isLoading {
                 SpinnerView()
             }
+        }
+    }
+    
+    private var mainView: some View {
+        VStack(spacing: 0) {
+            supplierSlotsScheduleHeaderView
+            ScrollView(showsIndicators: false) {
+                VStack(spacing:20) {
+                    supplierSlotsScheduleSubHeaderView
+                    getDaysDataMainView
+                }
+            }
+            .refreshable {
+                viewModel.getSchedulesApiHit()
+            }
+            supplierSlotScheduleNextBottomButton
         }
     }
     
@@ -202,7 +233,7 @@ struct SupplierSlotsScheduleView: View {
                                     
                                 } label: {
                                     HStack(spacing:4){
-                                        let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
+//                                        let startDate = Calendar.current.date(bySettingHour: 0, minute: 0, second: 0, of: Date())!
                                         let endDate = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: Date())!
                                         let closedRange = (item.start_date.addingTimeInterval(60))...endDate
                                         // END TIME

@@ -39,7 +39,7 @@ class ReceivedOrderDetailsViewModel: ObservableObject {
                                 self?.actualOrderDetails = data
                                 self?.orderDetails = data
                                 
-                                let orderStatus = OrderStatus(rawValue: data.status) ?? OrderStatus.pending
+//                                let orderStatus = OrderStatus(rawValue: data.status) ?? OrderStatus.pending
 //                                orderStatus == .uncomplete && data.payment_mode == PaymentMode.offline.rawValue
                                 print("payment mode: \(data.payment_mode) and status: \(data.status)")
                                 print("payment mode: \(PaymentMode.offline.rawValue) and status: \(OrderStatus.uncomplete.rawValue)")

@@ -149,6 +149,8 @@ extension VerificationService: VeriffSdkDelegate {
             //            default:
             //                <#code#>
             //            }
+        @unknown default:
+            print("did end veriff error: unknown")
         }
     }
 }

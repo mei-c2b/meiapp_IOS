@@ -33,21 +33,38 @@ struct DropServiceAddressView: View {
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID), isActive: $isActiveCongratulationsView) {
-                    EmptyView()
-                }
-                NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .DropServiceAddressView), isActive: $isActiveHereAddressAutoCompleteView) {
-                    EmptyView()
-                }
-//                NavigationLink(destination: LoginView(), isActive: $isActiveHereAddressAutoCompleteView) {
+//                NavigationLink(destination: CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID), isActive: $isActiveCongratulationsView) {
 //                    EmptyView()
 //                }
-                dropServiceAddressHeader
-                ScrollView {
-                    chooseYourAddress
-                    dropServiceAddressTextFields
+//                NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .DropServiceAddressView), isActive: $isActiveHereAddressAutoCompleteView) {
+//                    EmptyView()
+//                }
+////                NavigationLink(destination: LoginView(), isActive: $isActiveHereAddressAutoCompleteView) {
+////                    EmptyView()
+////                }
+//                dropServiceAddressHeader
+//                ScrollView {
+//                    chooseYourAddress
+//                    dropServiceAddressTextFields
+//                }
+//                bookForBottomButton
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActiveCongratulationsView) {
+                            CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID)
+                        }
+                        .navigationDestination(isPresented: $isActiveHereAddressAutoCompleteView) {
+                            HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .DropServiceAddressView)
+                        }
+                } else {
+                    NavigationLink(destination: CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID), isActive: $isActiveCongratulationsView) {
+                        EmptyView()
+                    }
+                    NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .DropServiceAddressView), isActive: $isActiveHereAddressAutoCompleteView) {
+                        EmptyView()
+                    }
+                    mainView
                 }
-                bookForBottomButton
             }
             .alert(isPresented: $viewModel.showAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())))
@@ -70,6 +87,17 @@ struct DropServiceAddressView: View {
                 viewModel.autocompleteAddress = completeAddress
             }
             self.enableLightStatusBar(viewName: .DropServiceAddressView)
+        }
+    }
+    
+    private var mainView: some View {
+        VStack {
+            dropServiceAddressHeader
+            ScrollView {
+                chooseYourAddress
+                dropServiceAddressTextFields
+            }
+            bookForBottomButton
         }
     }
     

@@ -21,29 +21,42 @@ struct PickServiceAddressView: View {
     var body: some View {
         ZStack {
             VStack {
-                NavigationLink(destination: CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID), isActive: $isActiveCongratulationsView) {
-                    EmptyView()
-                }
-                pickSerivceAddressHeader
-                ScrollView {
-                    Spacer().frame(height: 10)
-                    VStack(alignment: .leading,spacing: 20) {
-                        Text(LocalizedText.collect_services_and_products_at_the_following_address.localized())
-                            .font(MeiFontMontserrat.medium(size: 15))
-                            .foregroundColor(MeiColor.gray)
-                        pickSerivceAddress
-                        VStack(alignment: .leading,spacing: 4) {
-                            Text(LocalizedText.additional_directions.localized())
-                                .font(MeiFontMontserrat.bold(size: 15))
-                                .foregroundColor(MeiColor.black)
-                            Text(supplierInfo.additional_direction ?? "")
-                                .font(MeiFontMontserrat.medium(size: 13))
-                                .foregroundColor(MeiColor.gray)
+//                NavigationLink(destination: CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID), isActive: $isActiveCongratulationsView) {
+//                    EmptyView()
+//                }
+//                pickSerivceAddressHeader
+//                ScrollView {
+//                    Spacer().frame(height: 10)
+//                    VStack(alignment: .leading,spacing: 20) {
+//                        Text(LocalizedText.collect_services_and_products_at_the_following_address.localized())
+//                            .font(MeiFontMontserrat.medium(size: 15))
+//                            .foregroundColor(MeiColor.gray)
+//                        pickSerivceAddress
+//                        VStack(alignment: .leading,spacing: 4) {
+//                            Text(LocalizedText.additional_directions.localized())
+//                                .font(MeiFontMontserrat.bold(size: 15))
+//                                .foregroundColor(MeiColor.black)
+//                            Text(supplierInfo.additional_direction ?? "")
+//                                .font(MeiFontMontserrat.medium(size: 13))
+//                                .foregroundColor(MeiColor.gray)
+//                        }
+//                    }
+//                    .padding(.horizontal, 20)
+//                }
+//                bookForBottomButton
+                
+                if #available(iOS 16.0, *) {
+                    mainView
+                        .navigationDestination(isPresented: $isActiveCongratulationsView) {
+                            CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID)
                         }
+                } else {
+                    NavigationLink(destination: CongratulationsView(orderNumber: $orderNumber, orderId: $bookingID), isActive: $isActiveCongratulationsView) {
+                        EmptyView()
                     }
-                    .padding(.horizontal, 20)
+                    mainView
                 }
-                bookForBottomButton
+                
             }
             .navigationBarHidden(true)
             .alert(isPresented: $viewModel.showAlert) {
@@ -52,6 +65,31 @@ struct PickServiceAddressView: View {
             if viewModel.isLoading {
                 SpinnerView()
             }
+        }
+    }
+    
+    private var mainView: some View {
+        VStack {
+            pickSerivceAddressHeader
+            ScrollView {
+                Spacer().frame(height: 10)
+                VStack(alignment: .leading,spacing: 20) {
+                    Text(LocalizedText.collect_services_and_products_at_the_following_address.localized())
+                        .font(MeiFontMontserrat.medium(size: 15))
+                        .foregroundColor(MeiColor.gray)
+                    pickSerivceAddress
+                    VStack(alignment: .leading,spacing: 4) {
+                        Text(LocalizedText.additional_directions.localized())
+                            .font(MeiFontMontserrat.bold(size: 15))
+                            .foregroundColor(MeiColor.black)
+                        Text(supplierInfo.additional_direction ?? "")
+                            .font(MeiFontMontserrat.medium(size: 13))
+                            .foregroundColor(MeiColor.gray)
+                    }
+                }
+                .padding(.horizontal, 20)
+            }
+            bookForBottomButton
         }
     }
     

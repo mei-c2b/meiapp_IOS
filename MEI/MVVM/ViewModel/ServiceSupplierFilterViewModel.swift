@@ -48,7 +48,7 @@ class ServiceSupplierFilterViewModel: ObservableObject {
                         if let id = self?.organizationId {
                             self?.updateOrganization(id: id)
                         }
-                        print("selectionOrganizationString: \(self?.selectionOrganizationString)")
+                        print("selectionOrganizationString: \(self?.selectionOrganizationString ?? [])")
                     }
                 }
                 compilation(response?.statusCode == 200)

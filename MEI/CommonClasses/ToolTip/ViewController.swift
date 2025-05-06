@@ -24,7 +24,7 @@ class ViewController: UIViewController {
         // Do any additional setup after loading the view.
         addChild (contentView)
         view.addSubview(contentView.view)
-        UIApplication.shared.connectedScenes
+//        UIApplication.shared.connectedScenes
     }
     
     override func viewDidLayoutSubviews() {

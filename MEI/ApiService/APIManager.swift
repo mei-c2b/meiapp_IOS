@@ -55,9 +55,9 @@ public class APIManager {
 //
 //    }
     
-    func callRawParametersPutAPI(serverURL: String, headers: HTTPHeaders? = nil, rowparameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callRawParametersPutAPI(serverURL: String, headers: HTTPHeaders? = nil, rowparameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
-        guard let url = URLComponents(string: "\(serverURL)") else {
+        guard URLComponents(string: "\(serverURL)") != nil else {
         failure("Invalid URL")
         return
       }
@@ -92,14 +92,15 @@ public class APIManager {
                request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         
              
-        if headers != nil {
-            if let headerValues = (headers as! HTTPHeaders).dictionary as? [String: String] {
+//        if headers != nil {
+//            if let headerValues = (headers as! HTTPHeaders).dictionary as? [String: String] {
                 // Loop through the dictionary and add each header to the request
-                for (key, value) in headerValues {
+        for (key, value) in headers.dictionary {
+//                    for (key, value) in headerValues {
                     request.setValue(value, forHTTPHeaderField: key)
                 }
-            }
-        }
+//            }
+//        }
         
         if JsonString.isEmpty == false {
             let pjson = JsonString
@@ -112,7 +113,8 @@ public class APIManager {
 //                ongoingRequests[requestId ?? UUID().uuidString] = request  // Store the request
 //        request.httpBody
         
-        AF.request(request).responseJSON { (response) in
+        AF.request(request).responseData { response in
+//        AF.request(request).responseJSON { (response) in
                 
 //          request.responseJSON { response in
                     print("callPostAPI is \(response)")
@@ -136,9 +138,9 @@ public class APIManager {
         }
         
     }
-    func callRawParametersPostAPI(serverURL: String, headers: HTTPHeaders? = nil, rowparameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callRawParametersPostAPI(serverURL: String, headers: HTTPHeaders? = nil, rowparameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
-        guard let url = URLComponents(string: "\(serverURL)") else {
+        guard URLComponents(string: "\(serverURL)") != nil else {
         failure("Invalid URL")
         return
       }
@@ -183,8 +185,8 @@ public class APIManager {
 //        let request = AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
 //                ongoingRequests[requestId ?? UUID().uuidString] = request  // Store the request
 //        request.httpBody
-        
-        AF.request(request).responseJSON { (response) in
+        AF.request(request).responseData { (response) in
+//        AF.request(request).responseJSON { (response) in
                 
 //          request.responseJSON { response in
                     print("callPostAPI is \(response)")
@@ -209,7 +211,7 @@ public class APIManager {
         
     }
   
-  func callPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+  func callPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
     
       guard let url = URLComponents(string: "\(serverURL)") else {
       failure("Invalid URL")
@@ -228,8 +230,8 @@ public class APIManager {
 //          print("callPostAPI is \(response)")
       let request = AF.request(url, method: .post, parameters: parameters != nil ? parameters! : [:], encoding: JSONEncoding.default, headers: headers)
               ongoingRequests[requestId ?? UUID().uuidString] = request  // Store the request
-              
-        request.responseJSON { response in
+      request.responseData { response in
+//        request.responseJSON { response in
                   print("callPostAPI is \(response)")
             if response.response?.statusCode == 401 {
                 self.openLoginView()
@@ -252,11 +254,11 @@ public class APIManager {
       
   }
     
-    func callGetAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callGetAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, requestId: String? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
         
       let escapedString = serverURL.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed )
         
-      guard var url = URL(string: escapedString ?? "") else {
+        guard let url = URL(string: escapedString ?? "") else {
         failure("Invalid URL")
         return
       }
@@ -273,8 +275,8 @@ public class APIManager {
 //            print("Get Api response: \(response)")
         let request = AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
                ongoingRequests[requestId ?? UUID().uuidString] = request
-               
-               request.responseJSON { response in
+        request.responseData { response in
+//               request.responseJSON { response in
                    print("Get Api response: \(response)")
 //            guard let data = response.data else {
 //            let responseUTF  = String(data: response.data!, encoding: .utf8)!
@@ -304,9 +306,9 @@ public class APIManager {
         }
     }
     
-    func callPutURLEncodingAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callPutURLEncodingAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
-      guard var url = URLComponents(string: "\(serverURL)") else {
+        guard let url = URLComponents(string: "\(serverURL)") else {
         failure("Invalid URL")
         return
       }
@@ -320,7 +322,8 @@ public class APIManager {
         
       // Network request
         AF.request(url, method: .put, parameters: parameters, encoding: URLEncoding.default, headers: headers)
-        .responseJSON { response in
+            .responseData { response in
+//        .responseJSON { response in
             print("Put Api response: \(response)")
             if response.response?.statusCode == 401 {
                 self.openLoginView()
@@ -342,9 +345,9 @@ public class APIManager {
         }
     }
     
-    func callPutAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callPutAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
-      guard var url = URLComponents(string: "\(serverURL)") else {
+        guard let url = URLComponents(string: "\(serverURL)") else {
         failure("Invalid URL")
         return
       }
@@ -358,7 +361,8 @@ public class APIManager {
         
       // Network request
         AF.request(url, method: .put, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
-        .responseJSON { response in
+            .responseData { response in
+//        .responseJSON { response in
             print("Put Api response: \(response)")
             if response.response?.statusCode == 401 {
                 self.openLoginView()
@@ -423,9 +427,9 @@ public class APIManager {
     
     
     
-    func callDeleteAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callDeleteAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
-      guard var url = URLComponents(string: "\(serverURL)") else {
+        guard let url = URLComponents(string: "\(serverURL)") else {
         failure("Invalid URL")
         return
       }
@@ -435,7 +439,8 @@ public class APIManager {
         
       // Network request
         AF.request(url, method: .delete, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
-        .responseJSON { response in
+            .responseData { response in
+//        .responseJSON { response in
             print("Delete api response: \(response)")
           switch response.result {
           case .success:
@@ -446,9 +451,9 @@ public class APIManager {
         }
     }
     
-    func callAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
       
-      guard var url = URLComponents(string: "\(serverURL)") else {
+        guard let url = URLComponents(string: "\(serverURL)") else {
         failure("Invalid URL")
         return
       }
@@ -459,7 +464,8 @@ public class APIManager {
       // Network request
 //        AF.requ
         AF.request(url, method: .get, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
-        .responseJSON { response in
+            .responseData { response in
+//        .responseJSON { response in
             if response.response?.statusCode == 401 {
                 self.openLoginView()
                 var failureMsg = "Token has been expired"
@@ -481,9 +487,9 @@ public class APIManager {
     }
     
     
-    func callMultipartFormDataPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, files: [String:Any]? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callMultipartFormDataPostAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, files: [String:Any]? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
         
-        guard var endUrl = URLComponents(string: "\(serverURL)") else {
+        guard let endUrl = URLComponents(string: "\(serverURL)") else {
             failure("Invalid URL")
             return
         }
@@ -545,7 +551,8 @@ public class APIManager {
                 }
             }
             }, to: endUrl, method: .post , headers: headers)
-                .responseJSON(completionHandler: { (response) in
+        .responseData(completionHandler: { (response) in
+//                .responseJSON(completionHandler: { (response) in
                     if let err = response.error{
                         print(err)
 //                        onError?(err)
@@ -560,9 +567,9 @@ public class APIManager {
           
     }
     
-    func callMultipartFormDataPutAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, files: [String:Any]? = nil, success: @escaping ((AFDataResponse<Any>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
+    func callMultipartFormDataPutAPI(serverURL: String, headers: HTTPHeaders? = nil, parameters: Parameters? = nil, files: [String:Any]? = nil, success: @escaping ((AFDataResponse<Data>) -> Void), failure: @escaping ((FailureMessage) -> Void)) {
         
-        guard var endUrl = URLComponents(string: "\(serverURL)") else {
+        guard let endUrl = URLComponents(string: "\(serverURL)") else {
             failure("Invalid URL")
             return
         }
@@ -636,7 +643,8 @@ public class APIManager {
                 }
             }
             }, to: endUrl, method: .put , headers: headers)
-                .responseJSON(completionHandler: { (response) in
+        .responseData(completionHandler: { (response) in
+//                .responseJSON(completionHandler: { (response) in
                     if let err = response.error{
                         print(err)
 //                        onError?(err)

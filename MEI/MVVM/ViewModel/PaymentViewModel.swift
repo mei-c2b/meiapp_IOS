@@ -286,7 +286,7 @@ class PaymentViewModel: ObservableObject {
             // Compare the two dates
             if currentDate != nil && expireDate != nil {
                 if currentDate! > expireDate! {
-                    print("The current date is after the expires purchase date. current date is \(currentDate) and expirydate \(expireDate)")
+                    print("The current date is after the expires purchase date. current date is \(currentDate!) and expirydate \(expireDate!)")
                     return false
                 } else if currentDate! < expireDate! {
                     print("The current date is before the expires purchase date.")
@@ -416,7 +416,7 @@ class PaymentViewModel: ObservableObject {
         do {
             let receiptResponse = try decoder.decode(ReceiptValidationResponse.self, from: jsonData)
             // Process the response, for example, check if the subscription is auto-renewing
-            if let latestReceiptInfo = receiptResponse.latest_receipt_info.first {
+            if receiptResponse.latest_receipt_info.first != nil {
                 return (true, receiptResponse)
             } else {
                 return (false, receiptResponse)
@@ -441,7 +441,7 @@ class PaymentViewModel: ObservableObject {
                     compilation(false)
                 }
             }
-            print(result)
+            print(result as Any)
         } failure: { failureMsg in
             DispatchQueue.main.async {
                 self.isLoading = false

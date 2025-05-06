@@ -112,7 +112,7 @@ class SupplierAddServiceViewModel: ObservableObject {
                     self?.alertMessage = response?.message ?? ""
                     self?.isLoading = false
                     if let responseData = response?.data {
-                        self?.updateCategories(categories: response?.data?.categories ?? [])
+                        self?.updateCategories(categories: responseData.categories ?? [])
                     }
                 }
                 compilation(response?.statusCode == 200)
@@ -265,7 +265,7 @@ class SupplierAddServiceViewModel: ObservableObject {
     private func itemsParams(request: CreateItemsRequest) -> [String:Any] {
         var param: [String:Any] = [:]
        
-        if let data = request.category_sub_category {
+        if request.category_sub_category != nil {
 //            var mutableParamArray = NSMutableArray()
 //            for i in 0..<(request.category_sub_category ?? []).count {
 //                var mutableParamDict = NSMutableDictionary()
