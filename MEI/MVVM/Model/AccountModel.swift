@@ -53,6 +53,8 @@ struct UserInfoModel: Codable {
     let district: String?
     let address_country: String?
     let is_user_profile_complete: Bool?
+    let user_document_status: String?
+    let supplier_user_document_status: String?
     
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -103,6 +105,8 @@ struct UserInfoModel: Codable {
         self.district = try container.decodeIfPresent(String?.self, forKey: .district) ?? ""
         self.address_country = try container.decodeIfPresent(String?.self, forKey: .address_country) ?? ""
         self.is_user_profile_complete = try container.decodeIfPresent(Bool.self, forKey: .is_user_profile_complete)
+        self.user_document_status = try container.decodeIfPresent(String.self, forKey: .user_document_status)
+        self.supplier_user_document_status = try container.decodeIfPresent(String.self, forKey: .supplier_user_document_status)
     }
     
     init() {
@@ -153,6 +157,8 @@ struct UserInfoModel: Codable {
         self.district = ""
         self.address_country = ""
         self.is_user_profile_complete = false
+        self.user_document_status = ""
+        self.supplier_user_document_status = ""
     }
     
 }

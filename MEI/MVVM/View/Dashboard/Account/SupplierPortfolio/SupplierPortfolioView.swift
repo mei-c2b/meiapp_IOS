@@ -20,6 +20,7 @@ struct SupplierPortfolioView: View {
     @State private var updateItemId: Int?
     @State private var moreDataStringArray: [String] = []
     @State var isBusinessInfoFlow: Bool = false
+    @Binding var hasDirectAccess: Bool
    
     //MARK: View
     var body: some View {
@@ -40,13 +41,13 @@ struct SupplierPortfolioView: View {
                             SupplierAddServiceView(updateItemId: $updateItemId)
                         }
                         .navigationDestination(isPresented: $isActiveSupplierSlotsScheduleView) {
-                            SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow)
+                            SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow, hasDirectAccess: $hasDirectAccess)
                         }
                 } else {
                     NavigationLink(destination: SupplierAddServiceView(updateItemId: $updateItemId), isActive: $isActiveSupplierAddServiceView) {
                         EmptyView()
                     }
-                    NavigationLink(destination: SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow), isActive: $isActiveSupplierSlotsScheduleView) {
+                    NavigationLink(destination: SupplierSlotsScheduleView(isBusinessInfoFlow: isBusinessInfoFlow, hasDirectAccess: $hasDirectAccess), isActive: $isActiveSupplierSlotsScheduleView) {
                         EmptyView()
                     }
                     mainView
@@ -393,7 +394,7 @@ struct SupplierPortfolioView: View {
     }
 }
 
-#Preview {
-    SupplierPortfolioView()
-}
+//#Preview {
+//    SupplierPortfolioView(hasDirectAccess: .constant(true))
+//}
 

@@ -38,6 +38,7 @@ struct ReferalCodePopUpView: View {
                                 }
                             }
                             
+                            
                             HStack(spacing: 14.0) {
                                 TextField(LocalizedText.enter_your_code.localized(), text: $referalCode, onEditingChanged: { (editingChanged) in
                                     
@@ -55,6 +56,7 @@ struct ReferalCodePopUpView: View {
                                     .padding(.all, 1)
                             )
                             .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                            .padding(.bottom,20)
                             
 //                            VStack(spacing: 6) {
 //                                TextEditorFieldView(text: $textAdditionalInformation ,placeholder: LocalizedText.please_enter_additional_information___.localized())

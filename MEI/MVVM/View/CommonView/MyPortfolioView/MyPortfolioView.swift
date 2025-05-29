@@ -18,6 +18,7 @@ struct MyPortfolioView: View {
     @State var isComingFrom: ViewIdentifier?
     
     
+    
     //MARK: View
     var body: some View {
         ZStack {

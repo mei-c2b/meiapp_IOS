@@ -111,7 +111,7 @@ struct ReferAndEarnView: View {
                             .frame(width: 6, height: 6)
                             .padding(.top, 6)
 
-                        Text(LocalizedText.once_they_sign_up_and_purchase_an_annual_subscription_for_the_first_time.localized())
+                        Text(LocalizedText.once_they_sign_up_and_purchases_an_annual_subscription_for_the_first_time.localized())
 //                            .font(.subheadline)
                             .font(MeiFontMontserrat.semiBold(size: 13))
                             .foregroundColor(.black)

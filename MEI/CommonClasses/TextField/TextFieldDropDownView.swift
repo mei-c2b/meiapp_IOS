@@ -13,7 +13,7 @@ struct TextFieldDropDownView: View {
     var frameTitleIcon: CGSize?
     var title: String?
     var userIntrection: Bool = true
-    
+    var opacity: Double = 1.0
     @Binding var selectionOption : [String]
     @Binding var selectedOption : String?
     @Binding var tag: Int?
@@ -117,6 +117,7 @@ struct TextFieldDropDownView: View {
                         print("textField drop down: onDisappear")
                         showingDropDown = false
                     }
+                    .opacity(opacity)
                 }
             } else {
                 HStack(spacing: 14.0) {
@@ -141,6 +142,7 @@ struct TextFieldDropDownView: View {
                         .padding(.all, 1)
                 )
                 .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+                .opacity(opacity)
             }
         }
         .onAppear {

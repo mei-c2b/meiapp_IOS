@@ -438,6 +438,28 @@ struct ServiceSupplierView: View {
 //                                .stroke(MeiColor.white, lineWidth: 3.0)
 //                        }
                         .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
+                        .overlay {
+                            if serviceSupplier.supplier_document_status == UserStatus.approved.rawValue {
+                                VStack {
+                                    HStack {
+                                        Spacer()
+                                        Circle()
+                                            .fill(.clear)
+                                            .background(
+                                                Image("code_applied2")
+                                                    .resizable()
+                                                    .aspectRatio(contentMode: .fit)
+                                                    .frame(width: 18, height: 18)
+                                                    .padding(3 )
+                                            )
+                                            .frame(width: 18, height: 18)
+                                            .cornerRadius(9)
+                                            .padding(.trailing,-5)
+                                            .padding(.bottom,-20)
+                                    }
+                                }
+                            }
+                        }
                     VStack(spacing: 3, content: {
                         HStack {
                             Text("\(serviceSupplier.first_name ?? "") \(serviceSupplier.last_name ?? "")")

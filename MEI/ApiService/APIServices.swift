@@ -1210,7 +1210,7 @@ struct APIServices {
                     let createNationalitiesResponse = try JSONDecoder().decode(CreateNationalitiesResponse.self, from: data)
                     success(createNationalitiesResponse)
                 }
-            } catch {
+                                                                                                                                                                                                                                                                                                                                                                                                                } catch {
 //                failure(FailureMessage(error.localizedDescription))
                 failure(LocalizedText.something_went_wrong.localized())
             }

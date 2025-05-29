@@ -35,6 +35,12 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+    static let you_currently_have_an_active_personal_subscription_Please_cancel_it_before_proceeding = "You currently have an active personal subscription. Please cancel it before proceeding."
+    static let please_select_your_organization = "Please select your organization"
+
+    static let enter_your_organization_identification_number = "Enter your organization identification number"
+    static let organization_identification_number = "Organization Identification Number"
+    static let your_organization_is_managed_externally_and_cannot_be_modified_in_the_app = "Your organization is managed externally and cannot be modified in the app. To update it, please contact the support team."
     static let referral_code = "Referral code"
     static let enter_your_code = "Enter Your Code"
     static let use_code = "Use code"
@@ -54,8 +60,8 @@ struct LocalizedText {
     static let refer_friends = "Refer Friends"
     static let earn_external_rewards = "Earn external Rewards"
     static let how_it_works = "How it works"
-    static let tap_the_refer_now_button_on_this_page_to_send_your_personalized_referral_code_to_friends_via_your_favorite_apps = "Tap the \"Refer Now\" button on this page to send your personalized referral code to friends via your favorite apps."
-    static let once_they_sign_up_and_purchase_an_annual_subscription_for_the_first_time = "Once they Sign Up and Purchase an annual subscription for the first time."
+    static let tap_the_refer_now_button_on_this_page_to_send_your_personalized_referral_code_to_friends_via_your_favorite_apps = "Tap the Refer Now button on this page to send your personalized referral code to friends via your favorite apps."
+    static let once_they_sign_up_and_purchases_an_annual_subscription_for_the_first_time = "Once they Sign Up and Purchases an annual subscription for the first time."
     static let referral_bonus_will_be_credited_to_your_account = "Referral bonus will be credited to your account."
     static let refer_now = "Refer Now"
     static let view_refer_and_earn = "View  refer and earn"
@@ -604,6 +610,10 @@ struct LocalizedText {
 }
 
 struct LocalizedAlertText {
+    
+    // new
+    static let please_provide_the_organization_identification_document = "Please provide the organization Identification Document"
+    static let please_enter_your_organization_identification_number = "Please enter your organization identification number"
 //    self
     static let please_provide_the_organization_member_id_and_card_or_clean_the_organization_field = "Please provide the organization member id and card or clean the organization field"
     static let please_enter_the_complete_organization_details_or_remove_from_the_screen = "Please enter the complete organization details or remove from the screen"
@@ -613,7 +623,7 @@ struct LocalizedAlertText {
     static let please_upload_your_document = "Please upload your document" // not found
     static let please_enter_your_organization_doc_number = "Please enter your organization doc number"
     static let please_upload_your_organization_document = "Please upload your organization document"
-//    static let please_select_your_organization = "Please select your organization"
+//    static let please_select_your_organization = "Please select your organization" // 2nd same value
     static let add_something_about_you_and_your_experience = "Add something about you and your experience"
     static let please_enter_the_quantity = "Please enter the quantity"
     static let please_select_category = "Please Select Category"
@@ -1143,7 +1153,8 @@ enum UserStatus: String {
         switch self {
         case .approved:
 //            LocalizedText.documents_approved.localized()
-            LocalizedText.id_verified.localized()
+//            LocalizedText.id_verified.localized()
+            LocalizedText.approved.localized()
         case .incomplete:
 //            LocalizedText.incomplete_document_approval.localized()
             LocalizedText.id_not_verified_click_here.localized()

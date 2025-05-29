@@ -120,6 +120,7 @@ struct DashboardView: View {
                                             .foregroundColor(selectedTab == 0 ? MeiColor.black : MeiColor.midLightGray)
                                     }.onTapGesture {
                                          selectedTab = 0
+                                        appData.selectedTab = .home
                                     }
 //                                }
                                 
@@ -143,6 +144,7 @@ struct DashboardView: View {
                                             .foregroundColor(selectedTab == 1 ? MeiColor.black : MeiColor.midLightGray)
                                     }.onTapGesture {
                                         selectedTab = 1
+                                        appData.selectedTab = .receviedOrders
                                     }
 //                                }
                                
@@ -167,6 +169,7 @@ struct DashboardView: View {
                                     }
                                     .onTapGesture {
                                         selectedTab = 2
+                                        appData.selectedTab = .chats
                                     }
 //                                }
                               
@@ -191,6 +194,7 @@ struct DashboardView: View {
                                     }
                                     .onTapGesture {
                                         selectedTab = 3
+                                        appData.selectedTab = .placedOrders
                                     }
 //                                }
                                
@@ -215,6 +219,7 @@ struct DashboardView: View {
                                     }
                                     .onTapGesture {
                                         selectedTab = 4
+                                        appData.selectedTab = .account
                                     }
 //                                }
                                
@@ -290,7 +295,6 @@ struct DashboardView: View {
                         UITabBar.appearance().scrollEdgeAppearance = appearance
                         
                     }
-                  
                 }
                 .navigationBarHidden(true)
                 //        }

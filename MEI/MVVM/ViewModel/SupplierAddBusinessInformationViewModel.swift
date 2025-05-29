@@ -22,6 +22,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
     @Published var organization: String?
     @Published var organizationIndex: Int?
     @Published var organizationId: Int?
+   
     @Published var organizationDocNumber: String = ""
     // use for show selected organization document
     @Published var organizationDocument: String = "" //organization document
@@ -47,6 +48,13 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
 
     @Published var documentStatus: String = ""
     @Published var userPersonalizeInfo: PersonalizeInfo?
+    
+    @Published var hasDocument: Bool = true // used for enable/disable userintrection orgDoc fields
+    @Published var hasDirectAccess: Bool = false // used for enable/disable userintrection : org, orgDocNo and orgDoc fields
+    
+    @Published var userIntrectionOrg: Bool = true
+    @Published var userIntrectionOrgDoc: Bool = false
+    @Published var userIntrectionOrgDocNo: Bool = false
     
     func validate() -> Bool {
         var isValid: Bool = false
@@ -76,9 +84,15 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
 //            focusedField = .organizationDocumentField
 //            alertMessage = LocalizedAlertText.please_upload_your_organization_document.localized()
             
-        } else if (organizationDocument.isEmpty && organizationDocNumber.isEmpty && (organization ?? "").isEmpty) == false && (organizationDocument.isEmpty || organizationDocNumber.isEmpty || (organization ?? "").isEmpty) == true {
-            focusedField = .organizationDocumentField
-            alertMessage = LocalizedAlertText.please_provide_the_organization_member_id_and_card_or_clean_the_organization_field.localized()
+        } else if (organizationDocument.isEmpty && organizationDocNumber.isEmpty && ((organization ?? "").isEmpty == false && (organization ?? "").lowercased() == "none")) == false && ((organizationDocument.isEmpty && hasDocument == true) || organizationDocNumber.isEmpty || ((organization ?? "").isEmpty == false && (organization ?? "").lowercased() == "none")) {
+            if organizationDocNumber.isEmpty {
+                focusedField = .organizationDocNumberField
+                alertMessage = LocalizedAlertText.please_enter_your_organization_identification_number.localized()
+            } else {
+                focusedField = .organizationDocumentField
+//                alertMessage = LocalizedAlertText.please_provide_the_organization_member_id_and_card_or_clean_the_organization_field.localized()
+                alertMessage = LocalizedAlertText.please_provide_the_organization_identification_document.localized()
+            }
         } else {
             isValid = true
         }
@@ -217,6 +231,11 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                                 self?.updateOrganization(id: id)
                             }
                         }
+                        if previousSelectedID == nil && (self?.selectionOrganization.count ?? 0) > 0 { // case for organization_id null value
+                            self?.organization = self?.selectionOrganization[0].org_name;
+                            self?.organizationIndex = self?.selectionOrganization[0].id;
+                            self?.hasDocument = self?.selectionOrganization[0].has_document ?? false
+                        }
                         print("selectionOrganizationString: \(self?.selectionOrganizationString ?? [])")
                     }
                 }
@@ -353,6 +372,8 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                             }
                             self?.updateOrganizationDocument(endUrl: responseData.organizationDocumentImg)
                             self?.documentStatus = responseData.status
+                            self?.hasDocument = responseData.hasDocument
+                            self?.hasDirectAccess = responseData.hasDirectAccess
                         }
                     }
                     compilation(response?.statusCode == 200)

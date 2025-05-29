@@ -224,8 +224,24 @@ struct SupplierDetailsView: View {
                     .background(MeiColor.white)
                     .clipShape(Circle())
                     .overlay {
-                        Circle()
-                            .stroke(MeiColor.white, lineWidth: 3.0)
+                        ZStack(alignment: .bottomTrailing){
+                            Circle()
+                                .stroke(MeiColor.white, lineWidth: 3.0)
+                            if viewModel.supplierInfo.supplier_user_document_status == UserStatus.approved.rawValue {
+                                Circle()
+                                    .fill(.clear)
+                                    .background(
+                                        Image("code_applied2")
+                                            .frame(width: 24, height: 24)
+                                            .padding(3 )
+//                                            .background(.white)
+                                    )
+                                    .frame(width: 24, height: 24)
+                                    .cornerRadius(12)
+                                    .padding(.trailing,-6)
+                                    .padding(.bottom,15)
+                            }
+                        }
                     }
                     .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                     

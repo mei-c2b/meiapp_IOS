@@ -52,13 +52,13 @@ struct MEIApp: App {
                     }
                 case .dashboard:
                     NavigationStack{
-                        DashboardView()
+                        DashboardView(selectedTab: appData.selectedTab.rawValue)
                         
                     }
                     .id(appRootManager.refreshID) // forces full reload
                 case .showDashboard:
                     NavigationStack{
-                        DashboardView()
+                        DashboardView(selectedTab: appData.selectedTab.rawValue)
                     }
                     .id(appRootManager.refreshID) // forces full reload
 //                case .placedOrderDetails:

@@ -42,6 +42,7 @@ struct AccountView: View {
     
     @State private var isActivityViewPresented = false
     private let customWidth = ((UIScreen.main.bounds.width-40)*75)/100
+    @State private var hasDirectAccess : Bool = false
 
 
     //MARK: View
@@ -73,10 +74,10 @@ struct AccountView: View {
                     SupplierAddBusinessInformationView()
                 }
                 .navigationDestination(isPresented: $isActiveSupplierPortfolioView) {
-                    SupplierPortfolioView(isBusinessInfoFlow: false)
+                    SupplierPortfolioView(isBusinessInfoFlow: false, hasDirectAccess: $hasDirectAccess)
                 }
                 .navigationDestination(isPresented: $isActiveBusinessInfoSupplierPortfolioView) {
-                    SupplierPortfolioView(isBusinessInfoFlow: true)
+                    SupplierPortfolioView(isBusinessInfoFlow: true, hasDirectAccess: $hasDirectAccess)
                 } 
                 .navigationDestination(isPresented: $isActiveGuestSettingView) {
                     GuestSettingView()
@@ -106,10 +107,10 @@ struct AccountView: View {
             NavigationLink(destination: SupplierAddBusinessInformationView(), isActive: $isActiveSupplierAddBusinessInformationView){
                 EmptyView()
             }
-            NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: false), isActive: $isActiveSupplierPortfolioView) {
+            NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: false, hasDirectAccess: $hasDirectAccess), isActive: $isActiveSupplierPortfolioView) {
                 EmptyView()
             }
-            NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: true), isActive: $isActiveBusinessInfoSupplierPortfolioView) {
+            NavigationLink(destination: SupplierPortfolioView(isBusinessInfoFlow: true, hasDirectAccess: $hasDirectAccess), isActive: $isActiveBusinessInfoSupplierPortfolioView) {
                 EmptyView()
             }
             NavigationLink(destination: GuestSettingView(), isActive: $isActiveGuestSettingView) {
@@ -386,8 +387,26 @@ struct AccountView: View {
                     .background(MeiColor.white)
                     .clipShape(Circle())
                     .overlay {
-                        Circle()
-                            .stroke(MeiColor.white, lineWidth: 3.0)
+                        Circle().stroke(MeiColor.white, lineWidth: 3.0)
+                        if viewModel.userInfo?.user_document_status == UserStatus.approved.rawValue {
+                            VStack {
+                                Spacer()
+                                HStack {
+                                    Circle()
+                                        .fill(.clear)
+                                        .background(
+                                            Image("code_applied2")
+                                                .frame(width: 24, height: 24)
+                                                .padding(3 )
+                                        )
+                                        .frame(width: 24, height: 24)
+                                        .cornerRadius(12)
+                                        .padding(.leading,6)
+                                        .padding(.bottom,5)
+                                    Spacer()
+                                }
+                            }
+                        }
                     }
                     .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
                     if viewModel.userInfo?.supplier_user_status == UserStatus.approved.rawValue && viewModel.userInfo?.supplier_status == UserStatus.approved.rawValue && isCustomerAccount == false {

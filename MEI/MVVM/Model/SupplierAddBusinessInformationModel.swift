@@ -64,6 +64,7 @@ struct Country: Codable {
 struct Organization: Codable {
     let id: Int?
     let org_name: String?
+    let has_document: Bool
 }
 
 struct DocumentTypeNew: Codable {
@@ -85,6 +86,12 @@ struct PersonalizeInfo: Codable {
 //    let longitude: Double
     let status: String
     let nationalityID: Int?
+//    let document_verification_status: Bool
+//    let document_verification_reason: Bool
+    let hasDocument: Bool
+//    let responsible_person_name: String
+//    let responsible_person_email: String
+    let hasDirectAccess: Bool
     
     
 //    "country_id" = 3;
@@ -111,6 +118,12 @@ struct PersonalizeInfo: Codable {
 //        case longitude = "longitude"
         case status
         case nationalityID = "nationality_id"
+//        case documentVerificationStatus = "document_verification_status"
+//        case documentVerificationReason = "document_verification_reason"
+        case hasDocument = "has_document"
+//        case responsiblePersonName = "responsible_person_name"
+//        case responsiblePersonEmail = "responsible_person_email"
+        case hasDirectAccess = "has_direct_access"
     }
     
     init(from decoder: any Decoder) throws {
@@ -129,6 +142,12 @@ struct PersonalizeInfo: Codable {
         } else {
             self.nationalityID = nil
         }
+        if container.contains(.hasDocument) {
+            self.hasDocument = try container.decode(Bool.self, forKey: .hasDocument)
+        } else {
+            self.hasDocument = false
+        }
+        self.hasDirectAccess = try container.decode(Bool.self, forKey: .hasDirectAccess)
     }
 }
 

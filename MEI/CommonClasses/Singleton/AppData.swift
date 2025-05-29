@@ -7,6 +7,14 @@
 
 import SwiftUI
 
+enum SelectedTab: Int {
+    case home = 0
+    case receviedOrders = 1
+    case chats = 2
+    case placedOrders = 3
+    case account = 4
+}
+
 final class AppData: ObservableObject {
     
     static let shared = AppData()
@@ -18,5 +26,6 @@ final class AppData: ObservableObject {
     @Published var notificationType: String = ""
     @Published var currentScreen: ViewIdentifier = .None
     @Published var notificationOrderID: Int?
+    @Published var selectedTab: SelectedTab = .home
 //    @Published var taskOpenSharedProfileSupplierID: Int?
 }

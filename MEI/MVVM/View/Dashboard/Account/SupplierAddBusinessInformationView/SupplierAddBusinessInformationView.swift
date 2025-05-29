@@ -43,6 +43,9 @@ struct SupplierAddBusinessInformationView: View {
     @State private var isNext: Bool = false
     @StateObject private var keyboardObserver = KeyboardObserver()
     @State var isBuyServiceFlow: Bool = false
+    @State private var hasDirectAccess: Bool = false
+    
+  
     
     //MARK: View
     var body: some View {
@@ -68,14 +71,14 @@ struct SupplierAddBusinessInformationView: View {
                 if #available(iOS 16.0, *) {
                     mainview
                         .navigationDestination(isPresented: $isActiveSupplierPortfolioView) {
-                            SupplierPortfolioView()
+                            SupplierPortfolioView(hasDirectAccess: $hasDirectAccess)
                         }
                         .navigationDestination(isPresented: $isActiveSelectNationality) {
                             SelectNationality(selectionOption: $selectionNationalityString, selectedOption: $nationality, tag: $nationalityIndex)
                         }
                 } else {
                     if isPersonalInfoFlow == false {
-                        NavigationLink(destination: SupplierPortfolioView(), isActive: $isActiveSupplierPortfolioView) {
+                        NavigationLink(destination: SupplierPortfolioView(hasDirectAccess: $hasDirectAccess), isActive: $isActiveSupplierPortfolioView) {
                             EmptyView()
                         }
                     }
@@ -105,6 +108,17 @@ struct SupplierAddBusinessInformationView: View {
 //                                    if !statusOrganizations || !statusPersonalizeUser || !statusDocument || !statusNationalities {
                                     if !statusOrganizations || !statusPersonalizeUser || !statusNationalities {
 //                                        showingAlert = true
+                                    }
+                                }
+                                if viewModel.hasDirectAccess {
+                                    viewModel.userIntrectionOrgDocNo = false
+                                    viewModel.userIntrectionOrg = false
+                                    if let status = viewModel.userPersonalizeInfo?.hasDocument {
+                                        if (viewModel.userPersonalizeInfo?.organizationDocumentImg ?? "").isEmpty {
+                                            viewModel.userIntrectionOrgDoc = status
+                                        } else {
+                                            viewModel.userIntrectionOrgDoc = false
+                                        }
                                     }
                                 }
                             }
@@ -209,42 +223,9 @@ struct SupplierAddBusinessInformationView: View {
                         
                         
                         //organization
-                        VStack {
-                            HStack(spacing: 10.0) {
-                                TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
-//                                if viewModel.organization != nil {
-//                                    VStack(spacing: 0.0) {
-//                                        Spacer()
-//                                        Button {
-//                                            actionRemoveOrganizationButton()
-//                                        } label: {
-//                                            Image("icon_close2")
-//                                                .frame(width: 44, height: 44)
-//                                                .aspectRatio(contentMode: .fit)
-//                                        }
-//                                        .frame(width: 44,height: 44)
-//                                        .background(LinearGradient.buttonGradient)
-//                                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
-//                                    }
-//                                }
-                            }
-//                            if viewModel.organization != nil {
-                                HStack {
-                                    Spacer()
-                                    Button {
-                                        actionRemoveOrganizationButton()
-                                    } label: {
-                                        ZStack {
-                                            Image("delete")
-                                                .tint(.white)
-                                                .frame(width: 20, height: 20)
-                                                .aspectRatio(contentMode: .fit)
-                                        }
-                                        .frame(width: 22,height: 22)
-                                    }
-                                }
-//                            }
-                        }
+                        organizationTextField
+                            .allowsHitTesting(viewModel.userIntrectionOrg)
+                      
 //                        //organization
 //                        TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex, callbackSelectionOptionEmpty: {
 //                            viewModel.callOrganizationsApi(compilation: { status, model in
@@ -263,12 +244,35 @@ struct SupplierAddBusinessInformationView: View {
 //                        }
                         //organization Doc Number
                         organizationDocNumberTextField
+                            .allowsHitTesting(viewModel.userIntrectionOrgDocNo)
                         //organization document
                         organizationDocumentTextField
+                            .allowsHitTesting(viewModel.userIntrectionOrgDoc)
                     })
                     .padding(.top, 10)
                     .padding(.horizontal,20.0)
                     .navigationBarHidden(true)
+                    .onChange(of: viewModel.organization) { newValue in
+                        let value = (newValue ?? "").lowercased()
+                        if let index = viewModel.organizationIndex {
+                            viewModel.hasDocument = viewModel.selectionOrganization[index].has_document
+                        }
+                        if value.isEmpty || value == "none"  {
+                            viewModel.organizationDocNumber = ""
+                            actionRemoveOrganizationDocumentButton()
+                            viewModel.userIntrectionOrgDocNo = false
+                            viewModel.userIntrectionOrgDoc = false
+                        } else {
+                            if viewModel.userIntrectionOrg {
+                                viewModel.userIntrectionOrgDocNo = true
+                                viewModel.userIntrectionOrgDoc = true
+                            } else {
+//                                if let status = viewModel.userPersonalizeInfo?.hasDocument {
+//                                    viewModel.userIntrectionOrgDoc = status
+//                                }
+                            }
+                        }
+                    }
                 }
                 .onAppear{
                     self.scrollViewProxy = reader
@@ -349,6 +353,52 @@ struct SupplierAddBusinessInformationView: View {
         }
         .padding(0)
         .id(Field.nationalityField)
+    }
+    
+    private var organizationTextField: some View {   //Organization Textfield
+        VStack {
+            HStack(spacing: 10.0) {
+                TextFieldDropDownView(titleIcon: Image(.iconOrganization),frameTitleIcon: CGSize(width: 16, height: 16),title: LocalizedText.organization.localized().uppercased(),opacity: viewModel.userIntrectionOrg ? 1.0 : 0.5 ,selectionOption: $viewModel.selectionOrganizationString, selectedOption: $viewModel.organization, tag: $viewModel.organizationIndex)
+//                                if viewModel.organization != nil {
+//                                    VStack(spacing: 0.0) {
+//                                        Spacer()
+//                                        Button {
+//                                            actionRemoveOrganizationButton()
+//                                        } label: {
+//                                            Image("icon_close2")
+//                                                .frame(width: 44, height: 44)
+//                                                .aspectRatio(contentMode: .fit)
+//                                        }
+//                                        .frame(width: 44,height: 44)
+//                                        .background(LinearGradient.buttonGradient)
+//                                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
+//                                    }
+//                                }
+            }
+//            .opacity(viewModel.userIntrectionOrg ? 1.0 : 0.5)
+//                            if viewModel.organization != nil {
+//                HStack {
+//                    Spacer()
+//                    Button {
+//                        actionRemoveOrganizationButton()
+//                    } label: {
+//                        ZStack {
+//                            Image("delete")
+//                                .tint(.white)
+//                                .frame(width: 20, height: 20)
+//                                .aspectRatio(contentMode: .fit)
+//                        }
+//                        .frame(width: 22,height: 22)
+//                    }
+//                }
+            
+            if viewModel.userIntrectionOrg == false {
+                managedExternallyMessage
+            }
+            
+//                            }
+            
+        }
     }
     
     private var documentTextField: some View {   //Document Textfield
@@ -435,12 +485,12 @@ struct SupplierAddBusinessInformationView: View {
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 16.0, height: 16.0)
-                Text(LocalizedText.organization_doc_number.localized().uppercased())
+                Text(LocalizedText.organization_identification_number.localized().uppercased())
                     .font(MeiFontMontserrat.bold(size: 14.0))
                 Spacer()
             }
             HStack(spacing: 14.0) {
-                TextField(LocalizedText.enter_org__doc_number___.localized(), text: $viewModel.organizationDocNumber, onEditingChanged: { (editingChanged) in
+                TextField(LocalizedText.enter_your_organization_identification_number.localized(), text: $viewModel.organizationDocNumber, onEditingChanged: { (editingChanged) in
                     
                 })
                 .font(MeiFontMontserrat.medium(size: 13.0))
@@ -456,10 +506,12 @@ struct SupplierAddBusinessInformationView: View {
             )
             .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
             .onTapGesture { isOrganizationDocNumberFocused = true; scrollViewProxy?.scrollTo(Field.organizationDocNumberField) }
+            .opacity(viewModel.userIntrectionOrgDocNo ? 1.0 : 0.5)
         }
         .padding(0)
         .id(Field.organizationDocNumberField)
     }
+    
     private var organizationDocumentTextField: some View {   //OrganizationDocument Textfield
         VStack(spacing: 6.0) {
             HStack {
@@ -471,7 +523,7 @@ struct SupplierAddBusinessInformationView: View {
                     .font(MeiFontMontserrat.bold(size: 14.0))
                 Spacer()
             }
-            VStack{
+//            VStack{
                 HStack(spacing: 10.0) {
                     HStack(spacing: 14.0) {
                         if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
@@ -518,26 +570,44 @@ struct SupplierAddBusinessInformationView: View {
 //                        .clipShape(RoundedRectangle(cornerRadius: 7.0))
 //                    }
                 }
+                .opacity(viewModel.userIntrectionOrgDoc ? 1.0 : 0.5)
 //                if viewModel.selectedOrganizationDocument != nil || viewModel.selectedOrganizationDocumentURL != nil {
-                    HStack {
-                        Spacer()
-                        Button {
-                            actionRemoveOrganizationDocumentButton()
-                        } label: {
-                            ZStack {
-                                Image("delete")
-                                    .tint(.white)
-                                    .frame(width: 32, height: 32)
-                                    .aspectRatio(contentMode: .fit)
-                            }
-                            .frame(width: 22,height: 22)
-                        }
-                    }
+//                    HStack {
+//                        Spacer()
+//                        Button {
+//                            actionRemoveOrganizationDocumentButton()
+//                        } label: {
+//                            ZStack {
+//                                Image("delete")
+//                                    .tint(.white)
+//                                    .frame(width: 32, height: 32)
+//                                    .aspectRatio(contentMode: .fit)
+//                            }
+//                            .frame(width: 22,height: 22)
+//                        }
+//                    }
 //                }
-            }
+//            }
         }
         .padding(0)
         .id(Field.organizationDocumentField)
+    }
+    
+    var managedExternallyMessage: some View {
+        HStack {
+            Image(.iconInfo2)
+                .resizable()
+                .renderingMode(.template)
+                .foregroundColor(MeiColor.black)
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 11, height: 11)
+                .overlay(AbsolutePositionReader("deliveryInfo"))
+                .offset(x:5)
+            Text(LocalizedText.your_organization_is_managed_externally_and_cannot_be_modified_in_the_app.localized())
+                        .font(MeiFontMontserrat.medium(size: 8))
+                        .foregroundColor(MeiColor.gray)
+            Spacer()
+        }
     }
     
     var supplierDocumentStatus: some View {
@@ -593,6 +663,7 @@ struct SupplierAddBusinessInformationView: View {
                         NotificationCenter.default.post(name: Notification.Name.taskBackToBuyProcess, object: true)
                     } else if isNext {
                         if isSave == false && isNext == true {
+                            self.hasDirectAccess = self.viewModel.hasDirectAccess
                             self.isActiveSupplierPortfolioView = true
                         }
                     }

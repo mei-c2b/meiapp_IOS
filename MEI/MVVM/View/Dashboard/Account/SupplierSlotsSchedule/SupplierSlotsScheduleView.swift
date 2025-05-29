@@ -10,6 +10,7 @@ import SwiftUI
 struct SupplierSlotsScheduleView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appRootManager: AppRootManager
+    @EnvironmentObject var appData: AppData
     @StateObject var viewModel = SupplierSlotScheduleViewModel()
 //    @State private var showDatePicker1 = false
     @State var selectedDataIndex: Int?
@@ -22,6 +23,8 @@ struct SupplierSlotsScheduleView: View {
     
     @State private var updateSchedule: Bool = false
     @State var isBusinessInfoFlow: Bool = false
+    
+    @Binding var hasDirectAccess: Bool
     
     var body: some View {
         ZStack {
@@ -66,14 +69,14 @@ struct SupplierSlotsScheduleView: View {
             .alert(isPresented: $viewModel.showingAlert) {
                 Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.alertMessage ?? ""), dismissButton: .default(Text(LocalizedText.ok.localized().uppercased())) {
                     if updateSchedule {
+                        if hasDirectAccess {
+                            gotoDashboardView()
+                        } else {
                             isActivePaymentView = updateSchedule
+                        }
                     } else {
                         if isBusinessInfoFlow == true {
-                            if appRootManager.currentRoot == .dashboard {
-                                appRootManager.currentRoot = .showDashboard
-                            } else {
-                                appRootManager.currentRoot = .dashboard
-                            }
+                            gotoDashboardView()
                         }
                     }
                 })
@@ -83,6 +86,15 @@ struct SupplierSlotsScheduleView: View {
             if viewModel.isLoading {
                 SpinnerView()
             }
+        }
+    }
+    
+    private func gotoDashboardView() {
+        appData.selectedTab = .account
+        if appRootManager.currentRoot == .dashboard {
+            appRootManager.currentRoot = .showDashboard
+        } else {
+            appRootManager.currentRoot = .dashboard
         }
     }
     
@@ -404,9 +416,6 @@ struct SupplierSlotsScheduleView: View {
     
 }
 
-#Preview {
-    SupplierSlotsScheduleView()
-}
-
-
-
+//#Preview {
+//    SupplierSlotsScheduleView(hasDirectAccess: .constant(true))
+//}

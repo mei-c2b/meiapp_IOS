@@ -144,7 +144,7 @@ class SupplierDetailsViewModel: ObservableObject {
                         } else {
                             self?.errorMessage = self?.userDocumentApprovalStatus?.status_reason ?? ""
                             self?.showAlert = true
-                            compilation(false)
+                             compilation(false)
                         }
                     } else {
                         compilation(false)

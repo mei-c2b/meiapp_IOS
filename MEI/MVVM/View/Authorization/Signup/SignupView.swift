@@ -202,7 +202,7 @@ struct SignupView: View {
                                         Image("code_applied")
                                         Text(LocalizedText.referral_code_is_applied.localized())
                                             .font(MeiFontMontserrat.medium(size: 13.0))
-                                            .foregroundColor(MeiColor.green)
+                                            .foregroundColor(MeiColor.lightGreen)
                                         Spacer()
                                         Button {
                                             actionRemoveCodeButton()
