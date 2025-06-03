@@ -445,7 +445,7 @@ struct AccountView: View {
                 let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.user_status ?? ""))
                 if userStatus == .incomplete {
                     if viewModel.userInfo?.is_user_profile_complete == false {
-                        Text(LocalizedText.complete_your_profile)
+                        Text(LocalizedText.complete_your_profile.localized())
                             .font(MeiFontMontserrat.medium(size: 12.0))
                             .foregroundColor(userStatus!.color)
                             .padding(.horizontal, 20)
@@ -477,7 +477,7 @@ struct AccountView: View {
                 let userStatus: UserStatus? = UserStatus(rawValue: (viewModel.userInfo?.supplier_user_status ?? ""))
                 if userStatus == .incomplete {
                     if viewModel.userInfo?.is_user_profile_complete == false {
-                        Text(LocalizedText.complete_your_profile)
+                        Text(LocalizedText.complete_your_profile.localized())
                             .font(MeiFontMontserrat.medium(size: 12.0))
                             .foregroundColor(userStatus!.color)
                             .padding(.horizontal, 20)

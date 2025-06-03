@@ -488,6 +488,7 @@ struct SupplierAddBusinessInformationView: View {
                 Text(LocalizedText.organization_identification_number.localized().uppercased())
                     .font(MeiFontMontserrat.bold(size: 14.0))
                 Spacer()
+                
             }
             HStack(spacing: 14.0) {
                 TextField(LocalizedText.enter_your_organization_identification_number.localized(), text: $viewModel.organizationDocNumber, onEditingChanged: { (editingChanged) in

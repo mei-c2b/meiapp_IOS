@@ -765,7 +765,7 @@ enum Regex: String {
 enum Gender: String { //gender: 'Male', 'Female', 'Non identified'
     case male = "Male" // tag: 0
     case female = "Female" // tag: 1
-    case nonIdentified = "Non identified" // tag: 2
+    case nonIdentified = "Not Identified" // tag: 2
 }
 
 func getGenderByTag(_ tag: Int?) -> String {
