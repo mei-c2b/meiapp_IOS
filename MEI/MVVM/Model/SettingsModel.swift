@@ -41,6 +41,7 @@ struct UpdateSupplierStripeModel : Codable {
 //    var is_supplier: Int?
     var user_status: String?
     var user_status_reason: String?
+    var user_document_status: String?
 }
 
 struct VeriffVerification : Codable {

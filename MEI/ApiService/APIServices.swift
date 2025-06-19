@@ -1509,6 +1509,26 @@ struct APIServices {
             failure(FailureMessage(error))
         })
     }
+    
+    //referral-info
+    func callReferralInfo(success: @escaping (_ result: CreateReferralInfoResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["content-type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        
+        APIManager.shared.callGetAPI(serverURL: ServerURL.referralInfo, headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createReferralInfoResponse = try JSONDecoder().decode(CreateReferralInfoResponse.self, from: data)
+                    success(createReferralInfoResponse)
+                }
+            } catch {
+                failure(LocalizedText.something_went_wrong.localized())
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
 }
 
 extension APIServices {

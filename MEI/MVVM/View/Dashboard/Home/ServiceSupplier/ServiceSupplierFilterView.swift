@@ -64,6 +64,9 @@ struct ServiceSupplierFilterView: View {
                                 viewModel.organization = filter.3?.org_name
                             }
                         }
+                        if ((viewModel.organization?.isEmpty) == nil || viewModel.organization == "") {
+                            viewModel.organization = viewModel.selectionOrganization.first?.org_name
+                        }
                     }
                 }
                 viewModel.fetchRegions() { status in

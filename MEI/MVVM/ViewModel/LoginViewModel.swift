@@ -73,6 +73,7 @@ class LoginViewModel: ObservableObject {
                             Prefs.shared.isFCMToken = AppData.shared.fcmToken
                             Prefs.shared.isFCMToken = AppData.shared.fcmToken
                             Prefs.shared.isAddressCountry = data.address_country ?? ""
+                            Prefs.shared.isReferralCode = data.referral_code ?? ""
                             if let profileImage = data.profile_img { Prefs.shared.isProfileImage = profileImage }
                         }
                     }

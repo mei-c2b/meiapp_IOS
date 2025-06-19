@@ -264,6 +264,10 @@ struct SignupView: View {
             } else if isReferalCodePopUpView {
                 ReferalCodePopUpView(referalCode: $viewModel.referralCode) { code in
                     isReferalCodePopUpView = false
+                    if viewModel.referralCode.isEmpty {
+                        alertMessage = LocalizedText.pleaseEnterReferralCode.localized()
+                        self.showingAlert = true
+                    }
                 } actionCancel: {
                     isReferalCodePopUpView = false
                 }

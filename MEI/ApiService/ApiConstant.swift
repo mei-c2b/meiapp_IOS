@@ -12,7 +12,7 @@ import SwiftUI
 enum AppURL: String {
     case localSecond = "http://192.168.25.44:8000"
     case local = "http://192.168.25.47:8000/api/"
-    case live = "https://meiapp-api.visionsdemo.com/"
+    case visionsdemo = "https://meiapp-api.visionsdemo.com/"
     case development = "https://api-dev.meiapp.app/"
     case staging = "https://api-stg.meiapp.app/"
     case production = "https://api.meiapp.app/"
@@ -23,7 +23,7 @@ enum AppURL: String {
             "http://192.168.25.44:8000/api/"
         case .local:
             "http://192.168.25.47:8000/api/"
-        case .live:
+        case .visionsdemo:
             "https://meiapp-api.visionsdemo.com/api/"
         case .development:
             "https://api-dev.meiapp.app/api/"
@@ -40,7 +40,7 @@ enum AppURL: String {
             "http://192.168.25.44:8000/"
         case .local:
             "http://192.168.25.47:8000/"
-        case .live:
+        case .visionsdemo:
             "https://meiapp-api.visionsdemo.com/"
         case .development:
             "https://api-dev.meiapp.app/"
@@ -57,7 +57,7 @@ enum AppURL: String {
             "http://192.168.25.44:8000"
         case .local:
             "http://192.168.25.47:8000"
-        case .live:
+        case .visionsdemo:
             "https://meiapp-api.visionsdemo.com"
         case .development:
             "https://ws-dev.meiapp.app"
@@ -74,7 +74,7 @@ enum AppURL: String {
             ""
         case .local:
             ""
-        case .live:
+        case .visionsdemo:
             "" //12
         case .development:
             "#1Ax|uS47w+]"
@@ -90,7 +90,7 @@ enum AppURL: String {
             "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
         case .local:
             "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
-        case .live:
+        case .visionsdemo:
             "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
         case .development:
             "sk_test_51Q7D8dCuAY6dKcvAPmyhq4IewppsP5eAWUQSSzlvJE6dUCp03STCV5NRxv8YoJBdko77iima5lK0m5r8SN3ggzjg00NoRiCCo8"
@@ -107,7 +107,7 @@ enum AppURL: String {
             "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
         case .local:
             "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
-        case .live:
+        case .visionsdemo:
             "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
         case .development:
             "pk_test_51Q7D8dCuAY6dKcvAy3mIJ0MFQ13Osot6VXyMJGEwihFNFGPlCB7cgKpybp7GGyT0mKn5yoY8ffov8xYtZ24pl0xo006AFk5QI6"
@@ -121,7 +121,7 @@ enum AppURL: String {
 }
 
 struct ServerURL {
-    static private var serverBaseURL: AppURL = .development
+    static private var serverBaseURL: AppURL = .visionsdemo
     static let constantKey: AppURL = serverBaseURL
     static let imageUrl = serverBaseURL.image
     static let baseUrl = serverBaseURL.base
@@ -174,6 +174,7 @@ struct ServerURL {
     static let documentSession = baseUrl+"document-session"
     static let userUpdateApprovalStatus = baseUrl+"user/update-approval-status"
     static let checkUserTransactionID = baseUrl+"check-user-transaction?transaction_id="
+    static let referralInfo = baseUrl+"referral/referral-info"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -184,6 +185,7 @@ struct CreateSignupRequest: Codable {
     var device_type : String?
     var language_id : Int?
     var ip_address : String?
+    var referred_by : String?
 }
 
 struct CreateLoginRequest: Codable {
@@ -740,4 +742,11 @@ struct CreateSubscriptionTransactionIDResponse: Codable {
     var message : String?
     var status : Bool?
     var statusCode : Int?
+}
+
+struct CreateReferralInfoResponse: Codable {
+  var data: ReferralInfo?
+  var status: Bool
+  var statusCode: Int
+  var message: String
 }

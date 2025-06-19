@@ -686,7 +686,7 @@ public class APIManager {
         
         var domain: String {
             switch ServerURL.constantKey {
-            case .live:
+            case .visionsdemo:
                 return "meiapp-api.visionsdemo.com"
             case .local:
                 return "192.168.25.47:8000"
@@ -703,7 +703,7 @@ public class APIManager {
         
         var path: String {
             switch ServerURL.constantKey {
-            case .live:
+            case .visionsdemo:
                 return "/api/"
             case .local:
                 return "/api/"

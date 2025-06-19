@@ -205,20 +205,20 @@ class SettingsViewModel: ObservableObject {
     
     
     func getVerificationStatusText() -> (String, Color, UserVerificationStatus) {
-        if let stripeVerificationStatus = stripeInfo?.user_status {
-            if stripeVerificationStatus == "Incomplete" {
+        if let stripeVerificationStatus = stripeInfo?.user_document_status?.lowercased() {
+            if stripeVerificationStatus == "Incomplete".lowercased() {
                 return (LocalizedText.action_required.localized(), MeiColor.red, .incomplete)
-            } else if stripeVerificationStatus == "Rejected" {
+            } else if stripeVerificationStatus == "Rejected".lowercased() {
                 return (LocalizedText.rejected.localized(), MeiColor.red, .rejected)
-            }else if stripeVerificationStatus == "Approved" {
+            }else if stripeVerificationStatus == "Approved".lowercased() {
                 return (LocalizedText.approved.localized(), MeiColor.green, .approved)
-            }else if stripeVerificationStatus == "Pending" {
+            }else if stripeVerificationStatus == "Pending".lowercased() {
                 return (LocalizedText.pending.localized(), MeiColor.yellow, .pending)
             } else {
                 return (stripeVerificationStatus, MeiColor.yellow, .unknown)
             }
         } else {
-            return (LocalizedText.action_required.localized(), MeiColor.red,.action_required)
+            return (LocalizedText.get_verified.localized(), MeiColor.red,.action_required) //action_required
         }
     }
     

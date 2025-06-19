@@ -144,6 +144,25 @@ extension String {
             return ""//"Invalid date"
         }
     }
+    
+    var formattedReferralDate: String {
+        let dateString = self
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        
+        // Convert the string to a Date object
+        if let date = dateFormatter.date(from: dateString) {
+            // Set up a DateFormatter for the desired format
+            let outputFormatter = DateFormatter()
+            outputFormatter.dateFormat = "dd MMM yy"
+            
+            // Convert the Date object back to a formatted string
+            return outputFormatter.string(from: date)
+        } else {
+            
+            return ""//"Invalid date"
+        }
+    }
 }
 
 

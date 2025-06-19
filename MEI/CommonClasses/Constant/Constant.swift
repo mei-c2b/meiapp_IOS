@@ -35,6 +35,15 @@ struct WebViewCallbackKey {
 }
 
 struct LocalizedText {
+
+    static let subscriptionGranted = "Subscription Granted"
+    static let subscriptionRevoked = "Subscription Revoked"
+    static let pleaseEnterReferralCode = "Please enter referral code"
+   
+    
+    static let your_MEIAPPLI_subscription_has_ended_Renew_now_to_keep_enjoying_your_services = "Your MEIAPPLI subscription has ended. Renew now to keep enjoying your services."
+    static let subscription_Expired = "Subscription Expired"
+    static let get_verified = "Get verified"
     static let you_currently_have_an_active_personal_subscription_Please_cancel_it_before_proceeding = "You currently have an active personal subscription. Please cancel it before proceeding."
     static let please_select_your_organization = "Please select your organization"
 

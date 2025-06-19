@@ -232,9 +232,6 @@
         }
       }
     },
-    "1,1563" : {
-
-    },
     "A new version (%@) is available. Please update the app." : {
 
     },
@@ -8221,6 +8218,47 @@
     "get session url" : {
 
     },
+    "Get verified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werden Sie verifiziert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get verified"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sea verificado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soyez vérifié"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sia verificato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seja verificado"
+          }
+        }
+      }
+    },
     "Give your Rating" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10889,6 +10927,7 @@
       }
     },
     "No file selected" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -12969,6 +13008,7 @@
       }
     },
     "Pick a File" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13037,6 +13077,7 @@
       }
     },
     "Pick Image from Library" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13481,6 +13522,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Por favor, insira Informações Adicionais…"
+          }
+        }
+      }
+    },
+    "Please enter referral code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte geben Sie den Empfehlungscode ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter referral code"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por favor, introduzca el código de referido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veuillez saisir le code de parrainage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci il codice di riferimento."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favor inserir o código de indicação."
           }
         }
       }
@@ -17929,6 +18011,7 @@
       }
     },
     "Selected File: %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -19027,6 +19110,129 @@
         }
       }
     },
+    "Subscription Expired" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement abgelaufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscription Expired"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscripción caducada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement expiré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbonamento scaduto"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinatura expirada"
+          }
+        }
+      }
+    },
+    "Subscription Granted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement gewährt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscription Granted"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscripción concedida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement accordé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbonamento attivato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinatura concedida"
+          }
+        }
+      }
+    },
+    "Subscription Revoked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement widerrufe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscription Revoked"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suscripción revocada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnement révoqué"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbonamento revocato"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assinatura revogada"
+          }
+        }
+      }
+    },
     "Subscriptions may be managed by the user and auto-renewal may be turned off by going to the user's Account Settings after purchase." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19450,6 +19656,7 @@
       }
     },
     "Take Photo" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19488,37 +19695,37 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Tippe auf die Schaltfläche „Jetzt empfehlen“ auf dieser Seite, um deinen persönlichen Empfehlungscode über deine bevorzugten Apps an Freunde zu senden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the \\\"Refer Now\\\" button on this page to send your personalized referral code to friends via your favorite apps."
+            "value" : "Tap the \"Refer Now\" button on this page to send your personalized referral code to friends via your favorite apps."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Pulsa el botón “Recomendar ahora” en esta página para enviar tu código de referencia personalizado a tus amigos por tus aplicaciones favoritas."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Appuyez sur le bouton \"Parrainer maintenant\" sur cette page pour envoyer votre code de parrainage personnalisé à vos amis via vos applications préférées."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Tocca il pulsante \"Invita ora\" in questa pagina per inviare il tuo codice di invito personalizzato agli amici tramite le tue app preferite."
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Toque no botão “Indicar agora” nesta página para enviar seu código de indicação personalizado aos amigos pelos seus aplicativos favoritos."
           }
         }
@@ -20704,6 +20911,47 @@
         }
       }
     },
+    "Use the referral code %@ to enjoy exclusive rewards or discounts on your next purchase." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwenden Sie den Empfehlungscode, %@ um exklusive Belohnungen oder Rabatte bei Ihrem nächsten Einkauf zu erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the referral code  %@ to enjoy exclusive rewards or discounts on your next purchase."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilice el código de referido %@ para disfrutar de recompensas exclusivas o descuentos en su próxima compra"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez le code de parrainage %@ pour profiter de récompenses exclusives ou de réductions sur votre prochain achat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa il codice di riferimento %@ per ottenere ricompense esclusive o sconti sul tuo prossimo acquisto."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use o código de indicação %@ para aproveitar recompensas exclusivas ou descontos na sua próxima compra."
+          }
+        }
+      }
+    },
     "User and document do not match" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21794,6 +22042,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você está prestes a fazer um pagamento online"
+          }
+        }
+      }
+    },
+    "Your MEIAPPLI subscription has ended. Renew now to keep enjoying your services." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihr MEIAPPLI-Abonnement ist abgelaufen. Erneuern Sie es jetzt, um Ihre Dienste weiterhin zu nutzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your MEIAPPLI subscription has ended. Renew now to keep enjoying your services."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu suscripción a MEIAPPLI ha finalizado. Renuévala ahora para seguir disfrutando de tus servicios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre abonnement MEIAPPLI a pris fin. Renouvelez maintenant pour continuer à profiter de vos services."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo abbonamento a MEIAPPLI è terminato. Rinnovalo ora per continuare a usufruire dei tuoi servizi"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua assinatura MEIAPPLI chegou ao fim. Renove agora para continuar aproveitando os seus serviços."
           }
         }
       }

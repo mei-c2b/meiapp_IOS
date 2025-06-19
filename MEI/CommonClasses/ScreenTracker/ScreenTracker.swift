@@ -28,16 +28,3 @@ extension View {
         self.modifier(ScreenNameModifier(screenName: screenName))
     }
 }
-
-// use example
-//@main
-//struct MyApp: App {
-//    @StateObject private var screenTracker = ScreenTracker()
-//
-//    var body: some Scene {
-//        WindowGroup {
-//            ContentView()
-//                .environmentObject(screenTracker)
-//        }
-//    }
-//}

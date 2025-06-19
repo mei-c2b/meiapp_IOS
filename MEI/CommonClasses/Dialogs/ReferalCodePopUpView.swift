@@ -9,8 +9,10 @@ import SwiftUI
 
 struct ReferalCodePopUpView: View {
     @Binding var referalCode: String
+    @State private var code: String = ""
     var actionApply: ((String) -> (Void))
     var actionCancel: (() -> (Void))
+    @FocusState private var referalCodeIsFocused: Bool
     
     @State private var textAdditionalInformation: String = ""
     
@@ -29,6 +31,7 @@ struct ReferalCodePopUpView: View {
                                     .multilineTextAlignment(.center)
                                 Spacer()
                                 Button(action: {
+                                    self.referalCodeIsFocused = false
                                     self.actionCancel()
                                 }) {
                                     Image("icon_close2")
@@ -40,13 +43,13 @@ struct ReferalCodePopUpView: View {
                             
                             
                             HStack(spacing: 14.0) {
-                                TextField(LocalizedText.enter_your_code.localized(), text: $referalCode, onEditingChanged: { (editingChanged) in
+                                TextField(LocalizedText.enter_your_code.localized(), text: $code, onEditingChanged: { (editingChanged) in
                                     
                                 })
                                 .textContentType(.emailAddress)
                                 .font(MeiFontMontserrat.medium(size: 13.0))
                                 .keyboardType(.emailAddress)
-//                                .focused($focusedField, equals: .emailField)
+                                .focused($referalCodeIsFocused)
                             }
                             .padding(.horizontal, 14.0)
                             .frame(height: 48.0)
@@ -58,21 +61,9 @@ struct ReferalCodePopUpView: View {
                             .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
                             .padding(.bottom,20)
                             
-//                            VStack(spacing: 6) {
-//                                TextEditorFieldView(text: $textAdditionalInformation ,placeholder: LocalizedText.please_enter_additional_information___.localized())
-//                                    .id(Field.additionalInformationField)
-//                                    .frame(height:110)
-//                                HStack(spacing: 4){
-//                                    Image(.iconDeliveryInfo)
-//                                        .frame(width: 10,height: 10)
-//                                    Text(LocalizedText.not_mandatory.localized())
-//                                        .font(MeiFontMontserrat.medium(size: 10))
-//                                        .foregroundColor(MeiColor.black)
-//                                    Spacer()
-//                                }
-//                            }
                             Button(action: {
-//                                self.actionContinue(textAdditionalInformation)
+                                self.referalCodeIsFocused = false
+                                self.referalCode = code
                                 self.actionApply(referalCode)
                             }) {
                                     Text(LocalizedText.apply.localized().uppercased())
@@ -97,9 +88,6 @@ struct ReferalCodePopUpView: View {
             }
             .frame(width: geometryReader.size.width, height: geometryReader.size.height)
             .background(Color.black.opacity(0.5))
-            .onTapGesture {
-//                actionClose()
-            }
         }
     }
 }

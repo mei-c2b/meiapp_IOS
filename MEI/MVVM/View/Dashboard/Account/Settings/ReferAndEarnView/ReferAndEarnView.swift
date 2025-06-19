@@ -29,14 +29,14 @@ struct ReferAndEarnView: View {
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 20,height: 20)
                     }
-                   
+                    
                     Spacer()
-
+                    
                     Text(LocalizedText.refer_and_earn.localized())
                         .font(MeiFontMontserrat.bold(size: 16))
                         .foregroundColor(MeiColor.white)
                         .lineLimit(1)
-
+                    
                     Spacer()
                     
                     // Empty space to balance the back button
@@ -67,27 +67,27 @@ struct ReferAndEarnView: View {
                 }
             }
             .padding(.horizontal,20)
-          
+            
             .background((LinearGradient.buttonGradient))
             .cornerRadius(30, corners: [.bottomLeft, .bottomRight])
             
-
+            
             // "How it works" Section
             VStack(alignment: .leading, spacing: 0) {
                 Text(LocalizedText.how_it_works.localized())
-//                    .font(.headline)
+                //                    .font(.headline)
                     .font(MeiFontMontserrat.extraBold(size: 15))
                     .foregroundColor(.black)
-
+                
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .top) {
                         Circle()
                             .fill(Color.red)
                             .frame(width: 6, height: 6)
                             .padding(.top, 6)
-
+                        
                         Text(LocalizedText.tap_the_refer_now_button_on_this_page_to_send_your_personalized_referral_code_to_friends_via_your_favorite_apps.localized())
-//                            .font(.subheadline)
+                        //                            .font(.subheadline)
                             .font(MeiFontMontserrat.semiBold(size: 13))
                             .foregroundColor(.black)
                             .padding(.bottom, 22)
@@ -104,15 +104,15 @@ struct ReferAndEarnView: View {
                             Spacer()
                         }
                     }
-
+                    
                     HStack(alignment: .top) {
                         Circle()
                             .fill(Color.red)
                             .frame(width: 6, height: 6)
                             .padding(.top, 6)
-
+                        
                         Text(LocalizedText.once_they_sign_up_and_purchases_an_annual_subscription_for_the_first_time.localized())
-//                            .font(.subheadline)
+                        //                            .font(.subheadline)
                             .font(MeiFontMontserrat.semiBold(size: 13))
                             .foregroundColor(.black)
                             .padding(.bottom, 22)
@@ -129,15 +129,15 @@ struct ReferAndEarnView: View {
                             Spacer()
                         }
                     }
-
+                    
                     HStack(alignment: .top) {
                         Circle()
                             .fill(Color.red)
                             .frame(width: 6, height: 6)
                             .padding(.top, 6)
-
+                        
                         Text(LocalizedText.referral_bonus_will_be_credited_to_your_account.localized())
-//                            .font(.subheadline)
+                        //                            .font(.subheadline)
                             .font(MeiFontMontserrat.semiBold(size: 13))
                             .foregroundColor(.black)
                     }
@@ -166,7 +166,7 @@ struct ReferAndEarnView: View {
             
         }
         .sheet(isPresented: $isShowingReferNow) {
-            ActivityViewController(items: ["Check this out! https://yourapp.com/referral"])
+            ActivityViewController(items: ["\(String(format: "Use the referral code %@ to enjoy exclusive rewards or discounts on your next purchase.".localized(), arguments: [Prefs.shared.isReferralCode]))"])
         }
         .onAppear {
             self.enableLightStatusBar(viewName: .ReferAndEarnView)

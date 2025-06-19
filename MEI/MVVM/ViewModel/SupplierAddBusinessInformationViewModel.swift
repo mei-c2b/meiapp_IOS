@@ -230,6 +230,12 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                             if let id = previousSelectedID {
                                 self?.updateOrganization(id: id)
                             }
+                        } else {
+                            if self?.hasDirectAccess == true {
+                                if let id = previousSelectedID {
+                                    self?.updateOrganization(id: id)
+                                }
+                            }
                         }
                         if previousSelectedID == nil && (self?.selectionOrganization.count ?? 0) > 0 { // case for organization_id null value
                             self?.organization = self?.selectionOrganization[0].org_name;
@@ -374,6 +380,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                             self?.documentStatus = responseData.status
                             self?.hasDocument = responseData.hasDocument
                             self?.hasDirectAccess = responseData.hasDirectAccess
+                            print("access coming from api \(responseData.hasDirectAccess)")
                         }
                     }
                     compilation(response?.statusCode == 200)

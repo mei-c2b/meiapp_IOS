@@ -45,6 +45,8 @@ struct SupplierAddBusinessInformationView: View {
     @State var isBuyServiceFlow: Bool = false
     @State private var hasDirectAccess: Bool = false
     
+    @State var autocompleteAddress: HereLookup?
+    
   
     
     //MARK: View
@@ -103,6 +105,10 @@ struct SupplierAddBusinessInformationView: View {
                             //                        showingAlert = !statusDocument
                             viewModel.callPersonalizeUserInfoApi { statusPersonalizeUser in
                                 //                            showingAlert = !statusPersonalizeUser
+                                print("Before access update: \(hasDirectAccess)")
+                                self.hasDirectAccess = viewModel.hasDirectAccess
+                                print("After access update: \(hasDirectAccess)")
+                                print("viewModel.organizationId \(viewModel.organizationId)")
                                 viewModel.callOrganizationsApi(countryName: countryName, previousSelectedID: viewModel.organizationId) { statusOrganizations in
                                     //                                showingAlert = !statusOrganizations
 //                                    if !statusOrganizations || !statusPersonalizeUser || !statusDocument || !statusNationalities {

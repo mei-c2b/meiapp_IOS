@@ -61,13 +61,13 @@ struct SupplierAddInformationView: View {
                 if #available(iOS 16.0, *) {
                     mainView
                         .navigationDestination(isPresented: $isActiveSupplierAddBusinessInformationView) {
-                            SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? "", isBuyServiceFlow: isBuyServiceFlow)
+                            SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? "", isBuyServiceFlow: isBuyServiceFlow, autocompleteAddress: autocompleteAddress)
                         }
                         .navigationDestination(isPresented: $isActiveHereAddressAutoCompleteView) {
                             HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView)
                         }
                 } else {
-                    NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? "", isBuyServiceFlow: isBuyServiceFlow), isActive: $isActiveSupplierAddBusinessInformationView){
+                    NavigationLink(destination: SupplierAddBusinessInformationView(isPersonalInfoFlow: isPersonalInfoFlow, countryName: autocompleteAddress?.address.countryName ?? viewModel.userInfo?.address_country ?? "", isBuyServiceFlow: isBuyServiceFlow, autocompleteAddress: autocompleteAddress), isActive: $isActiveSupplierAddBusinessInformationView){
                         EmptyView()
                     }
                     NavigationLink(destination: HereAddressAutoCompleteView(hereAddressLookup: $autocompleteAddress, comingFrom: .SupplierAddInformationView), isActive: $isActiveHereAddressAutoCompleteView) {

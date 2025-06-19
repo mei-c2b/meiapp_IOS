@@ -125,7 +125,7 @@ class SignupViewModel: ObservableObject {
             let ip_address = getIFAddresses()
             print("ip_address: \(ip_address)")
             
-            let requestDict = signupParams(request: CreateSignupRequest(email: email, password: password, time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: "iOS", language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: "0.0.0.0"))
+            let requestDict = signupParams(request: CreateSignupRequest(email: email, password: password, time_zone: "\(TimeZone.current.identifier)", fcm_token: "", device_type: Constant.deviceType, language_id: Prefs.shared.isSelectedAppLanguage.id, ip_address: Constant.ipAddress, referred_by: referralCode))
             APIServices.shared.callCreateSignup(parameters: requestDict) { response in
                 DispatchQueue.main.async {
 //                    self.errorMessage = response?.message
@@ -160,6 +160,7 @@ class SignupViewModel: ObservableObject {
         param["device_type"] = request.device_type
         param["language_id"] = request.language_id
         param["ip_address"] = request.ip_address
+        param["referred_by"] = request.referred_by
         return param
     }
     

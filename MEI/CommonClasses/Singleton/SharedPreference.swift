@@ -48,6 +48,7 @@ class Prefs
 //    private let shareProfileSupplierID = "shareProfileSupplierID"
 //    private let openByURL = "openByURL"
     private let sendEmailNotification = "send_email_notification"
+    private let referralCode = "referral_code"
         
     var isUserID: Int {
         set {
@@ -460,6 +461,17 @@ class Prefs
         }
         get {
             return defaults.bool(forKey: sendEmailNotification)
+        }
+    }
+    
+    var isReferralCode: String {
+        set {
+            defaults.setValue(newValue, forKey: referralCode)
+            defaults.synchronize()
+        }
+        
+        get {
+            return defaults.string(forKey: referralCode) ?? ""
         }
     }
     
