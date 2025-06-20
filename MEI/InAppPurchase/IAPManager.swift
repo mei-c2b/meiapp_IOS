@@ -16,16 +16,29 @@ class IAPManager: NSObject, ObservableObject {
     // Assume you have a user ID to associate with the purchase
     private let userID = Prefs.shared.isUserID
     
+    @Published var getProductEnded : Bool = false
+    
     override init() {
         super.init()
         SKPaymentQueue.default().add(self) // Add transaction observer
-        fetchProducts()
-        refreshReceipt()
+//        fetchProducts()
+//        refreshReceipt()
     }
     
     deinit { // Remove observer
             SKPaymentQueue.default().remove(self)
     }
+    
+    // Fetch products from the App Store
+    func fetchProducts(_ productIdentifiers: Set<String>) {
+        self.getProductEnded = false
+//        let productIdentifiers = Set(["com.meiapp.c2b.monthly","annually_10_percent_discount"])
+        productRequest = SKProductsRequest(productIdentifiers: productIdentifiers)
+        productRequest?.start()
+        productRequest?.delegate = self
+        refreshReceipt()
+    }
+    
     
     func refreshReceipt() {
         let request = SKReceiptRefreshRequest()
@@ -33,13 +46,13 @@ class IAPManager: NSObject, ObservableObject {
         request.start()
     }
 
-    // Fetch products from the App Store
-    func fetchProducts() {
-        let productIdentifiers = Set(["com.meiapp.c2b.monthly", "com.meiapp.c2b.annual"])
-        productRequest = SKProductsRequest(productIdentifiers: productIdentifiers)
-        productRequest?.start()
-        productRequest?.delegate = self
-    }
+//    // Fetch products from the App Store
+//    func fetchProducts() {
+//        let productIdentifiers = Set(["com.meiapp.c2b.monthly","annually_10_percent_discount"])
+//        productRequest = SKProductsRequest(productIdentifiers: productIdentifiers)
+//        productRequest?.start()
+//        productRequest?.delegate = self
+//    }
 
     // Purchase a product
     func purchaseProduct(_ product: SKProduct) {
@@ -75,8 +88,10 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
 //            
 //            
 //            transaction.payment.productIdentifier.contains("monthly") ? "monthly" : "annually"
-//            
-            print("response is \(response.products)")
+            
+            self.getProductEnded = true
+//
+            print("product response is \(response.products)")
         }
     }
 

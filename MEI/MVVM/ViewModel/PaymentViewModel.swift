@@ -12,6 +12,8 @@ class PaymentViewModel: ObservableObject {
     private var actualSubscriptions: [MeiSubscription] = []
     @Published var subscriptions: [MeiSubscription] = []
     @Published var isDismiss: Bool = false
+    @Published var subscriptionOption: SubscriptionOption?
+    
     var paymentInfo = [
         LocalizedText.payment_will_be_charged_to_iTunes_account_at_confirmation_of_purchase.localized(),
         LocalizedText.subscription_automatically_renews_unless_auto_renew_is_turned_off_at_least_24_hours_before_the_end_of_the_current_period_.localized(),
@@ -450,6 +452,33 @@ class PaymentViewModel: ObservableObject {
             print(failureMsg)
         }
 
+    }
+    
+}
+
+extension PaymentViewModel {
+    
+    func getSubscriptionOption(compilation: @escaping (_ status: Bool) -> Void) {
+        APIServices.shared.subscriptionOption() { result in
+            DispatchQueue.main.async {
+                self.isLoading = false
+                self.subscriptionOption = result?.data
+                self.alertMessage = result?.message ?? ""
+                if self.subscriptionOption == nil {
+                    self.isShowAlert = true
+                }
+                compilation(true)
+            }
+            print(result as Any)
+        } failure: { failureMsg in
+            DispatchQueue.main.async {
+                self.alertMessage = failureMsg
+                self.isLoading = false
+                self.isShowAlert = true
+                compilation(false)
+            }
+            print(failureMsg)
+        }
     }
     
 }

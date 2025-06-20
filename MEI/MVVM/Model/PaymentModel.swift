@@ -92,3 +92,13 @@ struct TransactionIDResponse : Codable {
 }
 
 
+struct SubscriptionOption: Codable {
+    let annually: String
+    let monthly: String
+    
+    enum CodingKeys: String, CodingKey {
+      case annually = "annual_subscription_product_id"
+      case monthly = "monthly_subscription_product_id"
+    }
+    
+}

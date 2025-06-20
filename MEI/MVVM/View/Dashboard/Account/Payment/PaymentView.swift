@@ -23,6 +23,8 @@ struct PaymentView: View {
     @State private var failedWithError: Bool = false
     @State private var isCheckActiveSubscription: Bool = false
     
+    @State private var subscriptionIds: Set<String> = []
+    
 //    @State var subscriptions = [
 //        MeiSubscription(id: "com.meiapp.c2b.monthly", price: 59.90, name: LocalizedText.monthly_subscription.localized(), currency_code: "BRL", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true),
 //        MeiSubscription(id: "com.meiapp.c2b.annual", price: 499.90, name: LocalizedText.annual_subscription.localized(), currency_code: "BRL", currency_symbol: Constant.currencySymbol, creation_date: "23 july 2023", isActive: true)
@@ -83,6 +85,21 @@ struct PaymentView: View {
                 .background(Color.black.opacity(0.4))
             }
         }
+        .onAppear() {
+            viewModel.getSubscriptionOption { status in
+                if status {
+                    subscriptionIds.removeAll()
+                    if (viewModel.subscriptionOption?.monthly ?? "").isEmpty == false {
+                        subscriptionIds.insert(viewModel.subscriptionOption!.monthly)
+                    }
+                    if (viewModel.subscriptionOption?.annually ?? "").isEmpty == false {
+                        subscriptionIds.insert(viewModel.subscriptionOption!.annually)
+                    }
+                    print("options are: \(subscriptionIds)")
+                    iapManager.fetchProducts(subscriptionIds)
+                }
+            }
+        }
     }
     
     var paymentHeaderView: some View {
@@ -138,9 +155,9 @@ struct PaymentView: View {
     var subscriptionOption: some View {
         VStack(spacing: 20.0) {
             if iapManager.products.isEmpty {
-                Text("Loading products...")
+                Text(iapManager.getProductEnded ? "No Data Found" : "Loading products..." )
                     .onAppear {
-                        iapManager.fetchProducts()
+//                        iapManager.fetchProducts()
                         SKPaymentQueue.default().add(iapManager) // Add observer
                     }
             } else {

@@ -222,8 +222,8 @@
             filePath = "MEI/InAppPurchase/IAPManager.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "164"
-            endingLineNumber = "164"
+            startingLineNumber = "179"
+            endingLineNumber = "179"
             landmarkName = "paymentQueue(_:shouldAddStorePayment:for:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -238,8 +238,8 @@
             filePath = "MEI/MVVM/View/Dashboard/Account/Payment/PaymentView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "334"
-            endingLineNumber = "334"
+            startingLineNumber = "351"
+            endingLineNumber = "351"
             landmarkName = "restorePurchaseEndProcess(appStore:server:restorePurchaseTransaction:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -354,6 +354,36 @@
             endingLineNumber = "201"
             landmarkName = "init(from:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "6D0A150E-064E-4A9D-A825-63103E19BEDE - 1dfec87b8840f2a7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MEI.OrderItem.init(from: Swift.Decoder) throws -&gt; MEI.OrderItem"
+                  moduleName = "MEI.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/visionsios/Documents/David/MEI/MEI/MEI/MVVM/Model/OrdersModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "201"
+                  endingLineNumber = "201">
+               </Location>
+               <Location
+                  uuid = "6D0A150E-064E-4A9D-A825-63103E19BEDE - 1dfec87b8840f2a7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MEI.OrderItem.init(from: Swift.Decoder) throws -&gt; MEI.OrderItem"
+                  moduleName = "MEI.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/visionsios/Documents/David/MEI/MEI/MEI/MVVM/Model/OrdersModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "201"
+                  endingLineNumber = "201">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -805,102 +835,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "9E8F9585-286B-45C9-B45E-B47E30E847AC"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierSlotsSchedule/SupplierSlotsScheduleView.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "72"
-            endingLineNumber = "72"
-            landmarkName = "body"
-            landmarkType = "24">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "2BA458A7-2AAF-4D66-B047-3E043FBFA438"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierSlotsSchedule/SupplierSlotsScheduleView.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "74"
-            endingLineNumber = "74"
-            landmarkName = "body"
-            landmarkType = "24">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "AA824C8B-88DE-42A6-90C0-7BF587B3FAE9"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierSlotsSchedule/SupplierSlotsScheduleView.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "78"
-            endingLineNumber = "78"
-            landmarkName = "body"
-            landmarkType = "24">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "356F3DBA-FE00-4E4A-A8A6-E9C3DB0EE75B"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierSlotsSchedule/SupplierSlotsScheduleView.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "79"
-            endingLineNumber = "79"
-            landmarkName = "body"
-            landmarkType = "24">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "50936B26-D2F4-42DF-9CAA-0C649E028E73"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MEI/MVVM/ViewModel/SupplierAddBusinessInformationViewModel.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "215"
-            endingLineNumber = "215"
-            landmarkName = "callOrganizationsApi(countryName:previousSelectedID:compilation:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "BC8EDB14-7168-429C-9124-60250D11B12E"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierAddBusinessInformationView/SupplierAddBusinessInformationView.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "112"
-            endingLineNumber = "112"
-            landmarkName = "body"
-            landmarkType = "24">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "1F5D9B6E-9BA9-4AB8-800A-6C33175BC542"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -912,6 +846,36 @@
             endingLineNumber = "129"
             landmarkName = "callSignupApi(compilation:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "1F5D9B6E-9BA9-4AB8-800A-6C33175BC542 - 5cba4910cd671fc7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) suspend resume partial function for closure #1 () async -&gt; () in MEI.SignupViewModel.callSignupApi(compilation: (Swift.Bool, Swift.String) -&gt; ()) -&gt; ()"
+                  moduleName = "MEI.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/visionsios/Documents/David/MEI/MEI/MEI/MVVM/ViewModel/SignupViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "129"
+                  endingLineNumber = "129">
+               </Location>
+               <Location
+                  uuid = "1F5D9B6E-9BA9-4AB8-800A-6C33175BC542 - 9a4992d3f7ab02c6"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 (Swift.Optional&lt;MEI.CreateSignupResponse&gt;) -&gt; () in closure #1 () async -&gt; () in MEI.SignupViewModel.callSignupApi(compilation: (Swift.Bool, Swift.String) -&gt; ()) -&gt; ()"
+                  moduleName = "MEI.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/visionsios/Documents/David/MEI/MEI/MEI/MVVM/ViewModel/SignupViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "129"
+                  endingLineNumber = "129">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -940,8 +904,8 @@
             filePath = "MEI/ApiService/APIServices.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1523"
-            endingLineNumber = "1523"
+            startingLineNumber = "1542"
+            endingLineNumber = "1542"
             landmarkName = "callReferralInfo(success:failure:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -956,8 +920,8 @@
             filePath = "MEI/ApiService/APIServices.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1526"
-            endingLineNumber = "1526"
+            startingLineNumber = "1545"
+            endingLineNumber = "1545"
             landmarkName = "callReferralInfo(success:failure:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -972,8 +936,8 @@
             filePath = "MEI/ApiService/APIServices.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1529"
-            endingLineNumber = "1529"
+            startingLineNumber = "1548"
+            endingLineNumber = "1548"
             landmarkName = "callReferralInfo(success:failure:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -988,8 +952,8 @@
             filePath = "MEI/ApiService/APIServices.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1522"
-            endingLineNumber = "1522"
+            startingLineNumber = "1541"
+            endingLineNumber = "1541"
             landmarkName = "callReferralInfo(success:failure:)"
             landmarkType = "7">
          </BreakpointContent>

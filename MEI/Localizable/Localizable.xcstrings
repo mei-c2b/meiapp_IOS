@@ -10926,6 +10926,9 @@
         }
       }
     },
+    "No Data Found" : {
+
+    },
     "No file selected" : {
       "extractionState" : "stale",
       "localizations" : {

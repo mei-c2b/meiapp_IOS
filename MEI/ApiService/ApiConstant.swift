@@ -175,6 +175,7 @@ struct ServerURL {
     static let userUpdateApprovalStatus = baseUrl+"user/update-approval-status"
     static let checkUserTransactionID = baseUrl+"check-user-transaction?transaction_id="
     static let referralInfo = baseUrl+"referral/referral-info"
+    static let subscriptionOptions = baseUrl+"subscription-options"
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -746,6 +747,13 @@ struct CreateSubscriptionTransactionIDResponse: Codable {
 
 struct CreateReferralInfoResponse: Codable {
   var data: ReferralInfo?
+  var status: Bool
+  var statusCode: Int
+  var message: String
+}
+
+struct CreateSubscriptionOptionResponse: Codable {
+  var data: SubscriptionOption?
   var status: Bool
   var statusCode: Int
   var message: String

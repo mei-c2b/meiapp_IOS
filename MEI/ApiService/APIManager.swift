@@ -561,7 +561,7 @@ public class APIManager {
                         return
                     }
                     print("Succesfully uploaded")
-                    print("response is \(response)")
+                    print("response is multipart\(response)")
                     success(response)
                 })
           
@@ -653,7 +653,7 @@ public class APIManager {
                         return
                     }
                     print("Succesfully uploaded")
-                    print("response is \(response)")
+                    print("response is multipart\(response)")
                     success(response)
                 })
           

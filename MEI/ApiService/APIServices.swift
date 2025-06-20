@@ -1510,6 +1510,25 @@ struct APIServices {
         })
     }
     
+    //SupplierSubscription Api
+    func subscriptionOption(success: @escaping (_ result: CreateSubscriptionOptionResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        var headers = HTTPHeaders()
+        headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        APIManager.shared.callGetAPI(serverURL: ServerURL.subscriptionOptions, headers: headers, parameters: nil, success: { response in
+            do {
+                if let data = response.data {
+                    let createSubscriptionOptionResponse = try JSONDecoder().decode(CreateSubscriptionOptionResponse.self, from: data)
+                    success(createSubscriptionOptionResponse)
+                }
+            } catch {
+                failure(LocalizedText.something_went_wrong.localized())
+            }
+        }, failure: { error in
+            failure(FailureMessage(error))
+        })
+    }
+    
     //referral-info
     func callReferralInfo(success: @escaping (_ result: CreateReferralInfoResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
         var headers = HTTPHeaders()
