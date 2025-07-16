@@ -9,8 +9,8 @@ import Foundation
 import StoreKit
 
 class PaymentViewModel: ObservableObject {
-    private var actualSubscriptions: [MeiSubscription] = []
-    @Published var subscriptions: [MeiSubscription] = []
+//    private var actualSubscriptions: [MeiSubscription] = []
+//    @Published var subscriptions: [MeiSubscription] = []
     @Published var isDismiss: Bool = false
     @Published var subscriptionOption: SubscriptionOption?
     
@@ -469,6 +469,7 @@ extension PaymentViewModel {
                 }
                 compilation(true)
             }
+            print(" check Success ff \(result as Any)")
             print(result as Any)
         } failure: { failureMsg in
             DispatchQueue.main.async {
@@ -477,7 +478,7 @@ extension PaymentViewModel {
                 self.isShowAlert = true
                 compilation(false)
             }
-            print(failureMsg)
+            print(" check failure\(failureMsg)")
         }
     }
     

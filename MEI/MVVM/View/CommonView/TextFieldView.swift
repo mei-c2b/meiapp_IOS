@@ -329,7 +329,7 @@ struct TextEditorField: View {
                     .stroke(MeiColor.lightGray, lineWidth: 1) // Border color and width
                     .padding(.all, 1)
             )
-            .cornerRadius(8) // Match the overlay's corner radius for consistent appearance
+            .cornerRadius(8)
         }
         .padding(0)
     }

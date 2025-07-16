@@ -1515,7 +1515,7 @@ struct APIServices {
         var headers = HTTPHeaders()
         headers["Content-Type"] = "application/json"
         headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
-        APIManager.shared.callGetAPI(serverURL: ServerURL.subscriptionOptions, headers: headers, parameters: nil, success: { response in
+        APIManager.shared.callGetAPI(serverURL: ServerURL.subscriptionOptions+"?device_type=ios", headers: headers, parameters: nil, success: { response in
             do {
                 if let data = response.data {
                     let createSubscriptionOptionResponse = try JSONDecoder().decode(CreateSubscriptionOptionResponse.self, from: data)

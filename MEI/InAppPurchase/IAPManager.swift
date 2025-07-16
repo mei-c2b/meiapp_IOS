@@ -33,6 +33,7 @@ class IAPManager: NSObject, ObservableObject {
     func fetchProducts(_ productIdentifiers: Set<String>) {
         self.getProductEnded = false
 //        let productIdentifiers = Set(["com.meiapp.c2b.monthly","annually_10_percent_discount"])
+        print("product Identifier \(productIdentifiers)")
         productRequest = SKProductsRequest(productIdentifiers: productIdentifiers)
         productRequest?.start()
         productRequest?.delegate = self
@@ -90,7 +91,7 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
 //            transaction.payment.productIdentifier.contains("monthly") ? "monthly" : "annually"
             
             self.getProductEnded = true
-//
+//                                                                                                                              
             print("product response is \(response.products)")
         }
     }
