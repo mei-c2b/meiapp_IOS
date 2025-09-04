@@ -369,6 +369,7 @@ struct SupplierSlotsScheduleView: View {
     var supplierSlotScheduleNextBottomButton: some View {
         Button {
             if isBusinessInfoFlow {
+            
                 actionSaveButton()
             } else {
                 actionNextButton()

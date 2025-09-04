@@ -9,9 +9,9 @@ import Foundation
 
 // MARK: - ReferralInfo
 struct ReferralInfo: Codable {
-    let id, totalPointsEarned, pointsAwarded, pointsBalance: Int
-    let referralLogs: [ReferralLog]
-
+    let id, totalPointsEarned, pointsAwarded, pointsBalance: Int?
+    let referralLogs: [ReferralLog]?
+ //
     enum CodingKeys: String, CodingKey {
         case id
         case totalPointsEarned = "total_points_earned"
@@ -24,7 +24,7 @@ struct ReferralInfo: Codable {
 // MARK: - ReferralLog
 struct ReferralLog: Codable {
     let id: Int
-    let firstName, lastName, subscriptionType: String
+    let firstName, lastName, subscriptionType: String?
     let points: Int
     let profileImg: String?
     let createdAt: String

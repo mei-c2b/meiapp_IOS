@@ -116,6 +116,7 @@ struct SupplierAddBusinessInformationView: View {
 //                                        showingAlert = true
                                     }
                                 }
+                                print("After access update: \(hasDirectAccess)")
                                 if viewModel.hasDirectAccess {
                                     viewModel.userIntrectionOrgDocNo = false
                                     viewModel.userIntrectionOrg = false
@@ -669,8 +670,15 @@ struct SupplierAddBusinessInformationView: View {
 //                        }
                         NotificationCenter.default.post(name: Notification.Name.taskBackToBuyProcess, object: true)
                     } else if isNext {
+                        
                         if isSave == false && isNext == true {
                             self.hasDirectAccess = self.viewModel.hasDirectAccess
+                            
+//                            if (viewModel.organizationDocNumber ?? "").isEmpty && (viewModel.organization ?? "").isEmpty {
+//                                self.hasDirectAccess = false
+//                            } else {
+//                                self.hasDirectAccess = true
+//                            }
                             self.isActiveSupplierPortfolioView = true
                         }
                     }
@@ -702,7 +710,7 @@ struct SupplierAddBusinessInformationView: View {
                 }
                 showingAlert = status
 //                if status {
-//                    self.isActiveSupplierPortfolioView = true
+//                    self.isActiveSupplierPortfolioView = trueoga
 //                }
             }
         } else {

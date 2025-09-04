@@ -166,7 +166,7 @@ struct SelectAppLanguage: View {
                 Button {
                     isComingFrom == .SettingsView ? actionUpdateLanguage() : actionSelectLanguage()
                 } label: {
-                    Text(isComingFrom == .SettingsView ? LocalizedText.update.localized() : isComingFrom == .GuestSettingView ? LocalizedText.update.localized().uppercased() : LocalizedText.select.localized().uppercased())
+                    Text(isComingFrom == .SettingsView ? LocalizedText.update.localized().uppercased() : isComingFrom == .GuestSettingView ? LocalizedText.update.localized().uppercased() : LocalizedText.select.localized().uppercased())
                         .font(MeiFontMontserrat.extraBold(size: 16.0))
                         .foregroundColor(MeiColor.white)
                         .frame(maxWidth: .infinity)

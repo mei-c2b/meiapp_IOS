@@ -73,7 +73,7 @@ struct LocalizedText {
     static let once_they_sign_up_and_purchases_an_annual_subscription_for_the_first_time = "Once they Sign Up and Purchases an annual subscription for the first time."
     static let referral_bonus_will_be_credited_to_your_account = "Referral bonus will be credited to your account."
     static let refer_now = "Refer Now"
-    static let view_refer_and_earn = "View  refer and earn"
+    static let view_refer_and_earn = "View refer and earn"
     static let reward_and_earnings = "Reward & earnings"
     static let view_rewards_and_earning = "View rewards and earning"
     
@@ -335,6 +335,7 @@ struct LocalizedText {
     static let annual_subscription = "Annual Subscription"
     static let please_select_subscription_type = "Please select subscription type"
     static let no_data_found = "No data found"
+    static let loading_product = "Loading products..."
     static let You_don_t_have_any_messages_yet_ = "You don't have any messages yet."
     static let accept = "Accept"
     static let decline = "Decline"

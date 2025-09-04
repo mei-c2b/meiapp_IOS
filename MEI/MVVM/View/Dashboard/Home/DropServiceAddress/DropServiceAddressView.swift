@@ -190,7 +190,7 @@ struct DropServiceAddressView: View {
                     Spacer()
                 }
                 .frame(width: 24, height: 22)
-                Text(LocalizedText.apartmentzone_Number.uppercased())
+                Text(LocalizedText.apartmentzone_Number.localized())
                     .font(MeiFontMontserrat.bold(size: 15.0))
                 Spacer()
             }

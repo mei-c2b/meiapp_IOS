@@ -13,8 +13,8 @@ class RewardAndEarningsViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var errorMessage: String?
     @Published var referralInfo: ReferralInfo?
+    @Published var showingAlert: Bool = false
     
-  
     func getReferalInfo(compilation: @escaping (_ status: Bool,_ message: String) -> Void) {
         isLoading = true
         Task {
@@ -28,9 +28,10 @@ class RewardAndEarningsViewModel: ObservableObject {
             } failure: { error in
                 DispatchQueue.main.async {
                     self.isLoading = false
-                    self.errorMessage = error
+                    self.errorMessage = LocalizedText.something_went_wrong.localized()
+                    self.showingAlert = true
                 }
-                compilation(false, error)
+                compilation(false, LocalizedText.something_went_wrong.localized())
             }
         }
     }

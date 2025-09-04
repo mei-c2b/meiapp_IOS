@@ -64,6 +64,7 @@ class PaymentViewModel: ObservableObject {
 //        let transactionDate: String = transaction.transactionDate != nil ? transaction.transactionDate!.description : ""
         let productIdentifier: String = transaction.payment.productIdentifier.contains("monthly") ? "monthly" : "annually"
         let transactionIdentifier: String = transaction.original != nil ? transaction.original!.transactionIdentifier ?? "" : ""
+        print("transaction.payment.productIdentifier \(transaction.payment.productIdentifier)")
         Task {
             
             let request = CreateSupplierSubscriptionRequest(

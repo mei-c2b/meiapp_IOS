@@ -1524,7 +1524,7 @@ struct APIServices {
             } catch {
                 failure(LocalizedText.something_went_wrong.localized())
             }
-        }, failure: { error in
+        }, failure: { error in 
             failure(FailureMessage(error))
         })
     }
@@ -1545,7 +1545,7 @@ struct APIServices {
                 failure(LocalizedText.something_went_wrong.localized())
             }
         }, failure: { error in
-            failure(FailureMessage(error))
+            failure(FailureMessage(LocalizedText.something_went_wrong.localized()))
         })
     }
 }

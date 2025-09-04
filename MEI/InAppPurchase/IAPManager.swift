@@ -81,7 +81,12 @@ extension IAPManager: SKProductsRequestDelegate, SKPaymentTransactionObserver, S
     // Handle product fetching response
     func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse) {
         DispatchQueue.main.async {
+            //  David
+//            self.products = response.products.sorted(by: { $0.productIdentifier == "com.meiapp.c2b.monthly" && $1.productIdentifier != "com.meiapp.c2b.monthly" })
+            
+            // MOHIT
             self.products = response.products.sorted(by: { $0.productIdentifier == "com.meiapp.c2b.monthly" && $1.productIdentifier != "com.meiapp.c2b.monthly" })
+            
 //            self.products = response.products
 //            
 //            let product = response.products.map({ $0.productIdentifier.contains("monthly") }).

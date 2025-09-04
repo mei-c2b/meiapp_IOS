@@ -323,7 +323,9 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
                     self.alertMessage = response?.message
                     self.errorMessage = response?.message
                     if response?.statusCode == 200 {
+                        print("RESPONSE response \(response)")
 //                        self.selectionDocumentType = response?.data ?? []
+                        self.hasDirectAccess = response?.data?.hasDirectAccess ?? self.hasDirectAccess
                     }
                     compilation(response?.statusCode == 200)
                 }
@@ -356,6 +358,7 @@ class SupplierAddBusinessInformationViewModel: ObservableObject {
         self.isLoading = true
         Task {
             APIServices.shared.callPersonalizeUserInfoApi { response in
+                
                 DispatchQueue.main.async { [weak self] in
                     self?.isLoading = false
                     self?.errorMessage = response?.message

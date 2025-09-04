@@ -33,7 +33,7 @@ struct RewardAndEarningsView: View {
                         
                         Spacer()
                         
-                        Text(LocalizedText.refer_friends.localized())
+                        Text(LocalizedText.reward_and_earnings.localized())
                             .font(MeiFontMontserrat.bold(size: 16))
                             .foregroundColor(MeiColor.white)
                             .lineLimit(1)
@@ -76,7 +76,7 @@ struct RewardAndEarningsView: View {
                 .cornerRadius(30, corners: [.bottomLeft, .bottomRight])
                 
                 
-                if viewModel.referralInfo != nil || viewModel.referralInfo?.referralLogs.count == 0 {
+                if viewModel.referralInfo != nil && (viewModel.referralInfo?.referralLogs?.count ?? 0) > 0 {
                     ScrollView {
                         mainView
                     }
@@ -89,6 +89,9 @@ struct RewardAndEarningsView: View {
             }
             .navigationBarHidden(true)
             .edgesIgnoringSafeArea(.top)
+            .alert(isPresented: $viewModel.showingAlert) {
+                Alert(title: Text(LocalizedText.alert.localized().capitalized), message: Text(viewModel.errorMessage ?? ""))
+            }
             if viewModel.isLoading {
                 SpinnerView()
             }
@@ -111,10 +114,10 @@ struct RewardAndEarningsView: View {
                 .font(MeiFontMontserrat.bold(size: 15.0))
                 .padding(.top, 10)
             
-            if viewModel.referralInfo != nil || viewModel.referralInfo?.referralLogs.count == 0 {
-                ForEach(Array(viewModel.referralInfo!.referralLogs.enumerated()), id: \.offset) { index, referral in
-                    ReferralCardView(referral: referral)
-                }
+            if viewModel.referralInfo != nil && (viewModel.referralInfo?.referralLogs?.count ?? 0) > 0 {
+                    ForEach(Array(viewModel.referralInfo!.referralLogs!.enumerated()), id: \.offset) { index, referral in
+                        ReferralCardView(referral: referral)
+                    }
             } else {
                 VStack(alignment: .center){
                     Spacer()
@@ -189,10 +192,10 @@ struct ReferralCardView: View {
                 .clipShape(Circle())
 
             VStack(alignment: .leading, spacing: 6) {
-                Text(referral.firstName + referral.lastName)
+                Text((referral.firstName ?? "") + " " + (referral.lastName ?? ""))
                     .font(MeiFontMontserrat.semiBold(size: 15.0))
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Text("\(referral.subscriptionType) \(LocalizedText.subscription.localized())")
+                Text("\(referral.subscriptionType ?? "")")
                     .font(MeiFontMontserrat.semiBold(size: 13.0))
                     .foregroundColor(.black)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -210,7 +213,7 @@ struct ReferralCardView: View {
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                                 .frame(width: 11.0, height: 11.0)
-                            Text(referral.createdAt.formattedReferralDate)
+                            Text(referral.createdAt.formattedReferralDate.capitalized)
                                 .font(MeiFontMontserrat.medium(size: 11.0))
                                 .foregroundColor(.gray)
                         }

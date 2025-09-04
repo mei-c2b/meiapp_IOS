@@ -85,6 +85,18 @@ struct PaymentView: View {
                     if (viewModel.subscriptionOption?.annually ?? "").isEmpty == false {
                         subscriptionIds.insert(viewModel.subscriptionOption!.annually)
                     }
+                    
+                    
+                    // THIS PRODUCT ID FROM PRIVAT GROUP
+//                    subscriptionIds.insert("annually_10_percent_discount_p")
+//                    subscriptionIds.insert("annually_5_percent_discount_p")
+                    
+                    // THIS PRODUCT ID FOR NEW CREATE
+//                    subscriptionIds.insert("annually_10_percent_off")
+//                    subscriptionIds.insert("annually_5_percent_off")
+                    
+                    
+//                    ["annually_10_percent_discount", "annually_5_percent_discount"]
                     print("STATUS CHICK IN PAYMENT \(subscriptionIds)")
                     print("options are: \(subscriptionIds)")
                     iapManager.fetchProducts(subscriptionIds)
@@ -146,7 +158,7 @@ struct PaymentView: View {
     var subscriptionOption: some View {
         VStack(spacing: 20.0) {
             if iapManager.products.isEmpty {
-                Text(iapManager.getProductEnded ? "No Data Found" : "Loading products..." )
+                Text(iapManager.getProductEnded ? LocalizedText.no_data_found.localized() : LocalizedText.loading_product.localized() )
                     .onAppear {
                         SKPaymentQueue.default().add(iapManager) // Add observer
                     }

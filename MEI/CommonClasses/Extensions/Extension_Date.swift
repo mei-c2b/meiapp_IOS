@@ -32,6 +32,8 @@ extension String {
             // Set up a DateFormatter for the desired format
             let outputFormatter = DateFormatter()
             outputFormatter.dateFormat = "dd MMM yy | HH:mm"
+            let appLangCode = Prefs.shared.isSelectedAppLanguage.code
+            outputFormatter.locale = Locale(identifier: appLangCode)
             
             // Convert the Date object back to a formatted string
             return outputFormatter.string(from: date)
@@ -51,6 +53,8 @@ extension String {
             // Set up a DateFormatter for the desired format
             let outputFormatter = DateFormatter()
             outputFormatter.dateFormat = "dd MMM yy | HH:mm"
+            let appLangCode = Prefs.shared.isSelectedAppLanguage.code
+            outputFormatter.locale = Locale(identifier: appLangCode)
             
             // Convert the Date object back to a formatted string
             return outputFormatter.string(from: date)
@@ -70,6 +74,8 @@ extension String {
             // Set up a DateFormatter for the desired format
             let outputFormatter = DateFormatter()
             outputFormatter.dateFormat = "dd MMM yy | HH:mm"
+            let appLangCode = Prefs.shared.isSelectedAppLanguage.code
+            outputFormatter.locale = Locale(identifier: appLangCode)
             
             // Convert the Date object back to a formatted string
             return outputFormatter.string(from: date)
@@ -79,6 +85,7 @@ extension String {
         }
     }
     
+    // NOT USED
     var formattedServiceTime: String {
 //        let serviceTimeFormate: String = "HH:mm"
         let arrTimeComponets = self.split(separator: ":")
@@ -117,7 +124,8 @@ extension String {
             // Set up a DateFormatter for the desired format
             let outputFormatter = DateFormatter()
             outputFormatter.dateFormat = "dd MMM yy | HH:mm"
-            
+            let appLangCode = Prefs.shared.isSelectedAppLanguage.code
+            outputFormatter.locale = Locale(identifier: appLangCode)
             // Convert the Date object back to a formatted string
             return outputFormatter.string(from: date)
         } else {
@@ -136,6 +144,28 @@ extension String {
             // Set up a DateFormatter for the desired format
             let outputFormatter = DateFormatter()
             outputFormatter.dateFormat = "dd/MMM/yy"
+            let appLangCode = Prefs.shared.isSelectedAppLanguage.code
+            outputFormatter.locale = Locale(identifier: appLangCode)
+            
+            // Convert the Date object back to a formatted string
+            return outputFormatter.string(from: date)
+        } else {
+            
+            return ""//"Invalid date"
+        }
+    }
+    
+    // NOT USED
+    var formattedReferralDateOld: String {
+        let dateString = self
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        
+        // Convert the string to a Date object
+        if let date = dateFormatter.date(from: dateString) {
+            // Set up a DateFormatter for the desired format
+            let outputFormatter = DateFormatter()
+            outputFormatter.dateFormat = "dd MMM yy | HH:mm"
             
             // Convert the Date object back to a formatted string
             return outputFormatter.string(from: date)
@@ -149,20 +179,20 @@ extension String {
         let dateString = self
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
-        
-        // Convert the string to a Date object
         if let date = dateFormatter.date(from: dateString) {
-            // Set up a DateFormatter for the desired format
             let outputFormatter = DateFormatter()
-            outputFormatter.dateFormat = "dd MMM yy"
+            outputFormatter.dateFormat = "dd MMM yy | HH:mm"
+            let appLangCode = Prefs.shared.isSelectedAppLanguage.code
+            outputFormatter.locale = Locale(identifier: appLangCode)
+           
             
-            // Convert the Date object back to a formatted string
             return outputFormatter.string(from: date)
         } else {
-            
-            return ""//"Invalid date"
+            return ""
         }
     }
+
+    
 }
 
 
