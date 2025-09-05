@@ -121,7 +121,7 @@ enum AppURL: String {
 } 
 
 struct ServerURL {
-    static private var serverBaseURL: AppURL = .development
+    static private var serverBaseURL: AppURL = .production
     static let constantKey: AppURL = serverBaseURL
     static let imageUrl = serverBaseURL.image
     static let baseUrl = serverBaseURL.base
