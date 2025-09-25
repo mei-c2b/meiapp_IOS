@@ -64,7 +64,7 @@ enum AppURL: String {
         case .staging:
             "https://ws-stg.meiapp.app" //wss:
         case .production:
-            "https://ws.meiapp.app" //wss: 
+            "https://ws.meiapp.app" //wss:
         }
     }
     
@@ -118,10 +118,10 @@ enum AppURL: String {
         }
     }
     
-} 
+}
 
 struct ServerURL {
-    static private var serverBaseURL: AppURL = .development
+    static private var serverBaseURL: AppURL = .visionsdemo
     static let constantKey: AppURL = serverBaseURL
     static let imageUrl = serverBaseURL.image
     static let baseUrl = serverBaseURL.base
@@ -176,6 +176,9 @@ struct ServerURL {
     static let checkUserTransactionID = baseUrl+"check-user-transaction?transaction_id="
     static let referralInfo = baseUrl+"referral/referral-info"
     static let subscriptionOptions = baseUrl+"subscription-options"
+    static let verifyDocument = baseUrl+"user/verify-document"
+    
+    
 }
 //MARK: Request
 struct CreateSignupRequest: Codable {
@@ -758,3 +761,24 @@ struct CreateSubscriptionOptionResponse: Codable {
   var statusCode: Int
   var message: String
 }
+
+// MARK: - VerifyDocumentRequest
+struct VerifyDocumentRequest: Codable {
+    let data: VerifyStatus
+    let message: String
+    let status: Bool
+    let statusCode: Int
+}
+
+// MARK: - DataClass
+struct VerifyStatus: Codable {
+    let verificationStatus: String
+
+    enum CodingKeys: String, CodingKey {
+        case verificationStatus = "verification_status"
+    }
+}
+
+
+
+

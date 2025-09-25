@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0C3F90DD2E8550A500C97403 /* IDVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3F90D82E8550A500C97403 /* IDVerification.swift */; };
+		0C3F90DE2E8550A500C97403 /* VerifyStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3F90DB2E8550A500C97403 /* VerifyStatusView.swift */; };
+		0C3F90DF2E8550A500C97403 /* StepForVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3F90DA2E8550A500C97403 /* StepForVerification.swift */; };
+		0C3F90E02E8550A500C97403 /* IDVerificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3F90D92E8550A500C97403 /* IDVerificationViewModel.swift */; };
 		263F39E949400D0439E5F8B4 /* Pods_MEITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35EB6B2D5585C97BE5A688D6 /* Pods_MEITests.framework */; };
 		2A01C8F62CA130E500CD0DCF /* LanguageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A01C8F52CA130E500CD0DCF /* LanguageModel.swift */; };
 		2A03C27B2D75E20A0015343C /* paymentsheetPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A03C27A2D75E20A0015343C /* paymentsheetPresenter.swift */; };
@@ -281,6 +285,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0C3F90D82E8550A500C97403 /* IDVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDVerification.swift; sourceTree = "<group>"; };
+		0C3F90D92E8550A500C97403 /* IDVerificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDVerificationViewModel.swift; sourceTree = "<group>"; };
+		0C3F90DA2E8550A500C97403 /* StepForVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepForVerification.swift; sourceTree = "<group>"; };
+		0C3F90DB2E8550A500C97403 /* VerifyStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerifyStatusView.swift; sourceTree = "<group>"; };
 		2A01C8F52CA130E500CD0DCF /* LanguageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageModel.swift; sourceTree = "<group>"; };
 		2A03C27A2D75E20A0015343C /* paymentsheetPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = paymentsheetPresenter.swift; sourceTree = "<group>"; };
 		2A05FF722CBFA8EF003CC775 /* OrdersModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersModel.swift; sourceTree = "<group>"; };
@@ -584,6 +592,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0C3F90DC2E8550A500C97403 /* IDVerification */ = {
+			isa = PBXGroup;
+			children = (
+				0C3F90D82E8550A500C97403 /* IDVerification.swift */,
+				0C3F90D92E8550A500C97403 /* IDVerificationViewModel.swift */,
+				0C3F90DA2E8550A500C97403 /* StepForVerification.swift */,
+				0C3F90DB2E8550A500C97403 /* VerifyStatusView.swift */,
+			);
+			path = IDVerification;
+			sourceTree = "<group>";
+		};
 		2A03C2792D75E1CF0015343C /* Stripe */ = {
 			isa = PBXGroup;
 			children = (
@@ -1423,6 +1442,7 @@
 				2AFD19CF2C5229900056DE09 /* EditAccount */,
 				2AFD19C82C52139D0056DE09 /* BankDetails */,
 				2AC3B15F2CB669440052D01A /* OpenLinkView.swift */,
+				0C3F90DC2E8550A500C97403 /* IDVerification */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -2162,6 +2182,10 @@
 				2AB964302C4A746E00102DB4 /* SupplierAddBusinessInformationViewModel.swift in Sources */,
 				2A7CE7622D001FE700386E06 /* DateTimePickerView.swift in Sources */,
 				2A4F4E2C2C5CB0F1001BF261 /* UIViewExtensions.swift in Sources */,
+				0C3F90DD2E8550A500C97403 /* IDVerification.swift in Sources */,
+				0C3F90DE2E8550A500C97403 /* VerifyStatusView.swift in Sources */,
+				0C3F90DF2E8550A500C97403 /* StepForVerification.swift in Sources */,
+				0C3F90E02E8550A500C97403 /* IDVerificationViewModel.swift in Sources */,
 				2AFDA0ED2CAA79AB00A15166 /* HomeModel.swift in Sources */,
 				2AE7ED522C9D3C56004ADE72 /* APIManager.swift in Sources */,
 				2A339B4D2D4D032600AAAD05 /* ReaderFacade.swift in Sources */,

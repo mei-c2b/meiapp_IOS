@@ -282,7 +282,7 @@ struct APIServices {
 //        }, failure: { error in
 //            failure(FailureMessage(error))
 //        })
-//    } 
+//    }
     
     //Organizations Api
     func callOrganizationsApi(country_name: String, parameters: Parameters? = nil, success: @escaping (_ result: CreateOrganizationsResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
@@ -1016,7 +1016,7 @@ struct APIServices {
         }, failure: { error in
             failure(FailureMessage(error))
         })
-    }   
+    }
     
     //create Review Api
     func callCreateReview(reviewType: Int, orderID:Int,parameters: Parameters, success: @escaping (_ result: CreateReviewResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
@@ -1524,10 +1524,63 @@ struct APIServices {
             } catch {
                 failure(LocalizedText.something_went_wrong.localized())
             }
-        }, failure: { error in 
+        }, failure: { error in
             failure(FailureMessage(error))
         })
     }
+    
+//    POST : /api/user/verify-document
+//    Request body params:
+//    document_image
+//    document_image_rear
+//    user_image
+//    (document_image_rear is optional)
+    
+    func verifyDocument(frontImage: UIImage?, backImage: UIImage?, userImage: UIImage?, parameters: Parameters? = nil,
+                        success: @escaping (_ result: VerifyDocumentRequest?) -> Void,
+                        failure: @escaping (_ failureMsg: FailureMessage) -> Void) {
+        
+        var headers = HTTPHeaders()
+       // headers["Content-Type"] = "application/json"
+        headers["Authorization"] = Prefs.shared.isAccessTokenType + " " + Prefs.shared.isAccessToken
+        print("headers: ", headers)
+        print("params: ", parameters ?? [:])
+        print("api url: ", ServerURL.verifyDocument)
+        let placeholder = UIImage(named: "placeholder_profile")?.pngData()
+        var files = [String: UIImage]()
+        if let front = frontImage {
+            files["document_image"] = front
+        }
+        if let back = backImage,
+              back.pngData() != placeholder {
+               files["document_image_rear"] = back
+           }
+        if let user = userImage {
+            files["user_image"] = user
+        }
+        
+        APIManager.shared.callMultipartFormDataPostAPI(
+            serverURL: ServerURL.verifyDocument,
+            headers: headers,
+            files: files.isEmpty ? nil : files, // send files only if there’s at least one
+            success: { response in
+                do {
+                    if let data = response.data {
+                                     let decodedResponse = try JSONDecoder().decode(VerifyDocumentRequest.self, from: data)
+                                     success(decodedResponse)
+                                 } else {
+                                     success(nil)
+                                 }
+                } catch {
+                    failure(LocalizedText.something_went_wrong.localized())
+                }
+            },
+            failure: { error in
+                failure(FailureMessage(error))
+            }
+        )
+    }
+
     
     //referral-info
     func callReferralInfo(success: @escaping (_ result: CreateReferralInfoResponse?) -> Void, failure: @escaping (_ failureMsg: FailureMessage) -> Void) {

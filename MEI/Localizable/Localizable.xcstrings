@@ -3910,6 +3910,9 @@
         }
       }
     },
+    "Click here to take a picture of yourself" : {
+
+    },
     "Close" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7308,6 +7311,9 @@
     "Face Detection" : {
 
     },
+    "Face Verification" : {
+
+    },
     "Face was not verified, please try again" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9004,6 +9010,9 @@
           }
         }
       }
+    },
+    "ID Verification" : {
+
     },
     "Id verified" : {
       "extractionState" : "manual",
@@ -14882,6 +14891,9 @@
         }
       }
     },
+    "Please upload front side of your ID card" : {
+
+    },
     "Please upload your document" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14916,6 +14928,9 @@
           }
         }
       }
+    },
+    "Please upload your ID Front and Back photo below to complete your first step of verification." : {
+
     },
     "Please upload your National ID" : {
       "extractionState" : "manual",
@@ -14992,6 +15007,9 @@
           }
         }
       }
+    },
+    "Please upload your selfie" : {
+
     },
     "Points" : {
       "extractionState" : "manual",
@@ -16583,6 +16601,9 @@
           }
         }
       }
+    },
+    "Remove" : {
+
     },
     "Remove Code" : {
       "extractionState" : "manual",
@@ -18959,6 +18980,9 @@
         }
       }
     },
+    "Step 1: ID Verification" : {
+
+    },
     "Step 2 : Take a selfie to prove you’re the owner of the ID document" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18993,6 +19017,9 @@
           }
         }
       }
+    },
+    "Step 2: Face Verification" : {
+
     },
     "Sub Category" : {
       "extractionState" : "manual",
@@ -19726,6 +19753,9 @@
         }
       }
     },
+    "Take a picture of yourself to match your face to your ID photo." : {
+
+    },
     "Take Photo" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -19760,6 +19790,9 @@
           }
         }
       }
+    },
+    "Take Selfie" : {
+
     },
     "Tap the Refer Now button on this page to send your personalized referral code to friends via your favorite apps." : {
       "extractionState" : "manual",
@@ -20849,6 +20882,15 @@
         }
       }
     },
+    "Upload +" : {
+
+    },
+    "Upload Back Side of your ID" : {
+
+    },
+    "Upload Front Side of your ID" : {
+
+    },
     "Upload National ID" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21137,6 +21179,9 @@
         }
       }
     },
+    "verificationMessageWithStatus().1" : {
+
+    },
     "Verified" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21177,6 +21222,9 @@
           }
         }
       }
+    },
+    "VERIFY" : {
+
     },
     "Verify your identity" : {
       "extractionState" : "manual",
