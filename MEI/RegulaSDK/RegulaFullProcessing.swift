@@ -93,6 +93,8 @@ struct RegulaFullProcessing: View {
                                 }
                             }
                         }
+                    }else {
+                       
                     }
                  
                         

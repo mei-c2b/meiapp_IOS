@@ -136,6 +136,7 @@ struct SettingsView: View {
                     RegulaVerificationPopUpView {
                         isRegulaVerificationPopUpView = false
                         isRegulaFullProcessing = true
+                      
                     } actionNo: {
                         isRegulaVerificationPopUpView = false
                     }
@@ -165,9 +166,9 @@ struct SettingsView: View {
 //            }
         }
         .navigationDestination(isPresented: $isRegulaFullProcessing) {
-            RegulaFullProcessing(reader: reader, face: face)
+           RegulaFullProcessing(reader: reader, face: face)
 //            MainView(reader: reader)
-//            FaceMainView(face: face)
+   //         FaceMainView(face: face)
         }
     }
     
