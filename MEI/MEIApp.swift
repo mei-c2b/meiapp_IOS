@@ -106,6 +106,76 @@ struct MEIApp: App {
             })
             
         }
+//        WindowGroup {
+////            FaceMainView(face: face)
+//            Group {
+//                switch appRootManager.currentRoot {
+//                case .splash:
+//                    SplashView()
+//                case .firstTimeFlow:
+//                    NavigationStack{
+//                        SelectAppLanguage()
+//                    }
+//                case .authentication:
+//                    NavigationStack{
+//                        LoginView()
+//                    }
+//                case .dashboard:
+//                    NavigationStack{
+//                        DashboardView(selectedTab: appData.selectedTab.rawValue)
+//                        
+//                    }
+//                    .id(appRootManager.refreshID) // forces full reload
+//                case .showDashboard:
+//                    NavigationStack{
+//                        DashboardView(selectedTab: appData.selectedTab.rawValue)
+//                    }
+//                    .id(appRootManager.refreshID) // forces full reload
+////                case .placedOrderDetails:
+////                    NavigationStack{
+////                        PlacedOrderDetailsView(orderID: .constant(appData.notificationOrderID!), comingFrom: .WindowGroup)
+////                    }
+////                case .receivedOrderDetails:
+////                    NavigationStack{
+////                        ReceivedOrderDetailsView(orderID: .constant(appData.notificationOrderID!), comingFrom: .WindowGroup)
+////                    }
+//                }
+//            }
+////            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.updateRootViewPlacedOrderDetail)) { notification in
+////                if let status = notification.object as? Bool {
+////                    print("received updateRootViewPlacedOrderDetail")
+//////                    appData.notificationType = ""
+//////                    appData.notificationOrderID = 253
+////                    appRootManager.currentRoot = .placedOrderDetails
+////                }
+////            }
+////            .onReceive(NotificationCenter.default.publisher(for: Notification.Name.updateRootViewReceivedOrderDetail)) { notification in
+////                if let status = notification.object as? Bool {
+////                    print("received updateRootViewReceivedOrderDetail")
+//////                    appData.notificationType = ""
+//////                    appData.notificationOrderID = 275
+////                    appRootManager.currentRoot = .receivedOrderDetails
+////                }
+////            }
+//            .environmentObject(networkMonitor)
+//            .environmentObject(appRootManager)
+//            .environmentObject(appData)
+//            .onOpenURL { url in
+//                print(url)
+//                if url.absoluteString.contains("/en/user/"){
+//                    if Utility().matchesUserShareProfilePattern(url.absoluteString) == true {
+//                        print("share profile link")
+//                        openSharedProfile(url: url)
+//                    } else {
+//                        print("link not matched")
+//                    }
+//                }
+//            }
+//            .onContinueUserActivity(url, perform: { userActivity in
+//                print("continnue activity called")
+//            })
+//            
+//        }
         
     }
     

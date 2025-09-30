@@ -357,16 +357,14 @@ struct IDVerification: View {
             .frame(maxHeight: .infinity, alignment: .top)
             .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)
             .sheet(isPresented: $viewModel.showPhotoLibrary) {
-                ImagePicker(sourceType: .photoLibrary, selectedImage: selectedProofBinding)
+                ImagePickerForAspectRatio(sourceType: .photoLibrary, selectedImage: selectedProofBinding)
               //  ImagePicker(sourceType: .photoLibrary, selectedImage: selectedProofBinding)
             }
             .sheet(isPresented: $viewModel.showCamera) {
-                if viewModel.selectedProofType != "2" {
-                    ImagePicker(sourceType: .camera, selectedImage: selectedProofBinding)
-                } else {
-                    FrontCameraPicker(selectedImage: selectedProofBinding)
-                }
-               // ImagePicker(sourceType: .camera, selectedImage: selectedProofBinding)
+                
+                ImagePickerForAspectRatio(sourceType: .camera, selectedImage: selectedProofBinding)
+                
+               
             }
             
             .alert(LocalizedText.app_name.localized(), isPresented: $viewModel.showPhotoPickerOption) {
