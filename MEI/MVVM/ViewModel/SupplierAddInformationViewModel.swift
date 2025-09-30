@@ -118,7 +118,7 @@ class SupplierAddInformationViewModel: ObservableObject {
             }
             compilation(response?.statusCode == 200)
         } failure: { error in
-            DispatchQueue.main.async { [self] in
+            DispatchQueue.main.async { [self] in                         
                 isLoading = false
                 errorMessage = error
                 alertMessage = error

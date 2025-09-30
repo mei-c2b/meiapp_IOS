@@ -136,6 +136,7 @@ struct IDVerification: View {
                                                     viewModel.showPhotoPickerOption = true
                                                     viewModel.selectedProofType = "1"
                                                 }
+                                                
                                             }) {
                                                 Text("Upload +")
                                                     .font(MeiFontMontserrat.medium(size: 14))
@@ -213,13 +214,20 @@ struct IDVerification: View {
                                         Text("Click here to take a picture of yourself")
                                             .font(.system(size: 14))
                                             .padding(.bottom, 12)
+                                            .padding(.horizontal, 12)
+                                            .multilineTextAlignment(.center)
+                                            
                                         
                                         Button(action: {
-                                            DispatchQueue.main.async {
+                                            viewModel.picture = UIImage(named: "placeholder_profile")!
+                                          //  DispatchQueue.main.async {
+                                                
                                                 // viewModel.showPhotoPickerOption = true
                                                 // viewModel.selectedProofType = "2"
+                                            face.livenessResultsReady = false
+                                            face.livenessResponse = nil
                                                 face.showLiveness()
-                                            }
+                                           // }
                                         }) {
                                             HStack(spacing: 5) {
                                                 Image("Camera")

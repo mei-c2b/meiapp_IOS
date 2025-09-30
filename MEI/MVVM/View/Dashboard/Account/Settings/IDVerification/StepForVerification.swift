@@ -74,14 +74,31 @@ struct StepForVerification: View {
                     VStack(alignment: .leading) {
                         Text("Face Verification")
                             .font(MeiFontMontserrat.medium(size: 14.0))
-                       
-                               
+                        HStack {
+                                Image("regula_left")
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    
+                                    .frame(width: 94.0, height: 94.0)
+                                
+                                Spacer()
                                 
                                 Image("regula_center")
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                   
                                     .frame(width: 94.0, height: 94.0)
+                            
+                                Spacer()
+                                
+                                
+                                Image("regula_right")
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    
+                                    .frame(width: 94.0, height: 94.0)
+                                
+                        }
                         
                         
                     }
