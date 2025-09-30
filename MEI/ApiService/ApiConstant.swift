@@ -764,7 +764,7 @@ struct CreateSubscriptionOptionResponse: Codable {
 
 // MARK: - VerifyDocumentRequest
 struct VerifyDocumentRequest: Codable {
-    let data: VerifyStatus
+    let data: VerifyStatus?
     let message: String
     let status: Bool
     let statusCode: Int

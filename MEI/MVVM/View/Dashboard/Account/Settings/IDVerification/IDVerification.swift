@@ -48,6 +48,7 @@ struct IDVerification: View {
                             VStack(alignment: .trailing,spacing: 0){
                             VStack(spacing: 0) {
                                 if viewModel.idProofFront.pngData() != UIImage(named: "placeholder_profile")?.pngData() {
+                                    
                                         Image(uiImage: viewModel.idProofFront)
                                             .resizable()
                                             .scaledToFill()
@@ -77,11 +78,12 @@ struct IDVerification: View {
                                                 )
                                         }
                                     }
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    .frame(height: UIScreen.main.bounds.width / 2.2)
+                                    //.frame(maxWidth: .infinity, maxHeight: .infinity)
                                 }
                             }
                             .frame(maxWidth: .infinity)
-                            .aspectRatio(1.6, contentMode: .fit)
+//                            .aspectRatio(1.6, contentMode: .fit)
                             .background(MeiColor.lightPink3)
                             .cornerRadius(20)
                             .overlay(
@@ -90,31 +92,39 @@ struct IDVerification: View {
                             )
                             .padding(.top, 32)
                             .padding(.horizontal, 22)
-                                
+                                                            
                                 if viewModel.idProofFront.pngData() != UIImage(named: "placeholder_profile")?.pngData() {
-                                    Button(action: {
-                                        viewModel.idProofFront = UIImage(named: "placeholder_profile")!
-                                        print("REMOVE BUTTON")
-                                    }) {
-                                        Text("Remove")
-                                            .foregroundColor(MeiColor.red)
-                                            .font(MeiFontMontserrat.medium(size: 11))
-                                            .underline()
-                                    }.padding(.trailing,20)
-                                        .padding(.top,4)
+                                        Button(action: {
+                                            viewModel.idProofFront = UIImage(named: "placeholder_profile")!
+                                            print("REMOVE BUTTON FRONT")
+                                        }) {
+                                            Text("Remove")
+                                                .foregroundColor(MeiColor.red)
+                                                .font(MeiFontMontserrat.medium(size: 11))
+                                                .underline()
+                                                .contentShape(Rectangle())
+                                                .padding(.top,4)
+                                                .padding(.trailing,20)
+                                        }
                                 }
                         }
+                            VStack(){}
+                                .padding(.top,20)
                             
                             // for back side
                             VStack(alignment: .trailing,spacing: 0){
                                 VStack(spacing: 0) {
                                     if viewModel.idProofBack.pngData() != UIImage(named: "placeholder_profile")?.pngData() {
-                                        Image(uiImage: viewModel.idProofBack)
-                                            .resizable()
-                                            .scaledToFill()
-                                            .frame(maxWidth: .infinity)
+                                        VStack(){
+                                            Image(uiImage: viewModel.idProofBack)
+                                                .resizable()
+                                                .scaledToFill()
+                                                .frame(maxWidth: .infinity)
+                                                .frame(height: UIScreen.main.bounds.width / 2.2)
+                                                .clipped()
+                                        }
                                             .frame(height: UIScreen.main.bounds.width / 2.2)
-                                            .clipped()
+                                      
                                     } else {
                                         VStack(spacing: 0) {
                                             Text("Upload Back Side of your ID")
@@ -138,24 +148,26 @@ struct IDVerification: View {
                                                     )
                                             }
                                         }
-                                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                        .frame(height: UIScreen.main.bounds.width / 2.2)
+                                       // .frame(maxWidth: .infinity, maxHeight: .infinity)
                                     }
                                 }
                                 .frame(maxWidth: .infinity)
-                                .aspectRatio(1.6, contentMode: .fit)
+//                                .aspectRatio(1.6, contentMode: .fit)
                                 .background(MeiColor.lightPink3)
                                 .cornerRadius(20)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 20)
                                         .stroke(MeiColor.lightPink3)
                                 )
-                                .padding(.top, 20)
                                 .padding(.horizontal, 22)
                                 
+                                
                                 if viewModel.idProofBack.pngData() != UIImage(named: "placeholder_profile")?.pngData() {
+                                    
                                     Button(action: {
                                         viewModel.idProofBack = UIImage(named: "placeholder_profile")!
-                                        print("REMOVE BUTTON")
+                                        print("REMOVE BUTTON BACK")
                                     }) {
                                         Text("Remove")
                                             .foregroundColor(MeiColor.red)
@@ -163,6 +175,7 @@ struct IDVerification: View {
                                             .underline()
                                     }.padding(.trailing,20)
                                         .padding(.top,4)
+                                        
                                 }
                             }
                             

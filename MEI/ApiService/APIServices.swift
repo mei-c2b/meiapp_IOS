@@ -1562,7 +1562,7 @@ struct APIServices {
         APIManager.shared.callMultipartFormDataPostAPI(
             serverURL: ServerURL.verifyDocument,
             headers: headers,
-            files: files.isEmpty ? nil : files, // send files only if there’s at least one
+            files: files.isEmpty ? nil : files,
             success: { response in
                 do {
                     if let data = response.data {
@@ -1572,7 +1572,7 @@ struct APIServices {
                                      success(nil)
                                  }
                 } catch {
-                    failure(LocalizedText.something_went_wrong.localized())
+                   failure(LocalizedText.something_went_wrong.localized())
                 }
             },
             failure: { error in
