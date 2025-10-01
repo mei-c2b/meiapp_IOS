@@ -2501,9 +2501,6 @@
         }
       }
     },
-    "Back to home" : {
-
-    },
     "Bank Account Details" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3180,6 +3177,7 @@
       }
     },
     "Camera" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4187,9 +4185,6 @@
           }
         }
       }
-    },
-    "Comparison" : {
-
     },
     "Complete - Closed" : {
       "extractionState" : "manual",
@@ -5796,9 +5791,6 @@
         }
       }
     },
-    "Document Status" : {
-
-    },
     "Document Type" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7308,9 +7300,6 @@
         }
       }
     },
-    "Face Detection" : {
-
-    },
     "Face was not verified, please try again" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8414,9 +8403,6 @@
         }
       }
     },
-    "Graphics" : {
-
-    },
     "has been placed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9043,9 +9029,6 @@
         }
       }
     },
-    "Image" : {
-
-    },
     "In case you want to switch account" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9267,9 +9250,6 @@
           }
         }
       }
-    },
-    "Initializing ..." : {
-
     },
     "Initializing..." : {
 
@@ -15075,9 +15055,6 @@
         }
       }
     },
-    "Portrait comparison" : {
-
-    },
     "Portuguese" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16096,9 +16073,6 @@
         }
       }
     },
-    "Reference" : {
-
-    },
     "Referral bonus will be credited to your account." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16751,9 +16725,6 @@
         }
       }
     },
-    "Results Page" : {
-
-    },
     "Retry" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17145,9 +17116,6 @@
           }
         }
       }
-    },
-    "Scenarios" : {
-
     },
     "Schedule Date" : {
       "extractionState" : "manual",
@@ -18877,21 +18845,6 @@
         }
       }
     },
-    "Status: error" : {
-
-    },
-    "status: FAILED" : {
-
-    },
-    "Status: ok" : {
-
-    },
-    "status: PASSED" : {
-
-    },
-    "Status: wasNotDone" : {
-
-    },
     "Step 1 : Scan your ID document" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19944,9 +19897,6 @@
           }
         }
       }
-    },
-    "Text" : {
-
     },
     "text sdfsf" : {
       "extractionState" : "stale",
@@ -21459,9 +21409,6 @@
           }
         }
       }
-    },
-    "Visual vs. Live" : {
-
     },
     "Wait for the job to complete." : {
       "extractionState" : "manual",

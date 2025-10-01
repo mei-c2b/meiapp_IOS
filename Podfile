@@ -9,8 +9,6 @@ target 'MEI' do
   pod 'Alamofire'
   pod 'GooglePlaces'
   pod 'TOCropViewController'
-  pod 'DocumentReader', '~> 7.6.4456'
-  pod 'DocumentReaderFull', '~> 7.6.11793'
   pod 'FaceSDK', '~> 6.4.2453'
   pod 'FaceCoreBasic', '~> 6.4.1111'
 

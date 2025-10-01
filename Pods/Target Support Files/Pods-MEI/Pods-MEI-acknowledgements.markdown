@@ -24,14 +24,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-## DocumentReader
-
-© 2025 RegulaForensics. All rights reserved.
-
-
-## DocumentReaderFull
-
-© 2025 RegulaForensics. All rights reserved.
 
 
 ## FaceCoreBasic

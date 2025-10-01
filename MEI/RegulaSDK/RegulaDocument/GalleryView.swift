@@ -1,29 +1,29 @@
+////
+////  GalleryView.swift
+////  DocReader-SUI-Sample
+////
+////  Created by Dmitry Evglevsky on 13.09.22.
+////
 //
-//  GalleryView.swift
-//  DocReader-SUI-Sample
+//import SwiftUI
 //
-//  Created by Dmitry Evglevsky on 13.09.22.
+//struct GalleryView: View {
+//    let reader: ReaderFacade
+//    
+//    @Environment(\.presentationMode) var presentationMode
 //
-
-import SwiftUI
-
-struct GalleryView: View {
-    let reader: ReaderFacade
-    
-    @Environment(\.presentationMode) var presentationMode
-
-    var body: some View {
-        GalleryViewController(reader: reader)
-    }
-}
-
-struct GalleryViewController: UIViewControllerRepresentable {
-    typealias UIViewControllerType = UIViewController
-    let reader: ReaderFacade
-    
-    func makeUIViewController(context: Context) -> UIViewController {
-        reader.getGalleryController()
-    }
-    
-    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
-}
+//    var body: some View {
+//        GalleryViewController(reader: reader)
+//    }
+//}
+//
+//struct GalleryViewController: UIViewControllerRepresentable {
+//    typealias UIViewControllerType = UIViewController
+//    let reader: ReaderFacade
+//    
+//    func makeUIViewController(context: Context) -> UIViewController {
+//        reader.getGalleryController()
+//    }
+//    
+//    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+//}

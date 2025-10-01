@@ -178,8 +178,6 @@ code_sign_if_enabled() {
 if [[ "$CONFIGURATION" == "Debug" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/TOCropViewController/TOCropViewController.framework"
-  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/DocumentReader/DocumentReader.framework"
-  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/DocumentReaderFull/DocumentReaderCore.framework"
   install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/FaceCoreBasic/Liveness.framework"
   install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/FaceSDK/FaceSDK.framework"
   install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/RegulaCommon/RegulaCommon.framework"
@@ -187,8 +185,6 @@ fi
 if [[ "$CONFIGURATION" == "Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/Alamofire/Alamofire.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/TOCropViewController/TOCropViewController.framework"
-  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/DocumentReader/DocumentReader.framework"
-  install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/DocumentReaderFull/DocumentReaderCore.framework"
   install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/FaceCoreBasic/Liveness.framework"
   install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/FaceSDK/FaceSDK.framework"
   install_framework "${PODS_XCFRAMEWORKS_BUILD_DIR}/RegulaCommon/RegulaCommon.framework"

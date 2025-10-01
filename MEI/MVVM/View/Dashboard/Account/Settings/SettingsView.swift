@@ -39,7 +39,7 @@ struct SettingsView: View {
     @State private var isActivePaymentView: Bool = false
     
     private let face = FaceFacadee()
-    private let reader = ReaderFacade()
+   // private let reader = ReaderFacade()
     @StateObject private var iapManager = IAPManager()
     @StateObject var payment = PaymentViewModel()
 //    @StateObject private var signInManager = SignInWithAppleManager()

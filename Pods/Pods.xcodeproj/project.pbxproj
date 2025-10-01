@@ -17,6 +17,7 @@
 				58242C14B3BB1F2DD82092CDECAC1DD4 /* PBXTargetDependency */,
 			);
 			name = GooglePlaces;
+			productName = GooglePlaces;
 		};
 		5111B24D67EC6553E3EB451E2EE962AF /* RegulaCommon */ = {
 			isa = PBXAggregateTarget;
@@ -27,17 +28,7 @@
 			dependencies = (
 			);
 			name = RegulaCommon;
-		};
-		A66EC006F00F0BFCF640E7ACE4FEC8B1 /* DocumentReader */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = D5F976AEE2133F967B8DEA9B20E6A07F /* Build configuration list for PBXAggregateTarget "DocumentReader" */;
-			buildPhases = (
-				D9AA7F614E3A851744F9D8BBA5C90677 /* [CP] Copy XCFrameworks */,
-			);
-			dependencies = (
-				91D4FFDA11A55A8ABF58C374FFE9EB67 /* PBXTargetDependency */,
-			);
-			name = DocumentReader;
+			productName = RegulaCommon;
 		};
 		AF78C9890F83910A18E2955284CD7647 /* FaceCoreBasic */ = {
 			isa = PBXAggregateTarget;
@@ -48,16 +39,7 @@
 			dependencies = (
 			);
 			name = FaceCoreBasic;
-		};
-		DCA7D958E2E871E19A659768AEEF5963 /* DocumentReaderFull */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = DEDA2469BE234D2894DB2EA8FD2A1605 /* Build configuration list for PBXAggregateTarget "DocumentReaderFull" */;
-			buildPhases = (
-				B48CEDE89544EAC5194B7D595197C2E7 /* [CP] Copy XCFrameworks */,
-			);
-			dependencies = (
-			);
-			name = DocumentReaderFull;
+			productName = FaceCoreBasic;
 		};
 		FF0840A6D54623A52E6F41E259141AE6 /* FaceSDK */ = {
 			isa = PBXAggregateTarget;
@@ -69,6 +51,7 @@
 				757E1BF74A48CE484C0D41E1C5C544BF /* PBXTargetDependency */,
 			);
 			name = FaceSDK;
+			productName = FaceSDK;
 		};
 /* End PBXAggregateTarget section */
 
@@ -116,13 +99,13 @@
 		56E670F20C164DEE68A1B7DB191F7089 /* Base.lproj in Resources */ = {isa = PBXBuildFile; fileRef = C0985A669E5B06BAA3B6563376C6D57D /* Base.lproj */; };
 		5746320BBB67E457AF4C4EE5A2D32799 /* Validation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CBE5B09D0261DF4660E251F4D850CEB /* Validation.swift */; };
 		5ABDF47FC0D60B701B5A8E767DC1314F /* EventMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45A7BEAD8ED279B4700F3306E57AC538 /* EventMonitor.swift */; };
-		5CD127F101529C336A07D45CE1106A54 /* Alamofire-Alamofire in Resources */ = {isa = PBXBuildFile; fileRef = 085DBCE7DD98588B2ED103B1C1F36026 /* Alamofire-Alamofire */; };
+		5CD127F101529C336A07D45CE1106A54 /* Alamofire.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 085DBCE7DD98588B2ED103B1C1F36026 /* Alamofire.bundle */; };
 		5D2A006228CA7609829A966FF42BF003 /* TOCropScrollView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A0C1848006DBC18AFC579C8FDE9019A /* TOCropScrollView.m */; };
 		66F024DCBE9C5AE50FD48FE6876D5DEB /* ResponseSerialization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C59A01E3BB071E78909DA523DC2CDC0 /* ResponseSerialization.swift */; };
 		6D3071F804219E6A520372754BA9F09C /* URLConvertible+URLRequestConvertible.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D62CAACE921787AFC946F74655F09D0 /* URLConvertible+URLRequestConvertible.swift */; };
 		6F9DB59E9C13F758B5E192261992B401 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 69551CAED24F45FA0F7B8EEB3EFAC380 /* PrivacyInfo.xcprivacy */; };
 		7492C89F87ECD8EA5A00DFD1A5458649 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 574581962A29DE4FA03BAD8D30FD58FC /* Foundation.framework */; };
-		75FD2034A31B65D645B344ABE1AE5125 /* TOCropViewController-TOCropViewControllerBundle in Resources */ = {isa = PBXBuildFile; fileRef = FE1E812071397E31AE21DFF368B781B1 /* TOCropViewController-TOCropViewControllerBundle */; };
+		75FD2034A31B65D645B344ABE1AE5125 /* TOCropViewControllerBundle.bundle in Resources */ = {isa = PBXBuildFile; fileRef = FE1E812071397E31AE21DFF368B781B1 /* TOCropViewControllerBundle.bundle */; };
 		7933EDD15F245D28BE5D99E203E9BD1F /* DataStreamRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E790B52836B0009708DE4B0065C97D8 /* DataStreamRequest.swift */; };
 		7A232A8D5C0D06F3CE373E1B46422118 /* AFError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40DAC47B4B7726153940C8125E4E1BE /* AFError.swift */; };
 		818BDC1AEACBF01E5369BA1FBBE4F440 /* GooglePlaces.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 1A604E2978CC5AF51BC22B34E9E84F90 /* GooglePlaces.bundle */; };
@@ -188,26 +171,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		10AED27A547FC103259CDFF3B1D1D831 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = DCA7D958E2E871E19A659768AEEF5963;
-			remoteInfo = DocumentReaderFull;
-		};
 		12110C60FBD34A9263EF3AA22DF58C76 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 5111B24D67EC6553E3EB451E2EE962AF;
 			remoteInfo = RegulaCommon;
-		};
-		33444691AF59391EBF6229AE8B2E2566 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A66EC006F00F0BFCF640E7ACE4FEC8B1;
-			remoteInfo = DocumentReader;
 		};
 		35BC7D21D92ABD3F61F3B6F2B31E1D43 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -286,13 +255,6 @@
 			remoteGlobalIDString = FF0840A6D54623A52E6F41E259141AE6;
 			remoteInfo = FaceSDK;
 		};
-		9DA489416F8206469842DA42E17A65CD /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A66EC006F00F0BFCF640E7ACE4FEC8B1;
-			remoteInfo = DocumentReader;
-		};
 		B77214DEA95EE225E381AC96CF96AB92 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
@@ -314,20 +276,6 @@
 			remoteGlobalIDString = AF78C9890F83910A18E2955284CD7647;
 			remoteInfo = FaceCoreBasic;
 		};
-		CAFAF155964651B0718FAE2A8F6BA840 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = DCA7D958E2E871E19A659768AEEF5963;
-			remoteInfo = DocumentReaderFull;
-		};
-		E8D7D0DBB6A1FDE49AEE6E80BADE2EB6 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 5111B24D67EC6553E3EB451E2EE962AF;
-			remoteInfo = RegulaCommon;
-		};
 		F668C39D97FF07DFAB5842F1B14940B4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
@@ -346,27 +294,27 @@
 
 /* Begin PBXFileReference section */
 		0361C27A30DA98344EADC331442F37D2 /* Pods-MEI-MEIUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-MEI-MEIUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		03B45B5FCD29117FDBDAA2CDD434E306 /* de.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = de.lproj; path = "Objective-C/TOCropViewController/Resources/de.lproj"; sourceTree = "<group>"; };
+		03B45B5FCD29117FDBDAA2CDD434E306 /* de.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = de.lproj; path = "Objective-C/TOCropViewController/Resources/de.lproj"; sourceTree = "<group>"; };
 		051378AB95930FFA6D8D1198B8D19569 /* URLRequest+Alamofire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "URLRequest+Alamofire.swift"; path = "Source/Extensions/URLRequest+Alamofire.swift"; sourceTree = "<group>"; };
 		05DC02984FC9B58303DF3F28F5206170 /* GooglePlaces.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = GooglePlaces.release.xcconfig; sourceTree = "<group>"; };
-		085DBCE7DD98588B2ED103B1C1F36026 /* Alamofire-Alamofire */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "Alamofire-Alamofire"; path = Alamofire.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		085DBCE7DD98588B2ED103B1C1F36026 /* Alamofire.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Alamofire.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		08EEF3275A1EEA0DB8ACCAC3754CDE18 /* TOCropViewConstants.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = TOCropViewConstants.h; path = "Objective-C/TOCropViewController/Constants/TOCropViewConstants.h"; sourceTree = "<group>"; };
 		09A38D00727CCFCFC88817CA80C684FD /* Pods-MEI-MEIUITests-resources.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-MEI-MEIUITests-resources.sh"; sourceTree = "<group>"; };
-		0E8D059AF063AFC4F3D355105FF64374 /* FaceSDK.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; path = FaceSDK.xcframework; sourceTree = "<group>"; };
+		0E8D059AF063AFC4F3D355105FF64374 /* FaceSDK.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; path = FaceSDK.xcframework; sourceTree = "<group>"; };
 		0F40DA9035FFECBB2002A916E7BEE307 /* RetryPolicy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RetryPolicy.swift; path = Source/Features/RetryPolicy.swift; sourceTree = "<group>"; };
-		1054DE76BBA212FA111B4294E7C9B2DB /* da-DK.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = "da-DK.lproj"; path = "Objective-C/TOCropViewController/Resources/da-DK.lproj"; sourceTree = "<group>"; };
+		1054DE76BBA212FA111B4294E7C9B2DB /* da-DK.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = "da-DK.lproj"; path = "Objective-C/TOCropViewController/Resources/da-DK.lproj"; sourceTree = "<group>"; };
 		10E77B8A2B302E12ED986F122329674E /* DispatchQueue+Alamofire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "DispatchQueue+Alamofire.swift"; path = "Source/Extensions/DispatchQueue+Alamofire.swift"; sourceTree = "<group>"; };
 		1267AB21908FBDF6607BC83E9958D3E7 /* FaceCoreBasic.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FaceCoreBasic.debug.xcconfig; sourceTree = "<group>"; };
 		133E91A95F4B444B0DFD1D92EA773F2F /* Result+Alamofire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Result+Alamofire.swift"; path = "Source/Extensions/Result+Alamofire.swift"; sourceTree = "<group>"; };
 		14821BFFCCECCE8D3A4DB7E9A2F38848 /* TOCropToolbar.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = TOCropToolbar.h; path = "Objective-C/TOCropViewController/Views/TOCropToolbar.h"; sourceTree = "<group>"; };
 		17C94C938ECE6375775A5F7734477FBB /* Pods-MEI.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-MEI.debug.xcconfig"; sourceTree = "<group>"; };
 		1A604E2978CC5AF51BC22B34E9E84F90 /* GooglePlaces.bundle */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = "wrapper.plug-in"; name = GooglePlaces.bundle; path = Resources/GooglePlacesResources/GooglePlaces.bundle; sourceTree = "<group>"; };
-		1D6F46209F9EE415BDAC2586136A336A /* Pods-MEITests */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-MEITests"; path = Pods_MEITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D6F46209F9EE415BDAC2586136A336A /* Pods_MEITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MEITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1FCC40A7976B631BCEC4D63D401C0E17 /* URLSessionConfiguration+Alamofire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "URLSessionConfiguration+Alamofire.swift"; path = "Source/Extensions/URLSessionConfiguration+Alamofire.swift"; sourceTree = "<group>"; };
 		209340FA5471C97C0C45509BF3206AE1 /* FaceSDK-xcframeworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "FaceSDK-xcframeworks.sh"; sourceTree = "<group>"; };
 		216F77ACD9BEE2B13B36FA973B04E948 /* NetworkReachabilityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NetworkReachabilityManager.swift; path = Source/Features/NetworkReachabilityManager.swift; sourceTree = "<group>"; };
-		25398C5C581144D01850AC277D7B7EA6 /* it.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = it.lproj; path = "Objective-C/TOCropViewController/Resources/it.lproj"; sourceTree = "<group>"; };
-		25DC4C7AB51E1556D5BE5FA0CD42F43E /* ca.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ca.lproj; path = "Objective-C/TOCropViewController/Resources/ca.lproj"; sourceTree = "<group>"; };
+		25398C5C581144D01850AC277D7B7EA6 /* it.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = it.lproj; path = "Objective-C/TOCropViewController/Resources/it.lproj"; sourceTree = "<group>"; };
+		25DC4C7AB51E1556D5BE5FA0CD42F43E /* ca.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ca.lproj; path = "Objective-C/TOCropViewController/Resources/ca.lproj"; sourceTree = "<group>"; };
 		280D826C9EFBC46EC5B9A380B54D131E /* Pods-MEI-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-MEI-frameworks.sh"; sourceTree = "<group>"; };
 		2C1261E126102CC7432D938400C54BA6 /* Pods-MEITests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-MEITests-umbrella.h"; sourceTree = "<group>"; };
 		2C449B03E1BBA43419554E25C3CA7A8E /* Session.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Session.swift; path = Source/Core/Session.swift; sourceTree = "<group>"; };
@@ -376,14 +324,12 @@
 		3455FF352E35FEDD731E5DD0A1D75F60 /* Pods-MEITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-MEITests.release.xcconfig"; sourceTree = "<group>"; };
 		3574E7B6CF1CC3EA78E5BF5877F8ED0D /* Pods-MEI.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-MEI.release.xcconfig"; sourceTree = "<group>"; };
 		3603AC60E8A6133092C10E12C396B7FF /* TOActivityCroppedImageProvider.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = TOActivityCroppedImageProvider.m; path = "Objective-C/TOCropViewController/Models/TOActivityCroppedImageProvider.m"; sourceTree = "<group>"; };
-		36B1CE29289E70AF04CAE777271D9E81 /* Pods-MEI */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-MEI"; path = Pods_MEI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		36B1CE29289E70AF04CAE777271D9E81 /* Pods_MEI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MEI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		36F595A4E1B3F0DB9A5D9D376331DA93 /* Pods-MEI-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-MEI-dummy.m"; sourceTree = "<group>"; };
 		37ED49384FF8B0F276BEE7FA2E21FE02 /* TOCropViewController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = TOCropViewController.h; path = "Objective-C/TOCropViewController/TOCropViewController.h"; sourceTree = "<group>"; };
 		3B494971D7F67C06FCD7FBC8712C763D /* RequestCompression.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RequestCompression.swift; path = Source/Features/RequestCompression.swift; sourceTree = "<group>"; };
 		3B8DEB8144DF3C08D7214B83F93B6F02 /* TOCropView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = TOCropView.m; path = "Objective-C/TOCropViewController/Views/TOCropView.m"; sourceTree = "<group>"; };
-		3C0CE3303E11D0F6B38A215B2509EA1E /* DocumentReader.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = DocumentReader.release.xcconfig; sourceTree = "<group>"; };
 		4074A30A59B1FFB2DB33DE11A93EC63B /* AlamofireExtended.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AlamofireExtended.swift; path = Source/Features/AlamofireExtended.swift; sourceTree = "<group>"; };
-		4154A400B2CC9E1AF8E54AA0A210CCF1 /* DocumentReaderFull.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = DocumentReaderFull.release.xcconfig; sourceTree = "<group>"; };
 		4287716E1E5A0582862A022528B3163D /* WebSocketRequest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WebSocketRequest.swift; path = Source/Core/WebSocketRequest.swift; sourceTree = "<group>"; };
 		45A7BEAD8ED279B4700F3306E57AC538 /* EventMonitor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = EventMonitor.swift; path = Source/Features/EventMonitor.swift; sourceTree = "<group>"; };
 		4649F26B384E193129E4851A2B26DB9F /* TOCropOverlayView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = TOCropOverlayView.m; path = "Objective-C/TOCropViewController/Views/TOCropOverlayView.m"; sourceTree = "<group>"; };
@@ -396,34 +342,34 @@
 		53633826AB9E4D54CB168508FD51E3F2 /* Pods-MEI-MEIUITests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-MEI-MEIUITests-umbrella.h"; sourceTree = "<group>"; };
 		5695165A435E1F9E7ABA06397EB741D5 /* TOCropViewControllerTransitioning.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = TOCropViewControllerTransitioning.m; path = "Objective-C/TOCropViewController/Models/TOCropViewControllerTransitioning.m"; sourceTree = "<group>"; };
 		574581962A29DE4FA03BAD8D30FD58FC /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		58D55567BE5BB377C4B0D89C1322D23E /* GooglePlaces-GooglePlacesResources */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "GooglePlaces-GooglePlacesResources"; path = GooglePlacesResources.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		58D55567BE5BB377C4B0D89C1322D23E /* GooglePlacesResources.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GooglePlacesResources.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		5C8AD04C6CEE71E30B19DBEAA88704C3 /* ParameterEncoding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ParameterEncoding.swift; path = Source/Core/ParameterEncoding.swift; sourceTree = "<group>"; };
 		5D62CAACE921787AFC946F74655F09D0 /* URLConvertible+URLRequestConvertible.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "URLConvertible+URLRequestConvertible.swift"; path = "Source/Core/URLConvertible+URLRequestConvertible.swift"; sourceTree = "<group>"; };
-		5D797E9A5C5782CE845840781FA1CC81 /* Alamofire */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Alamofire; path = Alamofire.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		5D797E9A5C5782CE845840781FA1CC81 /* Alamofire.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Alamofire.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		5F5F67A24F91CF1ED218D2C72FDF144D /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/CFNetwork.framework; sourceTree = DEVELOPER_DIR; };
-		62ACAD9F5A99E15B6EFC21E1D61ACB21 /* nl.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = nl.lproj; path = "Objective-C/TOCropViewController/Resources/nl.lproj"; sourceTree = "<group>"; };
+		62ACAD9F5A99E15B6EFC21E1D61ACB21 /* nl.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = nl.lproj; path = "Objective-C/TOCropViewController/Resources/nl.lproj"; sourceTree = "<group>"; };
 		64E0CDF7494250B26E9C2B354DD09669 /* SessionDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SessionDelegate.swift; path = Source/Core/SessionDelegate.swift; sourceTree = "<group>"; };
-		6798D668689182697F037271D6DADBAE /* pt-BR.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = "pt-BR.lproj"; path = "Objective-C/TOCropViewController/Resources/pt-BR.lproj"; sourceTree = "<group>"; };
+		6798D668689182697F037271D6DADBAE /* pt-BR.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = "pt-BR.lproj"; path = "Objective-C/TOCropViewController/Resources/pt-BR.lproj"; sourceTree = "<group>"; };
 		68F6D33095BE85035A53A1F6DF65A34D /* TOCropViewController-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "TOCropViewController-umbrella.h"; sourceTree = "<group>"; };
-		69551CAED24F45FA0F7B8EEB3EFAC380 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Source/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		69551CAED24F45FA0F7B8EEB3EFAC380 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Source/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		6ACCDE01309696C80F227D437522DC48 /* ServerTrustEvaluation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ServerTrustEvaluation.swift; path = Source/Features/ServerTrustEvaluation.swift; sourceTree = "<group>"; };
 		6AE662E908BB20EBB4F84078C6D49D8C /* Pods-MEI-MEIUITests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-MEI-MEIUITests-acknowledgements.plist"; sourceTree = "<group>"; };
 		6C71AB1D4CCF16F13C39ECB387843491 /* TOCropViewController-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "TOCropViewController-Info.plist"; sourceTree = "<group>"; };
 		70632390AAC3ED01A11E4D0EF626FFFC /* UIImage+CropRotate.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "UIImage+CropRotate.h"; path = "Objective-C/TOCropViewController/Categories/UIImage+CropRotate.h"; sourceTree = "<group>"; };
-		735AD91A89E5794AC0B5ED5CCF3CB538 /* id.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = id.lproj; path = "Objective-C/TOCropViewController/Resources/id.lproj"; sourceTree = "<group>"; };
+		735AD91A89E5794AC0B5ED5CCF3CB538 /* id.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = id.lproj; path = "Objective-C/TOCropViewController/Resources/id.lproj"; sourceTree = "<group>"; };
 		73B948E2411CC264C33754B9C72CF297 /* RequestInterceptor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RequestInterceptor.swift; path = Source/Features/RequestInterceptor.swift; sourceTree = "<group>"; };
-		751EA8E9FBC4FF4E44D028913E57CA5D /* ja.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ja.lproj; path = "Objective-C/TOCropViewController/Resources/ja.lproj"; sourceTree = "<group>"; };
-		75C25EC70D58862539E9E39479A1AE15 /* uk.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = uk.lproj; path = "Objective-C/TOCropViewController/Resources/uk.lproj"; sourceTree = "<group>"; };
-		7862C607B7BE0510C2D65193F9B4B4F9 /* TOCropViewController */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = TOCropViewController; path = TOCropViewController.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		799DA78F34F4EB7C5D5AB2B4D4BC0483 /* vi.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = vi.lproj; path = "Objective-C/TOCropViewController/Resources/vi.lproj"; sourceTree = "<group>"; };
+		751EA8E9FBC4FF4E44D028913E57CA5D /* ja.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ja.lproj; path = "Objective-C/TOCropViewController/Resources/ja.lproj"; sourceTree = "<group>"; };
+		75C25EC70D58862539E9E39479A1AE15 /* uk.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = uk.lproj; path = "Objective-C/TOCropViewController/Resources/uk.lproj"; sourceTree = "<group>"; };
+		7862C607B7BE0510C2D65193F9B4B4F9 /* TOCropViewController.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = TOCropViewController.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		799DA78F34F4EB7C5D5AB2B4D4BC0483 /* vi.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = vi.lproj; path = "Objective-C/TOCropViewController/Resources/vi.lproj"; sourceTree = "<group>"; };
 		7BD9F8BDDDFC68E5EBE09A87D0CF6DAD /* TOCropViewController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = TOCropViewController.m; path = "Objective-C/TOCropViewController/TOCropViewController.m"; sourceTree = "<group>"; };
 		7CBE5B09D0261DF4660E251F4D850CEB /* Validation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Validation.swift; path = Source/Features/Validation.swift; sourceTree = "<group>"; };
 		7F3F9E86784FB2AD3E54B059184953DC /* FaceCoreBasic.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FaceCoreBasic.release.xcconfig; sourceTree = "<group>"; };
 		8129CAD8A7FCFDD0008544CA79A2361E /* Pods-MEITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-MEITests.debug.xcconfig"; sourceTree = "<group>"; };
 		81B6C6CEFAF111E5EBE7C7AEFE6105A3 /* CachedResponseHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CachedResponseHandler.swift; path = Source/Features/CachedResponseHandler.swift; sourceTree = "<group>"; };
-		87F4E53A6B6589D4258EAC61AEAB6241 /* tr.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = tr.lproj; path = "Objective-C/TOCropViewController/Resources/tr.lproj"; sourceTree = "<group>"; };
-		89BD1864FFC7E5D38717AD1565BE73A4 /* fa.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = fa.lproj; path = "Objective-C/TOCropViewController/Resources/fa.lproj"; sourceTree = "<group>"; };
-		8A07BB7DE02E8FA372809FD6F6FA328F /* zh-Hant.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = "zh-Hant.lproj"; path = "Objective-C/TOCropViewController/Resources/zh-Hant.lproj"; sourceTree = "<group>"; };
+		87F4E53A6B6589D4258EAC61AEAB6241 /* tr.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = tr.lproj; path = "Objective-C/TOCropViewController/Resources/tr.lproj"; sourceTree = "<group>"; };
+		89BD1864FFC7E5D38717AD1565BE73A4 /* fa.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = fa.lproj; path = "Objective-C/TOCropViewController/Resources/fa.lproj"; sourceTree = "<group>"; };
+		8A07BB7DE02E8FA372809FD6F6FA328F /* zh-Hant.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = "zh-Hant.lproj"; path = "Objective-C/TOCropViewController/Resources/zh-Hant.lproj"; sourceTree = "<group>"; };
 		8BCE2A23BB8946091C639168C7DCE1ED /* RegulaCommon.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = RegulaCommon.release.xcconfig; sourceTree = "<group>"; };
 		8BDE24C3D88823F412C468FCC063D52E /* Alamofire.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = Alamofire.modulemap; sourceTree = "<group>"; };
 		8C97BC15968DF109EBF62BCB79E043D0 /* Concurrency.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Concurrency.swift; path = Source/Features/Concurrency.swift; sourceTree = "<group>"; };
@@ -433,17 +379,16 @@
 		90CF9F007DF50725FC708D6339FD7FA3 /* Pods-MEITests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-MEITests-Info.plist"; sourceTree = "<group>"; };
 		90FC0970E6218B0611608374DC8E0888 /* Pods-MEI-MEIUITests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-MEI-MEIUITests-dummy.m"; sourceTree = "<group>"; };
 		980A52DC9084F08E7529124BAE41E4A4 /* Pods-MEI.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-MEI.modulemap"; sourceTree = "<group>"; };
-		9875738AAB59260D5A76F88AB6E401DB /* ru.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ru.lproj; path = "Objective-C/TOCropViewController/Resources/ru.lproj"; sourceTree = "<group>"; };
+		9875738AAB59260D5A76F88AB6E401DB /* ru.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ru.lproj; path = "Objective-C/TOCropViewController/Resources/ru.lproj"; sourceTree = "<group>"; };
 		9A0C1848006DBC18AFC579C8FDE9019A /* TOCropScrollView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = TOCropScrollView.m; path = "Objective-C/TOCropViewController/Views/TOCropScrollView.m"; sourceTree = "<group>"; };
 		9A21CDBFBFDC791E0D550F67B754CB80 /* UploadRequest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UploadRequest.swift; path = Source/Core/UploadRequest.swift; sourceTree = "<group>"; };
 		9A30741E94FBC9D99E4A4F5704022A49 /* TOCropViewController-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "TOCropViewController-dummy.m"; sourceTree = "<group>"; };
 		9A5DFBBBE44DAEE8EDCB2528E9F12D52 /* AuthenticationInterceptor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuthenticationInterceptor.swift; path = Source/Features/AuthenticationInterceptor.swift; sourceTree = "<group>"; };
-		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		9E0E184CB5608ABACC9559D133E23FB0 /* DocumentReaderFull.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = DocumentReaderFull.debug.xcconfig; sourceTree = "<group>"; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		9E790B52836B0009708DE4B0065C97D8 /* DataStreamRequest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DataStreamRequest.swift; path = Source/Core/DataStreamRequest.swift; sourceTree = "<group>"; };
 		A10084EE91C55038CEBD8E066D513811 /* TOCropViewController.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = TOCropViewController.debug.xcconfig; sourceTree = "<group>"; };
 		A13C63842144D03DBDCE6DE6D8D54867 /* RegulaCommon.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = RegulaCommon.debug.xcconfig; sourceTree = "<group>"; };
-		A14959AC9CCE7963C28813AD96289B71 /* pt.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = pt.lproj; path = "Objective-C/TOCropViewController/Resources/pt.lproj"; sourceTree = "<group>"; };
+		A14959AC9CCE7963C28813AD96289B71 /* pt.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = pt.lproj; path = "Objective-C/TOCropViewController/Resources/pt.lproj"; sourceTree = "<group>"; };
 		A1CD691F4C5EFB8F53E0001B8B4001B8 /* Alamofire-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Alamofire-prefix.pch"; sourceTree = "<group>"; };
 		A22514AC6EE6FD380D06C3DDDDFB3E82 /* ResourceBundle-GooglePlacesResources-GooglePlaces-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "ResourceBundle-GooglePlacesResources-GooglePlaces-Info.plist"; sourceTree = "<group>"; };
 		A27BE19D832CA09E6FAD5360F227DA19 /* Request.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Request.swift; path = Source/Core/Request.swift; sourceTree = "<group>"; };
@@ -456,69 +401,64 @@
 		AC2D4F6E97C7859760EC90EB237FE3D1 /* HTTPMethod.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HTTPMethod.swift; path = Source/Core/HTTPMethod.swift; sourceTree = "<group>"; };
 		ADD0EC3A6C317F8F639E4008D65AAD9B /* Alamofire-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Alamofire-Info.plist"; sourceTree = "<group>"; };
 		B1FE177E24B364921846E927B0E5FFDA /* Alamofire.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Alamofire.debug.xcconfig; sourceTree = "<group>"; };
-		B3827FDF2A37102D942F7C700F30F431 /* cs.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = cs.lproj; path = "Objective-C/TOCropViewController/Resources/cs.lproj"; sourceTree = "<group>"; };
+		B3827FDF2A37102D942F7C700F30F431 /* cs.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = cs.lproj; path = "Objective-C/TOCropViewController/Resources/cs.lproj"; sourceTree = "<group>"; };
 		B6E11BE1B00DE66AFFCE3001DBA4A162 /* MultipartFormData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MultipartFormData.swift; path = Source/Features/MultipartFormData.swift; sourceTree = "<group>"; };
-		B6FF08E73E66316FB88B17A0CD64A5D4 /* ro.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ro.lproj; path = "Objective-C/TOCropViewController/Resources/ro.lproj"; sourceTree = "<group>"; };
-		B74E138D61658233D00639E65C1638B0 /* sk.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = sk.lproj; path = "Objective-C/TOCropViewController/Resources/sk.lproj"; sourceTree = "<group>"; };
+		B6FF08E73E66316FB88B17A0CD64A5D4 /* ro.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ro.lproj; path = "Objective-C/TOCropViewController/Resources/ro.lproj"; sourceTree = "<group>"; };
+		B74E138D61658233D00639E65C1638B0 /* sk.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = sk.lproj; path = "Objective-C/TOCropViewController/Resources/sk.lproj"; sourceTree = "<group>"; };
 		B8432EB7CFC77D39DB7FC7363E2A229F /* FaceSDK.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = FaceSDK.debug.xcconfig; sourceTree = "<group>"; };
 		B923DDBCB53D321E5D45AABA4FCFDF79 /* DataRequest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DataRequest.swift; path = Source/Core/DataRequest.swift; sourceTree = "<group>"; };
 		BBB7ED0C68DE87E9A74B9AB980170E8C /* Pods-MEI-MEIUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-MEI-MEIUITests.release.xcconfig"; sourceTree = "<group>"; };
 		BD6C13212B040D0A29F3BA76DB6DCEE9 /* TOCropViewControllerTransitioning.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = TOCropViewControllerTransitioning.h; path = "Objective-C/TOCropViewController/Models/TOCropViewControllerTransitioning.h"; sourceTree = "<group>"; };
-		BD772644C209656B7C7B74C9EEE89428 /* Pods-MEI-MEIUITests */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-MEI-MEIUITests"; path = Pods_MEI_MEIUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD772644C209656B7C7B74C9EEE89428 /* Pods_MEI_MEIUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MEI_MEIUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD82F3C01053B9E65229C6F65A2A29F5 /* StringEncoding+Alamofire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "StringEncoding+Alamofire.swift"; path = "Source/Extensions/StringEncoding+Alamofire.swift"; sourceTree = "<group>"; };
-		BEC09F6B562BBA1A81B924B6C0C9B2FC /* ar.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ar.lproj; path = "Objective-C/TOCropViewController/Resources/ar.lproj"; sourceTree = "<group>"; };
-		C0985A669E5B06BAA3B6563376C6D57D /* Base.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = Base.lproj; path = "Objective-C/TOCropViewController/Resources/Base.lproj"; sourceTree = "<group>"; };
-		C1A9813C227FAF29F383DEF7DECCCBB1 /* GooglePlaces.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = GooglePlaces.xcframework; path = Frameworks/GooglePlaces.xcframework; sourceTree = "<group>"; };
+		BEC09F6B562BBA1A81B924B6C0C9B2FC /* ar.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ar.lproj; path = "Objective-C/TOCropViewController/Resources/ar.lproj"; sourceTree = "<group>"; };
+		C0985A669E5B06BAA3B6563376C6D57D /* Base.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = Base.lproj; path = "Objective-C/TOCropViewController/Resources/Base.lproj"; sourceTree = "<group>"; };
+		C1A9813C227FAF29F383DEF7DECCCBB1 /* GooglePlaces.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; name = GooglePlaces.xcframework; path = Frameworks/GooglePlaces.xcframework; sourceTree = "<group>"; };
 		C26FD0B1B40FA83728E1914C4844EE55 /* URLEncodedFormEncoder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = URLEncodedFormEncoder.swift; path = Source/Features/URLEncodedFormEncoder.swift; sourceTree = "<group>"; };
 		C2DE61237C4B6C015610D28E9FEAE8C2 /* TOCropOverlayView.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = TOCropOverlayView.h; path = "Objective-C/TOCropViewController/Views/TOCropOverlayView.h"; sourceTree = "<group>"; };
-		C55F13EB4AE426955E1B1AF161B202B1 /* DocumentReaderCore.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; path = DocumentReaderCore.xcframework; sourceTree = "<group>"; };
-		C5F88983B9307FE7853D20CE67602036 /* DocumentReaderFull-xcframeworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "DocumentReaderFull-xcframeworks.sh"; sourceTree = "<group>"; };
 		C65311AAB99CF1BEF6856AFA27944BDC /* Pods-MEITests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-MEITests.modulemap"; sourceTree = "<group>"; };
-		C65EBB1D9607EB1F8365E0292D4C675D /* RegulaCommon.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; path = RegulaCommon.xcframework; sourceTree = "<group>"; };
+		C65EBB1D9607EB1F8365E0292D4C675D /* RegulaCommon.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; path = RegulaCommon.xcframework; sourceTree = "<group>"; };
 		C6A3780CEAA72C2BCD08DFC086E11F84 /* FaceCoreBasic-xcframeworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "FaceCoreBasic-xcframeworks.sh"; sourceTree = "<group>"; };
-		C79C25162D21051A74B1782437A9A7EE /* ms.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ms.lproj; path = "Objective-C/TOCropViewController/Resources/ms.lproj"; sourceTree = "<group>"; };
+		C79C25162D21051A74B1782437A9A7EE /* ms.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ms.lproj; path = "Objective-C/TOCropViewController/Resources/ms.lproj"; sourceTree = "<group>"; };
 		C7ADCDCC9DFF3EB0E7989FCD0F2B8D44 /* GooglePlaces-xcframeworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "GooglePlaces-xcframeworks.sh"; sourceTree = "<group>"; };
 		C9AC54AD1D54C0D0A0566E996AC4F6FD /* Combine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Combine.swift; path = Source/Features/Combine.swift; sourceTree = "<group>"; };
 		CA1C5DC7B1C7EC04423AB91FD30864E7 /* Pods-MEI-MEIUITests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-MEI-MEIUITests-acknowledgements.markdown"; sourceTree = "<group>"; };
 		CA7FF31A2E213F12EFA712BA49BD68B5 /* Notifications.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Notifications.swift; path = Source/Core/Notifications.swift; sourceTree = "<group>"; };
 		CAAE015F7BEF852975BEA238C2D9F618 /* ParameterEncoder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ParameterEncoder.swift; path = Source/Core/ParameterEncoder.swift; sourceTree = "<group>"; };
-		CC3D658D73F7AB91B33C8807F1DFD584 /* DocumentReader.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; path = DocumentReader.xcframework; sourceTree = "<group>"; };
 		CCD8061C3BAC0FA3180BBAAA64C76185 /* TOActivityCroppedImageProvider.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = TOActivityCroppedImageProvider.h; path = "Objective-C/TOCropViewController/Models/TOActivityCroppedImageProvider.h"; sourceTree = "<group>"; };
 		CDAAE555C521D319EECCAB49CB919F3F /* Pods-MEITests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-MEITests-acknowledgements.markdown"; sourceTree = "<group>"; };
 		CE162B148EFEB7379B73C8EC8E8CE1AE /* TOCropViewController.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = TOCropViewController.modulemap; sourceTree = "<group>"; };
-		CF58F4E70A248955354934EAFBADA605 /* fi.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = fi.lproj; path = "Objective-C/TOCropViewController/Resources/fi.lproj"; sourceTree = "<group>"; };
-		D0CA795BD61ACF84BF99158BE074F64A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = "Objective-C/TOCropViewController/Resources/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+		CF58F4E70A248955354934EAFBADA605 /* fi.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = fi.lproj; path = "Objective-C/TOCropViewController/Resources/fi.lproj"; sourceTree = "<group>"; };
+		D0CA795BD61ACF84BF99158BE074F64A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = "Objective-C/TOCropViewController/Resources/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
 		D10D3A4F3FA3E599E547A7993B12A394 /* HTTPHeaders.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HTTPHeaders.swift; path = Source/Core/HTTPHeaders.swift; sourceTree = "<group>"; };
 		D1D674C96F431882707B388221F8A776 /* Pods-MEITests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-MEITests-dummy.m"; sourceTree = "<group>"; };
 		D321587FAE43A5AE391BE9C0E37AE65D /* Pods-MEI-MEIUITests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-MEI-MEIUITests.modulemap"; sourceTree = "<group>"; };
 		D405EF708B7CBAE6066D10BDFCE21F33 /* Alamofire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Alamofire.swift; path = Source/Alamofire.swift; sourceTree = "<group>"; };
-		D649AADFD195851FD06AD0BB572C0C2E /* DocumentReader.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = DocumentReader.debug.xcconfig; sourceTree = "<group>"; };
 		D712AB9BF8AECA5805010A5EC0669D01 /* DownloadRequest.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DownloadRequest.swift; path = Source/Core/DownloadRequest.swift; sourceTree = "<group>"; };
-		D781149AEA0D3F96BAC9DF9E69BD60AE /* es.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = es.lproj; path = "Objective-C/TOCropViewController/Resources/es.lproj"; sourceTree = "<group>"; };
+		D781149AEA0D3F96BAC9DF9E69BD60AE /* es.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = es.lproj; path = "Objective-C/TOCropViewController/Resources/es.lproj"; sourceTree = "<group>"; };
 		DC6AFCD54702F5A6E8165640DF08CDD0 /* Pods-MEI-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-MEI-acknowledgements.markdown"; sourceTree = "<group>"; };
-		DD187AF75CCDBD6D804D170923829B7D /* fa-IR.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = "fa-IR.lproj"; path = "Objective-C/TOCropViewController/Resources/fa-IR.lproj"; sourceTree = "<group>"; };
+		DD187AF75CCDBD6D804D170923829B7D /* fa-IR.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = "fa-IR.lproj"; path = "Objective-C/TOCropViewController/Resources/fa-IR.lproj"; sourceTree = "<group>"; };
 		DD1D27DF2112AC4DF7DEDBAB676871AC /* TOCroppedImageAttributes.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = TOCroppedImageAttributes.m; path = "Objective-C/TOCropViewController/Models/TOCroppedImageAttributes.m"; sourceTree = "<group>"; };
 		DD2ABA1670E7526E1D26CC939C95D469 /* UIImage+CropRotate.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIImage+CropRotate.m"; path = "Objective-C/TOCropViewController/Categories/UIImage+CropRotate.m"; sourceTree = "<group>"; };
 		DF96155C92EA19BD95205039151EEB16 /* TOCropToolbar.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = TOCropToolbar.m; path = "Objective-C/TOCropViewController/Views/TOCropToolbar.m"; sourceTree = "<group>"; };
-		E32C9A0EF022189E219E8C767753486B /* en.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = en.lproj; path = "Objective-C/TOCropViewController/Resources/en.lproj"; sourceTree = "<group>"; };
-		E3EDBDEE6793B1CD7FFF00B7D9A62176 /* hu.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = hu.lproj; path = "Objective-C/TOCropViewController/Resources/hu.lproj"; sourceTree = "<group>"; };
-		E52E3A815981D8AD14F733959125965C /* ko.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = ko.lproj; path = "Objective-C/TOCropViewController/Resources/ko.lproj"; sourceTree = "<group>"; };
+		E32C9A0EF022189E219E8C767753486B /* en.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = en.lproj; path = "Objective-C/TOCropViewController/Resources/en.lproj"; sourceTree = "<group>"; };
+		E3EDBDEE6793B1CD7FFF00B7D9A62176 /* hu.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = hu.lproj; path = "Objective-C/TOCropViewController/Resources/hu.lproj"; sourceTree = "<group>"; };
+		E52E3A815981D8AD14F733959125965C /* ko.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = ko.lproj; path = "Objective-C/TOCropViewController/Resources/ko.lproj"; sourceTree = "<group>"; };
 		E664DF84814C5DBDFC0CCBE643B6BCC7 /* Pods-MEITests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-MEITests-acknowledgements.plist"; sourceTree = "<group>"; };
 		E75FE99688B5C2EBEFD6D0F16B3A9B20 /* GooglePlaces.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = GooglePlaces.debug.xcconfig; sourceTree = "<group>"; };
 		E93198C75371D2B854C1EE0783ED8C0A /* Pods-MEI-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-MEI-Info.plist"; sourceTree = "<group>"; };
-		E9A58936D29E65466BBE26D201B0BF3B /* Liveness.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; path = Liveness.xcframework; sourceTree = "<group>"; };
-		ED8E05FE7DEFCE4E75F7A5014409109B /* DocumentReader-xcframeworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "DocumentReader-xcframeworks.sh"; sourceTree = "<group>"; };
+		E9A58936D29E65466BBE26D201B0BF3B /* Liveness.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; path = Liveness.xcframework; sourceTree = "<group>"; };
 		EDE3AE48D6B04FAA64AE3C50BB473850 /* TOCropView.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = TOCropView.h; path = "Objective-C/TOCropViewController/Views/TOCropView.h"; sourceTree = "<group>"; };
-		EDE420AAC0CA3278789484588290D232 /* pl.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = pl.lproj; path = "Objective-C/TOCropViewController/Resources/pl.lproj"; sourceTree = "<group>"; };
+		EDE420AAC0CA3278789484588290D232 /* pl.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = pl.lproj; path = "Objective-C/TOCropViewController/Resources/pl.lproj"; sourceTree = "<group>"; };
 		EEB6EF1E20DEF4C3D13CA1E52A629F1E /* GMSEmpty.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = GMSEmpty.h; path = Sources/GMSEmpty.h; sourceTree = "<group>"; };
 		EFB6574609A13FA24055915BA22B98B5 /* Response.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Response.swift; path = Source/Core/Response.swift; sourceTree = "<group>"; };
 		EFF6AADBD6FE61C40893649BB2533601 /* Alamofire-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Alamofire-umbrella.h"; sourceTree = "<group>"; };
 		F2E0B35612B0B4C5F2E786AF12481AB7 /* TOCropViewController-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "TOCropViewController-prefix.pch"; sourceTree = "<group>"; };
 		F5F74FBDEF024CC0E8E3DA2ED5827CCA /* RedirectHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RedirectHandler.swift; path = Source/Features/RedirectHandler.swift; sourceTree = "<group>"; };
-		F7F386F32FBDD7FC23C3F8949DF57922 /* fr.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = fr.lproj; path = "Objective-C/TOCropViewController/Resources/fr.lproj"; sourceTree = "<group>"; };
-		FA1D71C8F66E3BD331BD88FF14E19A3D /* zh-Hans.lproj */ = {isa = PBXFileReference; includeInIndex = 1; name = "zh-Hans.lproj"; path = "Objective-C/TOCropViewController/Resources/zh-Hans.lproj"; sourceTree = "<group>"; };
+		F7F386F32FBDD7FC23C3F8949DF57922 /* fr.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = fr.lproj; path = "Objective-C/TOCropViewController/Resources/fr.lproj"; sourceTree = "<group>"; };
+		FA1D71C8F66E3BD331BD88FF14E19A3D /* zh-Hans.lproj */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = "zh-Hans.lproj"; path = "Objective-C/TOCropViewController/Resources/zh-Hans.lproj"; sourceTree = "<group>"; };
 		FB79FE82A5105196293CA2D3A8A84F5D /* Alamofire.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Alamofire.release.xcconfig; sourceTree = "<group>"; };
-		FE1E812071397E31AE21DFF368B781B1 /* TOCropViewController-TOCropViewControllerBundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "TOCropViewController-TOCropViewControllerBundle"; path = TOCropViewControllerBundle.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		FE1E812071397E31AE21DFF368B781B1 /* TOCropViewControllerBundle.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TOCropViewControllerBundle.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		FF0D440A163910A198564E0F47CB5258 /* TOCroppedImageAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = TOCroppedImageAttributes.h; path = "Objective-C/TOCropViewController/Models/TOCroppedImageAttributes.h"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -588,25 +528,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		012286EC90E8046545F8D69AE1048345 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				C55F13EB4AE426955E1B1AF161B202B1 /* DocumentReaderCore.xcframework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		094EF695AA7535A96D05AA8F1E757A77 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5D797E9A5C5782CE845840781FA1CC81 /* Alamofire */,
-				085DBCE7DD98588B2ED103B1C1F36026 /* Alamofire-Alamofire */,
-				58D55567BE5BB377C4B0D89C1322D23E /* GooglePlaces-GooglePlacesResources */,
-				36B1CE29289E70AF04CAE777271D9E81 /* Pods-MEI */,
-				BD772644C209656B7C7B74C9EEE89428 /* Pods-MEI-MEIUITests */,
-				1D6F46209F9EE415BDAC2586136A336A /* Pods-MEITests */,
-				7862C607B7BE0510C2D65193F9B4B4F9 /* TOCropViewController */,
-				FE1E812071397E31AE21DFF368B781B1 /* TOCropViewController-TOCropViewControllerBundle */,
+				5D797E9A5C5782CE845840781FA1CC81 /* Alamofire.framework */,
+				085DBCE7DD98588B2ED103B1C1F36026 /* Alamofire.bundle */,
+				58D55567BE5BB377C4B0D89C1322D23E /* GooglePlacesResources.bundle */,
+				36B1CE29289E70AF04CAE777271D9E81 /* Pods_MEI.framework */,
+				BD772644C209656B7C7B74C9EEE89428 /* Pods_MEI_MEIUITests.framework */,
+				1D6F46209F9EE415BDAC2586136A336A /* Pods_MEITests.framework */,
+				7862C607B7BE0510C2D65193F9B4B4F9 /* TOCropViewController.framework */,
+				FE1E812071397E31AE21DFF368B781B1 /* TOCropViewControllerBundle.bundle */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -644,7 +576,6 @@
 				D09391E45B26719815F101F53D8974FF /* Resources */,
 				511ED34CE27E7B96268E7F344A14FE48 /* Support Files */,
 			);
-			name = TOCropViewController;
 			path = TOCropViewController;
 			sourceTree = "<group>";
 		};
@@ -696,7 +627,6 @@
 				4AFFF18992A41CC7C70CA8190E7F5278 /* Resources */,
 				5F486A2B59B0BE232DAF178CB387D14B /* Support Files */,
 			);
-			name = Alamofire;
 			path = Alamofire;
 			sourceTree = "<group>";
 		};
@@ -725,8 +655,6 @@
 			isa = PBXGroup;
 			children = (
 				22B6148D7139DF5A4BF962FFC70CD9B9 /* Alamofire */,
-				4AFC9FBAF6D28426B11443AB18BFCA1B /* DocumentReader */,
-				587DADEA194C9DC89A3AFE1EE5239962 /* DocumentReaderFull */,
 				B352653D942FF45765354027954BF012 /* FaceCoreBasic */,
 				B303367BEAA9DB1339B3171782A9FD26 /* FaceSDK */,
 				AD42AA296EC425EE965B1FB33FC05A54 /* GooglePlaces */,
@@ -752,16 +680,6 @@
 			);
 			name = "Pods-MEI-MEIUITests";
 			path = "Target Support Files/Pods-MEI-MEIUITests";
-			sourceTree = "<group>";
-		};
-		4AFC9FBAF6D28426B11443AB18BFCA1B /* DocumentReader */ = {
-			isa = PBXGroup;
-			children = (
-				D76EEFC0F79CED5F9059C7E82C94216B /* Frameworks */,
-				845847AA99CE794FEF2EFB612E80012C /* Support Files */,
-			);
-			name = DocumentReader;
-			path = DocumentReader;
 			sourceTree = "<group>";
 		};
 		4AFFF18992A41CC7C70CA8190E7F5278 /* Resources */ = {
@@ -798,16 +716,6 @@
 			);
 			name = "Support Files";
 			path = "../Target Support Files/GooglePlaces";
-			sourceTree = "<group>";
-		};
-		587DADEA194C9DC89A3AFE1EE5239962 /* DocumentReaderFull */ = {
-			isa = PBXGroup;
-			children = (
-				012286EC90E8046545F8D69AE1048345 /* Frameworks */,
-				8A36E124CD9AC6669301BD4C2178C589 /* Support Files */,
-			);
-			name = DocumentReaderFull;
-			path = DocumentReaderFull;
 			sourceTree = "<group>";
 		};
 		5BD04C5E7B9108595F530436AD7E2E39 /* Support Files */ = {
@@ -861,28 +769,6 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		845847AA99CE794FEF2EFB612E80012C /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				ED8E05FE7DEFCE4E75F7A5014409109B /* DocumentReader-xcframeworks.sh */,
-				D649AADFD195851FD06AD0BB572C0C2E /* DocumentReader.debug.xcconfig */,
-				3C0CE3303E11D0F6B38A215B2509EA1E /* DocumentReader.release.xcconfig */,
-			);
-			name = "Support Files";
-			path = "../Target Support Files/DocumentReader";
-			sourceTree = "<group>";
-		};
-		8A36E124CD9AC6669301BD4C2178C589 /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				C5F88983B9307FE7853D20CE67602036 /* DocumentReaderFull-xcframeworks.sh */,
-				9E0E184CB5608ABACC9559D133E23FB0 /* DocumentReaderFull.debug.xcconfig */,
-				4154A400B2CC9E1AF8E54AA0A210CCF1 /* DocumentReaderFull.release.xcconfig */,
-			);
-			name = "Support Files";
-			path = "../Target Support Files/DocumentReaderFull";
-			sourceTree = "<group>";
-		};
 		905AC7AEB5A1730FED8B20D9B3410CC3 /* Pods-MEI */ = {
 			isa = PBXGroup;
 			children = (
@@ -909,7 +795,6 @@
 				695B780F9E6513A95D2B1FD7ED0ED5B5 /* Resources */,
 				526A5827C13C2E539F5B9F911ACEF633 /* Support Files */,
 			);
-			name = GooglePlaces;
 			path = GooglePlaces;
 			sourceTree = "<group>";
 		};
@@ -919,7 +804,6 @@
 				BA64B970896ACA91EC188172372652E8 /* Frameworks */,
 				38391289F365FE78B785FD1F5F7A2C70 /* Support Files */,
 			);
-			name = FaceSDK;
 			path = FaceSDK;
 			sourceTree = "<group>";
 		};
@@ -929,7 +813,6 @@
 				C214E01BE33342D6AB21926394E424F2 /* Frameworks */,
 				E4594EAB5EF31130BD20FE6F7F8D869B /* Support Files */,
 			);
-			name = FaceCoreBasic;
 			path = FaceCoreBasic;
 			sourceTree = "<group>";
 		};
@@ -998,14 +881,6 @@
 			name = Resources;
 			sourceTree = "<group>";
 		};
-		D76EEFC0F79CED5F9059C7E82C94216B /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				CC3D658D73F7AB91B33C8807F1DFD584 /* DocumentReader.xcframework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		E4594EAB5EF31130BD20FE6F7F8D869B /* Support Files */ = {
 			isa = PBXGroup;
 			children = (
@@ -1032,7 +907,6 @@
 				602C981C4D51292F25405C337121D886 /* Frameworks */,
 				5BD04C5E7B9108595F530436AD7E2E39 /* Support Files */,
 			);
-			name = RegulaCommon;
 			path = RegulaCommon;
 			sourceTree = "<group>";
 		};
@@ -1121,8 +995,6 @@
 			);
 			dependencies = (
 				AC12B3FCC94F951CBFC4309FC9C55E8C /* PBXTargetDependency */,
-				8F45D2272508A45DFD727666551EF9BE /* PBXTargetDependency */,
-				7566970170EB7A6257BF11B41F1C54B8 /* PBXTargetDependency */,
 				46308E216AB73C8D43D961FC6093F636 /* PBXTargetDependency */,
 				BB0FA1A75EC07EC4B108B352248BDEF5 /* PBXTargetDependency */,
 				3906F7F7223CDC512A6BEC687F666925 /* PBXTargetDependency */,
@@ -1131,7 +1003,7 @@
 			);
 			name = "Pods-MEI";
 			productName = Pods_MEI;
-			productReference = 36B1CE29289E70AF04CAE777271D9E81 /* Pods-MEI */;
+			productReference = 36B1CE29289E70AF04CAE777271D9E81 /* Pods_MEI.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 		285AAD0A8192022DACE2DAFE30D6CD52 /* GooglePlaces-GooglePlacesResources */ = {
@@ -1148,7 +1020,7 @@
 			);
 			name = "GooglePlaces-GooglePlacesResources";
 			productName = GooglePlacesResources;
-			productReference = 58D55567BE5BB377C4B0D89C1322D23E /* GooglePlaces-GooglePlacesResources */;
+			productReference = 58D55567BE5BB377C4B0D89C1322D23E /* GooglePlacesResources.bundle */;
 			productType = "com.apple.product-type.bundle";
 		};
 		2D4D3D5AD93ADCCF3DD45A88009E48D6 /* TOCropViewController-TOCropViewControllerBundle */ = {
@@ -1165,7 +1037,7 @@
 			);
 			name = "TOCropViewController-TOCropViewControllerBundle";
 			productName = TOCropViewControllerBundle;
-			productReference = FE1E812071397E31AE21DFF368B781B1 /* TOCropViewController-TOCropViewControllerBundle */;
+			productReference = FE1E812071397E31AE21DFF368B781B1 /* TOCropViewControllerBundle.bundle */;
 			productType = "com.apple.product-type.bundle";
 		};
 		976126A1CE06DC6E162563800E1BDF14 /* Alamofire-Alamofire */ = {
@@ -1182,7 +1054,7 @@
 			);
 			name = "Alamofire-Alamofire";
 			productName = Alamofire;
-			productReference = 085DBCE7DD98588B2ED103B1C1F36026 /* Alamofire-Alamofire */;
+			productReference = 085DBCE7DD98588B2ED103B1C1F36026 /* Alamofire.bundle */;
 			productType = "com.apple.product-type.bundle";
 		};
 		AEF519CACB307EC8A46EECD20D0AEA3E /* Pods-MEITests */ = {
@@ -1201,7 +1073,7 @@
 			);
 			name = "Pods-MEITests";
 			productName = Pods_MEITests;
-			productReference = 1D6F46209F9EE415BDAC2586136A336A /* Pods-MEITests */;
+			productReference = 1D6F46209F9EE415BDAC2586136A336A /* Pods_MEITests.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 		BB01D44CAB0270EF903CD32E2C7F515F /* Pods-MEI-MEIUITests */ = {
@@ -1217,8 +1089,6 @@
 			);
 			dependencies = (
 				70AFCC7AF4E73E733500296179E383DE /* PBXTargetDependency */,
-				D119B9E517936922A2F0730D6F4252DD /* PBXTargetDependency */,
-				EB0711F02DEF2DB0BF33269C01152DDF /* PBXTargetDependency */,
 				6C317AE311420A5AFADD749575E7E166 /* PBXTargetDependency */,
 				31B3B758C47942E02C1934A77A4213B0 /* PBXTargetDependency */,
 				7118D6B873A40DDFD8A8F10864BBF413 /* PBXTargetDependency */,
@@ -1227,7 +1097,7 @@
 			);
 			name = "Pods-MEI-MEIUITests";
 			productName = Pods_MEI_MEIUITests;
-			productReference = BD772644C209656B7C7B74C9EEE89428 /* Pods-MEI-MEIUITests */;
+			productReference = BD772644C209656B7C7B74C9EEE89428 /* Pods_MEI_MEIUITests.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 		EAAA1AD3A8A1B59AB91319EE40752C6D /* Alamofire */ = {
@@ -1246,7 +1116,7 @@
 			);
 			name = Alamofire;
 			productName = Alamofire;
-			productReference = 5D797E9A5C5782CE845840781FA1CC81 /* Alamofire */;
+			productReference = 5D797E9A5C5782CE845840781FA1CC81 /* Alamofire.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 		F3966F664F3CFAEFAB57C40FB54D3788 /* TOCropViewController */ = {
@@ -1265,7 +1135,7 @@
 			);
 			name = TOCropViewController;
 			productName = TOCropViewController;
-			productReference = 7862C607B7BE0510C2D65193F9B4B4F9 /* TOCropViewController */;
+			productReference = 7862C607B7BE0510C2D65193F9B4B4F9 /* TOCropViewController.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
@@ -1314,16 +1184,12 @@
 				"zh-Hant",
 			);
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
-			minimizedProjectReferenceProxies = 0;
-			preferredProjectObjectVersion = 77;
 			productRefGroup = 094EF695AA7535A96D05AA8F1E757A77 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				EAAA1AD3A8A1B59AB91319EE40752C6D /* Alamofire */,
 				976126A1CE06DC6E162563800E1BDF14 /* Alamofire-Alamofire */,
-				A66EC006F00F0BFCF640E7ACE4FEC8B1 /* DocumentReader */,
-				DCA7D958E2E871E19A659768AEEF5963 /* DocumentReaderFull */,
 				AF78C9890F83910A18E2955284CD7647 /* FaceCoreBasic */,
 				FF0840A6D54623A52E6F41E259141AE6 /* FaceSDK */,
 				0C1885900810601510E0C632060FAF26 /* GooglePlaces */,
@@ -1403,7 +1269,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5CD127F101529C336A07D45CE1106A54 /* Alamofire-Alamofire in Resources */,
+				5CD127F101529C336A07D45CE1106A54 /* Alamofire.bundle in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1426,7 +1292,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				75FD2034A31B65D645B344ABE1AE5125 /* TOCropViewController-TOCropViewControllerBundle in Resources */,
+				75FD2034A31B65D645B344ABE1AE5125 /* TOCropViewControllerBundle.bundle in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1441,9 +1307,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/FaceSDK/FaceSDK-xcframeworks-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy XCFrameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/FaceSDK/FaceSDK-xcframeworks-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1458,9 +1328,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/RegulaCommon/RegulaCommon-xcframeworks-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy XCFrameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/RegulaCommon/RegulaCommon-xcframeworks-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1475,9 +1349,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/GooglePlaces/GooglePlaces-xcframeworks-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy XCFrameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/GooglePlaces/GooglePlaces-xcframeworks-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1492,47 +1370,17 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/FaceCoreBasic/FaceCoreBasic-xcframeworks-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy XCFrameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/FaceCoreBasic/FaceCoreBasic-xcframeworks-output-files.xcfilelist",
 			);
+			outputPaths = (
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/FaceCoreBasic/FaceCoreBasic-xcframeworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		B48CEDE89544EAC5194B7D595197C2E7 /* [CP] Copy XCFrameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/DocumentReaderFull/DocumentReaderFull-xcframeworks-input-files.xcfilelist",
-			);
-			name = "[CP] Copy XCFrameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/DocumentReaderFull/DocumentReaderFull-xcframeworks-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/DocumentReaderFull/DocumentReaderFull-xcframeworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		D9AA7F614E3A851744F9D8BBA5C90677 /* [CP] Copy XCFrameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/DocumentReader/DocumentReader-xcframeworks-input-files.xcfilelist",
-			);
-			name = "[CP] Copy XCFrameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/DocumentReader/DocumentReader-xcframeworks-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/DocumentReader/DocumentReader-xcframeworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -1731,29 +1579,11 @@
 			target = 0C1885900810601510E0C632060FAF26 /* GooglePlaces */;
 			targetProxy = 50A4C910C386DF1DD77BCEB006C9571B /* PBXContainerItemProxy */;
 		};
-		7566970170EB7A6257BF11B41F1C54B8 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = DocumentReaderFull;
-			target = DCA7D958E2E871E19A659768AEEF5963 /* DocumentReaderFull */;
-			targetProxy = CAFAF155964651B0718FAE2A8F6BA840 /* PBXContainerItemProxy */;
-		};
 		757E1BF74A48CE484C0D41E1C5C544BF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = RegulaCommon;
 			target = 5111B24D67EC6553E3EB451E2EE962AF /* RegulaCommon */;
 			targetProxy = 12110C60FBD34A9263EF3AA22DF58C76 /* PBXContainerItemProxy */;
-		};
-		8F45D2272508A45DFD727666551EF9BE /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = DocumentReader;
-			target = A66EC006F00F0BFCF640E7ACE4FEC8B1 /* DocumentReader */;
-			targetProxy = 33444691AF59391EBF6229AE8B2E2566 /* PBXContainerItemProxy */;
-		};
-		91D4FFDA11A55A8ABF58C374FFE9EB67 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = RegulaCommon;
-			target = 5111B24D67EC6553E3EB451E2EE962AF /* RegulaCommon */;
-			targetProxy = E8D7D0DBB6A1FDE49AEE6E80BADE2EB6 /* PBXContainerItemProxy */;
 		};
 		AC12B3FCC94F951CBFC4309FC9C55E8C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1767,23 +1597,11 @@
 			target = FF0840A6D54623A52E6F41E259141AE6 /* FaceSDK */;
 			targetProxy = 553FEEF399B6D066758D3BC304A6B3A5 /* PBXContainerItemProxy */;
 		};
-		D119B9E517936922A2F0730D6F4252DD /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = DocumentReader;
-			target = A66EC006F00F0BFCF640E7ACE4FEC8B1 /* DocumentReader */;
-			targetProxy = 9DA489416F8206469842DA42E17A65CD /* PBXContainerItemProxy */;
-		};
 		E0508C002AF45929022B286D5615270A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = TOCropViewController;
 			target = F3966F664F3CFAEFAB57C40FB54D3788 /* TOCropViewController */;
 			targetProxy = F7AACF4BF3CDF9D773F81BC7603395CA /* PBXContainerItemProxy */;
-		};
-		EB0711F02DEF2DB0BF33269C01152DDF /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = DocumentReaderFull;
-			target = DCA7D958E2E871E19A659768AEEF5963 /* DocumentReaderFull */;
-			targetProxy = 10AED27A547FC103259CDFF3B1D1D831 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1828,25 +1646,6 @@
 		11078DDCE6AE3A2ED7B2FB3F7170111A /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 8BCE2A23BB8946091C639168C7DCE1ED /* RegulaCommon.release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		1894B4A655BD3C716BF54D0A4981090A /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4154A400B2CC9E1AF8E54AA0A210CCF1 /* DocumentReaderFull.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -2095,25 +1894,6 @@
 			};
 			name = Debug;
 		};
-		79B3366BB1C0FA2D40D62379F12D5CB3 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3C0CE3303E11D0F6B38A215B2509EA1E /* DocumentReader.release.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
 		7DEBD311911ACEF6C5DF421B24FC65D5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 0361C27A30DA98344EADC331442F37D2 /* Pods-MEI-MEIUITests.debug.xcconfig */;
@@ -2189,24 +1969,6 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		856552F1C288C768DA1D83DB295D4DCE /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9E0E184CB5608ABACC9559D133E23FB0 /* DocumentReaderFull.debug.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -2457,24 +2219,6 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = Release;
-		};
-		D5AC2ED95E80765A3A9DEAB14A6FD516 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = D649AADFD195851FD06AD0BB572C0C2E /* DocumentReader.debug.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
 		};
 		D7C0F6E9980A128273DDF225B586CCE4 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -2728,15 +2472,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D5F976AEE2133F967B8DEA9B20E6A07F /* Build configuration list for PBXAggregateTarget "DocumentReader" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				D5AC2ED95E80765A3A9DEAB14A6FD516 /* Debug */,
-				79B3366BB1C0FA2D40D62379F12D5CB3 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		D656CAACC66B468AE95D96CF311AAEAA /* Build configuration list for PBXNativeTarget "Alamofire-Alamofire" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -2751,15 +2486,6 @@
 			buildConfigurations = (
 				C447C1896FF2562207799CB32AFE771E /* Debug */,
 				D7C0F6E9980A128273DDF225B586CCE4 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		DEDA2469BE234D2894DB2EA8FD2A1605 /* Build configuration list for PBXAggregateTarget "DocumentReaderFull" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				856552F1C288C768DA1D83DB295D4DCE /* Debug */,
-				1894B4A655BD3C716BF54D0A4981090A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
