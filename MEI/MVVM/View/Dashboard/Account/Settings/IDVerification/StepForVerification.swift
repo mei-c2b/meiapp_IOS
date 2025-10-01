@@ -47,7 +47,7 @@ struct StepForVerification: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20.0) {
                     VStack(alignment: .leading) {
-                        Text("ID Verification")
+                        Text(LocalizedText.regula_step1.localized())
                             .font(MeiFontMontserrat.medium(size: 14.0))
                         HStack {
                             Image("regula_front_side")
@@ -72,7 +72,7 @@ struct StepForVerification: View {
                     }
              
                     VStack(alignment: .leading) {
-                        Text("Face Verification")
+                        Text(LocalizedText.regula_step2.localized())
                             .font(MeiFontMontserrat.medium(size: 14.0))
                         HStack {
                                 Image("regula_left")

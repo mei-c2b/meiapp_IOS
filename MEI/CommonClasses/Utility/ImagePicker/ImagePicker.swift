@@ -100,9 +100,8 @@ struct ImagePickerForAspectRatio: UIViewControllerRepresentable {
 
             // Log image details
             print("Debug: Selected image size: \(image.size), scale: \(image.scale)")
-
-            // Downscale image to avoid memory issues
-            let targetSize = CGSize(width: 1200, height: 800) // 3:2 for ID card
+    //        let targetSize = CGSize(width: 3024.0, height: 4032.0) // 3:2 for ID card
+            let targetSize = CGSize(width: 1400, height: 1000) // 3:2 for ID card
             guard let resizedImage = resizeImage(image: image, targetSize: targetSize) else {
                 print("Error: Failed to resize image")
                 DispatchQueue.main.async {

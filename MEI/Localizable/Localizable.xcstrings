@@ -7311,9 +7311,6 @@
     "Face Detection" : {
 
     },
-    "Face Verification" : {
-
-    },
     "Face was not verified, please try again" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9010,9 +9007,6 @@
           }
         }
       }
-    },
-    "ID Verification" : {
-
     },
     "Id verified" : {
       "extractionState" : "manual",

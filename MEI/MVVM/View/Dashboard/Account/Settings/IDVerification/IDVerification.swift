@@ -296,14 +296,14 @@ struct IDVerification: View {
                     Spacer()
                     
                     Button {
-                        if viewModel.idProofFront.pngData() == UIImage(named: "placeholder_profile")?.pngData(){
-                            activeAlert = .showingAlertForFrontImg
-                        }else if viewModel.picture.pngData() == UIImage(named: "placeholder_profile")?.pngData(){
-                            activeAlert = .showingAlertForFrontSelfi
-                        }else{
-                            print("idProofBack \(viewModel.idProofBack)")
-                            viewModel.verifyDocumentApi()
-                        }
+//                        if viewModel.idProofFront.pngData() == UIImage(named: "placeholder_profile")?.pngData(){
+//                            activeAlert = .showingAlertForFrontImg
+//                        }else if viewModel.picture.pngData() == UIImage(named: "placeholder_profile")?.pngData(){
+//                            activeAlert = .showingAlertForFrontSelfi
+//                        }else{
+//                            print("idProofBack \(viewModel.idProofBack)")
+//                            viewModel.verifyDocumentApi()
+//                        }
                         
                     } label: {
                         Text("VERIFY")
