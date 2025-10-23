@@ -23,22 +23,6 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "E128F51D-74CE-4602-B391-1C96A1F240D4"
-            shouldBeEnabled = "No"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "MEI/CommonClasses/Constant/Constant.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "656"
-            endingLineNumber = "656"
-            landmarkName = "LocalizedAlertText"
-            landmarkType = "14">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
             uuid = "95C967F2-E806-45BD-AC0C-82AA6314B4A7"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
@@ -334,10 +318,40 @@
             filePath = "MEI/ApiService/APIServices.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1568"
-            endingLineNumber = "1568"
+            startingLineNumber = "1562"
+            endingLineNumber = "1562"
             landmarkName = "verifyDocument(frontImage:backImage:userImage:parameters:success:failure:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "A6E5E4BF-750C-44AB-9E42-3646354FCD61 - 60d0940ea59045ed"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 (Alamofire.DataResponse&lt;Foundation.Data, Alamofire.AFError&gt;) -&gt; () in MEI.APIServices.verifyDocument(frontImage: Swift.Optional&lt;__C.UIImage&gt;, backImage: Swift.Optional&lt;__C.UIImage&gt;, userImage: Swift.Optional&lt;__C.UIImage&gt;, parameters: Swift.Optional&lt;Swift.Dictionary&lt;Swift.String, Any&gt;&gt;, success: (Swift.Optional&lt;MEI.VerifyDocumentRequest&gt;) -&gt; (), failure: (Swift.String) -&gt; ()) -&gt; ()"
+                  moduleName = "MEI.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/ios6/Desktop/MOHIT%20BHATIA/ios/MEI%20PROJECT/MEI/MEI/ApiService/APIServices.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "1562"
+                  endingLineNumber = "1562">
+               </Location>
+               <Location
+                  uuid = "A6E5E4BF-750C-44AB-9E42-3646354FCD61 - 60d0940ea59045ed"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 (Alamofire.DataResponse&lt;Foundation.Data, Alamofire.AFError&gt;) -&gt; () in MEI.APIServices.verifyDocument(frontImage: Swift.Optional&lt;__C.UIImage&gt;, backImage: Swift.Optional&lt;__C.UIImage&gt;, userImage: Swift.Optional&lt;__C.UIImage&gt;, parameters: Swift.Optional&lt;Swift.Dictionary&lt;Swift.String, Any&gt;&gt;, success: (Swift.Optional&lt;MEI.VerifyDocumentRequest&gt;) -&gt; (), failure: (Swift.String) -&gt; ()) -&gt; ()"
+                  moduleName = "MEI.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/ios6/Desktop/MOHIT%20BHATIA/ios/MEI%20PROJECT/MEI/MEI/ApiService/APIServices.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "1562"
+                  endingLineNumber = "1562">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -350,8 +364,8 @@
             filePath = "MEI/ApiService/APIServices.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1575"
-            endingLineNumber = "1575"
+            startingLineNumber = "1569"
+            endingLineNumber = "1569"
             landmarkName = "verifyDocument(frontImage:backImage:userImage:parameters:success:failure:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -366,9 +380,25 @@
             filePath = "MEI/ApiService/APIServices.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1579"
-            endingLineNumber = "1579"
+            startingLineNumber = "1573"
+            endingLineNumber = "1573"
             landmarkName = "verifyDocument(frontImage:backImage:userImage:parameters:success:failure:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "4A6C160C-BA0A-4A52-81D3-FE7DA66B70E8"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MEI/MVVM/View/Dashboard/Account/Settings/IDVerification/IDVerificationViewModel.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "50"
+            endingLineNumber = "50"
+            landmarkName = "verifyDocumentApi()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

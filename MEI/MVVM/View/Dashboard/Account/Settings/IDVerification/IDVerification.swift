@@ -43,8 +43,8 @@ struct IDVerification: View {
                         
                         VStack (alignment: .leading, spacing: 0){
                             
-                            Text("Step 1: ID Verification").font(MeiFontMontserrat.medium(size: 14)).padding(.bottom,11)
-                            Text("Please upload your ID Front and Back photo below to complete your first step of verification.") .font(MeiFontMontserrat.medium(size: 11))
+                            Text(LocalizedText.step_1_Id_Verification.localized()).font(MeiFontMontserrat.medium(size: 14)).padding(.bottom,11)
+                            Text(LocalizedText.please_upload_your_ID_Front_and_Back_photo_below_to_complete_your_first_step_of_verification.localized()) .font(MeiFontMontserrat.medium(size: 11))
                             VStack(alignment: .trailing,spacing: 0){
                             VStack(spacing: 0) {
                                 if viewModel.idProofFront.pngData() != UIImage(named: "placeholder_profile")?.pngData() {
@@ -57,9 +57,11 @@ struct IDVerification: View {
                                             .clipped()
                                 } else {
                                     VStack(spacing: 0) {
-                                        Text("Upload Front Side of your ID")
+                                        Text(LocalizedText.Upload_Front_Side_of_your_ID.localized())
                                             .font(.system(size: 14))
                                             .padding(.bottom, 12)
+                                            .padding(.horizontal, 12)
+                                            .multilineTextAlignment(.center)
                                         
                                         Button(action: {
                                             DispatchQueue.main.async {
@@ -67,7 +69,7 @@ struct IDVerification: View {
                                                 viewModel.selectedProofType = "0"
                                             }
                                         }) {
-                                            Text("Upload +")
+                                            Text(LocalizedText.Upload_plus.localized())
                                                 .font(MeiFontMontserrat.medium(size: 14))
                                                 .foregroundColor(MeiColor.black)
                                                 .padding(.vertical, 5)
@@ -98,7 +100,7 @@ struct IDVerification: View {
                                             viewModel.idProofFront = UIImage(named: "placeholder_profile")!
                                             print("REMOVE BUTTON FRONT")
                                         }) {
-                                            Text("Remove")
+                                            Text(LocalizedText.Remove.localized())
                                                 .foregroundColor(MeiColor.red)
                                                 .font(MeiFontMontserrat.medium(size: 11))
                                                 .underline()
@@ -127,9 +129,11 @@ struct IDVerification: View {
                                       
                                     } else {
                                         VStack(spacing: 0) {
-                                            Text("Upload Back Side of your ID")
+                                            Text(LocalizedText.Upload_Back_Side_of_your_ID.localized())
                                                 .font(.system(size: 14))
                                                 .padding(.bottom, 12)
+                                                .padding(.horizontal, 12)
+                                                .multilineTextAlignment(.center)
                                             
                                             Button(action: {
                                                 DispatchQueue.main.async {
@@ -138,7 +142,7 @@ struct IDVerification: View {
                                                 }
                                                 
                                             }) {
-                                                Text("Upload +")
+                                                Text(LocalizedText.Upload_plus.localized())
                                                     .font(MeiFontMontserrat.medium(size: 14))
                                                     .foregroundColor(MeiColor.black)
                                                     .padding(.vertical, 5)
@@ -170,7 +174,7 @@ struct IDVerification: View {
                                         viewModel.idProofBack = UIImage(named: "placeholder_profile")!
                                         print("REMOVE BUTTON BACK")
                                     }) {
-                                        Text("Remove")
+                                        Text((LocalizedText.Remove.localized()).uppercased())
                                             .foregroundColor(MeiColor.red)
                                             .font(MeiFontMontserrat.medium(size: 11))
                                             .underline()
@@ -179,8 +183,6 @@ struct IDVerification: View {
                                         
                                 }
                             }
-                            
-                       
                         }
                         
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -196,8 +198,8 @@ struct IDVerification: View {
                         // For Face veri.
                         
                         VStack (alignment: .leading, spacing: 0){
-                            Text("Step 2: Face Verification").font(MeiFontMontserrat.medium(size: 14)).padding(.bottom,11)
-                            Text("Take a picture of yourself to match your face to your ID photo.") .font(MeiFontMontserrat.medium(size: 11))
+                            Text(LocalizedText.Step_2_Face_Verification.localized()).font(MeiFontMontserrat.medium(size: 14)).padding(.bottom,11)
+                            Text(LocalizedText.Take_a_picture_of_yourself_to_match_your_face_to_your_ID_photo.localized()) .font(MeiFontMontserrat.medium(size: 11))
                             
                             // for front side
                             VStack(alignment: .trailing,spacing: 0){
@@ -211,7 +213,7 @@ struct IDVerification: View {
                                         .clipped()
                                 } else {
                                     VStack(spacing: 0) {
-                                        Text("Click here to take a picture of yourself")
+                                        Text(LocalizedText.Click_here_to_take_a_picture_of_yourself.localized())
                                             .font(.system(size: 14))
                                             .padding(.bottom, 12)
                                             .padding(.horizontal, 12)
@@ -231,7 +233,7 @@ struct IDVerification: View {
                                         }) {
                                             HStack(spacing: 5) {
                                                 Image("Camera")
-                                                Text("Take Selfie")
+                                                Text(LocalizedText.Take_Selfie.localized())
                                                     .font(MeiFontMontserrat.medium(size: 14))
                                                     .foregroundColor(MeiColor.black)
                                                     .underline()
@@ -257,7 +259,7 @@ struct IDVerification: View {
                                         viewModel.picture = UIImage(named: "placeholder_profile")!
                                         print("REMOVE BUTTON")
                                     }) {
-                                        Text("Remove")
+                                        Text((LocalizedText.Remove.localized()).uppercased())
                                             .foregroundColor(MeiColor.red)
                                             .font(MeiFontMontserrat.medium(size: 11))
                                             .underline()
@@ -277,9 +279,9 @@ struct IDVerification: View {
                             
                             if let uiImage = response.image {
                                 viewModel.picture = uiImage
-                                print("✅ LIVENESS WORKING, image set")
+                                print("LIVENESS WORKING, image set")
                             } else {
-                                print("⚠️ No image in response")
+                                print("No image in response")
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -296,17 +298,17 @@ struct IDVerification: View {
                     Spacer()
                     
                     Button {
-//                        if viewModel.idProofFront.pngData() == UIImage(named: "placeholder_profile")?.pngData(){
-//                            activeAlert = .showingAlertForFrontImg
-//                        }else if viewModel.picture.pngData() == UIImage(named: "placeholder_profile")?.pngData(){
-//                            activeAlert = .showingAlertForFrontSelfi
-//                        }else{
-//                            print("idProofBack \(viewModel.idProofBack)")
-//                            viewModel.verifyDocumentApi()
-//                        }
+                        if viewModel.idProofFront.pngData() == UIImage(named: "placeholder_profile")?.pngData(){
+                            activeAlert = .showingAlertForFrontImg
+                        }else if viewModel.picture.pngData() == UIImage(named: "placeholder_profile")?.pngData(){
+                            activeAlert = .showingAlertForFrontSelfi
+                        }else{
+                            print("idProofBack \(viewModel.idProofBack)")
+                            viewModel.verifyDocumentApi()
+                        }
                         
                     } label: {
-                        Text("VERIFY")
+                        Text(((LocalizedText.Verify.localized()).uppercased()))
                             .font(MeiFontMontserrat.extraBold(size: 16.0))
                             .foregroundColor(MeiColor.white)
                             .frame(maxWidth: .infinity)
@@ -323,7 +325,7 @@ struct IDVerification: View {
                     case .showingAlertForFrontImg:
                         return Alert(
                             title: Text(LocalizedText.alert.localized().capitalized),
-                            message: Text("Please upload front side of your ID card"),
+                            message: Text(LocalizedText.Please_upload_front_side_of_your_ID_card.localized()),
                             dismissButton: .default(Text(LocalizedText.ok.localized().uppercased()))
                         )
                     case .showingAlert:
@@ -341,7 +343,7 @@ struct IDVerification: View {
                     case .showingAlertForFrontSelfi :
                         return Alert(
                             title: Text(LocalizedText.alert.localized().capitalized),
-                            message: Text("Please upload your selfie"),
+                            message: Text(LocalizedText.Please_upload_your_selfie.localized()),
                             dismissButton: .default(Text(LocalizedText.ok.localized().uppercased()))
                         )
                     }
@@ -352,7 +354,7 @@ struct IDVerification: View {
                 VerifyStatusView(msg : viewModel.verifyDoc?.message ?? "" , isVerify: viewModel.isVerifySuccessfully)
             })
             .navigationBarHidden(true)
-            .padding(.horizontal,20)
+            .padding(.horizontal, )
             .padding(.bottom, 26).padding(.top,20)
             .frame(maxHeight: .infinity, alignment: .top)
             .shadow(color: MeiColor.black.opacity(0.13), radius: 4, x: 0, y: 0)

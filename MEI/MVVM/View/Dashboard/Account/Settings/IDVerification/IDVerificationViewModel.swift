@@ -46,7 +46,7 @@ class IDVerificationViewModel: ObservableObject {
                         self?.idProofBack = UIImage(named: "placeholder_profile")!
                         self?.picture = UIImage(named: "placeholder_profile")!
                         //
-                        print(" ver - status \(self?.verifyDoc?.data?.verificationStatus) msg - \(self?.verifyDoc?.message) code \(self?.verifyDoc?.statusCode) - status \(self?.verifyDoc?.status)")
+                        print(" ver - status \(String(describing: self?.verifyDoc?.data?.verificationStatus)) msg - \(String(describing: self?.verifyDoc?.message)) code \(String(describing: self?.verifyDoc?.statusCode)) - status \(String(describing: self?.verifyDoc?.status))")
                         self?.showVerifyStatus = true
                         if(self?.verifyDoc?.data?.verificationStatus == "Approved"){
                             self?.isVerifySuccessfully = true

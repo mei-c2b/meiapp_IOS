@@ -617,6 +617,22 @@ struct LocalizedText {
     static let delete = "Delete" //not found
     static let documents_approval_pending = "Documents Approval pending"
     static let distance = "Distance"
+    
+    /// 22 oct 2023
+    static let step_1_Id_Verification = "Step 1: ID Verification"
+    static let please_upload_your_ID_Front_and_Back_photo_below_to_complete_your_first_step_of_verification = "Please upload your ID Front and Back photo below to complete your first step of verification."
+    static let Upload_Front_Side_of_your_ID = "Upload Front Side of your ID"
+    static let Upload_plus = "Upload +"
+    static let Remove = "Remove"
+    static let Upload_Back_Side_of_your_ID = "Upload Back Side of your ID"
+    static let Step_2_Face_Verification = "Step 2: Face Verification"
+    static let Take_a_picture_of_yourself_to_match_your_face_to_your_ID_photo = "Take a picture of yourself to match your face to your ID photo."
+    static let Click_here_to_take_a_picture_of_yourself = "Click here to take a picture of yourself"
+    static let Take_Selfie = "Take Selfie"
+    static let Verify = "Verify"
+    static let Please_upload_front_side_of_your_ID_card = "Please upload front side of your ID card"
+    static let Please_upload_your_selfie = "Please upload your selfie"
+    
 }
 
 struct LocalizedAlertText {
@@ -675,8 +691,7 @@ struct LocalizedAlertText {
     
     static let additional_fees_for_administrative_and_payment_gateway_services_will_be_applied_to_your_account = "Additional fees for administrative and payment gateway services will be applied to your account."
     
-    
-    
+   
 }
 
 enum DashboardScreens: Int {

@@ -1528,13 +1528,7 @@ struct APIServices {
             failure(FailureMessage(error))
         })
     }
-    
-//    POST : /api/user/verify-document
-//    Request body params:
-//    document_image
-//    document_image_rear
-//    user_image
-//    (document_image_rear is optional)
+
     
     func verifyDocument(frontImage: UIImage?, backImage: UIImage?, userImage: UIImage?, parameters: Parameters? = nil,
                         success: @escaping (_ result: VerifyDocumentRequest?) -> Void,

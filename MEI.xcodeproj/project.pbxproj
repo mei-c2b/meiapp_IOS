@@ -1086,6 +1086,7 @@
 		2A7CE75E2D00190800386E06 /* Calender */ = {
 			isa = PBXGroup;
 			children = (
+				2AA65F262C61EE69000C2D81 /* DisputeConversation */,
 				2A7CE75F2D00191800386E06 /* CustomAlertView.swift */,
 				2A7CE7612D001FE700386E06 /* DateTimePickerView.swift */,
 				2A8578652D087B7B006181BC /* DemoRangeView.swift */,
@@ -1215,7 +1216,6 @@
 				2AA277922D8ADB2500EBB9E7 /* LightStatusBarModifier.swift */,
 				2A7CE7652D007BD500386E06 /* HereAddressAutoComplete */,
 				2A7CE75E2D00190800386E06 /* Calender */,
-				2AA65F262C61EE69000C2D81 /* DisputeConversation */,
 				2AA65F232C61E475000C2D81 /* Dispute */,
 				2A1E7DD42C59F1A100118486 /* Rating */,
 				2A31098C2C609BA0009B2BBA /* RaiseDispute */,
