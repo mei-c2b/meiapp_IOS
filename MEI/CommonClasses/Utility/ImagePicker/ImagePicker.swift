@@ -144,25 +144,42 @@ struct ImagePickerForAspectRatio: UIViewControllerRepresentable {
                 cropViewController.resetAspectRatioEnabled = false // Prevent changing aspect ratio
                 cropViewController.showOnlyIcons = true // Optional: cleaner UI
                 picker.present(cropViewController, animated: true, completion: nil)
+                
             }
         }
 
         // TOCropViewControllerDelegate method
         func cropViewController(_ cropViewController: TOCropViewController, didCropTo image: UIImage, with rect: CGRect, angle: Int) {
             parent.selectedImage = image
-            parent.presentationMode.wrappedValue.dismiss()
+            cropViewController.dismiss(animated: true) {
+                    // Then dismiss SwiftUI sheet (after UIKit finishes)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        self.parent.presentationMode.wrappedValue.dismiss()
+                    }
+                }
+            //parent.presentationMode.wrappedValue.dismiss()
         }
 
         // Handle cancel in TOCropViewController
         func cropViewControllerDidCancel(_ cropViewController: TOCropViewController) {
-            parent.presentationMode.wrappedValue.dismiss()
+            cropViewController.dismiss(animated: true) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        self.parent.presentationMode.wrappedValue.dismiss()
+                    }
+                }
+           // parent.presentationMode.wrappedValue.dismiss()
         }
         
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
             print("Debug: User canceled image picker")
-            DispatchQueue.main.async {
-                self.parent.presentationMode.wrappedValue.dismiss()
-            }
+//            DispatchQueue.main.async {
+//                self.parent.presentationMode.wrappedValue.dismiss()
+//            }
+            picker.dismiss(animated: true) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                        self.parent.presentationMode.wrappedValue.dismiss()
+                    }
+                }
         }
         
         

@@ -251,11 +251,12 @@ struct IDVerification: View {
                                                     }
                                                 }
                                             }
-                                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                            .frame(height: UIScreen.main.bounds.width / 2.2)
+                                           // .frame(maxWidth: .infinity, maxHeight: .infinity)
                                         }
                                     }
                                     .frame(maxWidth: .infinity)
-                                    .aspectRatio(1.6, contentMode: .fit)
+//                                    .aspectRatio(1.6, contentMode: .fit)
                                     .background(MeiColor.lightPink3)
                                     .cornerRadius(20)
                                     .overlay(
@@ -372,11 +373,12 @@ struct IDVerification: View {
                 .sheet(isPresented: $viewModel.showPhotoLibrary) {
                     ImagePickerForAspectRatio(sourceType: .photoLibrary, selectedImage: selectedProofBinding)
                     //  ImagePicker(sourceType: .photoLibrary, selectedImage: selectedProofBinding)
+                    
                 }
                 .sheet(isPresented: $viewModel.showCamera) {
                     
                     ImagePickerForAspectRatio(sourceType: .camera, selectedImage: selectedProofBinding)
-                    
+                
                     
                 }
                 
