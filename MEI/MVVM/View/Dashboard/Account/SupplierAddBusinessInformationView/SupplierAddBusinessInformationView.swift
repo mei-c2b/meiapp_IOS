@@ -95,6 +95,7 @@ struct SupplierAddBusinessInformationView: View {
                     isLoaded = true
                     //                viewModel.callCountriesApi { status in
                     viewModel.callNationalitiesApi { statusNationalities in
+                        showingAlert = false
                         //                    showingAlert = !statusNationalities
                         DispatchQueue.main.async {
                             selectionNationalityString = viewModel.selectionNationalityString
@@ -104,6 +105,7 @@ struct SupplierAddBusinessInformationView: View {
 //                        viewModel.callDocumentTypeApi { statusDocument in
                             //                        showingAlert = !statusDocument
                             viewModel.callPersonalizeUserInfoApi { statusPersonalizeUser in
+                                showingAlert = false
                                 //                            showingAlert = !statusPersonalizeUser
                                 print("Before access update: \(hasDirectAccess)")
                                 self.hasDirectAccess = viewModel.hasDirectAccess
@@ -115,6 +117,7 @@ struct SupplierAddBusinessInformationView: View {
                                     if !statusOrganizations || !statusPersonalizeUser || !statusNationalities {
 //                                        showingAlert = true
                                     }
+                                    showingAlert = false
                                 }
                                 print("After access update: \(hasDirectAccess)")
                                 if viewModel.hasDirectAccess {

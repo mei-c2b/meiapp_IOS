@@ -322,36 +322,6 @@
             endingLineNumber = "1562"
             landmarkName = "verifyDocument(frontImage:backImage:userImage:parameters:success:failure:)"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "A6E5E4BF-750C-44AB-9E42-3646354FCD61 - 60d0940ea59045ed"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Alamofire.DataResponse&lt;Foundation.Data, Alamofire.AFError&gt;) -&gt; () in MEI.APIServices.verifyDocument(frontImage: Swift.Optional&lt;__C.UIImage&gt;, backImage: Swift.Optional&lt;__C.UIImage&gt;, userImage: Swift.Optional&lt;__C.UIImage&gt;, parameters: Swift.Optional&lt;Swift.Dictionary&lt;Swift.String, Any&gt;&gt;, success: (Swift.Optional&lt;MEI.VerifyDocumentRequest&gt;) -&gt; (), failure: (Swift.String) -&gt; ()) -&gt; ()"
-                  moduleName = "MEI.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/ios6/Desktop/MOHIT%20BHATIA/ios/MEI%20PROJECT/MEI/MEI/ApiService/APIServices.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "1562"
-                  endingLineNumber = "1562">
-               </Location>
-               <Location
-                  uuid = "A6E5E4BF-750C-44AB-9E42-3646354FCD61 - 60d0940ea59045ed"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Alamofire.DataResponse&lt;Foundation.Data, Alamofire.AFError&gt;) -&gt; () in MEI.APIServices.verifyDocument(frontImage: Swift.Optional&lt;__C.UIImage&gt;, backImage: Swift.Optional&lt;__C.UIImage&gt;, userImage: Swift.Optional&lt;__C.UIImage&gt;, parameters: Swift.Optional&lt;Swift.Dictionary&lt;Swift.String, Any&gt;&gt;, success: (Swift.Optional&lt;MEI.VerifyDocumentRequest&gt;) -&gt; (), failure: (Swift.String) -&gt; ()) -&gt; ()"
-                  moduleName = "MEI.debug.dylib"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/ios6/Desktop/MOHIT%20BHATIA/ios/MEI%20PROJECT/MEI/MEI/ApiService/APIServices.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "1562"
-                  endingLineNumber = "1562">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
@@ -464,6 +434,86 @@
             endingLineNumber = "159"
             landmarkName = "cropViewController(_:didCropTo:with:angle:)"
             landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "3E903C4E-D63D-4E38-90C5-07EEE915E093"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierPortfolio/SupplierAddServiceView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "50"
+            endingLineNumber = "50"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "CA6E96A3-39A7-417C-AA7C-C0DFF468C2EB"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierAddBusinessInformationView/SupplierAddBusinessInformationView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "714"
+            endingLineNumber = "714"
+            landmarkName = "actionNextButton()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "7B884F1E-9645-425B-9EAA-2C732BE17006"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierAddBusinessInformationView/SupplierAddBusinessInformationView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "720"
+            endingLineNumber = "720"
+            landmarkName = "actionNextButton()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "8BCCE012-CD70-4AF9-BF21-43877B9B2596"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MEI/MVVM/View/Dashboard/Account/SupplierAddBusinessInformationView/SupplierAddBusinessInformationView.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "120"
+            endingLineNumber = "120"
+            landmarkName = "body"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "1833014E-D38E-4F7E-86CD-8C0B3236D22A"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MEI/MVVM/View/Dashboard/Account/Settings/IDVerification/IDVerification.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "291"
+            endingLineNumber = "291"
+            landmarkName = "body"
+            landmarkType = "24">
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

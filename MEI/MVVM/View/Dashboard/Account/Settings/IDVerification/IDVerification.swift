@@ -279,8 +279,6 @@ struct IDVerification: View {
                                             .padding(.top,4)
                                     }
                                 }.padding(.bottom,8)
-                                
-                                
                             }
                             .onChange(of: face.livenessResultsReady ) {
                                 isReady in
@@ -289,8 +287,15 @@ struct IDVerification: View {
                                     return
                                 }
                                 
+                                
                                 if let uiImage = response.image {
-                                    viewModel.picture = uiImage
+                                    if (response.error?.localizedDescription ?? "") == "" {
+                                        DispatchQueue.main.async {
+                                            viewModel.picture = uiImage
+                                            print("LIVENESS WORKING, image set")
+                                        }
+                                    }
+//                                    viewModel.picture = uiImage
                                     print("LIVENESS WORKING, image set")
                                 } else {
                                     print("No image in response")
@@ -471,7 +476,7 @@ struct IDVerification: View {
                     }
                     .frame(width: 20, height: 20)
                     Spacer()
-                    Text(LocalizedText.regula_verification.localized().uppercased())
+                    Text(LocalizedText.regula_verification.localized())
                         .font(MeiFontMontserrat.bold(size: 15.0))
                         .frame(alignment: .center)
                         .multilineTextAlignment(.center)
