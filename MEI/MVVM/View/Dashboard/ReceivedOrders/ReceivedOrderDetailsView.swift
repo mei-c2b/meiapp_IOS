@@ -925,12 +925,12 @@ struct ReceivedOrderDetailsView: View {
                         
                         Spacer()
                         Button(action: {
-    //                        if isRequestOnlinePayment {
-    //                            self.isRequestOnlinePayment = false
-    //                            self.showingAlertRequestOnlinePayment = false
-    //                        } else {
-    //                            self.showingAlertRequestOnlinePayment.toggle()
-    //                        }
+                            if isRequestOnlinePayment {
+                                self.isRequestOnlinePayment = false
+                                self.showingAlertRequestOnlinePayment = false
+                            } else {
+                                self.showingAlertRequestOnlinePayment.toggle()
+                            }
                         }) {
                             Image(self.isRequestOnlinePayment ? .iconSelectedCheckbox : .iconUnselectedCheckbox)
                                 .aspectRatio(contentMode: .fit)
